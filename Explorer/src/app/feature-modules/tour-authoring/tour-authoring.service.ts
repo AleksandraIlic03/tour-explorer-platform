@@ -14,6 +14,9 @@ export class TourAuthoringService {
 
   getTours(): Observable<PagedResults<Tour>> {
     return this.http.get<PagedResults<Tour>>(environment.apiHost + 'tours')
+
+  getTourTags(): Observable<string[]> {
+    return this.http.get<string[]>(environment.apiHost + 'tours/tags');
   }
 
   deleteTour(id: number): Observable<Tour> {
