@@ -12,8 +12,9 @@ export class TourAuthoringService {
 
   constructor(private http: HttpClient) { }
 
-  getTours(): Observable<PagedResults<Tour>> {
-    return this.http.get<PagedResults<Tour>>(environment.apiHost + 'tours')
+  getToursByAuthor(authorId: number): Observable<PagedResults<Tour>> {
+    return this.http.get<PagedResults<Tour>>(environment.apiHost + `tours?authorId=${authorId}`);
+  }
 
   getTourTags(): Observable<string[]> {
     return this.http.get<string[]>(environment.apiHost + 'tours/tags');
