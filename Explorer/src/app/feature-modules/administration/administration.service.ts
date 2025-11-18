@@ -4,6 +4,7 @@ import { Equipment } from './model/equipment.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { UserDto, CreateUserDto } from './model/user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -26,6 +27,18 @@ export class AdministrationService {
 
   updateEquipment(equipment: Equipment): Observable<Equipment> {
     return this.http.put<Equipment>(environment.apiHost + 'administration/equipment/' + equipment.id, equipment);
+  }
+
+  getUsers(): Observable<UserDto[]> {
+    return this.http.get<UserDto[]>(environment.apiHost + 'administration/users');
+  }
+
+  createUser(user: CreateUserDto): Observable<UserDto> {
+    return this.http.post<UserDto>(environment.apiHost + 'administration/users/create', user);
+  }
+
+  blockUser(userId: number): Observable<void> {
+    return this.http.post<void>(`${environment.apiHost}administration/users/${userId}/block`, {});
   }
 
 }
