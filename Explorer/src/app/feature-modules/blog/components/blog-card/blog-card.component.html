@@ -1,0 +1,4 @@
+<div class="blog-card">
+  <h3>{{ blog.title }}</h3>
+  <p>{{ blog.description | slice:0:100 }}{{ blog.description.length > 100 ? '...' : '' }}</p>
+</div>
