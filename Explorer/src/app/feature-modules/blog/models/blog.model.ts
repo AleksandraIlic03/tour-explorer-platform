@@ -8,7 +8,7 @@ export interface BlogImage {
 
 export interface BlogPost {
   id?: number;
-  authorId: number;
+  authorId?: number;
   title: string;
   description: string;
   createdAt?: string;    

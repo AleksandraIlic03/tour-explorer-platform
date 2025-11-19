@@ -6,5 +6,5 @@
 </div>
 
 <div class="blog-list">
-  <xp-blog-card *ngFor="let blog of blogs" [blog]="blog"></xp-blog-card>
+  <xp-blog-card *ngFor="let blog of blogs" [blog]="blog" (click)="goToDetails(blog.id!)"> </xp-blog-card>
 </div>

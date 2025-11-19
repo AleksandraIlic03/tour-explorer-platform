@@ -1,0 +1,17 @@
+<form [formGroup]="blogForm" (ngSubmit)="submitForm()">
+  <mat-form-field>
+    <mat-label>Title</mat-label>
+    <input matInput formControlName="title" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Description</mat-label>
+    <textarea matInput formControlName="description" rows="5"></textarea>
+  </mat-form-field>
+
+  <input type="file" (change)="onFileSelected($event)" multiple />
+
+  <button mat-raised-button color="primary" type="submit">
+    {{ blog ? 'Update' : 'Create' }}
+  </button>
+</form>

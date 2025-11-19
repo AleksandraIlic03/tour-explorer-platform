@@ -1,12 +1,31 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { BlogListComponent } from './components/blog-list/blog-list.component';
+import { BlogFormComponent } from './components/blog-form/blog-form.component';
+import { BlogImagesComponent } from './components/blog-images/blog-images.component';
+import { BlogCardComponent } from './components/blog-card/blog-card.component';
+import { RouterModule, Routes } from '@angular/router';
+import { MaterialModule } from 'src/app/infrastructure/material/material.module';
+import { ReactiveFormsModule } from '@angular/forms';
 
-
+const routes: Routes = [
+  { path: '', component: BlogListComponent },
+  { path: 'create', component: BlogFormComponent },
+  { path: 'edit/:id', component: BlogFormComponent }
+];
 
 @NgModule({
-  declarations: [],
+  declarations: [
+    BlogListComponent,
+    BlogCardComponent,
+    BlogFormComponent,
+    BlogImagesComponent
+  ],
   imports: [
-    CommonModule
+    CommonModule,
+    MaterialModule,
+    ReactiveFormsModule,
+    RouterModule.forChild(routes)
   ]
 })
 export class BlogModule { }

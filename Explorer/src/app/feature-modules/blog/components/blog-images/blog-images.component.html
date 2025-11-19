@@ -1,0 +1,3 @@
+<div class="image-gallery">
+  <img *ngFor="let img of images" [src]="'data:' + img.contentType + ';base64,' + img.data" />
+</div>
