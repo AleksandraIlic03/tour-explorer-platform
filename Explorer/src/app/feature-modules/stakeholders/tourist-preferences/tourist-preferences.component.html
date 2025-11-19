@@ -1,0 +1,31 @@
+<div *ngIf="loading">Loading preferences...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<div *ngIf="preferences">
+  <h2>My Tour Preferences</h2>
+  <div>
+    <strong>Tour difficulty:</strong> {{ preferences?.preferredDifficulty }}
+  </div>
+  <div>
+    <strong>Transportation ratings:</strong>
+    <table>
+      <tr>
+        <th>Transportation type</th>
+        <th>Rating (0-3)</th>
+      </tr>
+      <tr *ngFor="let type of transportationTypes">
+        <td>{{ type }}</td>
+        <td>{{ preferences?.transportationRatings?.[type] !== undefined ? preferences?.transportationRatings?.[type] : '-' }}</td>
+      </tr>
+    </table>
+  </div>
+  <div>
+    <strong>Tags:</strong>
+    <span *ngIf="preferences?.preferredTags?.length; else noTags">
+      <span *ngFor="let tag of preferences?.preferredTags; let last = last">
+        {{ tag }}<span *ngIf="!last">, </span>
+      </span>
+    </span>
+    <ng-template #noTags><em>No tags</em></ng-template>
+  </div>
+</div>
