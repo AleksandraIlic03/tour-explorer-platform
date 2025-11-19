@@ -1,0 +1,42 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="preferences-form">
+	<h2>{{ mode === 'edit' ? 'Edit Your Tour Preferences' : 'Create Your Tour Preferences' }}</h2>
+	
+	<div class="form-section">
+		<label for="difficulty" class="form-label">Tour Difficulty:</label>
+		<select id="difficulty" formControlName="preferredDifficulty" class="form-select">
+			<option *ngFor="let opt of difficultyOptions; let i = index" [value]="i">{{ opt.label }}</option>
+		</select>
+		<small class="form-hint">Choose your preferred difficulty level for tours</small>
+	</div>
+	
+	<div class="form-section">
+		<label class="form-label">Transportation Ratings:</label>
+		<small class="form-hint">Rate each transportation type from 0 (not preferred) to 3 (highly preferred)</small>
+		<div formGroupName="transportationRatings" class="transportation-ratings">
+			<div *ngFor="let type of transportationTypes" class="rating-item">
+				<label class="rating-label">{{ type }}:</label>
+				<div class="slider-container">
+					<span class="slider-value">{{ form.get('transportationRatings')?.get(type)?.value }}</span>
+					<input type="range" min="0" max="3" step="1" [formControlName]="type" class="slider" />
+					<div class="slider-labels">
+						<span>0</span>
+						<span>1</span>
+						<span>2</span>
+						<span>3</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="form-section">
+		<label for="tags" class="form-label">Preferred Tags:</label>
+		<input id="tags" type="text" formControlName="preferredTags" class="form-input" placeholder="e.g., nature, history, adventure" />
+		<small class="form-hint">Enter tags separated by commas</small>
+	</div>
+	
+	<div class="form-actions">
+		<button type="submit" [disabled]="form.invalid" class="btn btn-primary">{{ mode === 'edit' ? 'Save Changes' : 'Create Preferences' }}</button>
+		<button type="button" (click)="onCancel()" class="btn btn-secondary">Cancel</button>
+	</div>
+</form>

@@ -1,31 +1,61 @@
-<div *ngIf="loading">Loading preferences...</div>
-<div *ngIf="error">{{ error }}</div>
+<div class="preferences-container">
+  <div *ngIf="loading" class="loading-message">Loading preferences...</div>
+  <div *ngIf="error" class="error-message">{{ error }}</div>
 
-<div *ngIf="preferences">
-  <h2>My Tour Preferences</h2>
-  <div>
-    <strong>Tour difficulty:</strong> {{ preferences?.preferredDifficulty }}
+  <div *ngIf="!preferences && !loading" class="create-section">
+    <h2>Set Your Tour Preferences</h2>
+    <p>Customize your tour experience by setting your preferences</p>
+    <button (click)="onCreate()" class="btn btn-primary">Create Preferences</button>
   </div>
-  <div>
-    <strong>Transportation ratings:</strong>
-    <table>
-      <tr>
-        <th>Transportation type</th>
-        <th>Rating (0-3)</th>
-      </tr>
-      <tr *ngFor="let type of transportationTypes">
-        <td>{{ type }}</td>
-        <td>{{ preferences?.transportationRatings?.[type] !== undefined ? preferences?.transportationRatings?.[type] : '-' }}</td>
-      </tr>
-    </table>
+
+  <div *ngIf="preferences && !showForm" class="preferences-details">
+    <h2>My Tour Preferences</h2>
+    
+    <div class="detail-section">
+      <strong>Tour Difficulty</strong>
+      <div class="detail-value">{{ preferences.preferredDifficulty }}</div>
+    </div>
+    
+    <div class="detail-section">
+      <strong>Transportation Ratings</strong>
+      <table class="ratings-table">
+        <thead>
+          <tr>
+            <th>Transportation Type</th>
+            <th>Rating</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let type of transportationTypes">
+            <td>{{ type }}</td>
+            <td>
+              <span class="rating-badge">{{ preferences.transportationRatings[type] !== undefined ? preferences.transportationRatings[type] : '-' }}</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="detail-section">
+      <strong>Preferred Tags</strong>
+      <div *ngIf="preferences.preferredTags.length; else noTags" class="tags-list">
+        <span *ngFor="let tag of preferences.preferredTags" class="tag-item">{{ tag }}</span>
+      </div>
+      <ng-template #noTags><span class="no-tags">No tags specified</span></ng-template>
+    </div>
+    
+    <div class="action-buttons">
+      <button (click)="onEdit()" class="btn btn-edit">Edit Preferences</button>
+      <button (click)="onDelete()" class="btn btn-delete">Delete Preferences</button>
+    </div>
   </div>
-  <div>
-    <strong>Tags:</strong>
-    <span *ngIf="preferences?.preferredTags?.length; else noTags">
-      <span *ngFor="let tag of preferences?.preferredTags; let last = last">
-        {{ tag }}<span *ngIf="!last">, </span>
-      </span>
-    </span>
-    <ng-template #noTags><em>No tags</em></ng-template>
+
+  <div *ngIf="showForm">
+    <xp-tourist-preferences-form
+      [preferences]="formMode === 'edit' ? preferences : null"
+      [mode]="formMode"
+      (submitPreferences)="onFormSubmit($event)"
+      (cancel)="onFormCancel()"
+    ></xp-tourist-preferences-form>
   </div>
 </div>
