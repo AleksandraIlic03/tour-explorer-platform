@@ -1,0 +1,10 @@
+<div class="blog-list-header">
+  <button (click)="toggleMyBlogs()" mat-raised-button color="primary">
+    {{ showMyBlogs ? 'All Blogs' : 'My Blogs' }}
+  </button>
+  <button routerLink="/blog/create" mat-raised-button color="primary">Create a Blog</button>
+</div>
+
+<div class="blog-list">
+  <xp-blog-card *ngFor="let blog of blogs" [blog]="blog"></xp-blog-card>
+</div>

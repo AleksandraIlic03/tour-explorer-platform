@@ -1,0 +1,10 @@
+.blog-list-header {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.blog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
