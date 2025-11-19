@@ -2,6 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { BlogService } from '../../services/blog.service';
 import { BlogPost } from '../../models/blog.model';
 import { Router } from '@angular/router';
+import { User } from 'src/app/infrastructure/auth/model/user.model';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+
 
 @Component({
   selector: 'xp-blog-list',
@@ -12,11 +15,13 @@ export class BlogListComponent implements OnInit {
 
   blogs: BlogPost[] = [];
   showMyBlogs: boolean = false;
+  user: User; 
 
-  constructor(private blogService: BlogService, private router: Router) { }
+  constructor(private blogService: BlogService, private authService: AuthService, private router: Router) { }
 
   ngOnInit(): void {
     this.loadAllBlogs();
+    this.user = this.authService.user$.getValue();
   }
 
   goToDetails(blogId?: number): void {
