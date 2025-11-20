@@ -1,0 +1,57 @@
+<div class="profile-container" *ngIf="!isLoading">
+  <div class="profile-card" *ngIf="profile">
+    <div class="profile-header">
+      <h1>My Profile</h1>
+      <button class="edit-button" routerLink="/profile/edit">
+        Edit Profile
+      </button>
+    </div>
+
+    <div class="profile-content">
+      <div class="profile-image-section">
+        <div class="image-wrapper">
+          <img 
+            *ngIf="profile.profileImageBase64" 
+            [src]="'data:image/png;base64,' + profile.profileImageBase64" 
+            alt="Profile picture"
+            class="profile-image">
+          <div *ngIf="!profile.profileImageBase64" class="no-image">
+            <span class="no-image-icon">👤</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <div class="detail-group">
+          <label>Name:</label>
+          <p>{{ profile.name }}</p>
+        </div>
+
+        <div class="detail-group">
+          <label>Surname:</label>
+          <p>{{ profile.surname }}</p>
+        </div>
+
+        <div class="detail-group">
+          <label>Email:</label>
+          <p>{{ profile.email }}</p>
+        </div>
+
+        <div class="detail-group" *ngIf="profile.biography">
+          <label>Biography:</label>
+          <p class="biography">{{ profile.biography }}</p>
+        </div>
+
+        <div class="detail-group" *ngIf="profile.motto">
+          <label>Motto:</label>
+          <p class="motto">"{{ profile.motto }}"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    <span class="error-icon">⚠️</span>
+    <p>{{ errorMessage }}</p>
+  </div>
+</div>
