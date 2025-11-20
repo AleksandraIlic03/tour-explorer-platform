@@ -22,17 +22,23 @@ export class LoginComponent {
   });
 
   login(): void {
-    const login: Login = {
-      username: this.loginForm.value.username || "",
-      password: this.loginForm.value.password || "",
-    };
+  if (this.loginForm.invalid) return;
 
-    if (this.loginForm.valid) {
-      this.authService.login(login).subscribe({
-        next: () => {
-          this.router.navigate(['/']);
-        },
-      });
-    }
-  }
+  const login: Login = {
+    username: this.loginForm.value.username || "",
+    password: this.loginForm.value.password || "",
+  };
+
+  this.authService.login(login).subscribe({
+    next: () => {
+      const user = this.authService.user$.getValue();
+      if (user.role === 'Administrator') {
+        this.router.navigate(['/users']);
+      } else {
+        this.router.navigate(['/home']);
+      }
+    },
+  });
+}
+
 }
