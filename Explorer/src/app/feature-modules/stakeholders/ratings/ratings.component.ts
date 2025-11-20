@@ -11,8 +11,7 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 })
 export class RatingsComponent implements OnInit, OnDestroy {
   ratings: Rating[] = [];
-  newRating: Partial<Rating> = { score: 5, comment: '' };
-  editingId: number | null = null;
+  editingRating: Rating | null = null;
   currentUserId = 0;
   message: string = '';
   isError: boolean = false;
@@ -48,19 +47,27 @@ export class RatingsComponent implements OnInit, OnDestroy {
     });
   }
 
-  addRating(): void {
-    if (!this.newRating.score) { return; }
-    const payload = {
-      score: this.newRating.score as number,
-      comment: this.newRating.comment || ''
-    };
-    console.log('Slanje ocene:', payload);
+  onRatingSubmitted(formData: { score: number; comment: string }): void {
+    if (this.editingRating) {
+      // Izmena postojeće ocene
+      this.updateRating(this.editingRating.id!, formData);
+    } else {
+      // Dodavanje nove ocene
+      this.addRating(formData);
+    }
+  }
 
-    this.ratingsService.create(payload).subscribe({
+  onFormCancelled(): void {
+    this.editingRating = null;
+  }
+
+  private addRating(formData: { score: number; comment: string }): void {
+    console.log('Slanje ocene:', formData);
+
+    this.ratingsService.create(formData).subscribe({
       next: (created) => {
         console.log('Ocena kreirana:', created);
         this.showMessage('Ocena uspešno dodata!', false);
-        this.newRating = { score: 5, comment: '' };
         this.loadRatings();
       },
       error: (err) => {
@@ -71,25 +78,14 @@ export class RatingsComponent implements OnInit, OnDestroy {
   }
 
   startEdit(r: Rating): void {
-    this.editingId = r.id || null;
-    this.newRating = { score: r.score, comment: r.comment };
+    this.editingRating = r;
   }
 
-  cancelEdit(): void {
-    this.editingId = null;
-    this.newRating = { score: 5, comment: '' };
-  }
-
-  updateRating(): void {
-    if (this.editingId == null) { return; }
-    const payload = {
-      score: this.newRating.score as number,
-      comment: this.newRating.comment || ''
-    };
-    this.ratingsService.update(this.editingId, payload).subscribe({
+  private updateRating(id: number, formData: { score: number; comment: string }): void {
+    this.ratingsService.update(id, formData).subscribe({
       next: () => {
         this.showMessage('Ocena uspešno izmenjena!', false);
-        this.cancelEdit();
+        this.editingRating = null;
         this.loadRatings();
       },
       error: (err) => {
