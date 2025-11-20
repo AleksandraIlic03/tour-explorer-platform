@@ -1,0 +1,10 @@
+.club-form { padding: 1rem; max-width:720px }
+.club-form .field { margin-bottom: 1rem }
+.club-form label { display:block; font-weight:600; margin-bottom:0.25rem }
+.club-form input[type="text"], .club-form input[type="file"], .club-form textarea { width:100%; padding:0.5rem; border:1px solid #ddd; border-radius:4px }
+.club-form .previews { display:flex; gap:8px; margin-top:8px }
+.club-form .previews img { width:120px; height:80px; object-fit:cover; border-radius:4px; border:1px solid #eee }
+.club-form .actions { display:flex; gap:8px; margin-top:1rem }
+.club-form button { padding:0.5rem 0.75rem; border-radius:4px; border: none; cursor:pointer }
+.club-form button.secondary { background:#f0f0f0 }
+.club-form .error { color:#b00020; margin-top:0.5rem }

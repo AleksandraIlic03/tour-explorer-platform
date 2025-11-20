@@ -1,0 +1,31 @@
+<div class="club-form">
+  <h2>Napravi novi klub</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="name">Naziv</label>
+      <input id="name" formControlName="name" />
+      <div class="error" *ngIf="form.controls['name'].touched && form.controls['name'].invalid">Naziv je obavezan.</div>
+    </div>
+
+    <div class="field">
+      <label for="description">Opis</label>
+      <textarea id="description" formControlName="description" rows="4"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="images">Slike (možete izabrati više)</label>
+      <input id="images" type="file" (change)="onFilesSelected($event)" accept="image/*" multiple />
+      <div class="previews">
+        <img *ngFor="let p of previewUrls" [src]="p" alt="preview" />
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="submitting">{{ submitting ? 'Saljem...' : 'Kreiraj klub' }}</button>
+      <button type="button" class="secondary" (click)="router.navigate(['/clubs'])" [disabled]="submitting">Otkaži</button>
+    </div>
+
+    <div *ngIf="error" class="error">{{ error }}</div>
+  </form>
+</div>

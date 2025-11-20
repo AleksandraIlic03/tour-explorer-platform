@@ -1,0 +1,27 @@
+<div class="club-list">
+  <div class="list-header">
+    <h2>Klubovi</h2>
+    <div class="toolbar">
+      <button routerLink="new" class="create">Kreiraj klub</button>
+    </div>
+  </div>
+  <div *ngIf="loading">Učitavanje klubova...</div>
+  <div *ngIf="error" class="error">Greška: {{ error }}</div>
+  <div *ngIf="!loading && !error && clubs.length === 0">Nema klubova za prikaz.</div>
+  <div *ngFor="let c of clubs; let i = index" class="club-item">
+    <div class="club-image">
+      <button type="button" aria-label="Previous image" title="Previous image" *ngIf="c.images?.length > 1" class="nav prev" (click)="prevImage(c, i)">&#9664;</button>
+      <img *ngIf="c.images?.length" [src]="buildImageSrc(c.images[getImageIndexForClub(c, i)])" alt="club image" class="club-main-image" />
+      <div *ngIf="!c.images?.length" class="placeholder">No image</div>
+      <button type="button" aria-label="Next image" title="Next image" *ngIf="c.images?.length > 1" class="nav next" (click)="nextImage(c, i)">&#9654;</button>
+      <div *ngIf="c.images?.length > 1" class="dots">
+        <span *ngFor="let _ of c.images; let j = index" [class.active]="getImageIndexForClub(c, i) === j"></span>
+      </div>
+    </div>
+    <div class="club-info">
+      <h3>{{ c.name }}</h3>
+      <p *ngIf="c.description">{{ c.description }}</p>
+      <div class="meta">ID: {{ c.id }} &nbsp; Creator: {{ c.creatorId }}</div>
+    </div>
+  </div>
+</div>

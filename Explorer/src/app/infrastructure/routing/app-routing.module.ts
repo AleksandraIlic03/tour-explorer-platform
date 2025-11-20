@@ -11,6 +11,7 @@ const routes: Routes = [
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegistrationComponent},
   {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],}
+  ,{ path: 'clubs', loadChildren: () => import('src/app/feature-modules/stakeholders/stakeholders-module').then(m => m.StakeholdersModule) }
 ];
 
 @NgModule({
