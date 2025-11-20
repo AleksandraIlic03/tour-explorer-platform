@@ -1,0 +1,89 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Izmeni Problem' : 'Prijavi Novi Problem' }}</h2>
+  </div>
+
+  <form [formGroup]="problemForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="tourId">ID Ture *</label>
+      <input 
+        type="number" 
+        id="tourId" 
+        formControlName="tourId"
+        placeholder="Unesite ID ture"
+        class="form-control"
+      />
+      <div class="error-message" *ngIf="problemForm.get('tourId')?.invalid && problemForm.get('tourId')?.touched">
+        <span *ngIf="problemForm.get('tourId')?.errors?.['required']">ID ture je obavezan</span>
+        <span *ngIf="problemForm.get('tourId')?.errors?.['min']">ID ture mora biti pozitivan broj</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="category">Kategorija Problema *</label>
+      <select 
+        id="category" 
+        formControlName="category"
+        class="form-control"
+      >
+        <option *ngFor="let cat of categories" [value]="cat.value">
+          {{ cat.label }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="priority">Prioritet *</label>
+      <select 
+        id="priority" 
+        formControlName="priority"
+        class="form-control"
+      >
+        <option *ngFor="let prio of priorities" [value]="prio.value">
+          {{ prio.label }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="occurredAt">Vreme Dešavanja *</label>
+      <input 
+        type="datetime-local" 
+        id="occurredAt" 
+        formControlName="occurredAt"
+        class="form-control"
+      />
+      <div class="error-message" *ngIf="problemForm.get('occurredAt')?.invalid && problemForm.get('occurredAt')?.touched">
+        Vreme dešavanja je obavezno
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Opis Problema *</label>
+      <textarea 
+        id="description" 
+        formControlName="description"
+        rows="6"
+        placeholder="Opišite problem detaljno..."
+        class="form-control"
+        maxlength="2000"
+      ></textarea>
+      <div class="character-count">
+        {{ problemForm.get('description')?.value?.length || 0 }} / 2000
+      </div>
+      <div class="error-message" *ngIf="problemForm.get('description')?.invalid && problemForm.get('description')?.touched">
+        <span *ngIf="problemForm.get('description')?.errors?.['required']">Opis je obavezan</span>
+        <span *ngIf="problemForm.get('description')?.errors?.['maxlength']">Opis ne može biti duži od 2000 karaktera</span>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        Otkaži
+      </button>
+      <button type="submit" class="btn-submit" [disabled]="problemForm.invalid">
+        {{ isEditMode ? 'Sačuvaj Izmene' : 'Prijavi Problem' }}
+      </button>
+    </div>
+  </form>
+</div>

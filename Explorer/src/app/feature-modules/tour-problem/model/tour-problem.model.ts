@@ -1,0 +1,25 @@
+export enum ProblemCategory {
+  Safety = 0,
+  Navigation = 1,
+  Content = 2,
+  Accessibility = 3,
+  Other = 4
+}
+
+export enum ProblemPriority {
+  Low = 0,
+  Medium = 1,
+  High = 2,
+  Critical = 3
+}
+
+export interface TourProblem {
+  id?: number;
+  tourId: number;
+  reporterId: number;
+  category: ProblemCategory;
+  priority: ProblemPriority;
+  description: string;
+  occurredAt: Date;
+  createdAt?: Date;
+}
