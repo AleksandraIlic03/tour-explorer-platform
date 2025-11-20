@@ -5,6 +5,7 @@ import { Monument } from './model/monument.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { UserDto, CreateUserDto } from './model/user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -44,4 +45,16 @@ export class AdministrationService {
   updateMonument(monument: Monument): Observable<Monument> {
     return this.http.put<Monument>(environment.apiHost + 'administration/monuments/' + monument.id, monument);
   }
+  getUsers(): Observable<UserDto[]> {
+    return this.http.get<UserDto[]>(environment.apiHost + 'administration/users');
+  }
+
+  createUser(user: CreateUserDto): Observable<UserDto> {
+    return this.http.post<UserDto>(environment.apiHost + 'administration/users/create', user);
+  }
+
+  blockUser(userId: number): Observable<void> {
+    return this.http.post<void>(`${environment.apiHost}administration/users/${userId}/block`, {});
+  }
+
 }

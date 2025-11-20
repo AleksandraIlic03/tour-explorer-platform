@@ -6,6 +6,7 @@ import { MaterialModule } from 'src/app/infrastructure/material/material.module'
 import { ReactiveFormsModule } from '@angular/forms';
 import { MonumentFormComponent } from './monument-form/monument-form.component';
 import { MonumentComponent } from './monument/monument.component';
+import { UserManagementComponent } from './user-management/user-management.component';
 
 
 
@@ -15,6 +16,7 @@ import { MonumentComponent } from './monument/monument.component';
     EquipmentComponent,
     MonumentFormComponent,
     MonumentComponent
+    UserManagementComponent
   ],
   imports: [
     CommonModule,
@@ -26,6 +28,7 @@ import { MonumentComponent } from './monument/monument.component';
     EquipmentFormComponent,
     MonumentFormComponent,
     MonumentComponent
+    UserManagementComponent
   ]
 })
 export class AdministrationModule { }
