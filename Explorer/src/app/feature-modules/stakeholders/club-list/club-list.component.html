@@ -5,10 +5,11 @@
       <button routerLink="new" class="create" *ngIf="currentUserRole === 'tourist'">Create Club</button>
     </div>
   </div>
-  <div *ngIf="currentUserRole !== 'tourist'" class="tourist-only">Clubs are available to tourists only.</div>
   <div *ngIf="loading">loading...</div>
   <div *ngIf="error" class="error">{{ error }}</div>
-  <div *ngIf="!loading && !error && clubs.length === 0">No clubs to display.</div>
+  <div *ngIf="!loading && !error && clubs.length === 0" class="empty">
+    <span>No clubs to display.</span>
+  </div>
   <div *ngFor="let c of clubs; let i = index" class="club-item">
     <div class="club-image">
       <button type="button" aria-label="Previous image" title="Previous image" *ngIf="c.images?.length > 1" class="nav prev" (click)="prevImage(c, i)">&#9664;</button>

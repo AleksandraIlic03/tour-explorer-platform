@@ -23,7 +23,6 @@ export class ClubListComponent implements OnInit, OnChanges {
   constructor(private clubService: ClubService, private router: Router, private auth: AuthService) { }
 
   ngOnInit(): void {
-    // If a parent provides clubs via @Input, use them; otherwise load from service
     if (this.clubsInput && this.clubsInput.length) {
       this.setClubsFromInput(this.clubsInput);
     } else {
@@ -31,7 +30,8 @@ export class ClubListComponent implements OnInit, OnChanges {
     }
     this.auth.user$.subscribe(u => {
       this.currentUserId = u?.id ?? null;
-      this.currentUserRole = u?.role ?? null;
+      const role = u?.role ?? null;
+      this.currentUserRole = role ? role.toString().toLowerCase() : null;
     });
   }
 
@@ -63,10 +63,7 @@ export class ClubListComponent implements OnInit, OnChanges {
         this.loading = false;
       },
       error: (err) => {
-        // Handle 403 (forbidden) gracefully: show friendly message and avoid noisy console output
         if (err && err.status === 403) {
-          // Backend returned 403; we already show a tourist-only banner in the template,
-          // so avoid duplicating the same message in the error box.
           this.error = null;
         } else {
           console.error('Error loading clubs', err);
@@ -110,7 +107,6 @@ export class ClubListComponent implements OnInit, OnChanges {
 
   editClub(c: any): void {
     if (!c?.id) return;
-    // If a parent is listening, emit the event; otherwise navigate to the edit route
     if (this.editClubEvent.observers && this.editClubEvent.observers.length) {
       this.editClubEvent.emit(c);
       return;
@@ -120,7 +116,6 @@ export class ClubListComponent implements OnInit, OnChanges {
 
   deleteClub(c: any): void {
     if (!c?.id) return;
-    // If a parent is listening, emit the delete event and let parent handle confirmation
     if (this.deleteClubEvent.observers && this.deleteClubEvent.observers.length) {
       this.deleteClubEvent.emit(c);
       return;
