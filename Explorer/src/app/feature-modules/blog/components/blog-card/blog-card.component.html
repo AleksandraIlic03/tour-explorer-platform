@@ -1,4 +1,4 @@
-<div class="blog-card" [routerLink]="['/blog/edit', blog.id]">
+<div class="blog-card" (click)="onClick()">
   <img *ngIf="imageUrl" [src]="imageUrl" alt="Blog image" class="blog-card-image">
   <div class="blog-card-content">
     <h3>{{ blog.title }}</h3>

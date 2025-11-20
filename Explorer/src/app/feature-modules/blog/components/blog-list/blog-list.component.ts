@@ -4,6 +4,7 @@ import { BlogPost } from '../../models/blog.model';
 import { Router } from '@angular/router';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { ActivatedRoute } from '@angular/router';
 
 
 @Component({
@@ -17,7 +18,7 @@ export class BlogListComponent implements OnInit {
   showMyBlogs: boolean = false;
   user: User; 
 
-  constructor(private blogService: BlogService, private authService: AuthService, private router: Router) { }
+  constructor(private blogService: BlogService, private authService: AuthService, private router: Router, private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.loadAllBlogs();
@@ -26,7 +27,7 @@ export class BlogListComponent implements OnInit {
 
   goToDetails(blogId?: number): void {
     if (!blogId) return;
-    this.router.navigate(['/blog', blogId]);
+     this.router.navigate(['details', blogId], { relativeTo: this.route });
   }
 
   loadAllBlogs(): void {

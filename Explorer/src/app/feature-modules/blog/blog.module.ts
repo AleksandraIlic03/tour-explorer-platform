@@ -7,10 +7,12 @@ import { BlogCardComponent } from './components/blog-card/blog-card.component';
 import { RouterModule, Routes } from '@angular/router';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
+import { BlogDetailsComponent } from './components/blog-details/blog-details.component';
 
 const routes: Routes = [
   { path: '', component: BlogListComponent },
   { path: 'create', component: BlogFormComponent },
+  { path: 'details/:id', component: BlogDetailsComponent },
   { path: 'edit/:id', component: BlogFormComponent }
 ];
 
@@ -19,7 +21,8 @@ const routes: Routes = [
     BlogListComponent,
     BlogCardComponent,
     BlogFormComponent,
-    BlogImagesComponent
+    BlogImagesComponent,
+    BlogDetailsComponent
   ],
   imports: [
     CommonModule,

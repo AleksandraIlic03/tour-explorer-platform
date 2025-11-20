@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { BlogPost } from '../../models/blog.model';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -14,6 +14,10 @@ export class BlogCardComponent {
   @Input() blog!: BlogPost;
   user: User; 
   imageUrl: string | null = null;
+  @Output() click = new EventEmitter<void>();
+   onClick() {
+    this.click.emit();
+  }
 
   constructor(private authService: AuthService, private blogService: BlogService) {}
 
