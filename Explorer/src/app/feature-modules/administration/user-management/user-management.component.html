@@ -1,0 +1,35 @@
+<h2>Admin User Management</h2>
+
+<form [formGroup]="createForm" (ngSubmit)="onCreateUser()">
+  <input formControlName="username" placeholder="Username">
+  <input formControlName="password" placeholder="Password" type="password">
+  <input formControlName="email" placeholder="Email">
+  <select formControlName="role">
+    <option value="Administrator">Administrator</option>
+    <option value="Author">Author</option>
+  </select>
+  <button type="submit" [disabled]="createForm.invalid">Create User</button>
+</form>
+
+<table *ngIf="users.length > 0">
+  <thead>
+    <tr>
+      <th>Username</th>
+      <th>Email</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users">
+      <td>{{user.username}}</td>
+      <td>{{user.email}}</td>
+      <td>{{user.role}}</td>
+      <td>{{user.isActive ? 'Active' : 'Blocked'}}</td>
+      <td>
+        <button (click)="onBlockUser(user)" [disabled]="!user.isActive">Block</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
