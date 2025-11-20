@@ -46,8 +46,12 @@ export class BlogService {
   updateBlogImage(image: BlogImage): Observable<BlogImage> {
     return this.http.put<BlogImage>(this.apiUrl + 'images/' + image.id, image);
   }
-  
+
   getImageBlob(imageId: number): Observable<Blob> {
-  return this.http.get(`${environment.apiHost}blog/images/${imageId}`, { responseType: 'blob' });
-}
+    return this.http.get(`${environment.apiHost}blog/images/${imageId}`, { responseType: 'blob' });
+  }
+
+  addBlogImageMultipart(blogId: number, formData: FormData) {
+    return this.http.post(`${this.apiUrl}${blogId}/images`, formData);
+  }
 }

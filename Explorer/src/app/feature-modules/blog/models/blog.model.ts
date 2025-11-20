@@ -1,9 +1,9 @@
 export interface BlogImage {
   id?: number;
-  blogPostId?: number;
-  data?: string;         
-  contentType?: string;
-  order?: number;
+  blogPostId?: number;   
+  Base64?: string;   
+  ContentType?: string;
+  Order?: number;
 }
 
 export interface BlogPost {

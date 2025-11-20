@@ -3,6 +3,7 @@ import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { BlogPost } from '../../models/blog.model';
 import { BlogService } from '../../services/blog.service';
 import { Observable, forkJoin } from 'rxjs';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -22,7 +23,7 @@ export class BlogFormComponent implements OnChanges {
 
   selectedFiles: File[] = [];
 
-  constructor(private blogService: BlogService) { }
+  constructor(private blogService: BlogService, private router: Router) { }
 
   ngOnChanges(): void {
     if (this.blog) {
@@ -53,34 +54,41 @@ export class BlogFormComponent implements OnChanges {
         if (this.selectedFiles.length > 0) {
           this.uploadImages(savedBlog.id!);
         } else {
-          this.formSubmitted.emit();
+          this.router.navigate(['/blog']);
         }
       }
     });
   }
 
   private uploadImages(blogId: number) {
-    const uploadObservables = this.selectedFiles.map(file => {
-      const reader = new FileReader();
-      const obs = new Observable<void>(observer => {
-        reader.onload = () => {
-          const base64 = (reader.result as string).split(',')[1];
-          this.blogService.addBlogImage(blogId, {
-            data: base64,
-            contentType: file.type,
-            order: 0
-          }).subscribe({
-            next: () => observer.complete(),
-            error: err => observer.error(err)
-          });
-        };
-        reader.readAsDataURL(file);
-      });
-      return obs;
-    });
+  
+    const uploads = this.selectedFiles.map(file => this.uploadImage(blogId, file));
 
-    forkJoin(uploadObservables).subscribe({
-      next: () => this.formSubmitted.emit()
+    forkJoin(uploads).subscribe({
+      next: () => this.router.navigate(['/blog']), 
+      error: err => console.error('Upload failed', err)
     });
   }
+
+  private uploadImage(blogId: number, file: File) {
+    const reader = new FileReader();
+
+    return new Observable<void>(observer => {
+      reader.onload = () => {
+        const base64 = (reader.result as string).split(',')[1];
+
+        this.blogService.addBlogImage(blogId, {
+          Base64: base64,
+          ContentType: file.type,
+          Order: 0
+        }).subscribe({
+          next: () => observer.complete(),
+          error: err => observer.error(err)
+        });
+      };
+
+      reader.readAsDataURL(file);
+    });
+  }
+
 }
