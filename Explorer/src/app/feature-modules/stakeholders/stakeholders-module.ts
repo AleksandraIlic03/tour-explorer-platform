@@ -1,12 +1,15 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-
+import { FormsModule } from '@angular/forms';
+import { RatingsComponent } from './ratings/ratings.component';
 
 
 @NgModule({
-  declarations: [],
+  declarations: [RatingsComponent],
   imports: [
-    CommonModule
-  ]
+    CommonModule,
+    FormsModule
+  ],
+  exports: [RatingsComponent]
 })
 export class StakeholdersModule { }

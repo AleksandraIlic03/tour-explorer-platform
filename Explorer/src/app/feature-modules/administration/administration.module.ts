@@ -5,6 +5,7 @@ import { EquipmentComponent } from './equipment/equipment.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { UserManagementComponent } from './user-management/user-management.component';
+import { RatingsOverviewComponent } from './ratings-overview/ratings-overview.component';
 
 
 
@@ -12,7 +13,8 @@ import { UserManagementComponent } from './user-management/user-management.compo
   declarations: [
     EquipmentFormComponent,
     EquipmentComponent,
-    UserManagementComponent
+    UserManagementComponent,
+    RatingsOverviewComponent
   ],
   imports: [
     CommonModule,
@@ -22,7 +24,8 @@ import { UserManagementComponent } from './user-management/user-management.compo
   exports: [
     EquipmentComponent,
     EquipmentFormComponent,
-    UserManagementComponent
+    UserManagementComponent,
+    RatingsOverviewComponent
   ]
 })
 export class AdministrationModule { }

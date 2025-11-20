@@ -6,13 +6,17 @@ import { EquipmentComponent } from 'src/app/feature-modules/administration/equip
 import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
+import { RatingsComponent } from 'src/app/feature-modules/stakeholders/ratings/ratings.component';
+import { RatingsOverviewComponent } from 'src/app/feature-modules/administration/ratings-overview/ratings-overview.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegistrationComponent},
   {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],},
-  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] }
+  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
+  { path: 'ratings', component: RatingsComponent },
+  { path: 'admin/ratings', component: RatingsOverviewComponent, canActivate: [AuthGuard] }
 ];
 
 @NgModule({

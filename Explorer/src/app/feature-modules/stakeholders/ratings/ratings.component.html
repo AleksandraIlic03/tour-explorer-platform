@@ -1,0 +1,40 @@
+<div class="ratings-root">
+  <h2>Ocene aplikacije</h2>
+
+  <div *ngIf="message" [class]="isError ? 'message error' : 'message success'">
+    {{ message }}
+  </div>
+
+  <div class="new-rating">
+    <h3 *ngIf="!editingId">Dodaj ocenu</h3>
+    <h3 *ngIf="editingId">Izmeni ocenu</h3>
+    <label>Ocena (1-5):
+      <select [(ngModel)]="newRating.score">
+        <option *ngFor="let s of [1,2,3,4,5]" [ngValue]="s">{{s}}</option>
+      </select>
+    </label>
+    <label>Komentar (opciono):
+      <textarea rows="3" [(ngModel)]="newRating.comment"></textarea>
+    </label>
+
+    <div class="actions">
+      <button (click)="editingId ? updateRating() : addRating()">{{ editingId ? 'Sačuvaj' : 'Pošalji' }}</button>
+      <button *ngIf="editingId" (click)="cancelEdit()">Odustani</button>
+    </div>
+  </div>
+
+  <div *ngIf="ratings?.length === 0" class="empty">Trenutno nema ocena.</div>
+
+  <div *ngFor="let r of ratings" class="rating-card">
+    <div class="rating-header">
+      <strong>{{ r.username || 'Korisnik ' + r.userId }}</strong>
+      <span class="score">Ocena: {{ r.score }}/5</span>
+      <span class="time">{{ r.createdAt | date:'medium' }}</span>
+    </div>
+    <div class="comment" *ngIf="r.comment">{{ r.comment }}</div>
+    <div class="card-actions">
+      <button *ngIf="canEdit(r) && !editingId" (click)="startEdit(r)">Uredi</button>
+      <button *ngIf="canEdit(r)" (click)="deleteRating(r.id)">Obriši</button>
+    </div>
+  </div>
+</div>
