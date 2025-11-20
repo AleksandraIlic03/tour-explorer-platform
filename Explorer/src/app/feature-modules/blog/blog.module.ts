@@ -8,6 +8,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
 import { BlogDetailsComponent } from './components/blog-details/blog-details.component';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
 
 const routes: Routes = [
   { path: '', component: BlogListComponent },
@@ -28,6 +29,7 @@ const routes: Routes = [
     CommonModule,
     MaterialModule,
     ReactiveFormsModule,
+    MatSnackBarModule,
     RouterModule.forChild(routes)
   ]
 })

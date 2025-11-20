@@ -14,6 +14,13 @@
   color: #333;
 }
 
+.edit-btn {
+  position: absolute;
+  top: 50px;  
+  left: 20px; 
+  z-index: 2;  
+}
+
 .blog-details p {
   font-size: 1.1rem;
   color: #555;

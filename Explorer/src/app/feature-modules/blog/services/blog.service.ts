@@ -23,6 +23,10 @@ export class BlogService {
     return this.http.get<BlogPost[]>(`${environment.apiHost}blog/author/${userId}`);
   }
 
+  getBlogById(id: number): Observable<BlogPost> {
+    return this.http.get<BlogPost>(`${environment.apiHost}blog/${id}`);
+  }
+
   private getUserIdFromToken(): number {
     const token = this.tokenStorage.getAccessToken();
     if (!token) return 0;
@@ -54,4 +58,14 @@ export class BlogService {
   addBlogImageMultipart(blogId: number, formData: FormData) {
     return this.http.post(`${this.apiUrl}${blogId}/images`, formData);
   }
+
+  getImagesByBlogId(blogId: number): Observable<BlogImage[]> {
+    return this.http.get<BlogImage[]>(`${this.apiUrl}${blogId}/images`);
+  }
+
+  deleteBlogImage(imageId: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}images/${imageId}`);
+  }
+
+
 }

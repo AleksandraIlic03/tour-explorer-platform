@@ -1,9 +1,10 @@
-import { Component, EventEmitter, Input, Output, OnChanges } from '@angular/core';
+import { Component, EventEmitter, Input, Output, OnChanges, OnInit} from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { BlogPost } from '../../models/blog.model';
 import { BlogService } from '../../services/blog.service';
 import { Observable, forkJoin } from 'rxjs';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 
 @Component({
@@ -11,10 +12,11 @@ import { Router } from '@angular/router';
   templateUrl: './blog-form.component.html',
   styleUrls: ['./blog-form.component.css']
 })
-export class BlogFormComponent implements OnChanges {
+export class BlogFormComponent implements OnChanges, OnInit {
 
   @Input() blog?: BlogPost;
   @Output() formSubmitted = new EventEmitter<void>();
+  existingImages: any[] = [];
 
   blogForm = new FormGroup({
     title: new FormControl('', Validators.required),
@@ -23,7 +25,38 @@ export class BlogFormComponent implements OnChanges {
 
   selectedFiles: File[] = [];
 
-  constructor(private blogService: BlogService, private router: Router) { }
+  constructor(private blogService: BlogService, private router: Router, private route: ActivatedRoute,  private snackBar: MatSnackBar) { }
+
+  ngOnInit(): void {
+  const id = this.route.snapshot.paramMap.get('id');
+  if (id) {
+    const blogId = Number(id);
+
+    this.blogService.getBlogById(blogId).subscribe({
+      next: blog => {
+        this.blog = blog;
+        this.blogForm.patchValue({
+          title: blog.title,
+          description: blog.description
+        });
+
+        this.blogService.getImagesByBlogId(blog.id!).subscribe((images: any[]) => {
+           console.log('images from backend:', images);
+           this.existingImages = images.filter(img => img.base64 && img.id != null).map(img => ({
+               id: img.id,
+               Base64: img.base64,
+               ContentType: img.contentType,
+               url: `data:${img.contentType};base64,${img.base64}`
+           }));
+        });
+
+
+      },
+      error: () => this.router.navigate(['/blog'])
+    });
+  }
+}
+
 
   ngOnChanges(): void {
     if (this.blog) {
@@ -51,10 +84,17 @@ export class BlogFormComponent implements OnChanges {
 
     save$.subscribe({
       next: (savedBlog) => {
+        const message = this.blog ? 'Blog updated successfully!' : 'Blog created successfully!';
+    
+       this.snackBar.open(message, 'Close', {
+         duration: 3000, 
+         horizontalPosition: 'right',
+         verticalPosition: 'top',
+       });
         if (this.selectedFiles.length > 0) {
           this.uploadImages(savedBlog.id!);
         } else {
-          this.router.navigate(['/blog']);
+          this.router.navigate(['']);
         }
       }
     });
@@ -65,8 +105,14 @@ export class BlogFormComponent implements OnChanges {
     const uploads = this.selectedFiles.map(file => this.uploadImage(blogId, file));
 
     forkJoin(uploads).subscribe({
-      next: () => this.router.navigate(['/blog']), 
-      error: err => console.error('Upload failed', err)
+      next: () => {
+       this.snackBar.open('Images uploaded successfully!', 'Close', { duration: 3000 });
+       this.router.navigate(['']);
+      },
+      error: err => {
+        this.snackBar.open('Failed to upload images', 'Close', { duration: 3000 });
+        console.error('Upload failed', err);
+      }
     });
   }
 
@@ -90,5 +136,17 @@ export class BlogFormComponent implements OnChanges {
       reader.readAsDataURL(file);
     });
   }
+
+  removeExistingImage(img: any) {
+    if (!img.id) return;
+
+    this.blogService.deleteBlogImage(img.id).subscribe({
+      next: () => {
+        this.existingImages = this.existingImages.filter(i => i.id !== img.id);
+      },
+      error: err => console.error('Failed to delete image', err)
+    });
+  }
+
 
 }
