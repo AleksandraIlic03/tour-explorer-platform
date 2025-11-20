@@ -3,7 +3,27 @@
 .club-form label { display:block; font-weight:600; margin-bottom:0.25rem }
 .club-form input[type="text"], .club-form input[type="file"], .club-form textarea { width:100%; padding:0.5rem; border:1px solid #ddd; border-radius:4px }
 .club-form .previews { display:flex; gap:8px; margin-top:8px }
+.club-form .previews .preview-item { position:relative; overflow: visible }
 .club-form .previews img { width:120px; height:80px; object-fit:cover; border-radius:4px; border:1px solid #eee }
+.club-form .previews .remove {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	background: rgba(0,0,0,0.72);
+	color: #fff;
+	border: none;
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 14px;
+	line-height: 1;
+	padding: 0;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+}
 .club-form .actions { display:flex; gap:8px; margin-top:1rem }
 .club-form button { padding:0.5rem 0.75rem; border-radius:4px; border: none; cursor:pointer }
 .club-form button.secondary { background:#f0f0f0 }

@@ -1,13 +1,14 @@
 <div class="club-list">
   <div class="list-header">
-    <h2>Klubovi</h2>
+    <h2>Clubs</h2>
     <div class="toolbar">
-      <button routerLink="new" class="create">Kreiraj klub</button>
+      <button routerLink="new" class="create" *ngIf="currentUserRole === 'tourist'">Create Club</button>
     </div>
   </div>
-  <div *ngIf="loading">Učitavanje klubova...</div>
-  <div *ngIf="error" class="error">Greška: {{ error }}</div>
-  <div *ngIf="!loading && !error && clubs.length === 0">Nema klubova za prikaz.</div>
+  <div *ngIf="currentUserRole !== 'tourist'" class="tourist-only">Clubs are available to tourists only.</div>
+  <div *ngIf="loading">loading...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  <div *ngIf="!loading && !error && clubs.length === 0">No clubs to display.</div>
   <div *ngFor="let c of clubs; let i = index" class="club-item">
     <div class="club-image">
       <button type="button" aria-label="Previous image" title="Previous image" *ngIf="c.images?.length > 1" class="nav prev" (click)="prevImage(c, i)">&#9664;</button>
@@ -22,6 +23,10 @@
       <h3>{{ c.name }}</h3>
       <p *ngIf="c.description">{{ c.description }}</p>
       <div class="meta">ID: {{ c.id }} &nbsp; Creator: {{ c.creatorId }}</div>
+    </div>
+    <div class="owner-actions" *ngIf="isOwner(c)">
+      <button class="icon edit" title="Edit" (click)="editClub(c)">✎</button>
+      <button class="icon delete" title="Delete" (click)="deleteClub(c)">🗑</button>
     </div>
   </div>
 </div>

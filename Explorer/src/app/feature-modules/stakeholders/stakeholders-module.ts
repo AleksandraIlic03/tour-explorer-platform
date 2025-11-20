@@ -14,7 +14,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     ReactiveFormsModule,
     RouterModule.forChild([
       { path: '', component: ClubListComponent },
-      { path: 'new', component: ClubFormComponent }
+      { path: 'new', component: ClubFormComponent },
+      { path: 'edit/:id', component: ClubFormComponent }
     ])
   ]
 })
