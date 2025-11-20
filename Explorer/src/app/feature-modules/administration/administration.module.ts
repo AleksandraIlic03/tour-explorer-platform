@@ -4,6 +4,8 @@ import { EquipmentFormComponent } from './equipment-form/equipment-form.componen
 import { EquipmentComponent } from './equipment/equipment.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
+import { MonumentFormComponent } from './monument-form/monument-form.component';
+import { MonumentComponent } from './monument/monument.component';
 import { UserManagementComponent } from './user-management/user-management.component';
 
 
@@ -12,6 +14,8 @@ import { UserManagementComponent } from './user-management/user-management.compo
   declarations: [
     EquipmentFormComponent,
     EquipmentComponent,
+    MonumentFormComponent,
+    MonumentComponent,
     UserManagementComponent
   ],
   imports: [
@@ -22,6 +26,8 @@ import { UserManagementComponent } from './user-management/user-management.compo
   exports: [
     EquipmentComponent,
     EquipmentFormComponent,
+    MonumentFormComponent,
+    MonumentComponent,
     UserManagementComponent
   ]
 })
