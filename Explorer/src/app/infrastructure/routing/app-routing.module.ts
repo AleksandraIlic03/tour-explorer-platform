@@ -6,13 +6,17 @@ import { EquipmentComponent } from 'src/app/feature-modules/administration/equip
 import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
 import { ToursComponent } from 'src/app/feature-modules/tour-authoring/tours/tours.component';
+import { MonumentComponent } from 'src/app/feature-modules/administration/monument/monument.component';
+import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
 
 const routes: Routes = [
   {path: 'home', component: HomeComponent},
   {path: 'login', component: LoginComponent},
   {path: 'register', component: RegistrationComponent},
   {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],},
-  {path: 'tours', component: ToursComponent, canActivate: [AuthGuard]}
+  {path: 'tours', component: ToursComponent, canActivate: [AuthGuard]},
+  {path: 'monument', component: MonumentComponent, canActivate: [AuthGuard],},
+  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] }
 ];
 
 @NgModule({
