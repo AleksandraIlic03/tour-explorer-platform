@@ -4,13 +4,19 @@ import { EquipmentFormComponent } from './equipment-form/equipment-form.componen
 import { EquipmentComponent } from './equipment/equipment.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
+import { MonumentFormComponent } from './monument-form/monument-form.component';
+import { MonumentComponent } from './monument/monument.component';
+import { UserManagementComponent } from './user-management/user-management.component';
 
 
 
 @NgModule({
   declarations: [
     EquipmentFormComponent,
-    EquipmentComponent
+    EquipmentComponent,
+    MonumentFormComponent,
+    MonumentComponent,
+    UserManagementComponent
   ],
   imports: [
     CommonModule,
@@ -19,7 +25,10 @@ import { ReactiveFormsModule } from '@angular/forms';
   ],
   exports: [
     EquipmentComponent,
-    EquipmentFormComponent
+    EquipmentFormComponent,
+    MonumentFormComponent,
+    MonumentComponent,
+    UserManagementComponent
   ]
 })
 export class AdministrationModule { }
