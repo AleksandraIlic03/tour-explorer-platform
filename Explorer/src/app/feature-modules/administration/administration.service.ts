@@ -1,9 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Equipment } from './model/equipment.model';
+import { Monument } from './model/monument.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { UserDto, CreateUserDto } from './model/user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -26,6 +28,34 @@ export class AdministrationService {
 
   updateEquipment(equipment: Equipment): Observable<Equipment> {
     return this.http.put<Equipment>(environment.apiHost + 'administration/equipment/' + equipment.id, equipment);
+  }
+
+  getMonument(): Observable<PagedResults<Monument>> {
+    return this.http.get<PagedResults<Monument>>(environment.apiHost + 'administration/monuments')
+  }
+
+  deleteMonument(id: number): Observable<Monument> {
+    return this.http.delete<Monument>(environment.apiHost + 'administration/monuments/' + id);
+  }
+
+  addMonument(monument: Monument): Observable<Monument> {
+    return this.http.post<Monument>(environment.apiHost + 'administration/monuments', monument);
+  }
+
+  updateMonument(monument: Monument): Observable<Monument> {
+    return this.http.put<Monument>(environment.apiHost + 'administration/monuments/' + monument.id, monument);
+  }
+
+  getUsers(): Observable<PagedResults<UserDto>> {
+    return this.http.get<PagedResults<UserDto>>(environment.apiHost + 'administration/users');
+  }
+
+  createUser(user: CreateUserDto): Observable<UserDto> {
+    return this.http.post<UserDto>(environment.apiHost + 'administration/users/create', user);
+  }
+
+  blockUser(userId: number): Observable<void> {
+    return this.http.post<void>(`${environment.apiHost}administration/users/${userId}/block`, {});
   }
 
 }
