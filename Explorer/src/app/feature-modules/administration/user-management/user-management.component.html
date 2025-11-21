@@ -4,11 +4,11 @@
   <input formControlName="username" placeholder="Username">
   <input formControlName="password" placeholder="Password" type="password">
   <input formControlName="email" placeholder="Email">
+  
   <select formControlName="role">
     <option value="Administrator">Administrator</option>
     <option value="Author">Author</option>
-  </select>
-  <button type="submit" [disabled]="createForm.invalid">Create User</button>
+  </select> <button type="submit" [disabled]="createForm.invalid">Create User</button>
 </form>
 
 <table *ngIf="users.length > 0">
@@ -25,7 +25,8 @@
     <tr *ngFor="let user of users">
       <td>{{user.username}}</td>
       <td>{{user.email}}</td>
-      <td>{{user.role}}</td>
+      
+      <td>{{ user.role | titlecase }}</td>
       <td>{{user.isActive ? 'Active' : 'Blocked'}}</td>
       <td>
         <button (click)="onBlockUser(user)" [disabled]="!user.isActive">Block</button>
