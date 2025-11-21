@@ -45,8 +45,9 @@ export class AdministrationService {
   updateMonument(monument: Monument): Observable<Monument> {
     return this.http.put<Monument>(environment.apiHost + 'administration/monuments/' + monument.id, monument);
   }
-  getUsers(): Observable<UserDto[]> {
-    return this.http.get<UserDto[]>(environment.apiHost + 'administration/users');
+
+  getUsers(): Observable<PagedResults<UserDto>> {
+    return this.http.get<PagedResults<UserDto>>(environment.apiHost + 'administration/users');
   }
 
   createUser(user: CreateUserDto): Observable<UserDto> {
