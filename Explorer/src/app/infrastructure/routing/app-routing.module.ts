@@ -16,7 +16,12 @@ const routes: Routes = [
   {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],},
   {path: 'tours', component: ToursComponent, canActivate: [AuthGuard]},
   {path: 'monument', component: MonumentComponent, canActivate: [AuthGuard],},
-  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] }
+  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
+  {
+    path: 'blog',
+    loadChildren: () =>
+      import('src/app/feature-modules/blog/blog.module').then(m => m.BlogModule)
+  }
 ];
 
 @NgModule({
