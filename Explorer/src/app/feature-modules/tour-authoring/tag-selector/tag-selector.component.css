@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-chip-grid input {
+  flex-basis: 100%;
+  width: 100%;
+  display: block;
+}

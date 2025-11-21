@@ -7,6 +7,7 @@ import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
 import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/edit-profile-page/edit-profile-page.component';
 import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/profile-page/profile-page.component';
+import { ToursComponent } from 'src/app/feature-modules/tour-authoring/tours/tours.component';
 import { MonumentComponent } from 'src/app/feature-modules/administration/monument/monument.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
 
@@ -18,8 +19,14 @@ const routes: Routes = [
   {path: 'profile', component: ProfilePageComponent, canActivate: [AuthGuard] },
   {path: 'profile/edit', component: EditProfilePageComponent, canActivate: [AuthGuard] },
 
+  {path: 'tours', component: ToursComponent, canActivate: [AuthGuard]},
   {path: 'monument', component: MonumentComponent, canActivate: [AuthGuard],},
-  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] }
+  { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
+  {
+    path: 'blog',
+    loadChildren: () =>
+      import('src/app/feature-modules/blog/blog.module').then(m => m.BlogModule)
+  }
 ];
 
 @NgModule({

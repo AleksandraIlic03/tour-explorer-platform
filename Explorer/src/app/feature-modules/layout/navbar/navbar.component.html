@@ -2,6 +2,7 @@
     <div>
         <p>Explorer</p>
         <div id="buttons">
+            <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" color="primary" mat-raised-button [routerLink]="['/blog']">Blogs</button>
             <button *ngIf="user && user.username === ''" color="accent" mat-raised-button [routerLink]="['login']">Login</button>
             <button *ngIf="user && user.username === ''" color="accent" mat-raised-button [routerLink]="['register']">Register</button>
             <button *ngIf="user && user.username !== ''" color="accent" mat-raised-button (click)="onLogout()">Logout</button>
@@ -9,6 +10,7 @@
             <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['equipment']">Manage equipment</button>
            <button *ngIf="user && user.username !== '' && currentRoute !== '/profile'"
         color="accent" mat-raised-button [routerLink]="['/profile']">My Profile</button>
+            <button *ngIf="user && user.role === 'author'"color="primary" mat-raised-button [routerLink]="['tours']">Manage tours</button>
             <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['monument']">Manage monument</button>
             <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['users']">Users managment</button>
         </div>
