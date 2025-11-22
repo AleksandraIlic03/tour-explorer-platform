@@ -84,6 +84,9 @@
                 Users management
             </button>
 
+            <button *ngIf="(user?.role | lowercase) === 'tourist'" color="primary" mat-raised-button [routerLink]="['clubs']">Clubs</button>
+
+
         </div>
     </div>
 </mat-toolbar>

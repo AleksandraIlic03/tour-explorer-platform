@@ -3,6 +3,10 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router'; 
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
+// Club komponente
+import { ClubListComponent } from './club-list/club-list.component';
+import { ClubFormComponent } from './club-form/club-form.component';
+
 // Stranice profila
 import { ProfilePageComponent } from './pages/profile-page/profile-page.component';
 import { EditProfilePageComponent } from './pages/edit-profile-page/edit-profile-page.component';
@@ -13,6 +17,8 @@ import { RatingFormComponent } from './rating-form/rating-form.component';
 
 @NgModule({
   declarations: [    
+    ClubListComponent,
+    ClubFormComponent,
     ProfilePageComponent,
     EditProfilePageComponent,
     RatingsComponent,
@@ -22,7 +28,12 @@ import { RatingFormComponent } from './rating-form/rating-form.component';
     CommonModule,
     RouterModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    RouterModule.forChild([
+      { path: '', component: ClubListComponent },
+      { path: 'new', component: ClubFormComponent },
+      { path: 'edit/:id', component: ClubFormComponent }
+    ])
   ],
   exports: [
     ProfilePageComponent,

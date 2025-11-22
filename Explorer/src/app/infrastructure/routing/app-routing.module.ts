@@ -30,6 +30,7 @@ const routes: Routes = [
   // Stakeholder profile
   { path: 'profile', component: ProfilePageComponent, canActivate: [AuthGuard] },
   { path: 'profile/edit', component: EditProfilePageComponent, canActivate: [AuthGuard] },
+  { path: 'clubs', loadChildren: () => import('src/app/feature-modules/stakeholders/stakeholders-module').then(m => m.StakeholdersModule) },
 
   // Admin
   { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
