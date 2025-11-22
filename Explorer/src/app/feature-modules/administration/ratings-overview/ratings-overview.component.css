@@ -1,0 +1,45 @@
+.admin-ratings-container {
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 16px;
+}
+
+.empty-message {
+  padding: 24px;
+  text-align: center;
+  color: #666;
+  font-size: 16px;
+}
+
+.ratings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.rating-row {
+  border: 1px solid #ddd;
+  padding: 16px;
+  border-radius: 4px;
+  background: #f9f9f9;
+  display: grid;
+  grid-template-columns: 150px 150px 1fr;
+  gap: 16px;
+  align-items: start;
+}
+
+.rating-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rating-cell strong {
+  color: #333;
+  font-size: 14px;
+}
+
+.rating-cell.comment {
+  word-break: break-word;
+}

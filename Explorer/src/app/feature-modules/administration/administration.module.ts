@@ -7,6 +7,7 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { MonumentFormComponent } from './monument-form/monument-form.component';
 import { MonumentComponent } from './monument/monument.component';
 import { UserManagementComponent } from './user-management/user-management.component';
+import { RatingsOverviewComponent } from './ratings-overview/ratings-overview.component';
 
 
 
@@ -16,7 +17,8 @@ import { UserManagementComponent } from './user-management/user-management.compo
     EquipmentComponent,
     MonumentFormComponent,
     MonumentComponent,
-    UserManagementComponent
+    UserManagementComponent,
+    RatingsOverviewComponent
   ],
   imports: [
     CommonModule,
@@ -28,7 +30,8 @@ import { UserManagementComponent } from './user-management/user-management.compo
     EquipmentFormComponent,
     MonumentFormComponent,
     MonumentComponent,
-    UserManagementComponent
+    UserManagementComponent,
+    RatingsOverviewComponent
   ]
 })
 export class AdministrationModule { }
