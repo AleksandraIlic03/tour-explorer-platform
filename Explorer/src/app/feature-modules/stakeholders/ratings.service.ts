@@ -17,13 +17,6 @@ export class RatingsService {
 
   private getBaseUrl(): string {
     const role = this.authService.user$.value.role;
-    if (role === 'author') {
-      return environment.apiHost + 'author/app-ratings';
-    } else if (role === 'tourist') {
-      return environment.apiHost + 'tourist/app-ratings';
-    } else if (role === 'administrator') {
-      return environment.apiHost + 'admin/app-ratings';
-    }
     return environment.apiHost + 'app-ratings';
   }
 
@@ -41,7 +34,7 @@ export class RatingsService {
       );
     }
     // Za autore i turiste - vratimo njihove ocene
-    return this.http.get<any[]>(this.getBaseUrl() + '/my').pipe(
+    return this.http.get<any[]>(environment.apiHost + 'app-ratings/my').pipe(
       map(ratings => {
         console.log('Backend odgovor (/my):', ratings);
         const mapped = ratings.map(r => this.mapToRating(r));
@@ -85,10 +78,11 @@ export class RatingsService {
     return {
       id: dto.id,
       userId: dto.userId,
-      username: dto.username,
+      username: dto.username || dto.userName || `Korisnik ${dto.userId}`,
       score: dto.rating,
       comment: dto.comment,
-      createdAt: dto.createdAt
+      createdAt: dto.createdAt,
+      updatedAt: dto.updatedAt
     };
   }
 }

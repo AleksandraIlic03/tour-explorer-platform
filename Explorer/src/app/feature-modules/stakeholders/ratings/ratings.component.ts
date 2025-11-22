@@ -72,7 +72,12 @@ export class RatingsComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         console.error('Greška pri dodavanju ocene:', err);
-        this.showMessage('Greška pri dodavanju ocene: ' + (err.error?.message || err.message), true);
+        const errorMsg = err.error?.message || err.error || err.statusText || err.message;
+        if (err.status === 400 && errorMsg.includes('Već ste ocenili')) {
+          this.showMessage('Već ste ocenili aplikaciju. Možete samo izmeniti postojeću ocenu.', true);
+        } else {
+          this.showMessage('Greška pri dodavanju ocene: ' + errorMsg, true);
+        }
       }
     });
   }

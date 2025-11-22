@@ -5,7 +5,7 @@
     {{ message }}
   </div>
 
-  <!-- Child komponenta za dodavanje/izmenu ocene -->
+  <!--  dodavanje/izmenu ocene -->
   <app-rating-form
     [rating]="editingRating"
     (ratingSubmitted)="onRatingSubmitted($event)"
@@ -16,9 +16,9 @@
 
   <div *ngFor="let r of ratings" class="rating-card">
     <div class="rating-header">
-      <strong>{{ r.username || 'Korisnik ' + r.userId }}</strong>
+      <strong>{{ r.username }}</strong>
       <span class="score">Ocena: {{ r.score }}/5</span>
-      <span class="time">{{ r.createdAt | date:'medium' }}</span>
+      <span class="time">{{ (r.updatedAt || r.createdAt) | date:'medium' }}</span>
     </div>
     <div class="comment" *ngIf="r.comment">{{ r.comment }}</div>
     <div class="card-actions">

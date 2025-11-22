@@ -5,4 +5,5 @@ export interface Rating {
   score: number; // 1-5
   comment?: string;
   createdAt?: string; // ISO timestamp
+  updatedAt?: string; // ISO timestamp - vreme poslednje izmene
 }

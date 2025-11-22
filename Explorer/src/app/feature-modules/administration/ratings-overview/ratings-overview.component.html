@@ -8,7 +8,7 @@
   <div *ngIf="ratings.length > 0" class="ratings-list">
     <div *ngFor="let rating of ratings" class="rating-row">
       <div class="rating-cell">
-        <strong>Korisnik ID:</strong> {{ rating.userId }}
+        <strong>Korisnik:</strong> {{ rating.username || 'Korisnik ' + rating.userId }}
       </div>
       <div class="rating-cell">
         <strong>Ocena:</strong> {{ rating.score }} / 5
