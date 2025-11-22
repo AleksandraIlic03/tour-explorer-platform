@@ -2,22 +2,55 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from 'src/app/feature-modules/layout/home/home.component';
 import { LoginComponent } from '../auth/login/login.component';
-import { EquipmentComponent } from 'src/app/feature-modules/administration/equipment/equipment.component';
-import { AuthGuard } from '../auth/auth.guard';
 import { RegistrationComponent } from '../auth/registration/registration.component';
+import { AuthGuard } from '../auth/auth.guard';
+
+// Administration
+import { EquipmentComponent } from 'src/app/feature-modules/administration/equipment/equipment.component';
+import { MonumentComponent } from 'src/app/feature-modules/administration/monument/monument.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
-import { RatingsComponent } from 'src/app/feature-modules/stakeholders/ratings/ratings.component';
 import { RatingsOverviewComponent } from 'src/app/feature-modules/administration/ratings-overview/ratings-overview.component';
 
+// Stakeholders
+import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/profile-page/profile-page.component';
+import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/edit-profile-page/edit-profile-page.component';
+import { RatingsComponent } from 'src/app/feature-modules/stakeholders/ratings/ratings.component';
+
+// Tours
+import { ToursComponent } from 'src/app/feature-modules/tour-authoring/tours/tours.component';
+
+
 const routes: Routes = [
-  {path: 'home', component: HomeComponent},
-  {path: 'login', component: LoginComponent},
-  {path: 'register', component: RegistrationComponent},
-  {path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard],},
+  { path: 'home', component: HomeComponent },
+
+  // Auth
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegistrationComponent },
+
+  // Stakeholder profile
+  { path: 'profile', component: ProfilePageComponent, canActivate: [AuthGuard] },
+  { path: 'profile/edit', component: EditProfilePageComponent, canActivate: [AuthGuard] },
+
+  // Admin
+  { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
+  { path: 'monument', component: MonumentComponent, canActivate: [AuthGuard] },
   { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
+  { path: 'admin/ratings', component: RatingsOverviewComponent, canActivate: [AuthGuard] },
+
+  // Ratings (turista/autor)
   { path: 'ratings', component: RatingsComponent },
-  { path: 'admin/ratings', component: RatingsOverviewComponent, canActivate: [AuthGuard] }
+
+  // Tours
+  { path: 'tours', component: ToursComponent, canActivate: [AuthGuard] },
+
+  // Blog 
+  {
+    path: 'blog',
+    loadChildren: () =>
+      import('src/app/feature-modules/blog/blog.module').then(m => m.BlogModule)
+  }
 ];
+
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],

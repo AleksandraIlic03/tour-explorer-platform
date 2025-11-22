@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { AdministrationService } from '../administration.service';
 import { UserDto, CreateUserDto } from '../model/user.model';
+import { PagedResults } from 'src/app/shared/model/paged-results.model';
 
 @Component({
   selector: 'xp-user-management',
@@ -30,22 +31,29 @@ export class UserManagementComponent {
 
   getUsers(): void {
     this.adminService.getUsers().subscribe({
-      next: (result: UserDto[]) => {
-        this.users = result;
-        console.log("Korisnici uspešno učitani:", result);
+      next: (result: any) => { 
+        if (Array.isArray(result)) {
+          this.users = result;
+        } else if (result.results) {
+          this.users = result.results;
+        } else {
+          console.error("Ne prepoznajem format podataka!");
+        }
       },
       error: (err) => console.error(err)
     });
   }
 
-
   onCreateUser(): void {
     if (this.createForm.invalid) return;
 
     const newUser: CreateUserDto = this.createForm.value;
-    this.adminService.createUser(newUser).subscribe(user => {
-      this.users.push(user);
-      this.createForm.reset();
+    this.adminService.createUser(newUser).subscribe({
+      next: () => {
+        this.getUsers();
+        this.createForm.reset({ role: 'Administrator' });
+      },
+      error: (err) => alert('Greška: ' + err.error)
     });
   }
 

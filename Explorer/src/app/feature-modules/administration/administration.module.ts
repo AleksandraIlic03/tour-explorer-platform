@@ -4,6 +4,8 @@ import { EquipmentFormComponent } from './equipment-form/equipment-form.componen
 import { EquipmentComponent } from './equipment/equipment.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { ReactiveFormsModule } from '@angular/forms';
+import { MonumentFormComponent } from './monument-form/monument-form.component';
+import { MonumentComponent } from './monument/monument.component';
 import { UserManagementComponent } from './user-management/user-management.component';
 import { RatingsOverviewComponent } from './ratings-overview/ratings-overview.component';
 
@@ -13,6 +15,8 @@ import { RatingsOverviewComponent } from './ratings-overview/ratings-overview.co
   declarations: [
     EquipmentFormComponent,
     EquipmentComponent,
+    MonumentFormComponent,
+    MonumentComponent,
     UserManagementComponent,
     RatingsOverviewComponent
   ],
@@ -24,6 +28,8 @@ import { RatingsOverviewComponent } from './ratings-overview/ratings-overview.co
   exports: [
     EquipmentComponent,
     EquipmentFormComponent,
+    MonumentFormComponent,
+    MonumentComponent,
     UserManagementComponent,
     RatingsOverviewComponent
   ]
