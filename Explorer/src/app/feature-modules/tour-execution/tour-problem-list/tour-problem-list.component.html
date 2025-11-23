@@ -1,0 +1,46 @@
+<div class="tour-problem-container">
+  <div class="header">
+    <h2>Prijavljeni Problemi</h2>
+    <button class="btn-primary" (click)="onCreateNew()">
+      Prijavi Novi Problem
+    </button>
+  </div>
+
+  <div class="problems-table" *ngIf="problems.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>ID Ture</th>
+          <th>Kategorija</th>
+          <th>Prioritet</th>
+          <th>Opis</th>
+          <th>Vreme dešavanja</th>
+          <th>Kreirano</th>
+          <th>Akcije</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let problem of problems">
+          <td>{{ problem.tourId }}</td>
+          <td>{{ getCategoryLabel(problem.category) }}</td>
+          <td>
+            <span [class]="'priority-badge ' + getPriorityClass(problem.priority)">
+              {{ getPriorityLabel(problem.priority) }}
+            </span>
+          </td>
+          <td class="description">{{ problem.description }}</td>
+          <td>{{ problem.occurredAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+          <td>{{ problem.createdAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+          <td class="actions">
+            <button class="btn-edit" (click)="onEdit(problem)">Izmeni</button>
+            <button class="btn-delete" (click)="onDelete(problem.id!)">Obriši</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="no-data" *ngIf="problems.length === 0">
+    <p>Nema prijavljenih problema.</p>
+  </div>
+</div>

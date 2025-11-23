@@ -49,7 +49,10 @@ const routes: Routes = [
     path: 'blog',
     loadChildren: () =>
       import('src/app/feature-modules/blog/blog.module').then(m => m.BlogModule)
-  }
+  },
+
+  // Tour Problem Module
+  { path: 'tour-problem', loadChildren: () => import('src/app/feature-modules/tour-execution/tour-problem.module').then(m => m.TourProblemModule), canActivate: [AuthGuard] },
 ];
 
 
