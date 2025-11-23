@@ -1,0 +1,21 @@
+<div class="admin-ratings-container">
+  <h2>Lista svih ocena i komentara</h2>
+
+  <div *ngIf="ratings.length === 0" class="empty-message">
+    Trenutno nema ocena u sistemu.
+  </div>
+
+  <div *ngIf="ratings.length > 0" class="ratings-list">
+    <div *ngFor="let rating of ratings" class="rating-row">
+      <div class="rating-cell">
+        <strong>Korisnik:</strong> {{ rating.username || 'Korisnik ' + rating.userId }}
+      </div>
+      <div class="rating-cell">
+        <strong>Ocena:</strong> {{ rating.score }} / 5
+      </div>
+      <div class="rating-cell comment">
+        <strong>Komentar:</strong> {{ rating.comment || 'Bez komentara' }}
+      </div>
+    </div>
+  </div>
+</div>
