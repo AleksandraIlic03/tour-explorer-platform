@@ -51,7 +51,11 @@ const routes: Routes = [
     loadChildren: () =>
       import('src/app/feature-modules/blog/blog.module').then(m => m.BlogModule)
   },
-  {path: 'tourist/preferences', component: TouristPreferencesComponent, canActivate: [AuthGuard]}
+  // Tourist preferences
+  {path: 'tourist/preferences', component: TouristPreferencesComponent, canActivate: [AuthGuard]},
+
+  // Tour Problem Module
+  { path: 'tour-problem', loadChildren: () => import('src/app/feature-modules/tour-execution/tour-problem.module').then(m => m.TourProblemModule), canActivate: [AuthGuard] },
 ];
 
 
