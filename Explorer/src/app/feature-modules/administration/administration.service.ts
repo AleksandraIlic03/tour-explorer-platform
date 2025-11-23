@@ -4,6 +4,7 @@ import { Equipment } from './model/equipment.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { Facility } from './model/facility.model';
 
 @Injectable({
   providedIn: 'root'
@@ -26,6 +27,10 @@ export class AdministrationService {
 
   updateEquipment(equipment: Equipment): Observable<Equipment> {
     return this.http.put<Equipment>(environment.apiHost + 'administration/equipment/' + equipment.id, equipment);
+  }
+
+  getFacilities(): Observable<PagedResults<Facility>> {
+    return this.http.get<PagedResults<Facility>>(environment.apiHost + 'administration/facility');
   }
 
 }

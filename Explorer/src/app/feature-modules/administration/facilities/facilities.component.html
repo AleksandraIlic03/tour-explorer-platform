@@ -1,0 +1,26 @@
+<div id="facilities">
+    <p>Facilities</p>
+    <hr>
+
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Naziv</th>
+                    <th>Geografska širina</th>
+                    <th>Geografska dužina</th>
+                    <th>Tip</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let f of facilities">
+                    <td>{{ f.name }}</td>
+                    <td>{{ f.latitude }}</td>
+                    <td>{{ f.longitude }}</td>
+                    <td>{{ facilityTypeNames[f.type] }}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
