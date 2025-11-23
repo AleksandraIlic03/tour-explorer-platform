@@ -85,6 +85,7 @@
             </button>
 
             <button *ngIf="(user?.role | lowercase) === 'tourist'" color="primary" mat-raised-button [routerLink]="['clubs']">Clubs</button>
+            <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tourist/preferences']">Preferences</button>
 
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tour-problem']">Prijavi Problem</button>
 

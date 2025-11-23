@@ -15,6 +15,11 @@ import { EditProfilePageComponent } from './pages/edit-profile-page/edit-profile
 import { RatingsComponent } from './ratings/ratings.component';
 import { RatingFormComponent } from './rating-form/rating-form.component';
 
+import { TouristPreferencesComponent } from './tourist-preferences/tourist-preferences.component';
+import { TouristPreferencesFormComponent } from './tourist-preferences-form/tourist-preferences-form.component';
+
+
+
 @NgModule({
   declarations: [    
     ClubListComponent,
@@ -22,7 +27,9 @@ import { RatingFormComponent } from './rating-form/rating-form.component';
     ProfilePageComponent,
     EditProfilePageComponent,
     RatingsComponent,
-    RatingFormComponent
+    RatingFormComponent,
+    TouristPreferencesComponent,
+    TouristPreferencesFormComponent
   ],
   imports: [
     CommonModule,

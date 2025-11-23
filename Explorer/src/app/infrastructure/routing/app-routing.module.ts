@@ -15,6 +15,7 @@ import { RatingsOverviewComponent } from 'src/app/feature-modules/administration
 import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/profile-page/profile-page.component';
 import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/edit-profile-page/edit-profile-page.component';
 import { RatingsComponent } from 'src/app/feature-modules/stakeholders/ratings/ratings.component';
+import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholders/tourist-preferences/tourist-preferences.component';
 
 // Tours
 import { ToursComponent } from 'src/app/feature-modules/tour-authoring/tours/tours.component';
@@ -50,6 +51,8 @@ const routes: Routes = [
     loadChildren: () =>
       import('src/app/feature-modules/blog/blog.module').then(m => m.BlogModule)
   },
+  // Tourist preferences
+  {path: 'tourist/preferences', component: TouristPreferencesComponent, canActivate: [AuthGuard]},
 
   // Tour Problem Module
   { path: 'tour-problem', loadChildren: () => import('src/app/feature-modules/tour-execution/tour-problem.module').then(m => m.TourProblemModule), canActivate: [AuthGuard] },
