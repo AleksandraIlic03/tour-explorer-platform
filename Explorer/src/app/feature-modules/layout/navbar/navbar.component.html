@@ -9,6 +9,7 @@
                     [routerLink]="['/blog']">
                 Blogs
             </button>
+            <button *ngIf="(user?.role | lowercase) === 'tourist'" color="accent" mat-raised-button [routerLink]="['/tour-map/monuments-map']">Explore map</button>
 
             <button *ngIf="user && user.username === ''"
                     mat-raised-button color="accent"

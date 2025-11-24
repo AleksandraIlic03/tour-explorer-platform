@@ -45,6 +45,13 @@ const routes: Routes = [
   // Tours
   { path: 'tours', component: ToursComponent, canActivate: [AuthGuard] },
 
+  // Tour Map Module
+  {
+    path: 'tour-map',
+    loadChildren: () =>
+      import('src/app/feature-modules/tour-map/tour-map.module').then(m => m.TourMapModule)
+  },
+
   // Blog 
   {
     path: 'blog',
