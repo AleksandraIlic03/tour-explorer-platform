@@ -64,27 +64,15 @@ export class MapComponent implements AfterViewInit, OnChanges {
       const coord = e.latlng;
       const lat = coord.lat;
       const lng = coord.lng;
-      
-      // Reverse geocoding - dobijanje adrese iz koordinata
-      this.mapService.reverseSearch(lat, lng).subscribe({
-        next: (res) => {
-          // Adresa je dostupna u res.display_name
-        },
-        error: (err) => {
-          // Greška pri reverse geocoding
-        }
-      });
+    
       
       if (this.isLocationPicker) {
-        // Ukloni prethodni marker ako postoji
         if (this.clickMarker) {
           this.map.removeLayer(this.clickMarker);
         }
-        // Dodaj novi marker
         this.clickMarker = L.marker([lat, lng]).addTo(this.map);
         this.locationSelected.emit({ latitude: lat, longitude: lng });
       } else {
-        // Standardno ponašanje - dodaj marker bez brisanja
         new L.Marker([lat, lng]).addTo(this.map);
       }
     });
@@ -96,13 +84,11 @@ export class MapComponent implements AfterViewInit, OnChanges {
     }
     
     if (changes['initialLocation'] && this.map && this.isLocationPicker) {
-      // Ukloni prethodni marker
       if (this.clickMarker) {
         this.map.removeLayer(this.clickMarker);
         this.clickMarker = undefined;
       }
       
-      // Ako postoji nova inicijalna lokacija, dodaj marker i centriraj mapu
       if (this.initialLocation) {
         this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude]).addTo(this.map);
         this.map.setView([this.initialLocation.latitude, this.initialLocation.longitude], 13);
@@ -124,6 +110,17 @@ export class MapComponent implements AfterViewInit, OnChanges {
     });
 
     this.map.fitBounds(markerBounds, { padding: [50, 50] });
+  }
+
+  updateMarkerPosition(location: {latitude: number, longitude: number}): void {
+    if (!this.map || !this.isLocationPicker) return;
+    
+    if (this.clickMarker) {
+      this.map.removeLayer(this.clickMarker);
+    }
+    
+    this.clickMarker = L.marker([location.latitude, location.longitude]).addTo(this.map);
+    this.map.setView([location.latitude, location.longitude], 13);
   }
 
 

@@ -42,7 +42,18 @@
   </form>
   
   <div class="map-section">
-    <h3>Kliknite na mapu da odaberete lokaciju:</h3>
+    <h3>Pretraga po adresi:</h3>
+    <div class="address-search">
+      <mat-form-field appearance="outline">
+        <mat-label>Unesite adresu (npr. "Bulevar Kralja Aleksandra 73, Beograd")</mat-label>
+        <input matInput [(ngModel)]="addressSearch" [ngModelOptions]="{standalone: true}" type="text"/>
+      </mat-form-field>
+      <button mat-raised-button color="accent" (click)="searchAddressAndSetLocation()" type="button">
+        Pretraži
+      </button>
+    </div>
+    
+    <h3>Ili kliknite na mapu da odaberete lokaciju:</h3>
     <app-map 
       [isLocationPicker]="true"
       [initialLocation]="shouldEdit ? monument.location : undefined"
