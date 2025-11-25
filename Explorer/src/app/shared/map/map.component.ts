@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import * as L from 'leaflet';
 import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
 
@@ -9,14 +9,23 @@ import { Monument } from 'src/app/feature-modules/administration/model/monument.
 })
 export class MapComponent implements AfterViewInit {
   private map: any;
+  private clickMarker?: L.Marker;
   
   @Input() markers: Monument[] = [];
+  @Input() isLocationPicker: boolean = false;
+  @Input() initialLocation?: {latitude: number, longitude: number};
+  @Output() locationSelected = new EventEmitter<{latitude: number, longitude: number}>();
 
   constructor() {}
 
   private initMap(): void {
+    // Ako postoji inicijalna lokacija, centriraj mapu na nju
+    const center: [number, number] = this.initialLocation 
+      ? [this.initialLocation.latitude, this.initialLocation.longitude]
+      : [45.2396, 19.8227];
+    
     this.map = L.map('map', {
-      center: [45.2396, 19.8227],
+      center: center,
       zoom: 13,
     });
 
@@ -30,6 +39,12 @@ export class MapComponent implements AfterViewInit {
       }
     );
     tiles.addTo(this.map);
+    
+    // Ako je location picker režim i postoji inicijalna lokacija, prikaži marker
+    if (this.isLocationPicker && this.initialLocation) {
+      this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude]).addTo(this.map);
+    }
+    
     this.addMarkers();
     this.registerOnClick(); 
   }
@@ -48,7 +63,20 @@ export class MapComponent implements AfterViewInit {
       const coord = e.latlng;
       const lat = coord.lat;
       const lng = coord.lng;
-      new L.Marker([lat, lng]).addTo(this.map);
+      
+      if (this.isLocationPicker) {
+        // Ukloni prethodni marker ako postoji
+        if (this.clickMarker) {
+          this.map.removeLayer(this.clickMarker);
+        }
+        // Dodaj novi marker
+        this.clickMarker = L.marker([lat, lng]).addTo(this.map);
+        // Emituj koordinate
+        this.locationSelected.emit({ latitude: lat, longitude: lng });
+      } else {
+        // Standardno ponašanje - dodaj marker bez brisanja
+        new L.Marker([lat, lng]).addTo(this.map);
+      }
     });
   }
 

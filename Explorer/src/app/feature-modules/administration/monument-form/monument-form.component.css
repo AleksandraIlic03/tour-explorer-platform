@@ -8,3 +8,14 @@ div {
 .mat-icon {
     vertical-align: middle;
 }
+
+.map-container {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.map-container h3 {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #666;
+}

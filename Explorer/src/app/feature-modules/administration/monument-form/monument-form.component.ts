@@ -79,4 +79,13 @@ export class MonumentFormComponent implements OnChanges {
         next: () => this.monumentUpdated.emit()
     });
       }
+
+  onLocationSelected(location: {latitude: number, longitude: number}): void {
+    this.monumentForm.patchValue({
+      location: {
+        latitude: location.latitude,
+        longitude: location.longitude
+      }
+    });
+  }
 }
