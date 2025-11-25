@@ -85,6 +85,12 @@
                 Users management
             </button>
 
+            <button *ngIf="user && user.role === 'administrator'"
+                    color="primary"
+                    mat-raised-button [routerLink]="['facilities']">
+                Manage facilities
+            </button>
+
             <button *ngIf="(user?.role | lowercase) === 'tourist'" color="primary" mat-raised-button [routerLink]="['clubs']">Clubs</button>
             <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tourist/preferences']">Preferences</button>
 
