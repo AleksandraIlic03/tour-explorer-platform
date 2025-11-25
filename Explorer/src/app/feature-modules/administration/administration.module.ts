@@ -10,13 +10,21 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
+import { MonumentFormComponent } from './monument-form/monument-form.component';
+import { MonumentComponent } from './monument/monument.component';
+import { UserManagementComponent } from './user-management/user-management.component';
+import { RatingsOverviewComponent } from './ratings-overview/ratings-overview.component';
 
 @NgModule({
   declarations: [
     EquipmentFormComponent,
     EquipmentComponent,
     FacilitiesComponent,
-    FacilityFormComponent
+    FacilityFormComponent,
+    MonumentFormComponent,
+    MonumentComponent,
+    UserManagementComponent,
+    RatingsOverviewComponent
   ],
   imports: [
     CommonModule,
@@ -31,7 +39,11 @@ import { MatButtonModule } from '@angular/material/button';
     EquipmentComponent,
     EquipmentFormComponent,
     FacilitiesComponent,
-    FacilityFormComponent
+    FacilityFormComponent,
+    MonumentFormComponent,
+    MonumentComponent,
+    UserManagementComponent,
+    RatingsOverviewComponent
   ]
 })
 export class AdministrationModule { }

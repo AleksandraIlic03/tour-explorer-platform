@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
+import { Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'xp-navbar',
@@ -11,13 +13,21 @@ export class NavbarComponent implements OnInit {
 
   user: User | undefined;
 
-  constructor(private authService: AuthService) {}
+constructor(private authService: AuthService, private router: Router) {}
+currentRoute: string = '';
 
   ngOnInit(): void {
-    this.authService.user$.subscribe(user => {
-      this.user = user;
+  this.authService.user$.subscribe(user => {
+    this.user = user;
+  });
+
+  this.router.events
+    .pipe(filter(event => event instanceof NavigationEnd))
+    .subscribe((event: any) => {
+      this.currentRoute = event.urlAfterRedirects;
     });
-  }
+}
+
 
   onLogout(): void {
     this.authService.logout();
