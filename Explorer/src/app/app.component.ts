@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AuthService } from './infrastructure/auth/auth.service';
+import { User } from './infrastructure/auth/model/user.model';
 
 @Component({
   selector: 'app-root',
@@ -8,16 +9,21 @@ import { AuthService } from './infrastructure/auth/auth.service';
 })
 export class AppComponent implements OnInit {
   title = 'Explorer';
+    user: User | undefined;
 
   constructor(
     private authService: AuthService,
-  ) {}
+  ) { }
 
 
   ngOnInit(): void {
     this.checkIfUserExists();
+
+    this.authService.user$.subscribe(user => {
+      this.user = user;
+    });
   }
-  
+
   private checkIfUserExists(): void {
     this.authService.checkIfUserExists();
   }

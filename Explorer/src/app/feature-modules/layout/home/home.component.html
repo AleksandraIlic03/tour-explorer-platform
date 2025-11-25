@@ -1,14 +1,102 @@
-<p><b>Home component</b></p>
-<div style="margin-top: 30px; text-align: center;">
+<!-- Hero sekcija -->
+<div class="hero-section">
+  <div class="hero-image">
+    <img src="assets/images/uno.png">
+    <div class="hero-overlay"></div>
+  </div>
 
-  <button *ngIf="user && user.role === 'tourist'" 
-          [routerLink]="['/tourist-equipment']"
-          style="padding: 10px 30px; 
-                 font-size: 18px; 
-                 background-color: white; 
-                 color: black; 
-                 border: 2px solid black; 
-                 cursor: pointer;">
-    Vidi opremu
-  </button>
+  <div class="hero-content">
+    <div class="hero-actions">
+      <button mat-button color="primary" class="hero-btn">
+        Explore
+      </button>
+    </div>
+  </div>
 </div>
+
+<!-- Cities -->
+<section class="cities-section">
+  <div class="container">
+    <h2 class="section-title">Popular Destinations</h2>
+
+    <div class="cities-grid">
+      <!-- 1 -->
+      <div class="city-card">
+        <div class="city-image">
+          <img src="assets/images/cities/paris.png" alt="Paris">
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="city-card">
+        <div class="city-image">
+          <img src="assets/images/cities/rome.png" alt="Rome">
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="city-card">
+        <div class="city-image">
+          <img src="assets/images/cities/tokyo.png" alt="Tokyo">
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="city-card">
+        <div class="city-image">
+          <img src="assets/images/cities/new-york.png" alt="New York">
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="city-card">
+        <div class="city-image">
+          <img src="assets/images/cities/bali.png" alt="Bali">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- features -->
+<section class="feature-section">
+  <div class="container">
+    <div class="feature-grid">
+      <!-- 1 -->
+      <div class="feature-card">
+        <img src="assets/images/feature/blog.png" alt="blog">
+        <h3 class="feature-title">Explore Our Blogs</h3>
+        <p class="feature-text">Stay updated with fresh stories, ideas, and insights from our community. From helpful
+          tips to inspiring journeys — our blog is your go-to place for learning, discovering, and staying inspired.
+        </p>
+      </div>
+      <!-- 2 -->
+      <div class="feature-card">
+        <img src="assets/images/feature/clubs.png" alt="club">
+        <h3 class="feature-title">Explore Our Clubs</h3>
+        <p class="feature-text">Dive into a community where creativity, passion, and connection come together. Whether
+          you're here to learn, create, or simply meet new people, our clubs open the door to unforgettable experiences.
+        </p>
+
+      </div>
+      <!-- 3 -->
+      <div class="feature-card">
+        <img src="assets/images/feature/prefs.png" alt="pref">
+
+        <h3 class="feature-title">Adjust Your Preferences</h3>
+        <p class="feature-text">Customize your travel interests and discover tours tailored specifically to you. Set
+          your preferred destinations, activities, and travel style to receive personalized recommendations every time
+          you visit.
+        </p>
+      </div>
+      <!-- 4 -->
+      <div class="feature-card">
+        <img src="assets/images/feature/equip.png" alt="equip">
+
+        <h3 class="feature-title"> Gear Up With Us </h3>
+        <p class="feature-text">Browse and manage the equipment needed for your tours, including availability, details,
+          and requirements.</p>
+      </div>
+    </div>
+  </div>
+</section>
