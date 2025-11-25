@@ -18,13 +18,29 @@
   --radius: 8px;
 }
 
-body {
-  margin: 0 !important;
-  padding: 0 !important;
-  font-family: var(--font);
-  background-color: var(--background-color);
-  color: var(--text-dark);
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
 }
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+xp-navbar,
+xp-subheader,
+xp-footer {
+  flex-shrink: 0;
+}
+
+router-outlet + * {
+  flex-grow: 1;
+  display: block;
+}
+
 
 /* main header */
 mat-toolbar:not(.subheader) {
