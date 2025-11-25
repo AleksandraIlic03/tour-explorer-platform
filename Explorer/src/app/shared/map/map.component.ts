@@ -1,6 +1,7 @@
 import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import * as L from 'leaflet';
 import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
+import { MapService } from './map.service';
 
 @Component({
   selector: 'app-map',
@@ -17,7 +18,7 @@ export class MapComponent implements AfterViewInit, OnChanges {
   @Input() initialLocation?: {latitude: number, longitude: number};
   @Output() locationSelected = new EventEmitter<{latitude: number, longitude: number}>();
 
-  constructor() {}
+  constructor(private mapService: MapService) {}
 
   private initMap(): void {
     // Ako postoji inicijalna lokacija, centriraj mapu na nju
@@ -63,6 +64,16 @@ export class MapComponent implements AfterViewInit, OnChanges {
       const coord = e.latlng;
       const lat = coord.lat;
       const lng = coord.lng;
+      
+      // Reverse geocoding - dobijanje adrese iz koordinata
+      this.mapService.reverseSearch(lat, lng).subscribe({
+        next: (res) => {
+          // Adresa je dostupna u res.display_name
+        },
+        error: (err) => {
+          // Greška pri reverse geocoding
+        }
+      });
       
       if (this.isLocationPicker) {
         // Ukloni prethodni marker ako postoji
