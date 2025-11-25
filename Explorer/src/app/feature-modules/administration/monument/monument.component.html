@@ -16,18 +16,15 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let mo of monument">
+                <tr *ngFor="let mo of monument" (click)="onEditClicked(mo)" style="cursor: pointer;">
                     <td>{{mo.name}}</td>
                     <td>{{mo.description}}</td>
                     <td>{{mo.year}}</td>
                     <td>{{mo.status}}</td>
                     <td>{{mo.location.latitude}}, {{mo.location.longitude}}</td>
-                    <td>
+                    <td (click)="$event.stopPropagation()">
                         <button color="accent" (click)="deleteMonument(mo.id || 0)" mat-icon-button>
                             <mat-icon>delete</mat-icon>
-                        </button>
-                        <button color="primary" (click)="onEditClicked(mo)" mat-icon-button>
-                            <mat-icon>edit</mat-icon>
                         </button>
                     </td>
                 </tr>

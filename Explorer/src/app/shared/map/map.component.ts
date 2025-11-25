@@ -7,9 +7,10 @@ import { Monument } from 'src/app/feature-modules/administration/model/monument.
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.css'],
 })
-export class MapComponent implements AfterViewInit {
+export class MapComponent implements AfterViewInit, OnChanges {
   private map: any;
-  private clickMarker?: L.Marker;
+  private clickMarker?: L.Marker; // Marker koji označava izabranu lokaciju u režimu biranja lokacije
+                                  // koristi se za prikazivanje i pomeranje markera kada admin bira lokaciju
   
   @Input() markers: Monument[] = [];
   @Input() isLocationPicker: boolean = false;
@@ -40,7 +41,6 @@ export class MapComponent implements AfterViewInit {
     );
     tiles.addTo(this.map);
     
-    // Ako je location picker režim i postoji inicijalna lokacija, prikaži marker
     if (this.isLocationPicker && this.initialLocation) {
       this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude]).addTo(this.map);
     }
@@ -71,7 +71,6 @@ export class MapComponent implements AfterViewInit {
         }
         // Dodaj novi marker
         this.clickMarker = L.marker([lat, lng]).addTo(this.map);
-        // Emituj koordinate
         this.locationSelected.emit({ latitude: lat, longitude: lng });
       } else {
         // Standardno ponašanje - dodaj marker bez brisanja
@@ -83,6 +82,20 @@ export class MapComponent implements AfterViewInit {
    ngOnChanges(changes: SimpleChanges): void {
     if (changes['markers'] && this.map) {
       this.addMarkers();
+    }
+    
+    if (changes['initialLocation'] && this.map && this.isLocationPicker) {
+      // Ukloni prethodni marker
+      if (this.clickMarker) {
+        this.map.removeLayer(this.clickMarker);
+        this.clickMarker = undefined;
+      }
+      
+      // Ako postoji nova inicijalna lokacija, dodaj marker i centriraj mapu
+      if (this.initialLocation) {
+        this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude]).addTo(this.map);
+        this.map.setView([this.initialLocation.latitude, this.initialLocation.longitude], 13);
+      }
     }
   }
 

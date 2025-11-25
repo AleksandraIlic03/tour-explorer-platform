@@ -1,4 +1,5 @@
-<form [formGroup]="monumentForm">
+<div class="form-layout">
+  <form [formGroup]="monumentForm" class="form-fields">
     <div>
         <mat-form-field>
             <mat-label>Name</mat-label>
@@ -35,16 +36,17 @@
           </mat-form-field>
         </div>
         
-        <div class="map-container">
-          <h3>Ili kliknite na mapu da odaberete lokaciju:</h3>
-          <app-map 
-            [isLocationPicker]="true"
-            [initialLocation]="shouldEdit ? monument.location : undefined"
-            (locationSelected)="onLocationSelected($event)">
-          </app-map>
-        </div>
-        
     <button *ngIf="!shouldEdit" color="primary" type="submit" (click)="addMonument()" mat-raised-button>Done</button>
     <button *ngIf="shouldEdit" color="primary" type="submit" (click)="updateMonument()" mat-raised-button>Done</button>
     </div>
-</form>
+  </form>
+  
+  <div class="map-section">
+    <h3>Kliknite na mapu da odaberete lokaciju:</h3>
+    <app-map 
+      [isLocationPicker]="true"
+      [initialLocation]="shouldEdit ? monument.location : undefined"
+      (locationSelected)="onLocationSelected($event)">
+    </app-map>
+  </div>
+</div>
