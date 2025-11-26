@@ -1,4 +1,5 @@
-<form [formGroup]="monumentForm">
+<div class="form-layout">
+  <form [formGroup]="monumentForm" class="form-fields">
     <div>
         <mat-form-field>
             <mat-label>Name</mat-label>
@@ -26,15 +27,37 @@
         <div formGroupName="location">
           <mat-form-field>
             <mat-label>Latitude</mat-label>
-            <input matInput formControlName="latitude" type="text"/>
+            <input matInput formControlName="latitude" type="number" step="any"/>
           </mat-form-field>
       
           <mat-form-field>
             <mat-label>Longitude</mat-label>
-            <input matInput formControlName="longitude" type="text"/>
+            <input matInput formControlName="longitude" type="number" step="any"/>
           </mat-form-field>
         </div>
+        
     <button *ngIf="!shouldEdit" color="primary" type="submit" (click)="addMonument()" mat-raised-button>Done</button>
     <button *ngIf="shouldEdit" color="primary" type="submit" (click)="updateMonument()" mat-raised-button>Done</button>
     </div>
-</form>
+  </form>
+  
+  <div class="map-section">
+    <h3>Pretraga po adresi:</h3>
+    <div class="address-search">
+      <mat-form-field appearance="outline">
+        <mat-label>Unesite adresu (npr. "Bulevar Kralja Aleksandra 73, Beograd")</mat-label>
+        <input matInput [(ngModel)]="addressSearch" [ngModelOptions]="{standalone: true}" type="text"/>
+      </mat-form-field>
+      <button mat-raised-button color="accent" (click)="searchAddressAndSetLocation()" type="button">
+        Pretraži
+      </button>
+    </div>
+    
+    <h3>Ili kliknite na mapu da odaberete lokaciju:</h3>
+    <app-map 
+      [isLocationPicker]="true"
+      [initialLocation]="shouldEdit ? monument.location : undefined"
+      (locationSelected)="onLocationSelected($event)">
+    </app-map>
+  </div>
+</div>

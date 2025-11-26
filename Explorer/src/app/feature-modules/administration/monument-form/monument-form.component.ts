@@ -1,27 +1,44 @@
-import { Component, EventEmitter, Inject, Input, OnChanges, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Inject, Input, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Monument } from '../model/monument.model';
 import { AdministrationService } from '../administration.service';
+import { MapService } from 'src/app/shared/map/map.service';
+import { MapComponent } from 'src/app/shared/map/map.component';
 
 @Component({
   selector: 'xp-monument-form',
   templateUrl: './monument-form.component.html',
   styleUrls: ['./monument-form.component.css']
 })
-export class MonumentFormComponent implements OnChanges {
+export class MonumentFormComponent implements OnChanges, OnInit {
 
   @Output() monumentUpdated = new EventEmitter<null>();
   @Input() monument: Monument;
   @Input() shouldEdit: boolean = false;
+  @ViewChild(MapComponent) mapComponent?: MapComponent;
+  
+  addressSearch: string = '';
 
-  constructor(private service: AdministrationService) {
-  }
+  constructor(
+    private service: AdministrationService,
+    private mapService: MapService
+  ) {}
 
   ngOnChanges(): void {
     this.monumentForm.reset();
     if(this.shouldEdit) {
       this.monumentForm.patchValue(this.monument);
     }
+  }
+
+  ngOnInit(): void {
+    this.monumentForm.get('location.latitude')?.valueChanges.subscribe(() => {
+      this.onManualCoordinateChange();
+    });
+    
+    this.monumentForm.get('location.longitude')?.valueChanges.subscribe(() => {
+      this.onManualCoordinateChange();
+    });
   }
 
    monumentForm = new FormGroup({
@@ -79,4 +96,52 @@ export class MonumentFormComponent implements OnChanges {
         next: () => this.monumentUpdated.emit()
     });
       }
+
+  onLocationSelected(location: {latitude: number, longitude: number}): void {
+    this.monumentForm.patchValue({
+      location: {
+        latitude: location.latitude,
+        longitude: location.longitude
+      }
+    });
+  }
+
+  searchAddressAndSetLocation(): void {
+    if (!this.addressSearch || this.addressSearch.trim() === '') {
+      return;
+    }
+
+    this.mapService.search(this.addressSearch).subscribe({
+      next: (results) => {
+        if (results && results.length > 0) {
+          const location = {
+            latitude: parseFloat(results[0].lat),
+            longitude: parseFloat(results[0].lon)
+          };
+          
+          // Postavi vrednosti u formu
+          this.monumentForm.patchValue({
+            location: location
+          });
+          
+          // Ažuriraj marker na mapi kroz komponentu
+          if (this.mapComponent) {
+            this.mapComponent.updateMarkerPosition(location);
+          }
+        }
+      }
+    });
+  }
+
+  onManualCoordinateChange(): void {
+    const lat = this.monumentForm.get('location.latitude')?.value;
+    const lng = this.monumentForm.get('location.longitude')?.value;
+    
+    if (lat !== null && lat !== undefined && lng !== null && lng !== undefined && this.mapComponent) {
+      this.mapComponent.updateMarkerPosition({
+        latitude: lat,
+        longitude: lng
+      });
+    }
+  }
 }

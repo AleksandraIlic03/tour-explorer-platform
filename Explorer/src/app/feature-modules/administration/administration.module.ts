@@ -14,6 +14,9 @@ import { MonumentFormComponent } from './monument-form/monument-form.component';
 import { MonumentComponent } from './monument/monument.component';
 import { UserManagementComponent } from './user-management/user-management.component';
 import { RatingsOverviewComponent } from './ratings-overview/ratings-overview.component';
+import { SharedModule } from 'src/app/shared/shared.module';
+
+
 
 @NgModule({
   declarations: [
@@ -30,6 +33,7 @@ import { RatingsOverviewComponent } from './ratings-overview/ratings-overview.co
     CommonModule,
     MaterialModule,
     ReactiveFormsModule,
+    SharedModule,
     MatSelectModule,
     MatInputModule,
     MatFormFieldModule,

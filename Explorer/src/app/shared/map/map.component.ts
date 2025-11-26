@@ -1,6 +1,7 @@
-import { Component, AfterViewInit, Input, OnChanges, SimpleChanges, OnInit } from '@angular/core';
+import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit } from '@angular/core';
 import * as L from 'leaflet';
 import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
+import { MapService } from './map.service';
 import { Position } from 'src/app/feature-modules/tour-map/model/position.model';
 import { PositionService } from 'src/app/feature-modules/tour-map/services/position.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -10,22 +11,32 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.css'],
 })
-export class MapComponent implements OnInit, AfterViewInit {
+export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   private map: any;
   private currentMarker: L.Marker | null = null
   private touristId: number;
+  private clickMarker?: L.Marker; // Marker koji označava izabranu lokaciju u režimu biranja lokacije
+                                  // koristi se za prikazivanje i pomeranje markera kada admin bira lokaciju
 
   @Input() markers: Monument[] = [];
+  @Input() isLocationPicker: boolean = false;
+  @Input() initialLocation?: {latitude: number, longitude: number};
+  @Output() locationSelected = new EventEmitter<{latitude: number, longitude: number}>();
 
-  constructor(private positionService: PositionService, private authService: AuthService) { }
+  constructor(private positionService: PositionService, private authService: AuthService, private mapService: MapService) { }
   
   ngOnInit(): void {
     this.touristId = this.authService.user$.value.id;
   }
 
   private initMap(): void {
+    // Ako postoji inicijalna lokacija, centriraj mapu na nju
+    const center: [number, number] = this.initialLocation 
+      ? [this.initialLocation.latitude, this.initialLocation.longitude]
+      : [45.2396, 19.8227];
+    
     this.map = L.map('map', {
-      center: [45.2396, 19.8227],
+      center: center,
       zoom: 13,
     });
 
@@ -39,6 +50,11 @@ export class MapComponent implements OnInit, AfterViewInit {
       }
     );
     tiles.addTo(this.map);
+    
+    if (this.isLocationPicker && this.initialLocation) {
+      this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude]).addTo(this.map);
+    }
+    
     this.addMarkers();
     this.registerOnClick(); 
   }
@@ -54,26 +70,52 @@ export class MapComponent implements OnInit, AfterViewInit {
 
   registerOnClick(): void {
     this.map.on('click', (e: any) => {
-      const { lat, lng } = e.latlng;
+      const coord = e.latlng;
+      const lat = coord.lat;
+      const lng = coord.lng;
+  
+    
+      if (this.isLocationPicker) {
+        // Admin rezim - biranje lokacije spomenika
+        if (this.clickMarker) {
+          this.map.removeLayer(this.clickMarker);
+        }
+        this.clickMarker = L.marker([lat, lng]).addTo(this.map);
+        this.locationSelected.emit({ latitude: lat, longitude: lng });
+      } else {
+        // Turist rezim - cuvanje pozicije turiste
+        if (this.currentMarker) {
+          this.map.removeLayer(this.currentMarker);
+        }
 
-      if (this.currentMarker)
-        this.map.removeLayer(this.currentMarker);
+        this.currentMarker = L.marker([lat, lng]).addTo(this.map);
 
-      this.currentMarker = L.marker([lat, lng]).addTo(this.map);
+        const position: Position = {
+          touristId: this.touristId,
+          latitude: lat,
+          longitude: lng
+        };
 
-      const position: Position = {
-        touristId: this.touristId,
-        latitude: lat,
-        longitude: lng
-      };
-
-      this.positionService.upsertPosition(position);
+        this.positionService.upsertPosition(position);
+      }
     });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['markers'] && this.map) {
       this.addMarkers();
+    }
+    
+    if (changes['initialLocation'] && this.map && this.isLocationPicker) {
+      if (this.clickMarker) {
+        this.map.removeLayer(this.clickMarker);
+        this.clickMarker = undefined;
+      }
+      
+      if (this.initialLocation) {
+        this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude]).addTo(this.map);
+        this.map.setView([this.initialLocation.latitude, this.initialLocation.longitude], 13);
+      }
     }
   }
 
@@ -91,6 +133,17 @@ export class MapComponent implements OnInit, AfterViewInit {
     });
 
     this.map.fitBounds(markerBounds, { padding: [50, 50] });
+  }
+
+  updateMarkerPosition(location: {latitude: number, longitude: number}): void {
+    if (!this.map || !this.isLocationPicker) return;
+    
+    if (this.clickMarker) {
+      this.map.removeLayer(this.clickMarker);
+    }
+    
+    this.clickMarker = L.marker([location.latitude, location.longitude]).addTo(this.map);
+    this.map.setView([location.latitude, location.longitude], 13);
   }
 
 
