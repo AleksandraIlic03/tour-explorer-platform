@@ -17,7 +17,7 @@ export class PositionService {
     });
   }
 
-  getByTourist(touristId: number): Observable<Position | null> { console.log(touristId);
+  getByTourist(touristId: number): Observable<Position | null> {
     return this.http.get<Position>(environment.apiHost + 'tourist/positions/' + touristId);
   }
 }
