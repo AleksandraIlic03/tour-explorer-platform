@@ -49,7 +49,7 @@ export class TourProblemListComponent implements OnInit {
   }
 
   onDelete(id: number): void {
-    if (confirm('Da li ste sigurni da želite da obrišete ovaj problem?')) {
+    if (confirm('Are you sure you want to delete this problem?')) {
       this.tourProblemService.deleteProblem(id).subscribe({
         next: () => {
           this.loadProblems();
@@ -63,21 +63,21 @@ export class TourProblemListComponent implements OnInit {
 
   getCategoryLabel(category: ProblemCategory): string {
     const labels: { [key in ProblemCategory]: string } = {
-      [ProblemCategory.Safety]: 'Bezbednost',
-      [ProblemCategory.Navigation]: 'Navigacija',
-      [ProblemCategory.Content]: 'Sadržaj',
-      [ProblemCategory.Accessibility]: 'Pristupačnost',
-      [ProblemCategory.Other]: 'Ostalo'
+      [ProblemCategory.Safety]: 'Safety',
+      [ProblemCategory.Navigation]: 'Navigation',
+      [ProblemCategory.Content]: 'Content',
+      [ProblemCategory.Accessibility]: 'Accessibility',
+      [ProblemCategory.Other]: 'Other'
     };
     return labels[category];
   }
 
   getPriorityLabel(priority: ProblemPriority): string {
     const labels: { [key in ProblemPriority]: string } = {
-      [ProblemPriority.Low]: 'Nizak',
-      [ProblemPriority.Medium]: 'Srednji',
-      [ProblemPriority.High]: 'Visok',
-      [ProblemPriority.Critical]: 'Kritičan'
+      [ProblemPriority.Low]: 'Low',
+      [ProblemPriority.Medium]: 'Medium',
+      [ProblemPriority.High]: 'High',
+      [ProblemPriority.Critical]: 'Critical'
     };
     return labels[priority];
   }
