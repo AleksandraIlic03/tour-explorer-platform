@@ -3,8 +3,6 @@ import { CommonModule } from '@angular/common';
 import { MapComponent } from './map/map.component';
 import { FormsModule } from '@angular/forms';
 
-
-
 @NgModule({
   declarations: [
     MapComponent

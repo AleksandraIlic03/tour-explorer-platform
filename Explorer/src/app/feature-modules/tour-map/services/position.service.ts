@@ -9,7 +9,7 @@ export class PositionService {
   constructor(private http: HttpClient) {}
 
   upsertPosition(position: Position): void {
-    this.getByTourist(position.touristId).subscribe(dbPosition => { console.log(position);
+    this.getByTourist(position.touristId).subscribe(dbPosition => {
         position.id = dbPosition?.id;
         return dbPosition
         ? this.http.put<Position>(environment.apiHost + 'tourist/positions/' + dbPosition.id, position).subscribe()
@@ -17,7 +17,7 @@ export class PositionService {
     });
   }
 
-  getByTourist(touristId: number): Observable<Position | null> { console.log(touristId);
+  getByTourist(touristId: number): Observable<Position | null> {
     return this.http.get<Position>(environment.apiHost + 'tourist/positions/' + touristId);
   }
 }
