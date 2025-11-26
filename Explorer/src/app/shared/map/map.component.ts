@@ -1,5 +1,6 @@
 import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit } from '@angular/core';
 import * as L from 'leaflet';
+import 'leaflet-routing-machine';
 import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
 import { MapService } from './map.service';
 import { Position } from 'src/app/feature-modules/tour-map/model/position.model';
@@ -13,7 +14,9 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 })
 export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   private map: any;
-  private currentMarker: L.Marker | null = null
+  private originMarker: L.Marker | null = null;
+  private destinationMarker: L.Marker | null = null;
+  private routeControl: any = null;
   private touristId: number;
   private clickMarker?: L.Marker; // Marker koji označava izabranu lokaciju u režimu biranja lokacije
                                   // koristi se za prikazivanje i pomeranje markera kada admin bira lokaciju
@@ -57,6 +60,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     
     this.addMarkers();
     this.registerOnClick(); 
+    this.setRoute()
   }
 
   ngAfterViewInit(): void {
@@ -83,21 +87,25 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
         this.clickMarker = L.marker([lat, lng]).addTo(this.map);
         this.locationSelected.emit({ latitude: lat, longitude: lng });
       } else {
-        // Turist rezim - cuvanje pozicije turiste
-        if (this.currentMarker) {
-          this.map.removeLayer(this.currentMarker);
+        if (this.originMarker)
+        {
+          this.destinationMarker = L.marker([lat, lng]);
+        } else
+        {
+          this.originMarker = L.marker([lat, lng], { draggable: true }).addTo(this.map);
+          this.originMarker.on("dragend", () => this.setRoute());
         }
-
-        this.currentMarker = L.marker([lat, lng]).addTo(this.map);
-
-        const position: Position = {
-          touristId: this.touristId,
-          latitude: lat,
-          longitude: lng
-        };
-
-        this.positionService.upsertPosition(position);
       }
+
+      this.setRoute();
+
+      const position: Position = {
+        touristId: this.touristId,
+        latitude: lat,
+        longitude: lng
+      };
+
+      this.positionService.upsertPosition(position);
     });
   }
 
@@ -146,5 +154,40 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     this.map.setView([location.latitude, location.longitude], 13);
   }
 
+  private setRoute(): void {
+    if (!this.originMarker || !this.destinationMarker) return;
+    this.map.removeLayer(this.originMarker);
+    const start = this.originMarker.getLatLng();
+    const end = this.destinationMarker.getLatLng();
 
+    if (this.routeControl) this.map.removeControl(this.routeControl);
+
+    this.routeControl = L.Routing.control({
+      waypoints: [start, end],
+      router: L.routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', {profile: 'mapbox/walking'})
+    }).addTo(this.map);
+
+    this.routeControl.on('routesfound', (e: any) => {
+      var routes = e.routes;
+      var summary = routes[0].summary;
+      alert('Total distance is ' + summary.totalDistance / 1000 + ' km and total time is ' + Math.round(summary.totalTime % 3600 / 60) + ' minutes');
+    });
+  }
+
+  resetRoute(): void {
+    if (this.originMarker) {
+      this.map.removeLayer(this.originMarker);
+      this.originMarker = null;
+    }
+
+    if (this.destinationMarker) {
+      this.map.removeLayer(this.destinationMarker);
+      this.destinationMarker = null;
+    }
+
+    if (this.routeControl) {
+      this.map.removeControl(this.routeControl);
+      this.routeControl = null;
+    }
+  }
 }
