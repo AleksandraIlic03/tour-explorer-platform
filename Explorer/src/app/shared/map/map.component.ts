@@ -1,24 +1,33 @@
-import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit } from '@angular/core';
 import * as L from 'leaflet';
 import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
 import { MapService } from './map.service';
+import { Position } from 'src/app/feature-modules/tour-map/model/position.model';
+import { PositionService } from 'src/app/feature-modules/tour-map/services/position.service';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 
 @Component({
   selector: 'app-map',
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.css'],
 })
-export class MapComponent implements AfterViewInit, OnChanges {
+export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   private map: any;
+  private currentMarker: L.Marker | null = null
+  private touristId: number;
   private clickMarker?: L.Marker; // Marker koji označava izabranu lokaciju u režimu biranja lokacije
                                   // koristi se za prikazivanje i pomeranje markera kada admin bira lokaciju
-  
+
   @Input() markers: Monument[] = [];
   @Input() isLocationPicker: boolean = false;
   @Input() initialLocation?: {latitude: number, longitude: number};
   @Output() locationSelected = new EventEmitter<{latitude: number, longitude: number}>();
 
-  constructor(private mapService: MapService) {}
+  constructor(private positionService: PositionService, private authService: AuthService, private mapService: MapService) { }
+  
+  ngOnInit(): void {
+    this.touristId = this.authService.user$.value.id;
+  }
 
   private initMap(): void {
     // Ako postoji inicijalna lokacija, centriraj mapu na nju
@@ -75,10 +84,23 @@ export class MapComponent implements AfterViewInit, OnChanges {
       } else {
         new L.Marker([lat, lng]).addTo(this.map);
       }
+
+      if (this.currentMarker)
+        this.map.removeLayer(this.currentMarker);
+
+      this.currentMarker = L.marker([lat, lng]).addTo(this.map);
+
+      const position: Position = {
+        touristId: this.touristId,
+        latitude: lat,
+        longitude: lng
+      };
+
+      this.positionService.upsertPosition(position);
     });
   }
 
-   ngOnChanges(changes: SimpleChanges): void {
+  ngOnChanges(changes: SimpleChanges): void {
     if (changes['markers'] && this.map) {
       this.addMarkers();
     }
