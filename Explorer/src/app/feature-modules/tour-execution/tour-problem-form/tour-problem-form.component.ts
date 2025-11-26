@@ -15,20 +15,24 @@ export class TourProblemFormComponent implements OnInit {
   isEditMode = false;
   problemId?: number;
   currentUserId: number = 0;
+  originalCreatedAt?: Date; // Čuva originalni datum kreiranja
+
+  hours: string[] = [];
+  minutes: string[] = [];
 
   categories = [
-    { value: ProblemCategory.Safety, label: 'Bezbednost' },
-    { value: ProblemCategory.Navigation, label: 'Navigacija' },
-    { value: ProblemCategory.Content, label: 'Sadržaj' },
-    { value: ProblemCategory.Accessibility, label: 'Pristupačnost' },
-    { value: ProblemCategory.Other, label: 'Ostalo' }
+    { value: ProblemCategory.Safety, label: 'Safety' },
+    { value: ProblemCategory.Navigation, label: 'Navigation' },
+    { value: ProblemCategory.Content, label: 'Content' },
+    { value: ProblemCategory.Accessibility, label: 'Accessibility' },
+    { value: ProblemCategory.Other, label: 'Other' }
   ];
 
   priorities = [
-    { value: ProblemPriority.Low, label: 'Nizak' },
-    { value: ProblemPriority.Medium, label: 'Srednji' },
-    { value: ProblemPriority.High, label: 'Visok' },
-    { value: ProblemPriority.Critical, label: 'Kritičan' }
+    { value: ProblemPriority.Low, label: 'Low' },
+    { value: ProblemPriority.Medium, label: 'Medium' },
+    { value: ProblemPriority.High, label: 'High' },
+    { value: ProblemPriority.Critical, label: 'Critical' }
   ];
 
   constructor(
@@ -38,12 +42,19 @@ export class TourProblemFormComponent implements OnInit {
     private route: ActivatedRoute,
     private authService: AuthService
   ) {
+    // Generate hours 00-23
+    this.hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, '0'));
+    // Generate minutes 00-59
+    this.minutes = Array.from({ length: 60 }, (_, i) => i.toString().padStart(2, '0'));
+    
     this.problemForm = this.fb.group({
       tourId: ['', [Validators.required, Validators.min(1)]],
       category: [ProblemCategory.Other, Validators.required],
       priority: [ProblemPriority.Medium, Validators.required],
       description: ['', [Validators.required, Validators.maxLength(2000)]],
-      occurredAt: ['', Validators.required]
+      occurredDate: ['', Validators.required],
+      occurredHour: ['', Validators.required],
+      occurredMinute: ['', Validators.required]
     });
   }
 
@@ -63,20 +74,31 @@ export class TourProblemFormComponent implements OnInit {
   }
 
   loadProblem(id: number): void {
-    // Za edit mode, potrebno je učitati problem
-    // Pošto backend nema pojedinačni GET endpoint, 
-    // možete implementirati getById u servisu ili učitati iz liste
-    // Za sada ćemo postaviti default vrednosti
     this.tourProblemService.getProblems(0, 100).subscribe({
       next: (result) => {
         const problem = result.results.find(p => p.id === id);
         if (problem) {
+          // Sačuvaj originalni createdAt da bi se sačuvao pri update-u
+          this.originalCreatedAt = problem.createdAt;
+          
+          const date = new Date(problem.occurredAt);
+          const year = date.getFullYear();
+          const month = String(date.getMonth() + 1).padStart(2, '0');
+          const day = String(date.getDate()).padStart(2, '0');
+          const hours = String(date.getHours()).padStart(2, '0');
+          const minutes = String(date.getMinutes()).padStart(2, '0');
+          
+          const formattedDate = `${year}-${month}-${day}`;
+          const formattedTime = `${hours}:${minutes}`;
+
           this.problemForm.patchValue({
             tourId: problem.tourId,
             category: problem.category,
             priority: problem.priority,
             description: problem.description,
-            occurredAt: new Date(problem.occurredAt).toISOString().slice(0, 16)
+            occurredDate: formattedDate,
+            occurredHour: hours,
+            occurredMinute: minutes
           });
         }
       },
@@ -92,6 +114,11 @@ export class TourProblemFormComponent implements OnInit {
     }
 
     const formValue = this.problemForm.value;
+    
+    // Combine date, hour and minute into a single Date object
+    const dateTimeString = `${formValue.occurredDate}T${formValue.occurredHour}:${formValue.occurredMinute}`;
+    const occurredAt = new Date(dateTimeString);
+    
     const problem: TourProblem = {
       id: this.problemId,
       tourId: +formValue.tourId,
@@ -99,7 +126,8 @@ export class TourProblemFormComponent implements OnInit {
       category: +formValue.category,
       priority: +formValue.priority,
       description: formValue.description,
-      occurredAt: new Date(formValue.occurredAt)
+      occurredAt: occurredAt,
+      createdAt: this.isEditMode ? this.originalCreatedAt : undefined // Sačuvaj originalni createdAt pri edit-u
     };
 
     if (this.isEditMode) {
@@ -109,7 +137,7 @@ export class TourProblemFormComponent implements OnInit {
         },
         error: (err) => {
           console.error('Error updating problem:', err);
-          alert('Greška pri ažuriranju problema');
+          alert('Error updating problem');
         }
       });
     } else {
@@ -119,7 +147,7 @@ export class TourProblemFormComponent implements OnInit {
         },
         error: (err) => {
           console.error('Error creating problem:', err);
-          alert('Greška pri kreiranju problema');
+          alert('Error creating problem');
         }
       });
     }
