@@ -73,30 +73,31 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
       const coord = e.latlng;
       const lat = coord.lat;
       const lng = coord.lng;
+  
     
-      
       if (this.isLocationPicker) {
+        // Admin rezim - biranje lokacije spomenika
         if (this.clickMarker) {
           this.map.removeLayer(this.clickMarker);
         }
         this.clickMarker = L.marker([lat, lng]).addTo(this.map);
         this.locationSelected.emit({ latitude: lat, longitude: lng });
       } else {
-        new L.Marker([lat, lng]).addTo(this.map);
+        // Turist rezim - cuvanje pozicije turiste
+        if (this.currentMarker) {
+          this.map.removeLayer(this.currentMarker);
+        }
+
+        this.currentMarker = L.marker([lat, lng]).addTo(this.map);
+
+        const position: Position = {
+          touristId: this.touristId,
+          latitude: lat,
+          longitude: lng
+        };
+
+        this.positionService.upsertPosition(position);
       }
-
-      if (this.currentMarker)
-        this.map.removeLayer(this.currentMarker);
-
-      this.currentMarker = L.marker([lat, lng]).addTo(this.map);
-
-      const position: Position = {
-        touristId: this.touristId,
-        latitude: lat,
-        longitude: lng
-      };
-
-      this.positionService.upsertPosition(position);
     });
   }
 
