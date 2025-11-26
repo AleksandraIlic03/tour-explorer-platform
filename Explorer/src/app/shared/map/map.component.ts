@@ -16,7 +16,6 @@ export class MapComponent implements OnInit, AfterViewInit {
   private map: any;
   private currentMarker: L.Marker | null = null
   private touristId: number;
-  private allMarkers: L.Marker[] = [];
 
   @Input() markers: Monument[] = [];
   @Input() facilities: Facility[] = [];
@@ -91,7 +90,6 @@ export class MapComponent implements OnInit, AfterViewInit {
         const marker = L.marker([m.location.latitude, m.location.longitude])
           .addTo(this.map)
           .bindPopup(`<b>${m.name}</b><br>${m.description}`);
-           this.allMarkers.push(marker);
         markerBounds.extend(marker.getLatLng());
       });
     }
@@ -103,7 +101,6 @@ export class MapComponent implements OnInit, AfterViewInit {
         })
         .addTo(this.map)
         .bindPopup(`<b>${f.name}</b><br>${typeName}`);
-         this.allMarkers.push(marker);
         markerBounds.extend(marker.getLatLng());
       });
     }
