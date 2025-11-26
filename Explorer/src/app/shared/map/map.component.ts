@@ -1,18 +1,27 @@
-import { Component, AfterViewInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, AfterViewInit, Input, OnChanges, SimpleChanges, OnInit } from '@angular/core';
 import * as L from 'leaflet';
 import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
+import { Position } from 'src/app/feature-modules/tour-map/model/position.model';
+import { PositionService } from 'src/app/feature-modules/tour-map/services/position.service';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 
 @Component({
   selector: 'app-map',
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.css'],
 })
-export class MapComponent implements AfterViewInit {
+export class MapComponent implements OnInit, AfterViewInit {
   private map: any;
-  
+  private currentMarker: L.Marker | null = null
+  private touristId: number;
+
   @Input() markers: Monument[] = [];
 
-  constructor() {}
+  constructor(private positionService: PositionService, private authService: AuthService) { }
+  
+  ngOnInit(): void {
+    this.touristId = this.authService.user$.value.id;
+  }
 
   private initMap(): void {
     this.map = L.map('map', {
@@ -45,14 +54,24 @@ export class MapComponent implements AfterViewInit {
 
   registerOnClick(): void {
     this.map.on('click', (e: any) => {
-      const coord = e.latlng;
-      const lat = coord.lat;
-      const lng = coord.lng;
-      new L.Marker([lat, lng]).addTo(this.map);
+      const { lat, lng } = e.latlng;
+
+      if (this.currentMarker)
+        this.map.removeLayer(this.currentMarker);
+
+      this.currentMarker = L.marker([lat, lng]).addTo(this.map);
+
+      const position: Position = {
+        touristId: this.touristId,
+        latitude: lat,
+        longitude: lng
+      };
+
+      this.positionService.upsertPosition(position);
     });
   }
 
-   ngOnChanges(changes: SimpleChanges): void {
+  ngOnChanges(changes: SimpleChanges): void {
     if (changes['markers'] && this.map) {
       this.addMarkers();
     }
