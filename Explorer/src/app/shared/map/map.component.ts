@@ -1,6 +1,8 @@
 import { Component, AfterViewInit, Input, OnChanges, SimpleChanges, OnInit } from '@angular/core';
 import * as L from 'leaflet';
 import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
+import { Facility } from 'src/app/feature-modules/administration/model/facility.model';
+import { FacilityType } from 'src/app/feature-modules/administration/model/facility-type.enum';
 import { Position } from 'src/app/feature-modules/tour-map/model/position.model';
 import { PositionService } from 'src/app/feature-modules/tour-map/services/position.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -14,8 +16,10 @@ export class MapComponent implements OnInit, AfterViewInit {
   private map: any;
   private currentMarker: L.Marker | null = null
   private touristId: number;
+  private allMarkers: L.Marker[] = [];
 
   @Input() markers: Monument[] = [];
+  @Input() facilities: Facility[] = [];
 
   constructor(private positionService: PositionService, private authService: AuthService) { }
   
@@ -72,9 +76,9 @@ export class MapComponent implements OnInit, AfterViewInit {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['markers'] && this.map) {
-      this.addMarkers();
-    }
+   if (this.map && (changes['markers'] || changes['facilities'])) {
+    this.addMarkers();
+  }
   }
 
   private addMarkers(): void {
@@ -82,13 +86,27 @@ export class MapComponent implements OnInit, AfterViewInit {
 
     const markerBounds = L.latLngBounds([]);
 
-    this.markers.forEach((m) => {
-      const marker = L.marker([m.location.latitude, m.location.longitude])
+    if (this.markers) {
+      this.markers.forEach(m => {
+        const marker = L.marker([m.location.latitude, m.location.longitude])
+          .addTo(this.map)
+          .bindPopup(`<b>${m.name}</b><br>${m.description}`);
+           this.allMarkers.push(marker);
+        markerBounds.extend(marker.getLatLng());
+      });
+    }
+    if (this.facilities) {
+      this.facilities.forEach(f => {
+        const typeName = FacilityType[f.type]; 
+        const marker = L.marker([f.latitude, f.longitude], {
+          icon: L.icon({ iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png', iconSize: [25, 41] }) 
+        })
         .addTo(this.map)
-        .bindPopup(`<b>${m.name}</b><br>${m.description}`);
-    
-      markerBounds.extend(marker.getLatLng()); 
-    });
+        .bindPopup(`<b>${f.name}</b><br>${typeName}`);
+         this.allMarkers.push(marker);
+        markerBounds.extend(marker.getLatLng());
+      });
+    }
 
     this.map.fitBounds(markerBounds, { padding: [50, 50] });
   }
