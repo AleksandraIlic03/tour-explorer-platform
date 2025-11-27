@@ -17,16 +17,12 @@ export class RatingsOverviewComponent implements OnInit {
   }
 
   loadRatings(): void {
-    console.log('Admin - loadRatings pozvano');
     this.ratingsService.getAll().subscribe({
       next: (r) => {
-        console.log('Admin - primljene ocene:', r);
-        console.log('Admin - broj ocena:', r?.length);
         this.ratings = r || [];
-        console.log('Admin - this.ratings postavljen na:', this.ratings);
       },
       error: (err) => {
-        console.error('Admin - greška pri učitavanju ocena:', err);
+        console.error("Admin - couldn't load ratings:", err);
         this.ratings = [];
       }
     });

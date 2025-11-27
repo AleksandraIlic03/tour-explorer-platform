@@ -41,7 +41,6 @@ export class BlogFormComponent implements OnChanges, OnInit {
         });
 
         this.blogService.getImagesByBlogId(blog.id!).subscribe((images: any[]) => {
-           console.log('images from backend:', images);
            this.existingImages = images.filter(img => img.base64 && img.id != null).map(img => ({
                id: img.id,
                Base64: img.base64,
