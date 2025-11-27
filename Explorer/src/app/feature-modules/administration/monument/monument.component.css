@@ -34,6 +34,11 @@ th, td {
 
 tbody tr {
     border-bottom: 1px solid #dddddd;
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #e3f2fd !important;
 }
 
 tbody tr:nth-of-type(even) {

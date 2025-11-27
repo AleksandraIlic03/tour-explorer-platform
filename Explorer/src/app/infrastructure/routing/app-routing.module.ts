@@ -10,6 +10,7 @@ import { EquipmentComponent } from 'src/app/feature-modules/administration/equip
 import { MonumentComponent } from 'src/app/feature-modules/administration/monument/monument.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
 import { RatingsOverviewComponent } from 'src/app/feature-modules/administration/ratings-overview/ratings-overview.component';
+import { FacilitiesComponent } from 'src/app/feature-modules/administration/facilities/facilities.component';
 
 // Stakeholders
 import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/profile-page/profile-page.component';
@@ -38,12 +39,20 @@ const routes: Routes = [
   { path: 'monument', component: MonumentComponent, canActivate: [AuthGuard] },
   { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
   { path: 'admin/ratings', component: RatingsOverviewComponent, canActivate: [AuthGuard] },
+  { path: 'facilities', component: FacilitiesComponent, canActivate: [AuthGuard] },
 
   // Ratings (turista/autor)
   { path: 'ratings', component: RatingsComponent },
 
   // Tours
   { path: 'tours', component: ToursComponent, canActivate: [AuthGuard] },
+
+  // Tour Map Module
+  {
+    path: 'tour-map',
+    loadChildren: () =>
+      import('src/app/feature-modules/tour-map/tour-map.module').then(m => m.TourMapModule)
+  },
 
   // Blog 
   {

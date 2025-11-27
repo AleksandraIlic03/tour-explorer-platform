@@ -1,8 +1,8 @@
 <div class="tour-problem-container">
   <div class="header">
-    <h2>Prijavljeni Problemi</h2>
+    <h2>Reported Problems</h2>
     <button class="btn-primary" (click)="onCreateNew()">
-      Prijavi Novi Problem
+      Report New Problem
     </button>
   </div>
 
@@ -10,13 +10,13 @@
     <table>
       <thead>
         <tr>
-          <th>ID Ture</th>
-          <th>Kategorija</th>
-          <th>Prioritet</th>
-          <th>Opis</th>
-          <th>Vreme dešavanja</th>
-          <th>Kreirano</th>
-          <th>Akcije</th>
+          <th>Tour ID</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Description</th>
+          <th>Time of Occurrence</th>
+          <th>Created</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -29,11 +29,11 @@
             </span>
           </td>
           <td class="description">{{ problem.description }}</td>
-          <td>{{ problem.occurredAt | date: 'dd.MM.yyyy HH:mm' }}</td>
-          <td>{{ problem.createdAt | date: 'dd.MM.yyyy HH:mm' }}</td>
+          <td>{{ problem.occurredAt | date: 'dd/MM/yyyy HH:mm':'':'en-GB' }}</td>
+          <td>{{ problem.createdAt | date: 'dd/MM/yyyy HH:mm':'':'en-GB' }}</td>
           <td class="actions">
-            <button class="btn-edit" (click)="onEdit(problem)">Izmeni</button>
-            <button class="btn-delete" (click)="onDelete(problem.id!)">Obriši</button>
+            <button class="btn-edit" (click)="onEdit(problem)">Edit</button>
+            <button class="btn-delete" (click)="onDelete(problem.id!)">Delete</button>
           </td>
         </tr>
       </tbody>
@@ -41,6 +41,6 @@
   </div>
 
   <div class="no-data" *ngIf="problems.length === 0">
-    <p>Nema prijavljenih problema.</p>
+    <p>No reported problems.</p>
   </div>
 </div>
