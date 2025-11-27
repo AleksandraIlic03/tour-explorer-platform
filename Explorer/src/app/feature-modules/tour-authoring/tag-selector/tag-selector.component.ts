@@ -35,13 +35,11 @@ export class TagSelectorComponent implements OnInit, ControlValueAccessor {
   ngOnInit(): void {
     this.service.getTourTags().subscribe({
       next: (tags) => {
-        console.log('Loaded tags from API:', tags);
         this.tags = tags;
         this.setupFilter();
       },
-      error: (error) => {
-        console.error('Error loading tags:', error);
-        // Fallback to empty array if API fails (e.g., 403 Forbidden)
+      // Fallback to empty array if API fails (e.g., 403 Forbidden)
+      error: () => {
         this.tags = [];
         this.setupFilter();
       }
