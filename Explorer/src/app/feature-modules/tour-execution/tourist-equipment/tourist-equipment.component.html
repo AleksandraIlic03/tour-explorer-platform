@@ -1,15 +1,15 @@
 <div id="tourist-equipment">
-  <p class="title">Upravljanje Opremom</p>
+  <p class="title">Equipment Management</p>
   <hr>
   
   <div class="table-container">
     <table>
       <thead>
         <tr>
-          <th>Naziv</th>
-          <th>Opis</th>
+          <th>Name</th>
+          <th>Description</th>
           <th>Status</th>
-          <th>Akcija</th>
+          <th>Action</th>
         </tr>
       </thead>
       <tbody>
@@ -18,21 +18,21 @@
           <td>{{ eq.description }}</td>
           
           <td>
-            <span *ngIf="getOwnedId(eq.id || 0)" >Posedujem</span>
-            <span *ngIf="!getOwnedId(eq.id || 0)" >Ne posedujem</span>
+            <span *ngIf="getOwnedId(eq.id || 0)" >Owned</span>
+            <span *ngIf="!getOwnedId(eq.id || 0)" >Not Owned</span>
           </td>
 
           <td>
             <button *ngIf="getOwnedId(eq.id || 0) as linkId" 
                     (click)="onRemoveClicked(linkId)" 
                     class="btn-remove">
-                Ukloni
+                Remove
             </button>
 
             <button *ngIf="!getOwnedId(eq.id || 0)" 
                     (click)="onAddClicked(eq.id || 0)" 
                     class="btn-add">
-                Dodaj
+                Add
             </button>
           </td>
         </tr>
