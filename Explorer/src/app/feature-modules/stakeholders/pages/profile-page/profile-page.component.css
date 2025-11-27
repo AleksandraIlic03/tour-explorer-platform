@@ -6,9 +6,10 @@
 
 .profile-card {
   background: white;
-  border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   overflow: hidden;
+  border: 1px solid var(--border-light);
 }
 
 .profile-header {
@@ -16,33 +17,51 @@
   justify-content: space-between;
   align-items: center;
   padding: 24px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: var(--text-light);
 }
 
 .profile-header h1 {
   margin: 0;
   font-size: 28px;
+  font-weight: 200;
+  font-family: var(--font);
 }
 
 .edit-button {
-  background: white;
-  color: #667eea;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
+  background: var(--header-bg) !important;
+  box-shadow: none !important;
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-dark) !important;
+  text-transform: none !important;
+  padding: 8px 16px !important;
+  font-size: 14px !important;
+  font-weight: 200 !important;
+  font-family: var(--font);
   cursor: pointer;
-  font-size: 16px;
-  font-weight: 600;
   display: flex;
   align-items: center;
   gap: 8px;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease-in-out !important;
 }
 
 .edit-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background: var(--header-bg) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.edit-button.primary {
+  border: 1px solid #e8e2d2 !important;
+  color: var(--text-dark) !important;
+}
+
+.edit-button.primary:hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
 }
 
 .profile-content {
@@ -50,12 +69,6 @@
   grid-template-columns: 250px 1fr;
   gap: 32px;
   padding: 32px;
-}
-
-@media (max-width: 768px) {
-  .profile-content {
-    grid-template-columns: 1fr;
-  }
 }
 
 .profile-image-section {
@@ -68,8 +81,8 @@
   height: 200px;
   border-radius: 50%;
   overflow: hidden;
-  border: 4px solid #667eea;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 4px solid var(--primary-color);
+  box-shadow: var(--shadow);
 }
 
 .profile-image {
@@ -81,7 +94,7 @@
 .no-image {
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -90,6 +103,7 @@
 .no-image-icon {
   font-size: 80px;
   opacity: 0.8;
+  color: var(--text-light);
 }
 
 .profile-details {
@@ -99,7 +113,7 @@
 }
 
 .detail-group {
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--border-color);
   padding-bottom: 12px;
 }
 
@@ -111,48 +125,55 @@
   display: block;
   font-size: 12px;
   font-weight: 600;
-  color: #666;
+  color: var(--text-medium);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 6px;
+  font-family: var(--font);
 }
 
 .detail-group p {
   margin: 0;
   font-size: 16px;
-  color: #333;
+  color: var(--text-dark);
   line-height: 1.5;
+  font-family: var(--font);
 }
 
 .biography {
   white-space: pre-wrap;
   line-height: 1.6;
+  font-family: var(--font);
 }
 
 .motto {
   font-style: italic;
-  color: #667eea;
+  color: var(--primary-color);
   font-size: 18px;
+  font-family: var(--font);
 }
 
 .error-message {
   background: #fee;
   border: 1px solid #fcc;
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 16px;
   display: flex;
   align-items: center;
   gap: 12px;
   margin-top: 20px;
+  font-family: var(--font);
 }
 
 .error-icon {
   font-size: 24px;
+  color: #c00;
 }
 
 .error-message p {
   margin: 0;
   color: #c00;
+  font-family: var(--font);
 }
 
 .loading-spinner {
@@ -161,13 +182,14 @@
   align-items: center;
   justify-content: center;
   min-height: 400px;
+  font-family: var(--font);
 }
 
 .spinner {
   width: 50px;
   height: 50px;
-  border: 4px solid #f3f3f3;
-  border-top: 4px solid #667eea;
+  border: 4px solid var(--border-light);
+  border-top: 4px solid var(--primary-color);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
@@ -179,5 +201,6 @@
 
 .loading-spinner p {
   margin-top: 16px;
-  color: #666;
+  color: var(--text-medium);
+  font-family: var(--font);
 }

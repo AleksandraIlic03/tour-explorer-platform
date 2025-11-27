@@ -98,17 +98,17 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
           this.originMarker = L.marker([lat, lng], { draggable: true }).addTo(this.map);
           this.originMarker.on("dragend", () => this.setRoute());
         }
+
+        this.setRoute();
+
+        const position: Position = {
+          touristId: this.touristId,
+          latitude: lat,
+          longitude: lng
+        };
+
+        this.positionService.upsertPosition(position);
       }
-
-      this.setRoute();
-
-      const position: Position = {
-        touristId: this.touristId,
-        latitude: lat,
-        longitude: lng
-      };
-
-      this.positionService.upsertPosition(position);
     });
   }
 

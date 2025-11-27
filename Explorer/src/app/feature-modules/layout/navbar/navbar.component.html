@@ -1,6 +1,6 @@
-<mat-toolbar color="primary">
+<mat-toolbar>
     <div>
-        <p>Explorer</p>
+        <p class="toolbar-title">Explorer</p>
 
         <div id="buttons">
 
@@ -11,90 +11,36 @@
             </button>
             <button *ngIf="(user?.role | lowercase) === 'tourist'" color="accent" mat-raised-button [routerLink]="['/tour-map/monuments-map']">Explore map</button>
 
-            <button *ngIf="user && user.username === ''"
-                    mat-raised-button color="accent"
-                    [routerLink]="['login']">
+            <button *ngIf="user && user.username === ''" mat-raised-button [routerLink]="['login']">
                 Login
             </button>
 
-            <button *ngIf="user && user.username === ''"
-                    mat-raised-button color="accent"
-                    [routerLink]="['register']">
+            <button *ngIf="user && user.username === ''" mat-raised-button [routerLink]="['register']">
                 Register
             </button>
 
-          
-            <button *ngIf="user && user.username !== ''"
-                    mat-raised-button color="accent"
-                    (click)="onLogout()">
+
+            <button *ngIf="user && user.username !== ''" mat-raised-button color="accent" (click)="onLogout()">
                 Logout
             </button>
 
-           
-            <button mat-raised-button color="primary"
-                    [routerLink]="['home']">
+
+            <button mat-raised-button color="primary" [routerLink]="['home']">
                 Home
             </button>
 
-           
-            <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')"
-                    mat-raised-button color="primary"
-                    [routerLink]="['ratings']">
-                Ratings
-            </button>
 
-          
-            <button *ngIf="user && user.username !== '' && currentRoute !== '/profile'"
-                    mat-raised-button color="accent"
-                    [routerLink]="['/profile']">
+            <button *ngIf="user && user.username !== '' && currentRoute !== '/profile'" mat-raised-button
+                color="primary" [routerLink]="['/profile']">
                 My Profile
             </button>
 
-           
-            <button *ngIf="user && user.role === 'administrator'"
-                    mat-raised-button color="primary"
-                    [routerLink]="['equipment']">
-                Manage equipment
-            </button>
-
-           
-            <button *ngIf="user && user.role === 'administrator'"
-                    mat-raised-button color="primary"
-                    [routerLink]="['admin/ratings']">
-               Ratings Overview
-            </button>
-
-            
-            <button *ngIf="user && user.role === 'author'"
-                    mat-raised-button color="primary"
-                    [routerLink]="['tours']">
-                Manage tours
-            </button>
-
-           
-            <button *ngIf="user && user.role === 'administrator'"
-                    mat-raised-button color="primary"
-                    [routerLink]="['monument']">
-                Manage monument
-            </button>
-
-          
-            <button *ngIf="user && user.role === 'administrator'"
-                    mat-raised-button color="primary"
-                    [routerLink]="['users']">
-                Users management
-            </button>
 
             <button *ngIf="user && user.role === 'administrator'"
                     color="primary"
                     mat-raised-button [routerLink]="['facilities']">
                 Manage facilities
             </button>
-
-            <button *ngIf="(user?.role | lowercase) === 'tourist'" color="primary" mat-raised-button [routerLink]="['clubs']">Clubs</button>
-            <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tourist/preferences']">Preferences</button>
-
-            <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button [routerLink]="['tour-problem']">Prijavi Problem</button>
 
         </div>
     </div>
