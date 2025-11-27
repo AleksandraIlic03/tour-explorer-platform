@@ -1,12 +1,54 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router'; 
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+
+// Club komponente
+import { ClubListComponent } from './club-list/club-list.component';
+import { ClubFormComponent } from './club-form/club-form.component';
+
+// Stranice profila
+import { ProfilePageComponent } from './pages/profile-page/profile-page.component';
+import { EditProfilePageComponent } from './pages/edit-profile-page/edit-profile-page.component';
+
+// Rating funkcionalnosti
+import { RatingsComponent } from './ratings/ratings.component';
+import { RatingFormComponent } from './rating-form/rating-form.component';
+
+import { TouristPreferencesComponent } from './tourist-preferences/tourist-preferences.component';
+import { TouristPreferencesFormComponent } from './tourist-preferences-form/tourist-preferences-form.component';
+import { TourAuthoringModule } from '../tour-authoring/tour-authoring.module';
 
 
 
 @NgModule({
-  declarations: [],
+  declarations: [    
+    ClubListComponent,
+    ClubFormComponent,
+    ProfilePageComponent,
+    EditProfilePageComponent,
+    RatingsComponent,
+    RatingFormComponent,
+    TouristPreferencesComponent,
+    TouristPreferencesFormComponent
+  ],
   imports: [
-    CommonModule
+    CommonModule,
+    RouterModule,
+    ReactiveFormsModule,
+    FormsModule,
+    TourAuthoringModule,
+    RouterModule.forChild([
+      { path: '', component: ClubListComponent },
+      { path: 'new', component: ClubFormComponent },
+      { path: 'edit/:id', component: ClubFormComponent }
+    ])
+  ],
+  exports: [
+    ProfilePageComponent,
+    EditProfilePageComponent,
+    RatingsComponent,
+    RatingFormComponent
   ]
 })
 export class StakeholdersModule { }

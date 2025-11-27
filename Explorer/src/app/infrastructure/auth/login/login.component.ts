@@ -11,6 +11,8 @@ import { Login } from '../model/login.model';
 })
 export class LoginComponent {
 
+  errorMessage: string = '';
+
   constructor(
     private authService: AuthService,
     private router: Router
@@ -22,17 +24,34 @@ export class LoginComponent {
   });
 
   login(): void {
-    const login: Login = {
-      username: this.loginForm.value.username || "",
-      password: this.loginForm.value.password || "",
-    };
+  if (this.loginForm.invalid) return;
 
-    if (this.loginForm.valid) {
-      this.authService.login(login).subscribe({
-        next: () => {
-          this.router.navigate(['/']);
-        },
-      });
+  this.errorMessage = ''; // Clear previous errors
+
+  const login: Login = {
+    username: this.loginForm.value.username || "",
+    password: this.loginForm.value.password || "",
+  };
+
+  this.authService.login(login).subscribe({
+    next: () => {
+      const user = this.authService.user$.getValue();
+      if (user.role === 'Administrator') {
+        this.router.navigate(['/users']);
+      } else {
+        this.router.navigate(['/home']);
+      }
+    },
+    error: (err) => {
+      if (err.status === 401) {
+        this.errorMessage = 'Invalid username or password. Please try again.';
+      } else if (err.status === 400) {
+        this.errorMessage = 'Invalid login credentials. Please check your input.';
+      } else {
+        this.errorMessage = 'An error occurred. Please try again later.';
+      }
     }
-  }
+  });
+}
+
 }

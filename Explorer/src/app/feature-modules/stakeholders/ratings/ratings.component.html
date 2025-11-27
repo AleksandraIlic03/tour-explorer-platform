@@ -1,0 +1,29 @@
+<div class="ratings-root">
+  <h2>Application Ratings</h2>
+
+  <div *ngIf="message" [class]="isError ? 'message error' : 'message success'">
+    {{ message }}
+  </div>
+
+  <!--  Add/Edit Rating Form -->
+  <app-rating-form
+    [rating]="editingRating"
+    (ratingSubmitted)="onRatingSubmitted($event)"
+    (cancelled)="onFormCancelled()">
+  </app-rating-form>
+
+  <div *ngIf="ratings.length === 0" class="empty">No ratings yet.</div>
+
+  <div *ngFor="let r of ratings" class="rating-card">
+    <div class="rating-header">
+      <strong>{{ r.username }}</strong>
+      <span class="score">Rating: {{ r.score }}/5</span>
+      <span class="time">{{ (r.updatedAt || r.createdAt) | date:'medium' }}</span>
+    </div>
+    <div class="comment" *ngIf="r.comment">{{ r.comment }}</div>
+    <div class="card-actions">
+      <button *ngIf="canEdit(r) && !editingRating" (click)="startEdit(r)">Edit</button>
+      <button *ngIf="canEdit(r)" (click)="deleteRating(r.id)">Delete</button>
+    </div>
+  </div>
+</div>

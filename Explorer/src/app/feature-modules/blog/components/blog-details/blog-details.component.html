@@ -1,0 +1,16 @@
+<div *ngIf="blog" class="blog-details">
+  <div class="edit-btn" *ngIf="isMyBlog">
+    <button mat-raised-button color="primary" (click)="goToEdit()">Edit Blog</button>
+  </div>
+  <h2>{{ blog.title }}</h2>
+  <p>{{ blog.description }}</p>
+
+ <div *ngIf="imageUrls.length > 0">
+  <img *ngFor="let url of imageUrls" [src]="url" alt="Blog image" class="blog-image">
+</div>
+
+</div>
+
+<div *ngIf="!blog">
+  <p>Blog not found.</p>
+</div>

@@ -1,11 +1,36 @@
-<mat-toolbar color="primary">
+<mat-toolbar>
     <div>
-        <p>Explorer</p>
+        <p class="toolbar-title">Explorer</p>
+
         <div id="buttons">
-            <button *ngIf="user && user.username === ''" color="accent" mat-raised-button [routerLink]="['login']">Login</button>
-            <button *ngIf="user && user.username !== ''" color="accent" mat-raised-button (click)="onLogout()">Logout</button>
-            <button color="primary" mat-raised-button [routerLink]="['home']">Home</button>
-            <button *ngIf="user && user.role === 'administrator'"color="primary" mat-raised-button [routerLink]="['equipment']">Manage equipment</button>
+
+         
+            <button *ngIf="user && user.username === ''" mat-raised-button [routerLink]="['login']">
+                Login
+            </button>
+
+            <button *ngIf="user && user.username === ''" mat-raised-button [routerLink]="['register']">
+                Register
+            </button>
+
+
+            <button *ngIf="user && user.username !== ''" mat-raised-button color="accent" (click)="onLogout()">
+                Logout
+            </button>
+
+
+            <button mat-raised-button color="primary" [routerLink]="['home']">
+                Home
+            </button>
+
+
+            <button *ngIf="user && user.role !== 'administrator' && user.username !== '' && currentRoute !== '/profile'" mat-raised-button
+                color="primary" [routerLink]="['/profile']">
+                My Profile
+            </button>
+
+
+
         </div>
     </div>
 </mat-toolbar>

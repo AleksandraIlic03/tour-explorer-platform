@@ -1,0 +1,41 @@
+<div id="monument">
+    <p>Monuments</p>
+    <hr>
+    <div id="monument-details">
+    <div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Year</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let mo of monument" (click)="onEditClicked(mo)" style="cursor: pointer;">
+                    <td>{{mo.name}}</td>
+                    <td>{{mo.description}}</td>
+                    <td>{{mo.year}}</td>
+                    <td>{{mo.status}}</td>
+                    <td>{{mo.location.latitude}}, {{mo.location.longitude}}</td>
+                    <td (click)="$event.stopPropagation()">
+                        <button color="accent" (click)="deleteMonument(mo.id || 0)" mat-icon-button>
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+                <tr><button color="primary" (click)="onAddClicked()" mat-icon-button>
+                    <mat-icon>add</mat-icon>
+                </button></tr>
+            </tbody>
+        </table>
+    </div>
+    <div>
+        <xp-monument-form *ngIf="shouldRenderMonumentForm" [shouldEdit]="shouldEdit" [monument]="selectedMonument" (monumentUpdated)="getMonument()"></xp-monument-form>
+    </div>
+    </div>
+</div>
