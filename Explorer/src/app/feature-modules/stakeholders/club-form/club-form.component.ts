@@ -68,8 +68,7 @@ export class ClubFormComponent implements OnInit {
         this.previewUrlsSelected = [];
       },
       error: (err) => {
-        console.error('Error loading club for edit', err);
-        this.error = 'Ne mogu učitati podatke kluba za uređivanje.';
+        this.error = 'Cannot load club data for editing.';
       }
     });
   }
@@ -150,8 +149,7 @@ export class ClubFormComponent implements OnInit {
         await this.router.navigate(['/clubs']);
       }
     } catch (err: any) {
-      console.error('Error creating/updating club', err);
-      this.error = err?.message || 'Greška pri spremanju kluba';
+      this.error = err?.message || 'Error saving club';
     } finally {
       this.submitting = false;
     }

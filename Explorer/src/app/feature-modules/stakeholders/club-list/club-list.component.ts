@@ -54,7 +54,6 @@ export class ClubListComponent implements OnInit, OnChanges {
     this.error = null;
     this.clubService.getClubs().subscribe({
       next: (clubs) => {
-        console.log('ClubService.getClubs response:', clubs);
         this.clubs = clubs || [];
         this.clubs.forEach((c: any, i: number) => {
           const key = c.id ?? i;
@@ -66,8 +65,7 @@ export class ClubListComponent implements OnInit, OnChanges {
         if (err && err.status === 403) {
           this.error = null;
         } else {
-          console.error('Error loading clubs', err);
-          this.error = err?.message || 'Greška pri učitavanju klubova';
+          this.error = err?.message || 'Error loading clubs';
         }
         this.loading = false;
       }
@@ -120,15 +118,14 @@ export class ClubListComponent implements OnInit, OnChanges {
       this.deleteClubEvent.emit(c);
       return;
     }
-    const confirmed = window.confirm('Da li ste sigurni da želite obrisati ovaj klub?');
+    const confirmed = window.confirm('Are you sure you want to delete this club?');
     if (!confirmed) return;
     this.clubService.deleteClub(c.id).subscribe({
       next: () => {
         this.loadClubs();
       },
       error: (err) => {
-        console.error('Error deleting club', err);
-        this.error = 'Greška pri brisanju kluba';
+        this.error = 'Error deleting club';
       }
     });
   }
