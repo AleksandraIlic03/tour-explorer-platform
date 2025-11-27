@@ -29,7 +29,8 @@
       <td>{{ user.role | titlecase }}</td>
       <td>{{user.isActive ? 'Active' : 'Blocked'}}</td>
       <td>
-        <button (click)="onBlockUser(user)" [disabled]="!user.isActive">Block</button>
+        <button *ngIf="user.role?.toLowerCase() !== 'administrator'" (click)="onBlockUser(user)" [disabled]="!user.isActive">Block</button>
+        <span *ngIf="user.role?.toLowerCase() === 'administrator'"></span>
       </td>
     </tr>
   </tbody>

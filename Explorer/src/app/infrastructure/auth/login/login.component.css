@@ -13,3 +13,13 @@ div {
 p {
     margin-top: 10px;
 }
+
+.error-message {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 4px;
+    border-left: 4px solid #c62828;
+    margin-bottom: 16px;
+    font-size: 14px;
+}

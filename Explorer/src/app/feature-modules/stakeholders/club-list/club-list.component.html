@@ -23,7 +23,6 @@
     <div class="club-info">
       <h3>{{ c.name }}</h3>
       <p *ngIf="c.description">{{ c.description }}</p>
-      <div class="meta">ID: {{ c.id }} &nbsp; Creator: {{ c.creatorId }}</div>
     </div>
     <div class="owner-actions" *ngIf="isOwner(c)">
       <button class="icon edit" title="Edit" (click)="editClub(c)">✎</button>

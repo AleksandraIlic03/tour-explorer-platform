@@ -39,7 +39,7 @@ export class TouristPreferencesFormComponent implements OnInit {
         Car: [this.preferences?.transportationRatings['Car'] ?? 0, [Validators.required, Validators.min(0), Validators.max(3)]],
         Boat: [this.preferences?.transportationRatings['Boat'] ?? 0, [Validators.required, Validators.min(0), Validators.max(3)]],
       }),
-      preferredTags: [this.preferences?.preferredTags.join(', ') ?? '', Validators.required]
+      preferredTags: [this.preferences?.preferredTags ?? [], Validators.required]
     });
   }
 
@@ -55,7 +55,7 @@ export class TouristPreferencesFormComponent implements OnInit {
         Car: formValue.transportationRatings.Car,
         Boat: formValue.transportationRatings.Boat
       },
-      PreferredTags: formValue.preferredTags.split(',').map((t: string) => t.trim()).filter((t: string) => t)
+      PreferredTags: formValue.preferredTags || []
     };
     this.submitPreferences.emit(result);
   }

@@ -38,11 +38,11 @@ export class RatingsComponent implements OnInit, OnDestroy {
     this.ratingsService.getAll().subscribe({
       next: (r) => {
         this.ratings = r || [];
-        console.log('Učitane ocene:', this.ratings);
+        console.log('Loaded ratings:', this.ratings);
       },
       error: (err) => {
-        console.error('Greška pri učitavanju ocena:', err);
-        this.showMessage('Greška pri učitavanju ocena: ' + (err.error?.message || err.message), true);
+        console.error('Error loading ratings:', err);
+        this.showMessage('Error loading ratings: ' + (err.error?.message || err.message), true);
       }
     });
   }
@@ -62,21 +62,21 @@ export class RatingsComponent implements OnInit, OnDestroy {
   }
 
   private addRating(formData: { score: number; comment: string }): void {
-    console.log('Slanje ocene:', formData);
+    console.log('Submitting rating:', formData);
 
     this.ratingsService.create(formData).subscribe({
       next: (created) => {
-        console.log('Ocena kreirana:', created);
-        this.showMessage('Ocena uspešno dodata!', false);
+        console.log('Rating created:', created);
+        this.showMessage('Rating successfully added!', false);
         this.loadRatings();
       },
       error: (err) => {
-        console.error('Greška pri dodavanju ocene:', err);
+        console.error('Error adding rating:', err);
         const errorMsg = err.error?.message || err.error || err.statusText || err.message;
-        if (err.status === 400 && errorMsg.includes('Već ste ocenili')) {
-          this.showMessage('Već ste ocenili aplikaciju. Možete samo izmeniti postojeću ocenu.', true);
+        if (err.status === 400 && errorMsg.includes('already rated')) {
+          this.showMessage('You have already rated the application. You can only edit your existing rating.', true);
         } else {
-          this.showMessage('Greška pri dodavanju ocene: ' + errorMsg, true);
+          this.showMessage('Error adding rating: ' + errorMsg, true);
         }
       }
     });
@@ -89,13 +89,13 @@ export class RatingsComponent implements OnInit, OnDestroy {
   private updateRating(id: number, formData: { score: number; comment: string }): void {
     this.ratingsService.update(id, formData).subscribe({
       next: () => {
-        this.showMessage('Ocena uspešno izmenjena!', false);
+        this.showMessage('Rating successfully updated!', false);
         this.editingRating = null;
         this.loadRatings();
       },
       error: (err) => {
-        console.error('Greška pri izmeni ocene:', err);
-        this.showMessage('Greška pri izmeni ocene: ' + (err.error?.message || err.message), true);
+        console.error('Error updating rating:', err);
+        this.showMessage('Error updating rating: ' + (err.error?.message || err.message), true);
       }
     });
   }
@@ -104,12 +104,12 @@ export class RatingsComponent implements OnInit, OnDestroy {
     if (!id) { return; }
     this.ratingsService.delete(id).subscribe({
       next: () => {
-        this.showMessage('Ocena uspešno obrisana!', false);
+        this.showMessage('Rating successfully deleted!', false);
         this.loadRatings();
       },
       error: (err) => {
-        console.error('Greška pri brisanju ocene:', err);
-        this.showMessage('Greška pri brisanju ocene: ' + (err.error?.message || err.message), true);
+        console.error('Error deleting rating:', err);
+        this.showMessage('Error deleting rating: ' + (err.error?.message || err.message), true);
       }
     });
   }
