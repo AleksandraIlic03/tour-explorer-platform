@@ -1,0 +1,10 @@
+.subheader {
+  height: 50px;
+  font-size: 14px;
+  background-color: white;
+}
+
+.subheader button {
+  margin-top: 0;
+  margin-right: 10px;
+}

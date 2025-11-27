@@ -1,4 +1,242 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary-color: #51abbb;
+  --primary-dark: #008080;
+  
+  --header-bg: #FFFEF9;
+  --subheader-bg: #FAFAF5;
+  --background-color: #f1f5f6;
+  
+  --text-dark: #0d2347;
+  --text-medium: #64748B;
+  --text-light: #FFFFFF;
+  
+  --border-color: #E2E2DA;
+  --border-light: #F0F0E8;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  
+  --font: 'Poppins', sans-serif;
+  --radius: 8px;
+}
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+xp-navbar,
+xp-subheader,
+xp-footer {
+  flex-shrink: 0;
+}
+
+router-outlet + * {
+  flex-grow: 1;
+  display: block;
+}
+
+
+/* main header */
+mat-toolbar:not(.subheader) {
+  background: var(--header-bg) !important;
+  color: var(--text-dark) !important;
+  box-shadow: var(--shadow) !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  padding: 0 24px !important;
+  min-height: 70px !important;
+  margin: 0 !important;
+}
+
+mat-toolbar:not(.subheader) > div {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 !important;
+}
+
+/* logo  */
+mat-toolbar:not(.subheader) p {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin: 0;
+  letter-spacing: 3px;
+}
+
+/* main header buttons */
+mat-toolbar:not(.subheader) #buttons .mat-mdc-raised-button,
+mat-toolbar:not(.subheader) #buttons .mat-mdc-button,
+mat-toolbar:not(.subheader) #buttons .mdc-button {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: var(--radius) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--text-dark) !important;
+    text-transform: none !important;
+    padding: 8px 16px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+}
+
+mat-toolbar:not(.subheader) #buttons .mat-mdc-raised-button:hover,
+mat-toolbar:not(.subheader) #buttons .mat-mdc-button:hover {
+    background: transparent !important;
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+/* primary buttons - main header*/
+mat-toolbar:not(.subheader) #buttons .mat-mdc-raised-button.mat-primary {
+    border: 1px solid #e8e2d2 !important;
+    color: var(--text-dark) !important;
+}
+
+mat-toolbar:not(.subheader) #buttons .mat-mdc-raised-button.mat-primary:hover {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+/* accent buttons - main header */
+mat-toolbar:not(.subheader) #buttons .mat-mdc-raised-button.mat-accent {
+    border: 1px solid rgba(220, 38, 38, 0.4) !important;
+    color: #b91c1c !important;
+}
+
+mat-toolbar:not(.subheader) #buttons .mat-mdc-raised-button.mat-accent:hover {
+    border-color: #dc2626 !important;
+    color: #dc2626 !important;
+}
+
+/* neutral buttons - main header*/
+mat-toolbar:not(.subheader) #buttons .mat-mdc-raised-button:not(.mat-primary):not(.mat-accent) {
+    border: 1px solid rgba(100, 116, 139, 0.4) !important;
+    color: var(--text-medium) !important;
+}
+
+mat-toolbar:not(.subheader) #buttons .mat-mdc-raised-button:not(.mat-primary):not(.mat-accent):hover {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+mat-toolbar:not(.subheader) #buttons .mat-mdc-raised-button.router-link-active {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+/* subheader */
+mat-toolbar.subheader {
+  background: var(--subheader-bg) !important;
+  color: var(--text-dark) !important;
+  box-shadow: var(--shadow) !important;
+  border-bottom: 1px solid var(--border-light) !important;
+  padding: 0 24px !important;
+  min-height: 60px !important;
+  margin: 0 !important;
+  gap: 8px;
+}
+
+/* subheader buttons */
+mat-toolbar.subheader .mat-mdc-raised-button,
+mat-toolbar.subheader .mat-mdc-button,
+mat-toolbar.subheader .mdc-button {
+    background: var(--subheader-bg) !important;
+    box-shadow: none !important;
+    border-radius: var(--radius) !important;
+    border: 1px solid transparent !important;
+    color: var(--text-dark) !important;
+    text-transform: none !important;
+    padding: 6px 14px !important;
+    font-size: 13px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease-in-out !important;
+}
+
+mat-toolbar.subheader .mat-mdc-raised-button:hover,
+mat-toolbar.subheader .mat-mdc-button:hover {
+    background: var(--subheader-bg) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+/* primary */
+mat-toolbar.subheader .mat-mdc-raised-button.mat-primary {
+    background: var(--subheader-bg) !important;
+    border: 1px solid transparent !important;
+    color: var(--text-dark) !important;
+}
+
+mat-toolbar.subheader .mat-mdc-raised-button.mat-primary:hover {
+    background: var(--subheader-bg) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+/* general buttons */
+
+.mat-mdc-raised-button,
+.mat-mdc-button,
+.mdc-button {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-dark) !important;
+  text-transform: none !important;
+  padding: 8px 16px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  font-family: var(--font) !important;
+  transition: all 0.2s ease-in-out !important;
+}
+
+.mat-mdc-raised-button:hover,
+.mat-mdc-button:hover,
+.mdc-button:hover {
+  background: transparent !important;
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+  transform: translateY(-1px);
+}
+
+.mat-mdc-raised-button.mat-primary,
+.mat-mdc-button.mat-primary {
+  border: 1px solid #e8e2d2 !important;
+  color: var(--text-dark) !important;
+}
+
+.mat-mdc-raised-button.mat-primary:hover,
+.mat-mdc-button.mat-primary:hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+.mat-mdc-raised-button.mat-accent,
+.mat-mdc-button.mat-accent {
+  border: 1px solid rgba(220, 38, 38, 0.4) !important;
+  color: #b91c1c !important;
+}
+
+.mat-mdc-raised-button.mat-accent:hover,
+.mat-mdc-button.mat-accent:hover {
+  border-color: #dc2626 !important;
+  color: #dc2626 !important;
+}
+
+.mat-mdc-raised-button:not(.mat-primary):not(.mat-accent),
+.mat-mdc-button:not(.mat-primary):not(.mat-accent) {
+  border: 1px solid rgba(100, 116, 139, 0.4) !important;
+  color: var(--text-medium) !important;
+}
+
+.mat-mdc-raised-button:not(.mat-primary):not(.mat-accent):hover,
+.mat-mdc-button:not(.mat-primary):not(.mat-accent):hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
