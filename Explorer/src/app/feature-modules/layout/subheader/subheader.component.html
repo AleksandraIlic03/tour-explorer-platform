@@ -29,7 +29,7 @@
     Manage tours
   </button>
 
-  
+
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['monument']">
     Manage monument
   </button>
@@ -39,6 +39,18 @@
     Users management
   </button>
 
+  <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['facilities']">
+    Manage facilities
+  </button>
+
+  <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" mat-raised-button color="primary"
+    [routerLink]="['/blog']">
+    Blogs
+  </button>
+  <button *ngIf="(user?.role | lowercase) === 'tourist'" color="primary" mat-raised-button
+    [routerLink]="['/tour-map/monuments-map']">Explore map</button>
+
+
   <!-- Tourist -->
   <button *ngIf="(user?.role | lowercase) === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['clubs']">Clubs</button>
@@ -46,9 +58,9 @@
     [routerLink]="['tourist/preferences']">Preferences</button>
 
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
-    [routerLink]="['tour-problem']">Prijavi Problem</button>
+    [routerLink]="['tour-problem']">Report</button>
 
-    <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
-    [routerLink]="['tourist-equipment']">Vidi opremu</button>
+  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
+    [routerLink]="['tourist-equipment']">Equipment</button>
 
 </mat-toolbar>

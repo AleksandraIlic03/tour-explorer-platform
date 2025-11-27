@@ -4,13 +4,7 @@
 
         <div id="buttons">
 
-            <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')"
-                    mat-raised-button color="primary"
-                    [routerLink]="['/blog']">
-                Blogs
-            </button>
-            <button *ngIf="(user?.role | lowercase) === 'tourist'" color="accent" mat-raised-button [routerLink]="['/tour-map/monuments-map']">Explore map</button>
-
+         
             <button *ngIf="user && user.username === ''" mat-raised-button [routerLink]="['login']">
                 Login
             </button>
@@ -36,11 +30,6 @@
             </button>
 
 
-            <button *ngIf="user && user.role === 'administrator'"
-                    color="primary"
-                    mat-raised-button [routerLink]="['facilities']">
-                Manage facilities
-            </button>
 
         </div>
     </div>
