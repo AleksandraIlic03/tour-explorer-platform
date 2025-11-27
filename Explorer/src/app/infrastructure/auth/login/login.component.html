@@ -1,5 +1,8 @@
 <form [formGroup]="loginForm" (ngSubmit)="login()">
     <div>
+        <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+        </div>
         <mat-form-field>
             <mat-label>Username</mat-label>
             <input matInput formControlName="username" type="text"/>

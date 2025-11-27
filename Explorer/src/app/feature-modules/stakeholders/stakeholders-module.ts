@@ -17,6 +17,7 @@ import { RatingFormComponent } from './rating-form/rating-form.component';
 
 import { TouristPreferencesComponent } from './tourist-preferences/tourist-preferences.component';
 import { TouristPreferencesFormComponent } from './tourist-preferences-form/tourist-preferences-form.component';
+import { TourAuthoringModule } from '../tour-authoring/tour-authoring.module';
 
 
 
@@ -36,6 +37,7 @@ import { TouristPreferencesFormComponent } from './tourist-preferences-form/tour
     RouterModule,
     ReactiveFormsModule,
     FormsModule,
+    TourAuthoringModule,
     RouterModule.forChild([
       { path: '', component: ClubListComponent },
       { path: 'new', component: ClubFormComponent },
