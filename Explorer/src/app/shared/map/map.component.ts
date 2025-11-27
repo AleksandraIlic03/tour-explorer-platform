@@ -2,6 +2,8 @@ import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, Simpl
 import * as L from 'leaflet';
 import 'leaflet-routing-machine';
 import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
+import { Facility } from 'src/app/feature-modules/administration/model/facility.model';
+import { FacilityType } from 'src/app/feature-modules/administration/model/facility-type.enum';
 import { MapService } from './map.service';
 import { Position } from 'src/app/feature-modules/tour-map/model/position.model';
 import { PositionService } from 'src/app/feature-modules/tour-map/services/position.service';
@@ -22,6 +24,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
                                   // koristi se za prikazivanje i pomeranje markera kada admin bira lokaciju
 
   @Input() markers: Monument[] = [];
+  @Input() facilities: Facility[] = [];
   @Input() isLocationPicker: boolean = false;
   @Input() initialLocation?: {latitude: number, longitude: number};
   @Output() locationSelected = new EventEmitter<{latitude: number, longitude: number}>();
@@ -95,32 +98,31 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
           this.originMarker = L.marker([lat, lng], { draggable: true }).addTo(this.map);
           this.originMarker.on("dragend", () => this.setRoute());
         }
-      
 
-      this.setRoute();
+        this.setRoute();
 
-      const position: Position = {
-        touristId: this.touristId,
-        latitude: lat,
-        longitude: lng
-      };
+        const position: Position = {
+          touristId: this.touristId,
+          latitude: lat,
+          longitude: lng
+        };
 
-      this.positionService.upsertPosition(position);
+        this.positionService.upsertPosition(position);
       }
     });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['markers'] && this.map) {
+    if (this.map && (changes['markers'] || changes['facilities'])) {
       this.addMarkers();
     }
-    
+
     if (changes['initialLocation'] && this.map && this.isLocationPicker) {
       if (this.clickMarker) {
         this.map.removeLayer(this.clickMarker);
         this.clickMarker = undefined;
       }
-      
+
       if (this.initialLocation) {
         this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude]).addTo(this.map);
         this.map.setView([this.initialLocation.latitude, this.initialLocation.longitude], 13);
@@ -133,13 +135,25 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
 
     const markerBounds = L.latLngBounds([]);
 
-    this.markers.forEach((m) => {
-      const marker = L.marker([m.location.latitude, m.location.longitude])
+    if (this.markers) {
+      this.markers.forEach(m => {
+        const marker = L.marker([m.location.latitude, m.location.longitude])
+          .addTo(this.map)
+          .bindPopup(`<b>${m.name}</b><br>${m.description}`);
+        markerBounds.extend(marker.getLatLng());
+      });
+    }
+    if (this.facilities) {
+      this.facilities.forEach(f => {
+        const typeName = FacilityType[f.type]; 
+        const marker = L.marker([f.latitude, f.longitude], {
+          icon: L.icon({ iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png', iconSize: [25, 41] }) 
+        })
         .addTo(this.map)
-        .bindPopup(`<b>${m.name}</b><br>${m.description}`);
-    
-      markerBounds.extend(marker.getLatLng()); 
-    });
+        .bindPopup(`<b>${f.name}</b><br>${typeName}`);
+        markerBounds.extend(marker.getLatLng());
+      });
+    }
 
     this.map.fitBounds(markerBounds, { padding: [50, 50] });
   }

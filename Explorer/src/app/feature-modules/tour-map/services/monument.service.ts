@@ -12,7 +12,7 @@ export class MonumentService {
 
   constructor(private http: HttpClient) {}
 
- getAllMonumentsForTourists(): Observable<Monument[]> {
+  getAllMonuments(): Observable<Monument[]> {
     return this.http.get<Monument[]>(`${environment.apiHost}administration/monuments/public`);
   }
 }
