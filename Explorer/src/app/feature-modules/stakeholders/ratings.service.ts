@@ -22,25 +22,14 @@ export class RatingsService {
 
   getAll(): Observable<Rating[]> {
     const role = this.authService.user$.value.role;
-    console.log('getAll pozvan za ulogu:', role);
     if (role === 'administrator') {
       return this.http.get<any[]>(environment.apiHost + 'admin/app-ratings').pipe(
-        map(ratings => {
-          console.log('Backend odgovor (admin):', ratings);
-          const mapped = ratings.map(r => this.mapToRating(r));
-          console.log('Mapirane ocene (admin):', mapped);
-          return mapped;
-        })
+        map(ratings => ratings.map(r => this.mapToRating(r)))
       );
     }
     // Za autore i turiste - vratimo njihove ocene
     return this.http.get<any[]>(environment.apiHost + 'app-ratings/my').pipe(
-      map(ratings => {
-        console.log('Backend odgovor (/my):', ratings);
-        const mapped = ratings.map(r => this.mapToRating(r));
-        console.log('Mapirane ocene (/my):', mapped);
-        return mapped;
-      })
+      map(ratings => ratings.map(r => this.mapToRating(r)))
     );
   }
 
@@ -78,7 +67,7 @@ export class RatingsService {
     return {
       id: dto.id,
       userId: dto.userId,
-      username: dto.username || dto.userName || `Korisnik ${dto.userId}`,
+      username: dto.username || dto.userName || `User ${dto.userId}`,
       score: dto.rating,
       comment: dto.comment,
       createdAt: dto.createdAt,

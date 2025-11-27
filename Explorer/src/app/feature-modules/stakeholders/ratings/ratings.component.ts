@@ -38,10 +38,8 @@ export class RatingsComponent implements OnInit, OnDestroy {
     this.ratingsService.getAll().subscribe({
       next: (r) => {
         this.ratings = r || [];
-        console.log('Loaded ratings:', this.ratings);
       },
       error: (err) => {
-        console.error('Error loading ratings:', err);
         this.showMessage('Error loading ratings: ' + (err.error?.message || err.message), true);
       }
     });
@@ -62,18 +60,14 @@ export class RatingsComponent implements OnInit, OnDestroy {
   }
 
   private addRating(formData: { score: number; comment: string }): void {
-    console.log('Submitting rating:', formData);
-
     this.ratingsService.create(formData).subscribe({
       next: (created) => {
-        console.log('Rating created:', created);
-        this.showMessage('Rating successfully added!', false);
+        this.showMessage('Rating added successfully!', false);
         this.loadRatings();
       },
       error: (err) => {
-        console.error('Error adding rating:', err);
         const errorMsg = err.error?.message || err.error || err.statusText || err.message;
-        if (err.status === 400 && errorMsg.includes('already rated')) {
+        if (err.status === 400 && errorMsg.includes('Već ste ocenili')) {
           this.showMessage('You have already rated the application. You can only edit your existing rating.', true);
         } else {
           this.showMessage('Error adding rating: ' + errorMsg, true);
@@ -89,12 +83,11 @@ export class RatingsComponent implements OnInit, OnDestroy {
   private updateRating(id: number, formData: { score: number; comment: string }): void {
     this.ratingsService.update(id, formData).subscribe({
       next: () => {
-        this.showMessage('Rating successfully updated!', false);
+        this.showMessage('Rating updated successfully!', false);
         this.editingRating = null;
         this.loadRatings();
       },
       error: (err) => {
-        console.error('Error updating rating:', err);
         this.showMessage('Error updating rating: ' + (err.error?.message || err.message), true);
       }
     });
@@ -104,11 +97,10 @@ export class RatingsComponent implements OnInit, OnDestroy {
     if (!id) { return; }
     this.ratingsService.delete(id).subscribe({
       next: () => {
-        this.showMessage('Rating successfully deleted!', false);
+        this.showMessage('Rating deleted successfully!', false);
         this.loadRatings();
       },
       error: (err) => {
-        console.error('Error deleting rating:', err);
         this.showMessage('Error deleting rating: ' + (err.error?.message || err.message), true);
       }
     });

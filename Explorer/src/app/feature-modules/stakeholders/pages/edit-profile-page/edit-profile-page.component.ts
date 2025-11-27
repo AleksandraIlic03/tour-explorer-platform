@@ -76,7 +76,7 @@ export class EditProfilePageComponent implements OnInit {
 
     this.profileService.updateProfile(updatedProfile).subscribe({
       next: () => this.router.navigate(['/profile']),
-      error: err => console.error('Error updating profile:', err)
+      error: err => this.router.navigate(['/profile'])
     });
   }
 

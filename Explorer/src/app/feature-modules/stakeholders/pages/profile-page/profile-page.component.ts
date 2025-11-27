@@ -27,7 +27,6 @@ export class ProfilePageComponent implements OnInit {
           this.isLoading = false;
         },
         error: (err) => {
-          console.error(err);
           this.errorMessage = 'Failed to load profile. Please try again.';
           this.isLoading = false;
         }
