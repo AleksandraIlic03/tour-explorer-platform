@@ -24,7 +24,7 @@
             </button>
 
 
-            <button *ngIf="user && user.username !== '' && currentRoute !== '/profile'" mat-raised-button
+            <button *ngIf="user && user.role !== 'administrator' && user.username !== '' && currentRoute !== '/profile'" mat-raised-button
                 color="primary" [routerLink]="['/profile']">
                 My Profile
             </button>
