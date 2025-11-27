@@ -113,9 +113,21 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-   if (this.map && (changes['markers'] || changes['facilities'])) {
-    this.addMarkers();
-  }
+    if (this.map && (changes['markers'] || changes['facilities'])) {
+      this.addMarkers();
+    }
+
+    if (changes['initialLocation'] && this.map && this.isLocationPicker) {
+      if (this.clickMarker) {
+        this.map.removeLayer(this.clickMarker);
+        this.clickMarker = undefined;
+      }
+
+      if (this.initialLocation) {
+        this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude]).addTo(this.map);
+        this.map.setView([this.initialLocation.latitude, this.initialLocation.longitude], 13);
+      }
+    }
   }
 
   private addMarkers(): void {
