@@ -52,7 +52,7 @@ export class TourProblemFormComponent implements OnInit {
       category: [ProblemCategory.Other, Validators.required],
       priority: [ProblemPriority.Medium, Validators.required],
       description: ['', [Validators.required, Validators.maxLength(2000)]],
-      occurredDate: ['', Validators.required],
+      occurredDate: [null, Validators.required],
       occurredHour: ['', Validators.required],
       occurredMinute: ['', Validators.required]
     });
@@ -82,21 +82,15 @@ export class TourProblemFormComponent implements OnInit {
           this.originalCreatedAt = problem.createdAt;
           
           const date = new Date(problem.occurredAt);
-          const year = date.getFullYear();
-          const month = String(date.getMonth() + 1).padStart(2, '0');
-          const day = String(date.getDate()).padStart(2, '0');
           const hours = String(date.getHours()).padStart(2, '0');
           const minutes = String(date.getMinutes()).padStart(2, '0');
-          
-          const formattedDate = `${year}-${month}-${day}`;
-          const formattedTime = `${hours}:${minutes}`;
 
           this.problemForm.patchValue({
             tourId: problem.tourId,
             category: problem.category,
             priority: problem.priority,
             description: problem.description,
-            occurredDate: formattedDate,
+            occurredDate: date,
             occurredHour: hours,
             occurredMinute: minutes
           });
@@ -116,8 +110,8 @@ export class TourProblemFormComponent implements OnInit {
     const formValue = this.problemForm.value;
     
     // Combine date, hour and minute into a single Date object
-    const dateTimeString = `${formValue.occurredDate}T${formValue.occurredHour}:${formValue.occurredMinute}`;
-    const occurredAt = new Date(dateTimeString);
+    const dateObj = new Date(formValue.occurredDate);
+    dateObj.setHours(+formValue.occurredHour, +formValue.occurredMinute, 0, 0);
     
     const problem: TourProblem = {
       id: this.problemId,
@@ -126,7 +120,7 @@ export class TourProblemFormComponent implements OnInit {
       category: +formValue.category,
       priority: +formValue.priority,
       description: formValue.description,
-      occurredAt: occurredAt,
+      occurredAt: dateObj,
       createdAt: this.isEditMode ? this.originalCreatedAt : undefined // Sačuvaj originalni createdAt pri edit-u
     };
 

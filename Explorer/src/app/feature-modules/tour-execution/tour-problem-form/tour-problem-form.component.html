@@ -46,16 +46,20 @@
     </div>
 
     <div class="form-group">
-      <label for="occurredDate">Date of Occurrence *</label>
-      <input 
-        type="date" 
-        id="occurredDate" 
-        formControlName="occurredDate"
-        class="form-control"
-      />
-      <div class="error-message" *ngIf="problemForm.get('occurredDate')?.invalid && problemForm.get('occurredDate')?.touched">
-        Date of occurrence is required
-      </div>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Date of Occurrence *</mat-label>
+        <input 
+          matInput 
+          [matDatepicker]="picker"
+          formControlName="occurredDate"
+          placeholder="DD/MM/YYYY"
+        />
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="problemForm.get('occurredDate')?.invalid && problemForm.get('occurredDate')?.touched">
+          Date of occurrence is required
+        </mat-error>
+      </mat-form-field>
     </div>
 
     <div class="form-group">
