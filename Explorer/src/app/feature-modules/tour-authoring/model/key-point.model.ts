@@ -8,7 +8,7 @@ export interface KeyPoint {
     name: string;
     description: string;
     location: Location;
-    image?: Uint8Array | null;
+    image?: string | null;
     secret?: string | null;
     position: number;
 }
@@ -17,7 +17,7 @@ export interface CreateKeyPointDto {
     name: string;
     description: string;
     location: Location;
-    image?: Uint8Array | null;
+    image?: string | null;
     secret?: string | null;
 }
 

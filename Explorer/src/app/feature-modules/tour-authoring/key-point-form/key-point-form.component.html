@@ -65,6 +65,43 @@
           placeholder="Enter secret for key point">
         <mat-icon matPrefix>lock</mat-icon>
       </mat-form-field>
+
+      <div class="image-upload-section full-width">
+        <label class="image-upload-label">
+          <mat-icon>image</mat-icon>
+          Image (optional)
+        </label>
+        
+        <div class="image-upload-container">
+          <div *ngIf="imagePreview" class="image-preview">
+            <img [src]="imagePreview" alt="Preview">
+            <button 
+              type="button" 
+              mat-icon-button 
+              (click)="removeImage()"
+              class="remove-image-btn"
+              color="accent">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+          
+          <div *ngIf="!imagePreview" class="upload-placeholder">
+            <input 
+              type="file" 
+              accept="image/*" 
+              (change)="onFileSelected($event)"
+              #fileInput
+              style="display: none;">
+            <button 
+              type="button" 
+              mat-raised-button 
+              (click)="fileInput.click()">
+              <mat-icon>upload</mat-icon>
+              Choose Image
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="form-actions">

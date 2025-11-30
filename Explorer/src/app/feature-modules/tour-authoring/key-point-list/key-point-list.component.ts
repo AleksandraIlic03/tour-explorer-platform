@@ -36,4 +36,8 @@ export class KeyPointListComponent {
       this.deleteKeyPoint.emit(keyPointId);
     }
   }
+
+  getImageUrl(image: string): string {
+    return 'data:image/jpeg;base64,' + image;
+  }
 }

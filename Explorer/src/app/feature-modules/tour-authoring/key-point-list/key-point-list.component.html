@@ -25,6 +25,10 @@
         <span class="position-number">{{ i + 1 }}</span>
       </div>
 
+      <div class="key-point-image" *ngIf="keyPoint.image">
+        <img [src]="getImageUrl(keyPoint.image)" [alt]="keyPoint.name">
+      </div>
+
       <div class="key-point-content">
         <div class="key-point-title">
           <h4>{{ keyPoint.name }}</h4>
