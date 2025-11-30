@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Tour } from './model/tour.model';
+import { CreateKeyPointDto, ReorderKeyPointsDto } from './model/key-point.model';
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
@@ -14,6 +15,10 @@ export class TourAuthoringService {
 
   getToursByAuthor(authorId: number): Observable<PagedResults<Tour>> {
     return this.http.get<PagedResults<Tour>>(environment.apiHost + `tours?authorId=${authorId}`);
+  }
+
+  getTour(id: number): Observable<Tour> {
+    return this.http.get<Tour>(environment.apiHost + 'tours/' + id);
   }
 
   getTourTags(): Observable<string[]> {
@@ -30,6 +35,23 @@ export class TourAuthoringService {
 
   updateTour(tour: Tour): Observable<Tour> {
     return this.http.put<Tour>(environment.apiHost + 'tours/' + tour.id, tour);
+  }
+
+  // Key Point operations
+  addKeyPoint(tourId: number, keyPoint: CreateKeyPointDto): Observable<Tour> {
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/keypoints`, keyPoint);
+  }
+
+  updateKeyPoint(tourId: number, keyPointId: number, keyPoint: CreateKeyPointDto): Observable<Tour> {
+    return this.http.put<Tour>(environment.apiHost + `tours/${tourId}/keypoints/${keyPointId}`, keyPoint);
+  }
+
+  removeKeyPoint(tourId: number, keyPointId: number): Observable<Tour> {
+    return this.http.delete<Tour>(environment.apiHost + `tours/${tourId}/keypoints/${keyPointId}`);
+  }
+
+  reorderKeyPoints(tourId: number, reorderDto: ReorderKeyPointsDto): Observable<Tour> {
+    return this.http.put<Tour>(environment.apiHost + `tours/${tourId}/keypoints/reorder`, reorderDto);
   }
 
 }

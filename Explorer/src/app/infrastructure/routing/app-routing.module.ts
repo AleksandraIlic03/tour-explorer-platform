@@ -20,6 +20,8 @@ import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholder
 
 // Tours
 import { ToursComponent } from 'src/app/feature-modules/tour-authoring/tours/tours.component';
+import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/tour-edit/tour-edit.component';
+import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/tour-create/tour-create.component';
 
 
 const routes: Routes = [
@@ -46,6 +48,8 @@ const routes: Routes = [
 
   // Tours
   { path: 'tours', component: ToursComponent, canActivate: [AuthGuard] },
+  { path: 'tours/new', component: TourCreateComponent, canActivate: [AuthGuard] },
+  { path: 'tours/:id/edit', component: TourEditComponent, canActivate: [AuthGuard] },
 
   // Tour Map Module
   {

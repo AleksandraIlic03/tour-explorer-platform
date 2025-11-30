@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { TourAuthoringService } from '../tour-authoring.service';
 import { Tour } from '../model/tour.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
@@ -12,12 +13,13 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 export class ToursComponent implements OnInit {
 
   tours: Tour[] = [];
-  selectedTour: Tour;
-  shouldRenderTourForm: boolean = false;
-  shouldEdit: boolean = false;
   authorId: number;
   
-  constructor(private service: TourAuthoringService, private authService: AuthService) { }
+  constructor(
+    private service: TourAuthoringService, 
+    private authService: AuthService,
+    private router: Router
+  ) { }
 
   ngOnInit(): void {
     this.authorId = this.authService.user$.value.id;
@@ -43,24 +45,11 @@ export class ToursComponent implements OnInit {
   }
 
   onEditClicked(tour: Tour): void {
-    this.selectedTour = tour;
-    this.shouldRenderTourForm = true;
-    this.shouldEdit = true;
+    this.router.navigate(['/tours', tour.id, 'edit']);
   }
 
   onAddClicked(): void {
-    this.shouldEdit = false;
-    this.shouldRenderTourForm = true;
-  }
-
-  updateTable(tour: Tour): void {
-    if (this.shouldEdit) {
-        this.tours = this.tours.map(t => t.id === tour.id ? tour : t);
-    } else {
-        this.tours = [...this.tours, tour];
-    }
-
-    this.shouldRenderTourForm = false;
-    this.shouldEdit = false;
+    this.router.navigate(['/tours/new']);
   }
 }
+

@@ -1,0 +1,15 @@
+<div class="tour-create-page">
+  <div class="page-header">
+    <button mat-button (click)="onCancel()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Tours
+    </button>
+    <h1>Create New Tour</h1>
+  </div>
+
+  <xp-tour-form 
+    [shouldEdit]="false"
+    [authorId]="authorId"
+    (tourUpdated)="onTourCreated($event)">
+  </xp-tour-form>
+</div>
