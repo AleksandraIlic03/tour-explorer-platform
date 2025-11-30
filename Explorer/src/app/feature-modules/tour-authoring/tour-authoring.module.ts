@@ -12,12 +12,23 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 import { MatInputModule } from '@angular/material/input';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatTabsModule } from '@angular/material/tabs';
+import { DragDropModule } from '@angular/cdk/drag-drop';
+import { KeyPointFormComponent } from './key-point-form/key-point-form.component';
+import { KeyPointListComponent } from './key-point-list/key-point-list.component';
+import { TourEditComponent } from './tour-edit/tour-edit.component';
+import { TourCreateComponent } from './tour-create/tour-create.component';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @NgModule({
   declarations: [
     TourFormComponent,
     ToursComponent,
-    TagSelectorComponent
+    TagSelectorComponent,
+    KeyPointFormComponent,
+    KeyPointListComponent,
+    TourEditComponent,
+    TourCreateComponent
   ],
   imports: [
     CommonModule,
@@ -30,7 +41,10 @@ import { MatButtonModule } from '@angular/material/button';
     MatInputModule,
     MatIconModule,
     MatButtonModule,
-    FormsModule
+    MatTabsModule,
+    FormsModule,
+    DragDropModule,
+    MatProgressSpinnerModule
   ],
   exports: [
     ToursComponent,

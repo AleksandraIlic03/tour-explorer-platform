@@ -1,10 +1,78 @@
-div {
-    width: 400px;
-    display: flex;
-    gap: 20px;
-    flex-direction: column;
+.tour-form-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
 }
 
-.mat-icon {
-    vertical-align: middle;
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 600px;
+}
+
+.form-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 12px;
+}
+
+/* Tabs styling */
+.tour-tabs {
+    background: var(--background-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tour-tabs ::ng-deep .mat-mdc-tab-labels {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tour-tabs ::ng-deep .mat-mdc-tab-label {
+    font-weight: 500;
+    color: var(--text-medium);
+    opacity: 1;
+}
+
+.tour-tabs ::ng-deep .mat-mdc-tab-label-active {
+    color: var(--primary-color);
+}
+
+.tour-tabs ::ng-deep .mat-mdc-tab-label:hover {
+    background: rgba(81, 171, 187, 0.05);
+}
+
+.tour-tabs ::ng-deep .mdc-tab-indicator__content--underline {
+    border-color: var(--primary-color);
+    border-width: 3px;
+}
+
+.tab-content {
+    padding: 32px 24px;
+    background: white;
+    min-height: 400px;
+}
+
+/* Key Points Header */
+.key-points-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.header-info h3 {
+    margin: 0 0 4px 0;
+    color: var(--text-dark);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.header-info .subtitle {
+    margin: 0;
+    color: var(--text-medium);
+    font-size: 0.875rem;
 }
