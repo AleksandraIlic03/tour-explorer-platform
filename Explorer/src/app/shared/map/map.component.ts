@@ -24,11 +24,13 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   private clickMarker?: L.Marker; // Marker koji označava izabranu lokaciju u režimu biranja lokacije
                                   // koristi se za prikazivanje i pomeranje markera kada admin bira lokaciju
   private displayedMarkers: L.Marker[] = []; // Svi prikazani markeri (monuments, keypoints, facilities)
+  private keyPointsRouteControl: any = null; // Routing control za rutu između key points
 
   @Input() markers: Monument[] = [];
   @Input() facilities: Facility[] = [];
   @Input() keyPoints: KeyPoint[] = [];
   @Input() isLocationPicker: boolean = false;
+  @Input() showKeyPointsRoute: boolean = false; // Da li prikazati rutu između key points
   @Input() initialLocation?: {latitude: number, longitude: number};
   @Output() locationSelected = new EventEmitter<{latitude: number, longitude: number}>();
 
@@ -76,6 +78,11 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
 
     L.Marker.prototype.options.icon = DefaultIcon;
     this.initMap();
+    
+    // If showKeyPointsRoute is true on init, draw the route after map initialization
+    if (this.showKeyPointsRoute && this.keyPoints && this.keyPoints.length >= 2) {
+      setTimeout(() => this.drawKeyPointsRoute(), 200);
+    }
   }
 
   registerOnClick(): void {
@@ -84,6 +91,10 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
       const lat = coord.lat;
       const lng = coord.lng;
   
+      // Don't allow interaction if showing key points route (read-only mode)
+      if (this.showKeyPointsRoute) {
+        return;
+      }
     
       if (this.isLocationPicker) {
         // Admin rezim - biranje lokacije spomenika
@@ -118,6 +129,21 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (this.map && (changes['markers'] || changes['facilities'] || changes['keyPoints'])) {
       this.addMarkers();
+      
+      // Update route if keyPoints changed and showKeyPointsRoute is enabled
+      if (changes['keyPoints'] && this.showKeyPointsRoute) {
+        // Use setTimeout to ensure map is fully rendered
+        setTimeout(() => this.drawKeyPointsRoute(), 100);
+      }
+    }
+
+    if (changes['showKeyPointsRoute'] && this.map) {
+      if (this.showKeyPointsRoute) {
+        // Use setTimeout to ensure map is fully rendered
+        setTimeout(() => this.drawKeyPointsRoute(), 100);
+      } else {
+        this.clearKeyPointsRoute();
+      }
     }
 
     if (changes['initialLocation'] && this.map && this.isLocationPicker) {
@@ -237,6 +263,41 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     if (this.routeControl) {
       this.map.removeControl(this.routeControl);
       this.routeControl = null;
+    }
+  }
+
+  private drawKeyPointsRoute(): void {
+    // Clear existing route first
+    this.clearKeyPointsRoute();
+
+    if (!this.map || !this.keyPoints || this.keyPoints.length < 2) {
+      return; // Need at least 2 key points to draw a route
+    }
+
+    // Sort key points by position
+    const sortedKeyPoints = [...this.keyPoints].sort((a, b) => a.position - b.position);
+
+    // Create waypoints array from key points
+    const waypoints = sortedKeyPoints.map(kp => 
+      L.latLng(kp.location.latitude, kp.location.longitude)
+    );
+
+    // Create routing control for key points route
+    this.keyPointsRouteControl = L.Routing.control({
+      waypoints: waypoints,
+      router: L.routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', {profile: 'mapbox/walking'}),
+      routeWhileDragging: false,
+      addWaypoints: false,
+      fitSelectedRoutes: false,
+      showAlternatives: false,
+      createMarker: function() { return null; } // Don't create waypoint markers, we already have our own
+    } as any).addTo(this.map);
+  }
+
+  private clearKeyPointsRoute(): void {
+    if (this.keyPointsRouteControl) {
+      this.map.removeControl(this.keyPointsRouteControl);
+      this.keyPointsRouteControl = null;
     }
   }
 }
