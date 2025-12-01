@@ -1,6 +1,7 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CreateKeyPointDto, KeyPoint } from '../model/key-point.model';
+import { MapComponent } from 'src/app/shared/map/map.component';
 
 @Component({
   selector: 'xp-key-point-form',
@@ -9,11 +10,15 @@ import { CreateKeyPointDto, KeyPoint } from '../model/key-point.model';
 })
 export class KeyPointFormComponent implements OnChanges {
   @Input() keyPoint?: KeyPoint;
+  @Input() allKeyPoints: KeyPoint[] = [];
   @Output() keyPointSubmitted = new EventEmitter<CreateKeyPointDto>();
   @Output() cancelled = new EventEmitter<void>();
+  @ViewChild(MapComponent) mapComponent?: MapComponent;
 
   selectedImage: File | null = null;
   imagePreview: string | ArrayBuffer | null = null;
+  initialMapLocation?: {latitude: number, longitude: number};
+  private isUpdatingFromMap: boolean = false; // Flag to prevent infinite loop
 
   keyPointForm = new FormGroup({
     name: new FormControl('', [Validators.required]),
@@ -23,26 +28,55 @@ export class KeyPointFormComponent implements OnChanges {
     secret: new FormControl('')
   });
 
-  ngOnChanges(changes: SimpleChanges): void {
-    if (changes['keyPoint'] && this.keyPoint) {
-      this.keyPointForm.patchValue({
-        name: this.keyPoint.name,
-        description: this.keyPoint.description,
-        latitude: this.keyPoint.location.latitude,
-        longitude: this.keyPoint.location.longitude,
-        secret: this.keyPoint.secret || ''
-      });
-      // Show existing image preview if available
-      if (this.keyPoint.image) {
-        this.imagePreview = 'data:image/jpeg;base64,' + this.keyPoint.image;
-      } else {
-        this.imagePreview = null;
+  constructor() {
+    // Listen to latitude/longitude changes and update map marker
+    this.keyPointForm.get('latitude')?.valueChanges.subscribe(() => {
+      if (!this.isUpdatingFromMap) {
+        this.updateMapMarkerFromForm();
       }
-      this.selectedImage = null;
-    } else if (changes['keyPoint'] && !this.keyPoint) {
-      this.keyPointForm.reset();
-      this.selectedImage = null;
-      this.imagePreview = null;
+    });
+    this.keyPointForm.get('longitude')?.valueChanges.subscribe(() => {
+      if (!this.isUpdatingFromMap) {
+        this.updateMapMarkerFromForm();
+      }
+    });
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['keyPoint']) {
+      if (this.keyPoint) {
+        this.keyPointForm.patchValue({
+          name: this.keyPoint.name,
+          description: this.keyPoint.description,
+          latitude: this.keyPoint.location.latitude,
+          longitude: this.keyPoint.location.longitude,
+          secret: this.keyPoint.secret || ''
+        });
+        this.initialMapLocation = {
+          latitude: this.keyPoint.location.latitude,
+          longitude: this.keyPoint.location.longitude
+        };
+        // Show existing image preview if available
+        if (this.keyPoint.image) {
+          this.imagePreview = 'data:image/jpeg;base64,' + this.keyPoint.image;
+        } else {
+          this.imagePreview = null;
+        }
+        this.selectedImage = null;
+      } else {
+        this.keyPointForm.reset();
+        this.selectedImage = null;
+        this.imagePreview = null;
+        // Center map on first key point or default location
+        if (this.allKeyPoints && this.allKeyPoints.length > 0) {
+          this.initialMapLocation = {
+            latitude: this.allKeyPoints[0].location.latitude,
+            longitude: this.allKeyPoints[0].location.longitude
+          };
+        } else {
+          this.initialMapLocation = { latitude: 45.2396, longitude: 19.8227 }; // Novi Sad default
+        }
+      }
     }
   }
 
@@ -118,5 +152,31 @@ export class KeyPointFormComponent implements OnChanges {
     this.cancelled.emit();
   }
 
+  onMapLocationSelected(location: {latitude: number, longitude: number}): void {
+    this.isUpdatingFromMap = true;
+    this.keyPointForm.patchValue({
+      latitude: location.latitude,
+      longitude: location.longitude
+    });
+    // Use setTimeout to reset flag after Angular's change detection cycle
+    setTimeout(() => {
+      this.isUpdatingFromMap = false;
+    }, 0);
+  }
 
+  updateMapMarkerFromForm(): void {
+    const lat = this.keyPointForm.get('latitude')?.value;
+    const lng = this.keyPointForm.get('longitude')?.value;
+    
+    if (lat !== null && lat !== undefined && lng !== null && lng !== undefined && 
+        !isNaN(lat) && !isNaN(lng) && 
+        lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+      this.mapComponent?.updateMarkerPosition({ latitude: lat, longitude: lng });
+    }
+  }
+
+  getOtherKeyPoints(): KeyPoint[] {
+    if (!this.allKeyPoints) return [];
+    return this.allKeyPoints.filter(kp => kp.id !== this.keyPoint?.id);
+  }
 }

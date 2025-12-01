@@ -68,6 +68,7 @@
         <xp-key-point-form
           *ngIf="showKeyPointForm && canEditKeyPoints"
           [keyPoint]="editingKeyPoint"
+          [allKeyPoints]="keyPoints"
           (keyPointSubmitted)="onKeyPointSubmitted($event)"
           (cancelled)="onKeyPointFormCancelled()">
         </xp-key-point-form>
