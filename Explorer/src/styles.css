@@ -155,7 +155,6 @@ mat-toolbar.subheader .mdc-button {
     padding: 6px 14px !important;
     font-size: 13px !important;
     font-weight: 500 !important;
-    transition: all 0.2s ease-in-out !important;
 }
 
 mat-toolbar.subheader .mat-mdc-raised-button:hover,
@@ -193,7 +192,6 @@ mat-toolbar.subheader .mat-mdc-raised-button.mat-primary:hover {
   font-size: 14px !important;
   font-weight: 500 !important;
   font-family: var(--font) !important;
-  transition: all 0.2s ease-in-out !important;
 }
 
 .mat-mdc-raised-button:hover,
@@ -202,7 +200,6 @@ mat-toolbar.subheader .mat-mdc-raised-button.mat-primary:hover {
   background: transparent !important;
   border-color: var(--primary-color) !important;
   color: var(--primary-color) !important;
-  transform: translateY(-1px);
 }
 
 .mat-mdc-raised-button.mat-primary,

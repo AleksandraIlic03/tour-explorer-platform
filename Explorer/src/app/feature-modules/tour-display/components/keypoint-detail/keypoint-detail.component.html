@@ -1,0 +1,70 @@
+<div class="keypoint-display" *ngIf="keyPoint">
+  <button mat-button (click)="goBack()"  class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Tour
+    </button>
+    
+  <div class="keypoint-card">
+    <div class="keypoint-header-section">
+      <img 
+        *ngIf="keyPoint.image" 
+        [src]="getImageWithPrefix(keyPoint.image)" 
+        [alt]="keyPoint.name"
+        class="keypoint-hero-image"
+        (error)="onImageError($event)">
+
+         <div *ngIf="!keyPoint.image" class="no-image-placeholder">
+        <p>No image available</p>
+      </div>
+      <div class="keypoint-overlay">
+        <div class="keypoint-badge">Key Point #{{ keyPoint.position + 1}}</div>
+        <h1 class="keypoint-title">{{ keyPoint.name }}</h1>
+      </div>
+    </div>
+
+    <div class="keypoint-content">
+      <div class="description-section">
+        <h2>About this location</h2>
+        <p class="keypoint-description">{{ keyPoint.description }}</p>
+      </div>
+
+      <div class="location-section" *ngIf="keyPoint.location">
+        <h2>Location Details</h2>
+        
+        <div class="location-card">
+          <div class="location-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          
+          <div class="location-info">
+            <div class="address" *ngIf="keyPoint.location.address">
+              <strong>Address:</strong>
+              <span>{{ keyPoint.location.address }}</span>
+            </div>
+            
+            <div class="coordinates">
+              <div class="coordinate-item">
+                <strong>Latitude:</strong>
+                <span>{{ keyPoint.location.latitude | number:'1.6-6' }}</span>
+              </div>
+              <div class="coordinate-item">
+                <strong>Longitude:</strong>
+                <span>{{ keyPoint.location.longitude | number:'1.6-6' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-container">
+          <div class="map-placeholder">
+            <p>Map view</p>
+            <small>Lat: {{ keyPoint.location.latitude }}, Lon: {{ keyPoint.location.longitude }}</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
