@@ -1,0 +1,18 @@
+import { Component, Input } from '@angular/core';
+import { TourDisplay } from '../../models/tour-display.model';
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-tour-card',
+  templateUrl: './tour-card.component.html',
+  styleUrls: ['./tour-card.component.css']
+})
+export class TourCardComponent {
+  @Input() tour!: TourDisplay;
+
+  constructor(private router: Router) {}
+
+  goToDetail(): void {
+    this.router.navigate(['/public/tours', this.tour.id]);
+  }
+}

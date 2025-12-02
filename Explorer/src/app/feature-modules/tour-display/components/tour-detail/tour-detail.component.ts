@@ -1,0 +1,65 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { TourDisplayService } from '../../services/tour-display.service';
+import { TourDisplay } from '../../models/tour-display.model';
+
+@Component({
+  selector: 'app-tour-detail',
+  templateUrl: './tour-detail.component.html',
+  styleUrls: ['./tour-detail.component.css']
+})
+export class TourDetailComponent implements OnInit {
+  tour: TourDisplay | null = null;
+  loading = true;
+  error: string | null = null;
+
+  constructor(
+    private route: ActivatedRoute,
+    private tourService: TourDisplayService,
+    private router: Router
+  ) {}
+
+  ngOnInit(): void {
+    this.loadTour();
+  }
+
+  goBack(): void {
+    this.router.navigate(['/public/tours']);
+  }
+
+  openKeyPoint(keyPointId: number) {
+    if (!this.tour) return;
+    this.router.navigate(['/public/tours', this.tour.id, 'keypoints', keyPointId]);
+  }
+
+  loadTour(): void {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (!id) {
+      this.error = 'Tour not found';
+      this.loading = false;
+      return;
+    }
+
+    this.tourService.getTourById(+id).subscribe({
+      next: (tour) => {
+        this.tour = tour;
+        this.loading = false;
+      },
+      error: (err) => {
+        this.error = 'An error occurred while loading tour';
+        this.loading = false;
+        console.error('Error loading tour:', err);
+      }
+    });
+  }
+
+  getImageWithPrefix(imageData: string | undefined): string {
+    if (!imageData) return '';
+    return imageData.startsWith('data:image/') ? imageData : `data:image/jpeg;base64,${imageData}`;
+  }
+
+  onImageError(event: any): void {
+    console.log('Image failed to load');
+    event.target.style.display = 'none';
+  }
+}

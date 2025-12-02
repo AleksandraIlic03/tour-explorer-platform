@@ -69,6 +69,10 @@ const routes: Routes = [
 
   // Tour Problem Module
   { path: 'tour-problem', loadChildren: () => import('src/app/feature-modules/tour-execution/tour-problem.module').then(m => m.TourProblemModule), canActivate: [AuthGuard] },
+
+  // Tour Display
+    { path: 'public/tours', loadChildren: () => import('src/app/feature-modules/tour-display/tour-display.module').then(m => m.TourDisplayModule), canActivate: [AuthGuard] },
+
 ];
 
 

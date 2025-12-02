@@ -1,0 +1,94 @@
+<div class="tour-detail-container">
+    <div class="back-button-container">
+        <button mat-button (click)="goBack()" class="back-button">
+            <mat-icon>arrow_back</mat-icon>
+            Back to All Tours
+        </button>
+    </div>
+
+    <div class="tour-detail" *ngIf="tour">
+        <div class="tour-card">
+            <div class="tour-header">
+                <div>
+                    <h2>{{ tour.name }}</h2>
+                    <div class="tour-meta-bar">
+                        <div class="meta-item" *ngIf="tour.publishedDate">
+                            <strong>Objavljeno:</strong>
+                            <span class="value">{{ tour.publishedDate | date:'dd.MM.yyyy.' }}</span>
+                        </div>
+                    </div>
+                    <div class="tour-actions">
+                        <button class="action-button">Buy Tour</button>
+                        <button class="action-button">Start Tour</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tour-content">
+                <p *ngIf="tour.description">{{ tour.description }}</p>
+
+                <div class="tour-tags">
+                    <span class="tag difficulty-{{tour.difficulty.toLowerCase()}}">
+                        {{ tour.difficulty }}
+                    </span>
+                    <span class="tag" *ngFor="let tag of tour.tags">{{ tag }}</span>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-card">
+                        <strong class="info-label">Price</strong>
+                        <span class="info-value price">{{ tour.price | currency:'USD':'symbol':'1.0-0' }}</span>
+                    </div>
+                    <div class="info-card">
+                        <strong class="info-label">Difficulty</strong>
+                        <span class="info-value">{{ tour.difficulty }}</span>
+                    </div>
+                    <div class="info-card">
+                        <strong class="info-label">Key Points</strong>
+                        <span class="info-value">{{ tour.keyPoints.length }}</span>
+                    </div>
+                </div>
+
+                <div class="keypoints-section" *ngIf="tour.keyPoints?.length">
+                    <h3>Tour Key Points</h3>
+                    <ul>
+                        <li *ngFor="let kp of tour.keyPoints; let i = index" class="keypoint-item"
+                            (click)="openKeyPoint(kp.id)">
+                            <div class="keypoint-header">
+                                <div class="keypoint-number">{{ i + 1 }}</div>
+                                <div>
+                                    <h4 class="keypoint-name">{{ kp.name }}</h4>
+                                    <div class="keypoint-meta" *ngIf="kp.location?.address">
+                                        {{ kp.location.address }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="keypoint-description">{{ kp.description }}</p>
+
+                            <div class="keypoint-image-container" *ngIf="kp.image">
+                                <div class="image-wrapper">
+                                    <img 
+                                        [src]="getImageWithPrefix(kp.image)" 
+                                        [alt]="kp.name" 
+                                        class="keypoint-image"
+                                        (error)="onImageError($event)">
+                                </div>
+                            </div>
+                            <div *ngIf="!kp.image" class="no-keypoint-image">
+                                <div class="no-image">
+                                    <span class="no-image-icon">🏞️</span>
+                                </div>
+                            </div>
+
+                            <div class="keypoint-coordinates" *ngIf="kp.location?.latitude && kp.location?.longitude">
+                                <span class="coordinate">{{ kp.location.latitude | number:'1.4-4' }}</span>
+                                <span class="coordinate">{{ kp.location.longitude | number:'1.4-4' }}</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
