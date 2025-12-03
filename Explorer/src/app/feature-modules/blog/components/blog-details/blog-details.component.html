@@ -5,9 +5,24 @@
   <h2>{{ blog.title }}</h2>
   <p>{{ blog.description }}</p>
 
- <div *ngIf="imageUrls.length > 0">
-  <img *ngFor="let url of imageUrls" [src]="url" alt="Blog image" class="blog-image">
-</div>
+  <div *ngIf="currentImageUrl" class="image-carousel">
+    <button class="carousel-btn prev" (click)="previousImage()" *ngIf="hasMultipleImages" mat-icon-button>
+      <span>‹</span>
+    </button>
+    <img [src]="currentImageUrl" alt="Blog image" class="blog-image">
+    <button class="carousel-btn next" (click)="nextImage()" *ngIf="hasMultipleImages" mat-icon-button>
+      <span>›</span>
+    </button>
+    <div class="image-indicator" *ngIf="hasMultipleImages">
+      {{ currentImageIndex + 1 }} / {{ imageUrls.length }}
+    </div>
+  </div>
+
+  <!-- Sekcija za komentare -->
+  <app-blog-comments 
+    [blogId]="blog.id!" 
+    [blogStatus]="blog.status || 'Draft'">
+  </app-blog-comments>
 
 </div>
 

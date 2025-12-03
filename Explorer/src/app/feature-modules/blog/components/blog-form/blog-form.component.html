@@ -22,7 +22,7 @@
 
   <input type="file" (change)="onFileSelected($event)" multiple />
 
-  <button mat-raised-button color="primary" type="submit">
-    {{ blog ? 'Update' : 'Create' }}
+  <button mat-raised-button color="primary" type="submit" [disabled]="isSubmitting || blogForm.invalid">
+    {{ isSubmitting ? 'Saving...' : (blog ? 'Update' : 'Create') }}
   </button>
 </form>
