@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { TouristEquipmentService } from '../tour-execution.service';
 import { MapComponent } from 'src/app/shared/map/map.component';
 import { CheckProximityResult } from '../model/check-proximity.model';
+import { KeypointInfo } from '../model/keypoint-info.model';
 
 @Component({
   selector: 'app-session-view',
@@ -16,6 +17,9 @@ export class SessionViewComponent implements AfterViewInit {
   executionId?: number;
   nextKeypointLocation?: { latitude: number; longitude: number };
   tourId!: number;
+  nextKeypoint?: KeypointInfo;
+  selectedKeypoint?: KeypointInfo;
+
 
   constructor(
     private route: ActivatedRoute,
@@ -43,12 +47,16 @@ export class SessionViewComponent implements AfterViewInit {
 
       const kp = result.nextKeyPoint;
 
-      this.nextKeypointLocation = kp?.location ?? undefined;
-
-      if (this.nextKeypointLocation) {
-        this.mapComponent.showNextKeypoint(this.nextKeypointLocation);
+      if (kp) {
+        this.nextKeypoint = kp; 
+        this.nextKeypointLocation = kp.location;
+        this.mapComponent.showNextKeypoint(kp); 
       }
     });
+  }
+
+  onKeypointClicked(kp: KeypointInfo) {
+    this.selectedKeypoint = kp;
   }
 
 
@@ -69,15 +77,17 @@ export class SessionViewComponent implements AfterViewInit {
 
         if (res.unlockedSecret && res.secretText) {
           alert("Secret unlocked: " + res.secretText);
+           if (this.nextKeypoint) {
+             this.nextKeypoint.unlocked = true;
+             this.nextKeypoint.secret = res.secretText; 
+           }
         }
 
         if (res.nextKeyPoint) {
-          this.nextKeypointLocation = {
-            latitude: res.nextKeyPoint.location.latitude,
-            longitude: res.nextKeyPoint.location.longitude
-          };
+          this.nextKeypoint = res.nextKeyPoint; 
+          this.nextKeypointLocation = res.nextKeyPoint.location;
 
-          this.mapComponent.showNextKeypoint(this.nextKeypointLocation);
+          this.mapComponent.showNextKeypoint(this.nextKeypoint);
         }
 
         if (!res.nextKeyPoint) {

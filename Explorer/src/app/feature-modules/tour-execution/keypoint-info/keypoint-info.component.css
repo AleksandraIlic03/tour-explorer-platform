@@ -1,0 +1,60 @@
+.keypoint-info {
+  position: fixed;
+  top: 130px;                       
+  right: 20px;                       
+  width: 380px;                      
+  height: calc(100vh - 320px);        
+  background: var(--background-color);
+  border-left: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 1000;
+  font-family: var(--font);
+  border-radius: 12px;                
+}
+
+.keypoint-info img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 12px;               
+  margin-bottom: 12px;
+}
+
+
+.keypoint-info h3 {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 1.5rem;                  
+  font-weight: 600;
+}
+
+.keypoint-info p {
+  color: var(--text-medium);
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.keypoint-info button {
+  align-self: flex-end;
+  margin-top: auto;
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 8px;
+  background-color: var(--primary-color);  
+  color: var(--text-light);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.keypoint-info button:hover {
+  background-color: #1e3a8a; 
+}
+
+

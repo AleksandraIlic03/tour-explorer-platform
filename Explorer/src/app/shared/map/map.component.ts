@@ -8,6 +8,7 @@ import { MapService } from './map.service';
 import { Position } from 'src/app/feature-modules/tour-map/model/position.model';
 import { PositionService } from 'src/app/feature-modules/tour-map/services/position.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { KeypointInfo } from 'src/app/feature-modules/tour-execution/model/keypoint-info.model';
 
 @Component({
   selector: 'app-map',
@@ -34,6 +35,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   @Output() locationSelected = new EventEmitter<{latitude: number, longitude: number}>();
   @Input() nextKeypoint?: { latitude: number, longitude: number };
   @Output() userMoved = new EventEmitter<{ latitude: number, longitude: number }>();
+  @Output() keypointClicked = new EventEmitter<KeypointInfo>();
 
 
   constructor(private positionService: PositionService, private authService: AuthService, private mapService: MapService) { }
@@ -220,19 +222,43 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     }
   }
 
-  public showNextKeypoint(location: { latitude: number, longitude: number }): void {
+  public showNextKeypoint(location: { 
+    id: number, 
+    name: string, 
+    description: string, 
+    location: { latitude: number, longitude: number },
+    image?: string | null,
+    secret?: string | null,
+    position: number
+    }): void {
     if (this.nextKeypointMarker) {
       this.map.removeLayer(this.nextKeypointMarker);
     }
 
-    this.nextKeypointMarker = L.marker([location.latitude, location.longitude], {
+    this.nextKeypointMarker = L.marker([location.location.latitude, location.location.longitude], {
       icon: L.icon({
         iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
         iconSize: [35, 50]
       })
-     }).addTo(this.map);
-     this.map.setView([location.latitude, location.longitude], 15);
-  }
+    })
+    .addTo(this.map)
+    .bindPopup(`<b>${location.name ?? 'Keypoint'}</b>`) 
+    .on('click', () => {
+      
+      this.keypointClicked.emit({
+        id: location.id,
+        name: location.name,
+        description: location.description,
+        location: location.location,
+        image: location.image ?? null,
+        secret: location.secret ?? null,
+        position: location.position
+      });
+    });
+
+    this.map.setView([location.location.latitude, location.location.longitude], 15);
+}
+
 
   public drawLineBetween(user: { latitude: number; longitude: number }, keypoint: { latitude: number; longitude: number }): void {
     if (!this.map) return;

@@ -1,0 +1,10 @@
+.session-container {
+  display: flex;
+  height: 100%;
+  position: relative;
+}
+
+app-map {
+  flex: 1;
+  height: 100%;
+}

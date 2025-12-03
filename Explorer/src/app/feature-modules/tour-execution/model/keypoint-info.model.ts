@@ -7,5 +7,6 @@ export interface KeypointInfo {
   image?: string | null;  
   secret?: string | null;
   position: number;
+  unlocked?: boolean;
 }
 

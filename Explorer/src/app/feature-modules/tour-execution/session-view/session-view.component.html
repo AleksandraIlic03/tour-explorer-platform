@@ -1,20 +1,14 @@
 <div class="session-container">
   <app-map 
-    [nextKeypoint]="nextKeypointLocation"
-    (userMoved)="onUserMoved($event)">
+    [nextKeypoint]="nextKeypoint?.location"
+    (userMoved)="onUserMoved($event)"
+    (keypointClicked)="onKeypointClicked($event)">
   </app-map>
 
-  <div class="session-controls">
-    <button (click)="startSession()" *ngIf="!executionId">Start tour</button>
-    <button (click)="completeSession()" *ngIf="executionId">Complete</button>
-    <button (click)="abandonSession()" *ngIf="executionId">Abandon</button>
+   <app-keypoint-info 
+    *ngIf="selectedKeypoint"
+    [keypoint]="selectedKeypoint"
+    (closed)="selectedKeypoint = undefined">
+  </app-keypoint-info>
 
-    <div *ngIf="nextKeypointLocation">
-      <h3>Next keypoint</h3>
-      <div *ngIf="nextKeypointLocation">
-         <p>Lat: {{ nextKeypointLocation.latitude }}</p>
-         <p>Lon: {{ nextKeypointLocation.longitude }}</p>
-      </div>
-    </div>
-  </div>
 </div>
