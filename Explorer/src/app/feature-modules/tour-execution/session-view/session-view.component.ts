@@ -76,10 +76,11 @@ export class SessionViewComponent implements AfterViewInit {
         }
 
         if (res.unlockedSecret && res.secretText) {
-          alert("Secret unlocked: " + res.secretText);
+          alert("Secret for this keypoint unlocked.");
            if (this.nextKeypoint) {
              this.nextKeypoint.unlocked = true;
              this.nextKeypoint.secret = res.secretText; 
+             this.selectedKeypoint = this.nextKeypoint; 
            }
         }
 

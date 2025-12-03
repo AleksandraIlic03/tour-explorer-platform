@@ -1,6 +1,7 @@
 <div class="session-container">
   <app-map 
     [nextKeypoint]="nextKeypoint?.location"
+    [isTourExecution] = "true"
     (userMoved)="onUserMoved($event)"
     (keypointClicked)="onKeypointClicked($event)">
   </app-map>
