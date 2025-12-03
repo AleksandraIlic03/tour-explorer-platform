@@ -22,12 +22,19 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   private touristId: number;
   private clickMarker?: L.Marker; // Marker koji označava izabranu lokaciju u režimu biranja lokacije
                                   // koristi se za prikazivanje i pomeranje markera kada admin bira lokaciju
+  private nextKeypointMarker?: L.Marker;
+  private userLocationMarker?: L.Marker;
+  private sessionLine?: L.Polyline;
+
 
   @Input() markers: Monument[] = [];
   @Input() facilities: Facility[] = [];
   @Input() isLocationPicker: boolean = false;
   @Input() initialLocation?: {latitude: number, longitude: number};
   @Output() locationSelected = new EventEmitter<{latitude: number, longitude: number}>();
+  @Input() nextKeypoint?: { latitude: number, longitude: number };
+  @Output() userMoved = new EventEmitter<{ latitude: number, longitude: number }>();
+
 
   constructor(private positionService: PositionService, private authService: AuthService, private mapService: MapService) { }
   
@@ -109,7 +116,14 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
 
         this.positionService.upsertPosition(position);
       }
-    });
+      this.userMoved.emit({ latitude: lat, longitude: lng });
+
+      if (this.userLocationMarker) {
+         this.map.removeLayer(this.userLocationMarker);
+      }
+
+      this.userLocationMarker = L.marker([lat, lng]).addTo(this.map);
+      });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
@@ -205,4 +219,56 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
       this.routeControl = null;
     }
   }
+
+  public showNextKeypoint(location: { latitude: number, longitude: number }): void {
+    if (this.nextKeypointMarker) {
+      this.map.removeLayer(this.nextKeypointMarker);
+    }
+
+    this.nextKeypointMarker = L.marker([location.latitude, location.longitude], {
+      icon: L.icon({
+        iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
+        iconSize: [35, 50]
+      })
+     }).addTo(this.map);
+     this.map.setView([location.latitude, location.longitude], 15);
+  }
+
+  public drawLineBetween(user: { latitude: number; longitude: number }, keypoint: { latitude: number; longitude: number }): void {
+    if (!this.map) return;
+
+    if (this.sessionLine) {
+      this.map.removeLayer(this.sessionLine);
+      this.sessionLine = undefined;
+    }
+    if (this.routeControl) {
+      this.map.removeControl(this.routeControl);
+      this.routeControl = null;
+    }
+
+    const latlngs: [number, number][] = [
+      [user.latitude, user.longitude],
+      [keypoint.latitude, keypoint.longitude]
+    ];
+
+    this.sessionLine = L.polyline(latlngs, { weight: 4, color: '#3b82f6', opacity: 0.8 }).addTo(this.map);
+
+    this.routeControl = L.Routing.control({
+      waypoints: [
+        L.latLng(user.latitude, user.longitude),
+        L.latLng(keypoint.latitude, keypoint.longitude)
+      ],
+      lineOptions: { styles: [], extendToWaypoints: false, missingRouteTolerance: 0 },
+      // @ts-ignore
+      createMarker: () => null,  
+      addWaypoints: false,
+      routeWhileDragging: false,
+      show: true,                 
+      collapsible: true
+    }).addTo(this.map);
+
+    const bounds = L.latLngBounds(latlngs);
+    this.map.fitBounds(bounds.pad(0.2));
+  }
+
 }
