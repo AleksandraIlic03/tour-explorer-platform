@@ -22,6 +22,7 @@ import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholder
 import { ToursComponent } from 'src/app/feature-modules/tour-authoring/tours/tours.component';
 import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/tour-edit/tour-edit.component';
 import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/tour-create/tour-create.component';
+import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/session-view/session-view.component';
 
 
 const routes: Routes = [
@@ -57,6 +58,13 @@ const routes: Routes = [
     loadChildren: () =>
       import('src/app/feature-modules/tour-map/tour-map.module').then(m => m.TourMapModule)
   },
+
+  // Tour Execution 
+  {
+    path: 'tour-session/:tourId',
+    component: SessionViewComponent
+  }, 
+
 
   // Blog 
   {
