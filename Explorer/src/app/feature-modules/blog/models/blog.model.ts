@@ -13,4 +13,5 @@ export interface BlogPost {
   description: string;
   createdAt?: string;    
   images?: BlogImage[];
+  status?: string; // Draft, Published, Active, Famous, Closed
 }

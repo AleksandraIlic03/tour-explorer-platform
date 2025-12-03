@@ -15,7 +15,8 @@ export class BlogDetailsComponent implements OnInit {
   blog?: BlogPost;
   user?: User;
   isMyBlog: boolean = false; 
-  imageUrls: string[] = []
+  imageUrls: string[] = [];
+  currentImageIndex: number = 0;
 
   constructor(
     private route: ActivatedRoute,
@@ -57,6 +58,26 @@ export class BlogDetailsComponent implements OnInit {
 
   goToEdit(): void {
     if (this.blog) this.router.navigate(['/blog/edit', this.blog.id]);
+  }
+
+  nextImage(): void {
+    if (this.imageUrls.length > 0) {
+      this.currentImageIndex = (this.currentImageIndex + 1) % this.imageUrls.length;
+    }
+  }
+
+  previousImage(): void {
+    if (this.imageUrls.length > 0) {
+      this.currentImageIndex = (this.currentImageIndex - 1 + this.imageUrls.length) % this.imageUrls.length;
+    }
+  }
+
+  get hasMultipleImages(): boolean {
+    return this.imageUrls.length > 1;
+  }
+
+  get currentImageUrl(): string | null {
+    return this.imageUrls.length > 0 ? this.imageUrls[this.currentImageIndex] : null;
   }
 
 }
