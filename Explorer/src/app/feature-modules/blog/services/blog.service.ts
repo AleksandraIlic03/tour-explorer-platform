@@ -67,5 +67,8 @@ export class BlogService {
     return this.http.delete<void>(`${this.apiUrl}images/${imageId}`);
   }
 
+  vote(blogId: number, voteType: string): Observable<BlogPost> {
+   return this.http.put<BlogPost>(`${this.apiUrl}${blogId}/vote/${voteType}`, {});
+  }
 
 }

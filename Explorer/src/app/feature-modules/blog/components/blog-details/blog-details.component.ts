@@ -80,4 +80,32 @@ export class BlogDetailsComponent implements OnInit {
     return this.imageUrls.length > 0 ? this.imageUrls[this.currentImageIndex] : null;
   }
 
+  get userVoteType(): string | undefined {
+    if (!this.blog?.votes || !this.user) return undefined;
+    const myVote = this.blog.votes.find(v => v.userId === this.user!.id);
+    return myVote?.voteType;
+  }
+
+  onUpvote(): void {
+    this.handleVote('Upvote');
+  }
+
+  onDownvote(): void {
+    this.handleVote('Downvote');
+  }
+
+  handleVote(type: string): void {
+    if (!this.blog?.id) return;
+    
+    this.blogService.vote(this.blog.id, type).subscribe({
+      next: (updatedBlog) => {
+        if (this.blog) {
+          this.blog.voteScore = updatedBlog.voteScore;
+          this.blog.votes = updatedBlog.votes;
+          this.blog.status = updatedBlog.status;
+        }
+      },
+      error: (err) => console.error('Vote failed', err)
+    });
+  }
 }
