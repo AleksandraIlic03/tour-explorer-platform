@@ -1,5 +1,5 @@
 import { Component, AfterViewInit, ViewChild } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TouristEquipmentService } from '../tour-execution.service';
 import { MapComponent } from 'src/app/shared/map/map.component';
 import { CheckProximityResult } from '../model/check-proximity.model';
@@ -19,11 +19,13 @@ export class SessionViewComponent implements AfterViewInit {
   tourId!: number;
   nextKeypoint?: KeypointInfo;
   selectedKeypoint?: KeypointInfo;
+  showReviewPrompt = false;
 
 
   constructor(
     private route: ActivatedRoute,
-    private tourService: TouristEquipmentService
+    private tourService: TouristEquipmentService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -92,8 +94,12 @@ export class SessionViewComponent implements AfterViewInit {
         }
 
         if (!res.nextKeyPoint) {
-          alert("You reached all keypoints!");
-          this.nextKeypointLocation = undefined;
+           this.nextKeypointLocation = undefined;
+           this.tourService.complete(this.executionId!).subscribe(() => {
+           this.showReviewPrompt = true;
+        });
+
+  return;
         }
       }
     });
@@ -111,6 +117,15 @@ export class SessionViewComponent implements AfterViewInit {
 
     this.tourService.abandon(this.executionId)
       .subscribe(() => alert("Tour abandoned."));
+  }
+
+  goToReview() {
+    // TODO: navigacija ka stranici za recenzije
+  }
+
+  cancelReview() {
+    this.showReviewPrompt = false;
+    this.router.navigate(['/home']);
   }
 
 }

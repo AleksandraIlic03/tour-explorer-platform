@@ -50,7 +50,11 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     const center: [number, number] = this.initialLocation 
       ? [this.initialLocation.latitude, this.initialLocation.longitude]
       : [45.2396, 19.8227];
-    
+
+    if (this.map) {
+      this.map.off(); 
+      this.map.remove(); 
+    }
     this.map = L.map('map', {
       center: center,
       zoom: 13,
@@ -86,7 +90,8 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   }
 
   registerOnClick(): void {
-  this.map.on('click', (e: any) => {
+    this.map.off('click');
+    this.map.on('click', (e: any) => {
     const { lat, lng } = e.latlng;
 
     // admin deo
@@ -229,61 +234,110 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     secret?: string | null,
     position: number
     }): void {
-    if (this.nextKeypointMarker) {
-      this.map.removeLayer(this.nextKeypointMarker);
-    }
 
-    this.nextKeypointMarker = L.marker([location.location.latitude, location.location.longitude], {
-      icon: L.icon({
-        iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
-        iconSize: [35, 50]
-      })
-    }).addTo(this.map).bindPopup(`<b>${location.name ?? 'Keypoint'}</b>`).on('click', () => {
-      
-      this.keypointClicked.emit({
-        id: location.id,
-        name: location.name,
-        description: location.description,
-        location: location.location,
-        image: location.image ?? null,
-        secret: location.secret ?? null,
-        position: location.position
+ 
+    if (this.nextKeypointMarker) {
+      this.nextKeypointMarker.setLatLng([location.location.latitude, location.location.longitude]);
+       this.nextKeypointMarker.off('click');
+
+       this.nextKeypointMarker.on('click', () => {
+        this.keypointClicked.emit({
+          id: location.id,
+          name: location.name,
+          description: location.description,
+          location: location.location,
+          image: location.image ?? null,
+          secret: location.secret ?? null,
+          position: location.position
+        });
       });
-    });
-     if (this.userLocationMarker) {
-       this.fitUserAndKeypointView(
-       { latitude: this.userLocationMarker.getLatLng().lat, longitude: this.userLocationMarker.getLatLng().lng },
-       { latitude: location.location.latitude, longitude: location.location.longitude }
-       );
-     } else {
-  
-    this.map.setView([location.location.latitude, location.location.longitude], 15);
-}
-    
+    } else {
+      this.nextKeypointMarker = L.marker([location.location.latitude, location.location.longitude], {
+        icon: L.icon({
+          iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
+          iconSize: [35, 50]
+        })
+      }).addTo(this.map)
+        .bindPopup(`<b>${location.name ?? 'Keypoint'}</b>`)
+        .on('click', () => {
+        this.keypointClicked.emit({
+          id: location.id,
+          name: location.name,
+          description: location.description,
+          location: location.location,
+          image: location.image ?? null,
+          secret: location.secret ?? null,
+          position: location.position
+        });
+      });
+    }
+    if (this.userLocationMarker) {
+      const latlngs: [number, number][] = [
+        [this.userLocationMarker.getLatLng().lat, this.userLocationMarker.getLatLng().lng],
+        [this.nextKeypointMarker.getLatLng().lat, this.nextKeypointMarker.getLatLng().lng]
+      ];
+      const bounds = L.latLngBounds(latlngs);
+      this.map.fitBounds(bounds.pad(0.2), { animate: true });
+    } else {
+      this.map.setView([location.location.latitude, location.location.longitude], 15);
+    }
   }
+
 
 
   public drawLineBetween(user: { latitude: number; longitude: number }, keypoint: { latitude: number; longitude: number }): void {
     if (!this.map) return;
 
-    if (this.sessionLine) {
-      this.map.removeLayer(this.sessionLine);
-      this.sessionLine = undefined;
+    if (this.userLocationMarker) {
+      this.userLocationMarker.setLatLng([user.latitude, user.longitude]);
+    } else {
+      this.userLocationMarker = L.marker([user.latitude, user.longitude]).addTo(this.map);
     }
+
+    if (!this.nextKeypointMarker) {
+      this.nextKeypointMarker = L.marker([keypoint.latitude, keypoint.longitude], {
+        icon: L.icon({
+          iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
+          iconSize: [35, 50]
+        })
+      }).addTo(this.map);
+    }
+
+    const latlngs: [number, number][] = [
+      [user.latitude, user.longitude],
+      [keypoint.latitude, keypoint.longitude]
+    ];
+    if (this.sessionLine) {
+      this.sessionLine.setLatLngs(latlngs);
+    } else {
+      this.sessionLine = L.polyline(latlngs, { weight: 4, color: '#3b82f6', opacity: 0.8 }).addTo(this.map);
+    }
+ 
     if (this.routeControl) {
       this.map.removeControl(this.routeControl);
       this.routeControl = null;
     }
 
-    const latlngs: [number, number][] = [[user.latitude, user.longitude],[keypoint.latitude, keypoint.longitude]];
-    this.sessionLine = L.polyline(latlngs, { weight: 4, color: '#3b82f6', opacity: 0.8 }).addTo(this.map);
-    this.routeControl = L.Routing.control({ waypoints: [L.latLng(user.latitude, user.longitude), L.latLng(keypoint.latitude, keypoint.longitude)],
+    this.routeControl = L.Routing.control({
+      waypoints: [L.latLng(user.latitude, user.longitude), L.latLng(keypoint.latitude, keypoint.longitude)],
       lineOptions: { styles: [], extendToWaypoints: false, missingRouteTolerance: 0 },
       // @ts-ignore
-      createMarker: () => null,  addWaypoints: false, routeWhileDragging: false, show: true, collapsible: true}).addTo(this.map);
-    const bounds = L.latLngBounds(latlngs);
-    this.map.fitBounds(bounds.pad(0.2));
+      createMarker: () => null,
+      addWaypoints: false,
+      routeWhileDragging: false,
+      show: true,
+      collapsible: true,
+      
+      fitSelectedRoutes: false  
+    }).addTo(this.map);
+
+    const distance = this.map.distance([user.latitude, user.longitude], [keypoint.latitude, keypoint.longitude]);
+    if (distance > 30) { 
+      const bounds = L.latLngBounds(latlngs);
+      this.map.fitBounds(bounds.pad(0.2), { animate: true });
+    }
   }
+
 
   private resetUserRoute(): void {
     if (this.userLocationMarker) {
