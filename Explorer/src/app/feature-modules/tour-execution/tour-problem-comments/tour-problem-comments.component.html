@@ -1,0 +1,17 @@
+<div class="comments-container">
+  <h2 class="mini-header">Comments</h2>
+
+  <div class="no-comments" *ngIf="comments.length === 0">No comments yet.</div>
+
+  <div class="comment-item" *ngFor="let c of comments" [ngClass]="c.authorRole">
+    <div class="comment-header">
+      <span class="author" [ngClass]="c.authorRole">{{ c.authorRole }}</span>
+      <span class="date">{{ c.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+    </div>
+    {{ c.content }}
+  </div>
+  
+  <h3 class="add-comment-title">Add a comment</h3>
+  <textarea [(ngModel)]="newComment" placeholder="Write a comment..."></textarea>
+  <button class="btn-primary" (click)="addComment()">Submit</button>
+</div>

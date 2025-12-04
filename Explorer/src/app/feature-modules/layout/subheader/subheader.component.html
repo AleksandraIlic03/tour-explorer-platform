@@ -51,8 +51,8 @@
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['tourist/preferences']">Preferences</button>
 
-  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
-    [routerLink]="['tour-problem']">Report</button>
+  <button *ngIf="user && (user.role === 'tourist' || user.role === 'administrator' || user.role === 'author')" color="primary" mat-raised-button
+    [routerLink]="['tour-problem']">Reports</button>
 
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['tourist-equipment']">Equipment</button>
