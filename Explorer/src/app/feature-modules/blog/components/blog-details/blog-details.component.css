@@ -182,3 +182,26 @@
 
 .vote-count.positive { color: #2e7d32; }
 .vote-count.negative { color: #c62828; }
+
+.status-badge {
+  padding: 6px 16px;        
+  border-radius: 20px;       
+  font-size: 0.85rem;          
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  display: inline-block;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.status-badge.active {
+  background-color: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.status-badge.famous {
+  background-color: #fffbeb;
+  color: #b45309;
+  border: 1px solid #fde68a;
+}

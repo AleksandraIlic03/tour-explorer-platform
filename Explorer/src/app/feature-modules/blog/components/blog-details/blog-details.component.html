@@ -3,6 +3,11 @@
     <button mat-raised-button color="primary" (click)="goToEdit()">Edit Blog</button>
   </div>
   <h2>{{ blog.title }}</h2>
+  <div class="status-container" *ngIf="blog.status === 'Active' || blog.status === 'Famous'">
+      <span class="status-badge" [ngClass]="blog.status.toLowerCase()">
+        {{ blog.status }}
+      </span>
+  </div>
   <p>{{ blog.description }}</p>
 
   <div *ngIf="currentImageUrl" class="image-carousel">
@@ -19,7 +24,7 @@
   </div>
 <hr class="divider">
   <div class="vote-container">
-    <p class="vote-label">Oceni ovaj blog:</p>
+    <p class="vote-label">Leave your vote:</p>
       <div class="vote-actions">
       <button mat-icon-button 
               class="vote-btn upvote" 
