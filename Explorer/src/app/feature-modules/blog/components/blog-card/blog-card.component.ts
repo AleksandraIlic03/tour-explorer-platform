@@ -58,4 +58,15 @@ export class BlogCardComponent {
     return this.imageUrls.length > 0 ? this.imageUrls[this.currentImageIndex] : null;
   }
 
+  getStatusBadgeClass(status: string | undefined): string {
+    switch (status) {
+      case 'Draft': return 'status-draft';
+      case 'Published': return 'status-published';
+      case 'Archived': return 'status-archived';
+      case 'Active': return 'status-active';
+      case 'Famous': return 'status-famous';
+      default: return 'status-default';
+    }
+  }
+
 }
