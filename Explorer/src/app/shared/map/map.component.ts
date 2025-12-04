@@ -310,7 +310,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     if (this.sessionLine) {
       this.sessionLine.setLatLngs(latlngs);
     } else {
-      this.sessionLine = L.polyline(latlngs, { weight: 4, color: '#3b82f6', opacity: 0.8 }).addTo(this.map);
+      this.sessionLine = L.polyline(latlngs, { weight: 4, color: '#3b82f6', opacity: 0 }).addTo(this.map);
     }
  
     if (this.routeControl) {
@@ -320,7 +320,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
 
     this.routeControl = L.Routing.control({
       waypoints: [L.latLng(user.latitude, user.longitude), L.latLng(keypoint.latitude, keypoint.longitude)],
-      lineOptions: { styles: [], extendToWaypoints: false, missingRouteTolerance: 0 },
+      lineOptions: { styles: [{ color: '#3b82f6', weight: 4, opacity: 0.8 }], extendToWaypoints: true, missingRouteTolerance: 0},
       // @ts-ignore
       createMarker: () => null,
       addWaypoints: false,
