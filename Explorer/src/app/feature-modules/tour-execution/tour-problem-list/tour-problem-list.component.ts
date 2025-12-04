@@ -3,6 +3,7 @@ import { TourProblemService } from '../tour-problem.service';
 import { TourProblem, ProblemCategory, ProblemPriority } from '../model/tour-problem.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Router } from '@angular/router';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 
 @Component({
   selector: 'app-tour-problem-list',
@@ -14,17 +15,21 @@ export class TourProblemListComponent implements OnInit {
   totalCount: number = 0;
   page: number = 0;
   pageSize: number = 10;
-
+  user: { role: string } | null = null;
   // Enumi za prikaz u HTML-u
   ProblemCategory = ProblemCategory;
   ProblemPriority = ProblemPriority;
 
   constructor(
     private tourProblemService: TourProblemService,
-    private router: Router
+    private router: Router,
+    private authService: AuthService
   ) { }
 
   ngOnInit(): void {
+    this.authService.user$.subscribe(user => {
+      this.user = user;
+    });
     this.loadProblems();
   }
 
@@ -60,6 +65,11 @@ export class TourProblemListComponent implements OnInit {
       });
     }
   }
+
+  onViewComments(problem: TourProblem): void {
+    this.router.navigate(['/tour-problem', problem.id, 'comments']);
+  }
+
 
   getCategoryLabel(category: ProblemCategory): string {
     const labels: { [key in ProblemCategory]: string } = {

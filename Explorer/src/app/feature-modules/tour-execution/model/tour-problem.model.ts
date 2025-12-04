@@ -23,3 +23,15 @@ export interface TourProblem {
   occurredAt: Date;
   createdAt?: Date;
 }
+
+export interface Comment {
+  id: number;
+  authorId: number;
+  content: string;
+  createdAt: string;
+}
+
+export interface CreateCommentDto {
+  content: string;
+}
+

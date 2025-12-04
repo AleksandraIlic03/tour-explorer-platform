@@ -1,0 +1,88 @@
+.comments-container { 
+    max-width: 800px; 
+    margin: 20px auto; 
+}
+h2 {
+    color: #51abbb;
+};
+h3 {
+    color:#008080;
+    margin-top: 50px;
+    font-style: italic;
+}
+.comment-item { 
+    background: #f5f5f5; 
+    padding: 12px; 
+    border-radius: 6px; 
+    margin-bottom: 20px; 
+}
+.comment-header { 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 13px; 
+    color: #666; 
+}
+.comment-body { 
+    margin-top: 6px; 
+    font-size: 15px; 
+    margin-bottom: 10px;
+}
+.comment-body {
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+.author.Tourist {
+    color: #427ed3; 
+    font-weight: bold;
+}
+
+.author.Author {
+    color: #a86008;
+    font-weight: bold;
+}
+
+.author.Administrator {
+    color: #805858;
+    font-weight: bold;
+}
+.Tourist {
+  background-color: #eef6ff;
+}
+.Author {
+  background-color: #fff7e6;
+}
+.Administrator {
+  background-color: #f1f1f1;
+}
+textarea { width: 100%; 
+    min-height: 80px; 
+    padding: 10px; 
+    margin-top: 10px; 
+    border-radius: 6px; 
+    border: 1px solid #ccc; 
+}
+.btn-primary { 
+    margin-top: 10px; 
+    padding: 10px 20px;
+    border: 1px solid #409743;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: #4CAF50;
+}
+.btn-primary:hover {
+    background-color: #436e45;
+    color: white;
+    border: 1px solid #225524;
+}
+.no-comments {
+    font-style: italic;
+    color: #c9bebe;
+    margin-bottom: 20px;
+}
+.add-comment-title {
+    color:#008080;
+    margin-top: 50px;
+    font-style: italic;
+}

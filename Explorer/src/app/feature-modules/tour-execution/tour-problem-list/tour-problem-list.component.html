@@ -32,8 +32,9 @@
           <td>{{ problem.occurredAt | date: 'dd/MM/yyyy HH:mm':'':'en-GB' }}</td>
           <td>{{ problem.createdAt | date: 'dd/MM/yyyy HH:mm':'':'en-GB' }}</td>
           <td class="actions">
-            <button class="btn-edit" (click)="onEdit(problem)">Edit</button>
-            <button class="btn-delete" (click)="onDelete(problem.id!)">Delete</button>
+            <button *ngIf="user && user.role === 'tourist'" class="btn-edit" (click)="onEdit(problem)">Edit</button>
+            <button *ngIf="user && user.role === 'tourist'"  class="btn-delete" (click)="onDelete(problem.id!)">Delete</button>
+            <button *ngIf="user && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')" class="btn-comments" (click)="onViewComments(problem)">Comments</button>
           </td>
         </tr>
       </tbody>
