@@ -13,10 +13,13 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./blog-list.component.css']
 })
 export class BlogListComponent implements OnInit {
-
+  // Component properties
   blogs: BlogPost[] = [];
-  showMyBlogs: boolean = false;
-  user: User; 
+  filteredBlogs: BlogPost[] = [];
+  showMyDrafts: boolean = false;
+  user: User;
+  selectedStatusTab: string = 'All';
+  statusTabs: string[] = ['All', 'Published', 'Archived', 'Active', 'Famous']; 
 
   constructor(private blogService: BlogService, private authService: AuthService, private router: Router, private route: ActivatedRoute) { }
 
@@ -32,18 +35,47 @@ export class BlogListComponent implements OnInit {
 
   loadAllBlogs(): void {
     this.blogService.getAllBlogs().subscribe({
-      next: (data) => this.blogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime())
+      next: (data) => {
+        this.blogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
+        this.filterBlogsByStatus();
+      }
     });
   }
 
   loadMyBlogs(): void {
     this.blogService.getMyBlogs().subscribe({
-      next: (data) => this.blogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime())
+      next: (data) => {
+        this.blogs = data.filter(blog => blog.status === 'Draft').sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
+        this.filterBlogsByStatus();
+      }
     });
   }
 
-  toggleMyBlogs(): void {
-    this.showMyBlogs = !this.showMyBlogs;
-    this.showMyBlogs ? this.loadMyBlogs() : this.loadAllBlogs();
+  toggleMyDrafts(): void {
+    this.showMyDrafts = !this.showMyDrafts;
+    this.showMyDrafts ? this.loadMyBlogs() : this.loadAllBlogs();
+  }
+
+  selectStatusTab(status: string): void {
+    this.selectedStatusTab = status;
+    this.filterBlogsByStatus();
+  }
+
+  filterBlogsByStatus(): void {
+    if (this.selectedStatusTab === 'All') {
+      this.filteredBlogs = [...this.blogs];
+    } else {
+      this.filteredBlogs = this.blogs.filter(blog => blog.status === this.selectedStatusTab);
+    }
+  }
+
+  getStatusBadgeClass(status: string | undefined): string {
+    switch (status) {
+      case 'Published': return 'status-published';
+      case 'Archived': return 'status-archived';
+      case 'Active': return 'status-active';
+      case 'Famous': return 'status-famous';
+      default: return 'status-default';
+    }
   }
 }
