@@ -52,7 +52,7 @@ export class SessionViewComponent implements AfterViewInit {
       if (kp) {
         this.nextKeypoint = kp; 
         this.nextKeypointLocation = kp.location;
-        this.mapComponent.showNextKeypoint(kp); 
+        this.mapComponent.updateRoute(undefined, kp);
       }
     });
   }
@@ -67,8 +67,8 @@ export class SessionViewComponent implements AfterViewInit {
 
     this.tourService.checkProximity(this.executionId, location).subscribe((res: CheckProximityResult) => {
 
-      if (this.nextKeypointLocation) {
-        this.mapComponent.drawLineBetween(location, this.nextKeypointLocation);
+      if (this.nextKeypoint) {
+        this.mapComponent.updateRoute(location, this.nextKeypoint);
       }
 
       if (res.isNearKeyPoint) {
@@ -87,19 +87,17 @@ export class SessionViewComponent implements AfterViewInit {
         }
 
         if (res.nextKeyPoint) {
-          this.nextKeypoint = res.nextKeyPoint; 
+          this.nextKeypoint = res.nextKeyPoint;
           this.nextKeypointLocation = res.nextKeyPoint.location;
-
-          this.mapComponent.showNextKeypoint(this.nextKeypoint);
+          this.mapComponent.updateRoute(location, this.nextKeypoint);
         }
 
         if (!res.nextKeyPoint) {
-           this.nextKeypointLocation = undefined;
-           this.tourService.complete(this.executionId!).subscribe(() => {
-           this.showReviewPrompt = true;
-        });
-
-  return;
+          this.nextKeypoint = undefined;
+          this.nextKeypointLocation = undefined;
+          this.tourService.complete(this.executionId!).subscribe(() => {
+            this.showReviewPrompt = true;
+          });
         }
       }
     });
