@@ -25,6 +25,7 @@ export class TourFormComponent implements OnChanges {
   showKeyPointForm: boolean = false;
   editingKeyPoint?: KeyPoint;
   selectedTabIndex: number = 0;
+  showRoute: boolean = false;
 
   constructor(private service: TourAuthoringService) {
   }
@@ -188,5 +189,9 @@ export class TourFormComponent implements OnChanges {
         alert('Error reordering key points.');
       }
     });
+  }
+
+  toggleRoute(): void {
+    this.showRoute = !this.showRoute;
   }
 }
