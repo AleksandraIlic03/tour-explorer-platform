@@ -4,6 +4,7 @@ import { BlogService } from '../../services/blog.service';
 import { BlogPost } from '../../models/blog.model';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'xp-blog-details',
@@ -17,12 +18,14 @@ export class BlogDetailsComponent implements OnInit {
   isMyBlog: boolean = false; 
   imageUrls: string[] = [];
   currentImageIndex: number = 0;
+  isArchiving: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private blogService: BlogService,
     private authService: AuthService
+    , private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -58,6 +61,28 @@ export class BlogDetailsComponent implements OnInit {
 
   goToEdit(): void {
     if (this.blog) this.router.navigate(['/blog/edit', this.blog.id]);
+  }
+
+  archiveBlog(): void {
+    if (!this.blog || !this.blog.id) return;
+    const ok = confirm('Are you sure you want to archive this blog?');
+    if (!ok) return;
+    this.isArchiving = true;
+    this.blogService.archiveBlog(this.blog.id).subscribe({
+      next: (updated) => {
+        this.isArchiving = false;
+        // Update local blog to reflect archived status so buttons disappear
+        this.blog = updated;
+        this.isMyBlog = this.blog.authorId === this.user?.id;
+        // show confirmation
+        this.snackBar.open('Blog archived', 'Close', { duration: 3000 });
+      },
+      error: (err) => {
+        console.error('Failed to archive blog', err);
+        this.isArchiving = false;
+        alert('Failed to archive the blog.');
+      }
+    });
   }
 
   nextImage(): void {
