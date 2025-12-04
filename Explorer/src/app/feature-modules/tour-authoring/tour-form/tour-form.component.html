@@ -53,21 +53,40 @@
             <h3>Manage Key Points</h3>
             <p class="subtitle">Add and organize the key points for your tour</p>
           </div>
-          <button 
-            *ngIf="canEditKeyPoints && !showKeyPointForm" 
-            type="button"
-            (click)="onShowAddKeyPointForm()"
-            mat-raised-button
-            color="primary">
-            <mat-icon>add</mat-icon>
-            Add Key Point
-          </button>
+          <div class="header-actions">
+            <button 
+              *ngIf="keyPoints.length >= 2"
+              type="button"
+              (click)="toggleRoute()"
+              mat-raised-button>
+              <mat-icon>{{ showRoute ? 'visibility_off' : 'route' }}</mat-icon>
+              {{ showRoute ? 'Hide Route' : 'Show Route' }}
+            </button>
+            <button 
+              *ngIf="canEditKeyPoints && !showKeyPointForm" 
+              type="button"
+              (click)="onShowAddKeyPointForm()"
+              mat-raised-button
+              color="primary">
+              <mat-icon>add</mat-icon>
+              Add Key Point
+            </button>
+          </div>
+        </div>
+
+        <!-- Route Map -->
+        <div *ngIf="showRoute && keyPoints.length >= 2" class="route-map-container">
+          <app-map
+            [keyPoints]="keyPoints"
+            [showKeyPointsRoute]="true">
+          </app-map>
         </div>
 
         <!-- Key Point Form -->
         <xp-key-point-form
           *ngIf="showKeyPointForm && canEditKeyPoints"
           [keyPoint]="editingKeyPoint"
+          [allKeyPoints]="keyPoints"
           (keyPointSubmitted)="onKeyPointSubmitted($event)"
           (cancelled)="onKeyPointFormCancelled()">
         </xp-key-point-form>

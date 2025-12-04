@@ -9,6 +9,7 @@ import { Position } from 'src/app/feature-modules/tour-map/model/position.model'
 import { PositionService } from 'src/app/feature-modules/tour-map/services/position.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { KeypointInfo } from 'src/app/feature-modules/tour-execution/model/keypoint-info.model';
+import { KeyPoint } from 'src/app/feature-modules/tour-authoring/model/key-point.model';
 
 @Component({
   selector: 'app-map',
@@ -27,10 +28,14 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   private userLocationMarker?: L.Marker;
   private sessionLine?: L.Polyline;
 
+  private displayedMarkers: L.Marker[] = []; // Svi prikazani markeri (monuments, keypoints, facilities)
+  private keyPointsRouteControl: any = null; // Routing control za rutu između key points
 
   @Input() markers: Monument[] = [];
   @Input() facilities: Facility[] = [];
+  @Input() keyPoints: KeyPoint[] = [];
   @Input() isLocationPicker: boolean = false;
+  @Input() showKeyPointsRoute: boolean = false; // Da li prikazati rutu između key points
   @Input() initialLocation?: {latitude: number, longitude: number};
   @Output() locationSelected = new EventEmitter<{latitude: number, longitude: number}>();
   @Input() nextKeypoint?: { latitude: number, longitude: number };
@@ -87,6 +92,11 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
 
     L.Marker.prototype.options.icon = DefaultIcon;
     this.initMap();
+    
+    // If showKeyPointsRoute is true on init, draw the route after map initialization
+    if (this.showKeyPointsRoute && this.keyPoints && this.keyPoints.length >= 2) {
+      setTimeout(() => this.drawKeyPointsRoute(), 200);
+    }
   }
 
   registerOnClick(): void {
@@ -94,6 +104,10 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     this.map.on('click', (e: any) => {
     const { lat, lng } = e.latlng;
 
+      // Don't allow interaction if showing key points route (read-only mode)
+      if (this.showKeyPointsRoute) {
+        return;
+      }
     // admin deo
     if (this.isLocationPicker) {
       if (this.clickMarker) {
@@ -132,8 +146,23 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
 
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.map && (changes['markers'] || changes['facilities'])) {
+    if (this.map && (changes['markers'] || changes['facilities'] || changes['keyPoints'])) {
       this.addMarkers();
+      
+      // Update route if keyPoints changed and showKeyPointsRoute is enabled
+      if (changes['keyPoints'] && this.showKeyPointsRoute) {
+        // Use setTimeout to ensure map is fully rendered
+        setTimeout(() => this.drawKeyPointsRoute(), 100);
+      }
+    }
+
+    if (changes['showKeyPointsRoute'] && this.map) {
+      if (this.showKeyPointsRoute) {
+        // Use setTimeout to ensure map is fully rendered
+        setTimeout(() => this.drawKeyPointsRoute(), 100);
+      } else {
+        this.clearKeyPointsRoute();
+      }
     }
 
     if (changes['initialLocation'] && this.map && this.isLocationPicker) {
@@ -144,25 +173,51 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
 
       if (this.initialLocation) {
         this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude]).addTo(this.map);
-        this.map.setView([this.initialLocation.latitude, this.initialLocation.longitude], 13);
+        // Only center map on initial load, not on subsequent updates
+        if (changes['initialLocation'].firstChange) {
+          this.map.setView([this.initialLocation.latitude, this.initialLocation.longitude], 13);
+        }
       }
     }
   }
 
   private addMarkers(): void {
-    if (!this.markers || this.markers.length === 0) return;
+    // Ukloni sve stare markere
+    this.displayedMarkers.forEach(marker => this.map.removeLayer(marker));
+    this.displayedMarkers = [];
 
     const markerBounds = L.latLngBounds([]);
+    let hasMarkers = false;
 
-    if (this.markers) {
+    if (this.markers && this.markers.length > 0) {
       this.markers.forEach(m => {
         const marker = L.marker([m.location.latitude, m.location.longitude])
           .addTo(this.map)
           .bindPopup(`<b>${m.name}</b><br>${m.description}`);
+        this.displayedMarkers.push(marker);
         markerBounds.extend(marker.getLatLng());
+        hasMarkers = true;
       });
     }
-    if (this.facilities) {
+
+    if (this.keyPoints && this.keyPoints.length > 0) {
+      this.keyPoints.forEach(kp => {
+        const marker = L.marker([kp.location.latitude, kp.location.longitude], {
+          icon: L.icon({ 
+            iconUrl: 'https://unpkg.com/leaflet@1.6.0/dist/images/marker-icon.png',
+            iconSize: [25, 41],
+            iconAnchor: [12, 41]
+          })
+        })
+        .addTo(this.map)
+        .bindPopup(`<b>${kp.name}</b><br>${kp.description}`);
+        this.displayedMarkers.push(marker);
+        markerBounds.extend(marker.getLatLng());
+        hasMarkers = true;
+      });
+    }
+
+    if (this.facilities && this.facilities.length > 0) {
       this.facilities.forEach(f => {
         const typeName = FacilityType[f.type]; 
         const marker = L.marker([f.latitude, f.longitude], {
@@ -170,11 +225,16 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
         })
         .addTo(this.map)
         .bindPopup(`<b>${f.name}</b><br>${typeName}`);
+        this.displayedMarkers.push(marker);
         markerBounds.extend(marker.getLatLng());
+        hasMarkers = true;
       });
     }
 
-    this.map.fitBounds(markerBounds, { padding: [50, 50] });
+    // Samo u location picker modu ne centriramo mapu ponovo
+    if (hasMarkers && !this.isLocationPicker) {
+      this.map.fitBounds(markerBounds, { padding: [50, 50] });
+    }
   }
 
   updateMarkerPosition(location: {latitude: number, longitude: number}): void {
@@ -185,7 +245,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     }
     
     this.clickMarker = L.marker([location.latitude, location.longitude]).addTo(this.map);
-    this.map.setView([location.latitude, location.longitude], 13);
+    // Don't change zoom level, just update marker position without panning
   }
 
   private setRoute(): void {
@@ -222,6 +282,41 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     if (this.routeControl) {
       this.map.removeControl(this.routeControl);
       this.routeControl = null;
+    }
+  }
+
+  private drawKeyPointsRoute(): void {
+    // Clear existing route first
+    this.clearKeyPointsRoute();
+
+    if (!this.map || !this.keyPoints || this.keyPoints.length < 2) {
+      return; // Need at least 2 key points to draw a route
+    }
+
+    // Sort key points by position
+    const sortedKeyPoints = [...this.keyPoints].sort((a, b) => a.position - b.position);
+
+    // Create waypoints array from key points
+    const waypoints = sortedKeyPoints.map(kp => 
+      L.latLng(kp.location.latitude, kp.location.longitude)
+    );
+
+    // Create routing control for key points route
+    this.keyPointsRouteControl = L.Routing.control({
+      waypoints: waypoints,
+      router: L.routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', {profile: 'mapbox/walking'}),
+      routeWhileDragging: false,
+      addWaypoints: false,
+      fitSelectedRoutes: false,
+      showAlternatives: false,
+      createMarker: function() { return null; } // Don't create waypoint markers, we already have our own
+    } as any).addTo(this.map);
+  }
+
+  private clearKeyPointsRoute(): void {
+    if (this.keyPointsRouteControl) {
+      this.map.removeControl(this.keyPointsRouteControl);
+      this.keyPointsRouteControl = null;
     }
   }
 

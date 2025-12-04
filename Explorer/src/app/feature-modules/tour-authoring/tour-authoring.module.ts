@@ -19,6 +19,7 @@ import { KeyPointListComponent } from './key-point-list/key-point-list.component
 import { TourEditComponent } from './tour-edit/tour-edit.component';
 import { TourCreateComponent } from './tour-create/tour-create.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
   declarations: [
@@ -44,7 +45,8 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
     MatTabsModule,
     FormsModule,
     DragDropModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    SharedModule
   ],
   exports: [
     ToursComponent,
