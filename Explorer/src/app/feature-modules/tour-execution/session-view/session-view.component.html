@@ -1,0 +1,24 @@
+<div class="session-container">
+  <app-map 
+    [nextKeypoint]="nextKeypoint?.location"
+    [isTourExecution] = "true"
+    (userMoved)="onUserMoved($event)"
+    (keypointClicked)="onKeypointClicked($event)">
+  </app-map>
+
+   <app-keypoint-info 
+    *ngIf="selectedKeypoint"
+    [keypoint]="selectedKeypoint"
+    (closed)="selectedKeypoint = undefined">
+  </app-keypoint-info>
+  <div *ngIf="showReviewPrompt" class="review-modal-backdrop">
+  <div class="review-modal">
+    <p>You completed this tour. Do you wish to leave a review?</p>
+    <div class="modal-buttons">
+      <button (click)="goToReview()">Yes</button>
+      <button (click)="cancelReview()">No</button>
+    </div>
+  </div>
+</div>
+
+</div>

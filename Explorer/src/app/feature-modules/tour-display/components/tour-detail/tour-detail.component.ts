@@ -62,4 +62,10 @@ export class TourDetailComponent implements OnInit {
     console.log('Image failed to load');
     event.target.style.display = 'none';
   }
+
+  startTour(): void {
+    if (!this.tour?.id) return;
+    this.router.navigate(['/tour-session', this.tour.id]);
+  }
+
 }

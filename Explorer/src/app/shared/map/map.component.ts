@@ -8,6 +8,7 @@ import { MapService } from './map.service';
 import { Position } from 'src/app/feature-modules/tour-map/model/position.model';
 import { PositionService } from 'src/app/feature-modules/tour-map/services/position.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { KeypointInfo } from 'src/app/feature-modules/tour-execution/model/keypoint-info.model';
 import { KeyPoint } from 'src/app/feature-modules/tour-authoring/model/key-point.model';
 
 @Component({
@@ -23,6 +24,10 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   private touristId: number;
   private clickMarker?: L.Marker; // Marker koji označava izabranu lokaciju u režimu biranja lokacije
                                   // koristi se za prikazivanje i pomeranje markera kada admin bira lokaciju
+  private nextKeypointMarker?: L.Marker;
+  private userLocationMarker?: L.Marker;
+  private sessionLine?: L.Polyline;
+
   private displayedMarkers: L.Marker[] = []; // Svi prikazani markeri (monuments, keypoints, facilities)
   private keyPointsRouteControl: any = null; // Routing control za rutu između key points
 
@@ -33,6 +38,11 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   @Input() showKeyPointsRoute: boolean = false; // Da li prikazati rutu između key points
   @Input() initialLocation?: {latitude: number, longitude: number};
   @Output() locationSelected = new EventEmitter<{latitude: number, longitude: number}>();
+  @Input() nextKeypoint?: { latitude: number, longitude: number };
+  @Output() userMoved = new EventEmitter<{ latitude: number, longitude: number }>();
+  @Output() keypointClicked = new EventEmitter<KeypointInfo>();
+  @Input() isTourExecution: boolean = false;
+
 
   constructor(private positionService: PositionService, private authService: AuthService, private mapService: MapService) { }
   
@@ -45,7 +55,11 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     const center: [number, number] = this.initialLocation 
       ? [this.initialLocation.latitude, this.initialLocation.longitude]
       : [45.2396, 19.8227];
-    
+
+    if (this.map) {
+      this.map.off(); 
+      this.map.remove(); 
+    }
     this.map = L.map('map', {
       center: center,
       zoom: 13,
@@ -86,45 +100,50 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
   }
 
   registerOnClick(): void {
+    this.map.off('click');
     this.map.on('click', (e: any) => {
-      const coord = e.latlng;
-      const lat = coord.lat;
-      const lng = coord.lng;
-  
+    const { lat, lng } = e.latlng;
+
       // Don't allow interaction if showing key points route (read-only mode)
       if (this.showKeyPointsRoute) {
         return;
       }
-    
-      if (this.isLocationPicker) {
-        // Admin rezim - biranje lokacije spomenika
-        if (this.clickMarker) {
-          this.map.removeLayer(this.clickMarker);
-        }
-        this.clickMarker = L.marker([lat, lng]).addTo(this.map);
-        this.locationSelected.emit({ latitude: lat, longitude: lng });
-      } else {
-        if (this.originMarker)
-        {
-          this.destinationMarker = L.marker([lat, lng]);
-        } else
-        {
-          this.originMarker = L.marker([lat, lng], { draggable: true }).addTo(this.map);
-          this.originMarker.on("dragend", () => this.setRoute());
-        }
-
-        this.setRoute();
-
-        const position: Position = {
-          touristId: this.touristId,
-          latitude: lat,
-          longitude: lng
-        };
-
-        this.positionService.upsertPosition(position);
+    // admin deo
+    if (this.isLocationPicker) {
+      if (this.clickMarker) {
+        this.map.removeLayer(this.clickMarker);
       }
-    });
-  }
+      this.clickMarker = L.marker([lat, lng]).addTo(this.map);
+      this.locationSelected.emit({ latitude: lat, longitude: lng });
+      return;  
+    }
+
+    // tour execution deo
+    if (this.isTourExecution) {
+
+      this.userMoved.emit({ latitude: lat, longitude: lng });
+
+      if (this.userLocationMarker) {
+        this.map.removeLayer(this.userLocationMarker);
+      }
+
+      this.resetUserRoute();
+      this.userLocationMarker = L.marker([lat, lng]).addTo(this.map);
+     
+      const position: Position = {
+        touristId: this.touristId,
+        latitude: lat,
+        longitude: lng
+      };
+      this.positionService.upsertPosition(position);
+
+      return; 
+    }
+
+    // default mode
+  });
+}
+
 
   ngOnChanges(changes: SimpleChanges): void {
     if (this.map && (changes['markers'] || changes['facilities'] || changes['keyPoints'])) {
@@ -245,7 +264,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     this.routeControl.on('routesfound', (e: any) => {
       var routes = e.routes;
       var summary = routes[0].summary;
-      alert('Total distance is ' + summary.totalDistance / 1000 + ' km and total time is ' + Math.round(summary.totalTime % 3600 / 60) + ' minutes');
+      //alert('Total distance is ' + summary.totalDistance / 1000 + ' km and total time is ' + Math.round(summary.totalTime % 3600 / 60) + ' minutes');
     });
   }
 
@@ -300,4 +319,111 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
       this.keyPointsRouteControl = null;
     }
   }
+
+  private resetUserRoute(): void {
+    if (this.userLocationMarker) {
+      this.map.removeLayer(this.userLocationMarker);
+      this.userLocationMarker = undefined;
+    }
+
+    if (this.sessionLine) {
+      this.map.removeLayer(this.sessionLine);
+      this.sessionLine = undefined;
+    }
+
+    if (this.routeControl) {
+      this.map.removeControl(this.routeControl);
+      this.routeControl = null;
+    }
+  }
+   
+  // pomocne funkcije za tour execution funkcionalnost 
+  private setNextKeypointMarker(keypoint: any): void {
+    if (!this.map) return;
+
+    if (this.nextKeypointMarker) {
+      this.nextKeypointMarker.setLatLng([keypoint.location.latitude, keypoint.location.longitude]);
+      this.nextKeypointMarker.off('click');
+    } else {
+      this.nextKeypointMarker = L.marker([keypoint.location.latitude, keypoint.location.longitude], {
+        icon: L.icon({
+          iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
+          iconSize: [35, 50]
+        })
+      }).addTo(this.map);
+    }
+
+    this.nextKeypointMarker.on('click', () => { this.keypointClicked.emit(keypoint); });
+  }
+
+  private setUserMarker(user: { latitude: number, longitude: number } | undefined): void {
+    if (!user || !this.map) return;
+
+    if (this.userLocationMarker) {
+      this.userLocationMarker.setLatLng([user.latitude, user.longitude]);
+    } else {
+      this.userLocationMarker = L.marker([user.latitude, user.longitude]).addTo(this.map);
+    }
+  }
+
+  private drawLine(user: { latitude: number, longitude: number }, keypoint: { latitude: number, longitude: number }): void {
+    if (!this.map) return;
+
+    const latlngs: [number, number][] = [
+      [user.latitude, user.longitude],
+      [keypoint.latitude, keypoint.longitude]
+    ];
+
+    if (this.sessionLine) {
+      this.sessionLine.setLatLngs(latlngs);
+    } else {
+      this.sessionLine = L.polyline(latlngs, { weight: 4, color: '#3b82f6', opacity: 0 }).addTo(this.map);
+    }
+  }
+   
+  private setTourRoute(user: { latitude: number, longitude: number }, keypoint: { latitude: number, longitude: number }): void {
+    if (!this.map) return;
+
+    if (this.routeControl) {
+       this.map.removeControl(this.routeControl);
+       this.routeControl = null;
+    }  
+
+    this.routeControl = L.Routing.control({
+      waypoints: [L.latLng(user.latitude, user.longitude), L.latLng(keypoint.latitude, keypoint.longitude)],
+      lineOptions: { styles: [{ color: '#3b82f6', weight: 4, opacity: 0.8 }], extendToWaypoints: true, missingRouteTolerance: 0},
+      // @ts-ignore
+      createMarker: () => null,
+      addWaypoints: false,
+      routeWhileDragging: false,
+      fitSelectedRoutes: true
+    }).addTo(this.map);
+  }
+
+  private fitMap(user: { latitude: number, longitude: number }, keypoint: { latitude: number, longitude: number }): void {
+    if (!this.map) return;
+
+    const latlngs: [number, number][] = [
+      [user.latitude, user.longitude],
+      [keypoint.latitude, keypoint.longitude]
+    ];
+    const bounds = L.latLngBounds(latlngs);
+    this.map.fitBounds(bounds.pad(0.2), { animate: true });
+  }
+
+  // glavna funkcija
+  public updateRoute(user: { latitude: number, longitude: number } | undefined, keypoint: any): void {
+    this.setNextKeypointMarker(keypoint);
+
+    if (user) {
+      this.setUserMarker(user);
+      this.drawLine(user, keypoint.location);
+      this.setTourRoute(user, keypoint.location);
+      this.fitMap(user, keypoint.location);
+    } else {
+      this.map.setView([keypoint.location.latitude, keypoint.location.longitude], 15);
+    }
+  }
+
+
 }
