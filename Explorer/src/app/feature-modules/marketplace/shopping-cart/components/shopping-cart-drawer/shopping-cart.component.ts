@@ -17,10 +17,13 @@ export class ShoppingCartComponent implements OnInit {
   constructor(private router: Router, private cartService: ShoppingCartService, private authService: AuthService) {}
 
   ngOnInit(): void {
-    this.touristId = this.authService.user$.value.id;
+    this.authService.user$.subscribe(user => {
+      if (user) this.touristId = user.id;
+    });
+
     this.cartService.cartState.subscribe(state => {
       this.isOpen = state;
-      if(state == true) this.loadCart();
+      if(this.isOpen) this.loadCart();
     });
     this.loadCart();
   }
@@ -34,6 +37,7 @@ export class ShoppingCartComponent implements OnInit {
   }
 
   toggleDrawer(): void {
+    if(!this.isOpen) this.loadCart();
     this.cartService.toggleCart();
   }
 
