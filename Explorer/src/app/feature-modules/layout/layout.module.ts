@@ -6,6 +6,7 @@ import { SubheaderComponent } from './subheader/subheader.component';
 import { FooterComponent } from './footer/footer.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { RouterModule } from '@angular/router';
+import { MarketplaceModule } from '../marketplace/marketplace.module';
 
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ import { RouterModule } from '@angular/router';
   imports: [
     CommonModule,
     MaterialModule,
-    RouterModule
+    RouterModule,
+    MarketplaceModule
   ],
   exports: [
     NavbarComponent,
