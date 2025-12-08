@@ -9,6 +9,7 @@ import { TourListComponent } from './components/tour-list/tour-list.component';
 import { TourCardComponent } from './components/tour-card/tour-card.component';
 import { TourDetailComponent } from './components/tour-detail/tour-detail.component';
 import { KeyPointDetailComponent } from './components/keypoint-detail/keypoint-detail.component';
+import { MarketplaceModule } from '../marketplace/marketplace.module';
 
 const routes: Routes = [
   { path: '', component: TourListComponent },
@@ -29,7 +30,8 @@ const routes: Routes = [
     MaterialModule,
     ReactiveFormsModule,
     MatSnackBarModule,
-    RouterModule.forChild(routes)
+    RouterModule.forChild(routes),
+    MarketplaceModule
   ]
 })
 export class TourDisplayModule { }
