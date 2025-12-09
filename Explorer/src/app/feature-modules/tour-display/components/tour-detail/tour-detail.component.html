@@ -13,8 +13,18 @@
                     <h2>{{ tour.name }}</h2>
                     <div class="tour-meta-bar">
                         <div class="meta-item" *ngIf="tour.publishedDate">
-                            <strong>Objavljeno:</strong>
+                            <strong>Published:</strong>
                             <span class="value">{{ tour.publishedDate | date:'dd.MM.yyyy.' }}</span>
+                        </div>
+                        <div class="meta-item" *ngIf="averageRating !== null">
+                            <strong>Average Rating:</strong>
+                            <span class="value rating-value">
+                                <span class="star-rating">
+                                    <span *ngFor="let filled of getStarArray(averageRating)" 
+                                          [class.filled]="filled">★</span>
+                                </span>
+                                {{ averageRating | number:'1.1-1' }} / 5.0
+                            </span>
                         </div>
                     </div>
                     <div class="tour-actions">
@@ -50,43 +60,75 @@
                 </div>
 
                 <div class="keypoints-section" *ngIf="tour.keyPoints?.length">
-                    <h3>Tour Key Points</h3>
+                    <h3>First Key Point</h3>
                     <ul>
-                        <li *ngFor="let kp of tour.keyPoints; let i = index" class="keypoint-item"
-                            (click)="openKeyPoint(kp.id)">
+                        <li class="keypoint-item"
+                            (click)="openKeyPoint(tour.keyPoints[0].id)">
                             <div class="keypoint-header">
-                                <div class="keypoint-number">{{ i + 1 }}</div>
+                                <div class="keypoint-number">1</div>
                                 <div>
-                                    <h4 class="keypoint-name">{{ kp.name }}</h4>
-                                    <div class="keypoint-meta" *ngIf="kp.location?.address">
-                                        {{ kp.location.address }}
+                                    <h4 class="keypoint-name">{{ tour.keyPoints[0].name }}</h4>
+                                    <div class="keypoint-meta" *ngIf="tour.keyPoints[0].location?.address">
+                                        {{ tour.keyPoints[0].location.address }}
                                     </div>
                                 </div>
                             </div>
 
-                            <p class="keypoint-description">{{ kp.description }}</p>
+                            <p class="keypoint-description">{{ tour.keyPoints[0].description }}</p>
 
-                            <div class="keypoint-image-container" *ngIf="kp.image">
+                            <div class="keypoint-image-container" *ngIf="tour.keyPoints[0].image">
                                 <div class="image-wrapper">
                                     <img 
-                                        [src]="getImageWithPrefix(kp.image)" 
-                                        [alt]="kp.name" 
+                                        [src]="getImageWithPrefix(tour.keyPoints[0].image)" 
+                                        [alt]="tour.keyPoints[0].name" 
                                         class="keypoint-image"
                                         (error)="onImageError($event)">
                                 </div>
                             </div>
-                            <div *ngIf="!kp.image" class="no-keypoint-image">
+                            <div *ngIf="!tour.keyPoints[0].image" class="no-keypoint-image">
                                 <div class="no-image">
                                     <span class="no-image-icon">🏞️</span>
                                 </div>
                             </div>
 
-                            <div class="keypoint-coordinates" *ngIf="kp.location?.latitude && kp.location?.longitude">
-                                <span class="coordinate">{{ kp.location.latitude | number:'1.4-4' }}</span>
-                                <span class="coordinate">{{ kp.location.longitude | number:'1.4-4' }}</span>
+                            <div class="keypoint-coordinates" *ngIf="tour.keyPoints[0].location?.latitude && tour.keyPoints[0].location?.longitude">
+                                <span class="coordinate">{{ tour.keyPoints[0].location.latitude | number:'1.4-4' }}</span>
+                                <span class="coordinate">{{ tour.keyPoints[0].location.longitude | number:'1.4-4' }}</span>
                             </div>
                         </li>
                     </ul>
+                    <div class="more-keypoints-hint" *ngIf="tour.keyPoints.length > 1">
+                        <p>This tour contains {{ tour.keyPoints.length - 1 }} more key points. Purchase the tour to see all.</p>
+                    </div>
+                </div>
+
+                <!-- Reviews Section -->
+                <div class="reviews-section" *ngIf="reviews && reviews.length > 0">
+                    <h3>Reviews</h3>
+                    <div class="reviews-list">
+                        <div *ngFor="let review of reviews" class="review-card">
+                            <div class="review-header">
+                                <div class="review-author">
+                                    <strong>{{ review.touristName || 'Anonymous Tourist' }}</strong>
+                                    <span class="review-date">{{ review.reviewTime | date:'dd.MM.yyyy.' }}</span>
+                                </div>
+                                <div class="review-rating">
+                                    <span class="star-rating">
+                                        <span *ngFor="let filled of getStarArray(review.grade)" 
+                                              [class.filled]="filled">★</span>
+                                    </span>
+                                    <span class="rating-number">{{ review.grade }}/5</span>
+                                </div>
+                            </div>
+                            <p class="review-comment" *ngIf="review.comment">{{ review.comment }}</p>
+                            <div class="review-progress" *ngIf="review.progress">
+                                <small>Tour Progress: {{ review.progress }}%</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="no-reviews" *ngIf="!reviews || reviews.length === 0">
+                    <p>No reviews yet for this tour.</p>
                 </div>
             </div>
         </div>

@@ -15,6 +15,18 @@ export interface KeyPointDisplay {
   position: number;
 }
 
+export interface TourReview {
+  id: number;
+  grade: number; // 1-5
+  comment?: string;
+  images: string[];
+  reviewTime: string;
+  progress: number;
+  touristID: number;
+  tourID: number;
+  touristName: string | null;
+}
+
 export interface TourDisplay {
   id: number;
   authorId: number;
@@ -26,4 +38,6 @@ export interface TourDisplay {
   status: 'Published';
   publishedDate?: string;
   keyPoints: KeyPointDisplay[];
+  averageRating?: number;
+  reviews?: TourReview[];
 }

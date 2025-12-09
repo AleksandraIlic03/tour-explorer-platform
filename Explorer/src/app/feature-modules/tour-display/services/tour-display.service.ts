@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { KeyPointDisplay, TourDisplay } from '../models/tour-display.model';
+import { KeyPointDisplay, TourDisplay, TourReview } from '../models/tour-display.model';
 import { environment } from 'src/env/environment';
 
 @Injectable({
@@ -23,9 +23,24 @@ export class TourDisplayService {
     }
 
     getKeyPoint(tourId: number, keyPointId: number): Observable<KeyPointDisplay> {
-    return this.http.get<KeyPointDisplay>(
-        `${this.apiUrl}/${tourId}/keypoints/${keyPointId}`
-    );
-}
+        return this.http.get<KeyPointDisplay>(
+            `${this.apiUrl}/${tourId}/keypoints/${keyPointId}`
+        );
+    }
 
+    getTourReviews(tourId: number, page = 0, pageSize = 20): Observable<{ results: TourReview[], totalCount: number }> {
+        // Reviews endpoint is under /api/tours, not /public/tours
+        const reviewsUrl = environment.apiHost + `tours/${tourId}/reviews?page=${page}&pageSize=${pageSize}`;
+        return this.http.get<{ results: TourReview[], totalCount: number }>(reviewsUrl);
+    }
+
+    getTourAverageRating(tourId: number): Observable<{ averageRating: number }> {
+        // Average rating endpoint is under /api/tours, not /public/tours
+        const ratingUrl = environment.apiHost + `tours/${tourId}/average-rating`;
+        return this.http.get<{ averageRating: number }>(ratingUrl);
+    }
+
+    getUserById(userId: number): Observable<{ id: number, username: string }> {
+        return this.http.get<{ id: number, username: string }>(`${environment.apiHost}users/${userId}`);
+    }
 }

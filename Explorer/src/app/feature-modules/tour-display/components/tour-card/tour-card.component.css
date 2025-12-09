@@ -48,6 +48,34 @@
   min-height: 66px;
 }
 
+.tour-card .tour-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tour-card .tour-rating .star-rating {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 14px;
+}
+
+.tour-card .tour-rating .star-rating span {
+  color: #ddd;
+}
+
+.tour-card .tour-rating .star-rating span.filled {
+  color: #ffd700;
+  text-shadow: 0 0 2px rgba(255, 215, 0, 0.5);
+}
+
+.tour-card .tour-rating .rating-text {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
 .tour-card .tags {
   display: flex;
   flex-wrap: wrap;

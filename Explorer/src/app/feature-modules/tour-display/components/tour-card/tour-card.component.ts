@@ -15,4 +15,8 @@ export class TourCardComponent {
   goToDetail(): void {
     this.router.navigate(['/public/tours', this.tour.id]);
   }
+
+  getStarArray(rating: number): boolean[] {
+    return Array(5).fill(false).map((_, i) => i < Math.round(rating));
+  }
 }

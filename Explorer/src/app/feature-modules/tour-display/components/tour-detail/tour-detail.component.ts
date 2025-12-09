@@ -1,9 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TourDisplayService } from '../../services/tour-display.service';
-import { TourDisplay } from '../../models/tour-display.model';
+import { TourDisplay, TourReview } from '../../models/tour-display.model';
 import { ShoppingCartService } from 'src/app/feature-modules/marketplace/shopping-cart/shopping-cart.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { catchError, of } from 'rxjs';
 
 @Component({
   selector: 'app-tour-detail',
@@ -15,6 +16,8 @@ export class TourDetailComponent implements OnInit {
   loading = true;
   error: string | null = null;
   touristId: number;
+  reviews: TourReview[] = [];
+  averageRating: number | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -46,10 +49,39 @@ export class TourDetailComponent implements OnInit {
       return;
     }
 
+    // First load the tour
     this.tourService.getTourById(+id).subscribe({
       next: (tour) => {
         this.tour = tour;
         this.loading = false;
+        
+        // Then try to load reviews (optional - won't fail if endpoint doesn't exist)
+        this.tourService.getTourReviews(+id)
+          .pipe(catchError((err) => {
+            console.error('Error loading reviews:', err);
+            return of({ results: [], totalCount: 0 });
+          }))
+          .subscribe(response => {
+            console.log('Reviews loaded:', response);
+            this.reviews = response.results || [];
+            
+            // Calculate average rating from reviews if not provided by backend
+            if (this.reviews.length > 0 && !this.averageRating) {
+              const sum = this.reviews.reduce((acc, review) => acc + review.grade, 0);
+              this.averageRating = sum / this.reviews.length;
+            }
+          });
+        
+        // Try to load average rating (optional - won't fail if endpoint doesn't exist)
+        this.tourService.getTourAverageRating(+id)
+          .pipe(catchError((err) => {
+            console.error('Error loading average rating:', err);
+            return of({ averageRating: 0 });
+          }))
+          .subscribe(result => {
+            console.log('Average rating loaded:', result);
+            this.averageRating = result?.averageRating || null;
+          });
       },
       error: (err) => {
         this.error = 'An error occurred while loading tour';
@@ -78,5 +110,9 @@ export class TourDetailComponent implements OnInit {
     if (!this.tour?.id) return;
     this.cartService.addToCart(this.touristId, this.tour.id).subscribe();
     this.goBack();
+  }
+
+  getStarArray(rating: number): boolean[] {
+    return Array(5).fill(false).map((_, i) => i < Math.round(rating));
   }
 }
