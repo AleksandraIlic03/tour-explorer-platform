@@ -70,5 +70,8 @@ export class BlogService {
   vote(blogId: number, voteType: string): Observable<BlogPost> {
    return this.http.put<BlogPost>(`${this.apiUrl}${blogId}/vote/${voteType}`, {});
   }
-
+  
+  getByStatus(status: string): Observable<BlogPost[]> {
+    return this.http.get<BlogPost[]>(environment.apiHost + 'blog/status/' + status);
+  }
 }

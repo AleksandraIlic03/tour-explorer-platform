@@ -18,11 +18,13 @@ export class BlogListComponent implements OnInit {
   showMyBlogs: boolean = false;
   user: User; 
 
+  selectedFilter: string = 'all';
+
   constructor(private blogService: BlogService, private authService: AuthService, private router: Router, private route: ActivatedRoute) { }
 
   ngOnInit(): void {
-    this.loadAllBlogs();
     this.user = this.authService.user$.getValue();
+    this.filterBlogs('all');
   }
 
   goToDetails(blogId?: number): void {
@@ -30,20 +32,36 @@ export class BlogListComponent implements OnInit {
      this.router.navigate(['details', blogId], { relativeTo: this.route });
   }
 
-  loadAllBlogs(): void {
-    this.blogService.getAllBlogs().subscribe({
-      next: (data) => this.blogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime())
-    });
+filterBlogs(type: string): void {
+    this.selectedFilter = type;
+
+    if (type === 'all') {
+      this.blogService.getAllBlogs().subscribe({
+        next: (data) => this.setBlogs(data),
+        error: (err) => console.log(err)
+      });
+    }
+    else if (type === 'my') {
+      this.blogService.getMyBlogs().subscribe({
+        next: (data) => this.setBlogs(data),
+        error: (err) => console.log(err)
+      });
+    }
+    else if (type === 'active') {
+      this.blogService.getByStatus('Active').subscribe({
+        next: (data) => this.setBlogs(data),
+        error: (err) => console.log(err)
+      });
+    }
+    else if (type === 'famous') {
+      this.blogService.getByStatus('Famous').subscribe({
+        next: (data) => this.setBlogs(data),
+        error: (err) => console.log(err)
+      });
+    }
   }
 
-  loadMyBlogs(): void {
-    this.blogService.getMyBlogs().subscribe({
-      next: (data) => this.blogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime())
-    });
-  }
-
-  toggleMyBlogs(): void {
-    this.showMyBlogs = !this.showMyBlogs;
-    this.showMyBlogs ? this.loadMyBlogs() : this.loadAllBlogs();
+  private setBlogs(data: BlogPost[]): void {
+    this.blogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
   }
 }
