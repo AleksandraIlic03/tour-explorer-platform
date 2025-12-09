@@ -29,8 +29,6 @@ export class TourProblemService {
     );
   }
 
-
-
   createProblem(problem: TourProblem): Observable<TourProblem> {
     return this.http.post<TourProblem>(
       `${environment.apiHost}tourist/problemreporting`,
@@ -63,5 +61,19 @@ export class TourProblemService {
       dto
     );
   }
-  
+
+  markResolved(id: number, isResolved: boolean) {
+    return this.http.put(`${environment.apiHost}tourist/problemreporting/${id}/problem-resolved?isResolved=${isResolved}`, {});
+  }
+
+  getProblemById(id: number): Observable<TourProblem & { isResolved?: boolean }> {
+    const token = this.tokenStorage.getAccessToken();
+    if (!token) throw new Error('JWT token not found');
+
+    return this.http.get<TourProblem & { isResolved?: boolean }>(
+      `${environment.apiHost}tourist/problemreporting/${id}`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+  }
+
 }
