@@ -1,6 +1,9 @@
 <div *ngIf="blog" class="blog-details">
-  <div class="edit-btn" *ngIf="isMyBlog">
+  <div class="edit-btn" *ngIf="isMyBlog && blog?.status !== 'Archived'">
     <button mat-raised-button color="primary" (click)="goToEdit()">Edit Blog</button>
+    <button *ngIf="blog?.status === 'Published'" mat-raised-button color="warn" class="archive-btn" (click)="archiveBlog()" [disabled]="isArchiving">
+      {{ isArchiving ? 'Archiving...' : 'Archive' }}
+    </button>
   </div>
   <h2>{{ blog.title }}</h2>
   <div class="status-container" *ngIf="blog.status === 'Active' || blog.status === 'Famous'">

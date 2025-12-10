@@ -1,34 +1,23 @@
 <div class="blog-list-header">
-  <button mat-raised-button 
-            (click)="filterBlogs('all')" 
-            [color]="selectedFilter === 'all' ? 'primary' : ''">
-      All Blogs
+  <div class="left-buttons">
+    <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" (click)="toggleMyDrafts()" mat-raised-button color="primary">
+      {{ showMyDrafts ? 'All Blogs' : 'My Drafts' }}
     </button>
-
-    <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" 
-            mat-raised-button 
-            (click)="filterBlogs('my')" 
-            [color]="selectedFilter === 'my' ? 'primary' : ''">
-      My Blogs
+    <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" routerLink="/blog/create" mat-raised-button color="primary">Create a Blog</button>
+  </div>
+  
+  <div class="status-tabs">
+    <button 
+      *ngFor="let tab of statusTabs" 
+      [class.active]="selectedStatusTab === tab"
+      (click)="selectStatusTab(tab)"
+      mat-stroked-button
+      class="status-tab">
+      {{ tab }}
     </button>
-
-    <button mat-raised-button 
-            (click)="filterBlogs('active')" 
-            [color]="selectedFilter === 'active' ? 'primary' : ''">
-      Active
-    </button>
-
-    <button mat-raised-button 
-            (click)="filterBlogs('famous')" 
-            [color]="selectedFilter === 'famous' ? 'primary' : ''">
-      Famous
-    </button>
-  <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" routerLink="/blog/create" mat-raised-button color="primary">Create a Blog</button>
+  </div>
 </div>
 
 <div class="blog-list">
-  <div *ngIf="blogs.length === 0" class="no-blogs-msg">
-    No blogs found in this category.
-  </div>
-  <xp-blog-card *ngFor="let blog of blogs" [blog]="blog" (click)="goToDetails(blog.id!)"> </xp-blog-card>
+  <xp-blog-card *ngFor="let blog of filteredBlogs" [blog]="blog" (click)="goToDetails(blog.id!)"> </xp-blog-card>
 </div>

@@ -70,8 +70,20 @@ export class BlogService {
   vote(blogId: number, voteType: string): Observable<BlogPost> {
    return this.http.put<BlogPost>(`${this.apiUrl}${blogId}/vote/${voteType}`, {});
   }
-  
-  getByStatus(status: string): Observable<BlogPost[]> {
-    return this.http.get<BlogPost[]>(environment.apiHost + 'blog/status/' + status);
+  // Publish a blog post (PUT api/blog/{id}/publish)
+  publishBlog(postId: number): Observable<BlogPost> {
+    return this.http.put<BlogPost>(`${this.apiUrl}${postId}/publish`, {});
   }
+
+  // Archive a blog post (PUT api/blog/{id}/archive)
+  archiveBlog(postId: number): Observable<BlogPost> {
+    return this.http.put<BlogPost>(`${this.apiUrl}${postId}/archive`, {});
+  }
+
+  // Update a draft post's content without publishing (PUT api/blog/{id}/draft)
+  updateDraft(postId: number, dto: any): Observable<BlogPost> {
+    return this.http.put<BlogPost>(`${this.apiUrl}${postId}/draft`, dto);
+  }
+
+
 }

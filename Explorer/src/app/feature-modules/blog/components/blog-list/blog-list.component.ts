@@ -13,10 +13,13 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./blog-list.component.css']
 })
 export class BlogListComponent implements OnInit {
-
+  // Component properties
   blogs: BlogPost[] = [];
-  showMyBlogs: boolean = false;
-  user: User; 
+  filteredBlogs: BlogPost[] = [];
+  showMyDrafts: boolean = false;
+  user: User;
+  selectedStatusTab: string = 'All';
+  statusTabs: string[] = ['All', 'Published', 'Archived', 'Active', 'Famous']; 
 
   selectedFilter: string = 'all';
 
@@ -32,36 +35,49 @@ export class BlogListComponent implements OnInit {
      this.router.navigate(['details', blogId], { relativeTo: this.route });
   }
 
-filterBlogs(type: string): void {
-    this.selectedFilter = type;
+  loadAllBlogs(): void {
+    this.blogService.getAllBlogs().subscribe({
+      next: (data) => {
+        this.blogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
+        this.filterBlogsByStatus();
+      }
+    });
+  }
 
-    if (type === 'all') {
-      this.blogService.getAllBlogs().subscribe({
-        next: (data) => this.setBlogs(data),
-        error: (err) => console.log(err)
-      });
-    }
-    else if (type === 'my') {
-      this.blogService.getMyBlogs().subscribe({
-        next: (data) => this.setBlogs(data),
-        error: (err) => console.log(err)
-      });
-    }
-    else if (type === 'active') {
-      this.blogService.getByStatus('Active').subscribe({
-        next: (data) => this.setBlogs(data),
-        error: (err) => console.log(err)
-      });
-    }
-    else if (type === 'famous') {
-      this.blogService.getByStatus('Famous').subscribe({
-        next: (data) => this.setBlogs(data),
-        error: (err) => console.log(err)
-      });
+  loadMyBlogs(): void {
+    this.blogService.getMyBlogs().subscribe({
+      next: (data) => {
+        this.blogs = data.filter(blog => blog.status === 'Draft').sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
+        this.filterBlogsByStatus();
+      }
+    });
+  }
+
+  toggleMyDrafts(): void {
+    this.showMyDrafts = !this.showMyDrafts;
+    this.showMyDrafts ? this.loadMyBlogs() : this.loadAllBlogs();
+  }
+
+  selectStatusTab(status: string): void {
+    this.selectedStatusTab = status;
+    this.filterBlogsByStatus();
+  }
+
+  filterBlogsByStatus(): void {
+    if (this.selectedStatusTab === 'All') {
+      this.filteredBlogs = [...this.blogs];
+    } else {
+      this.filteredBlogs = this.blogs.filter(blog => blog.status === this.selectedStatusTab);
     }
   }
 
-  private setBlogs(data: BlogPost[]): void {
-    this.blogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
+  getStatusBadgeClass(status: string | undefined): string {
+    switch (status) {
+      case 'Published': return 'status-published';
+      case 'Archived': return 'status-archived';
+      case 'Active': return 'status-active';
+      case 'Famous': return 'status-famous';
+      default: return 'status-default';
+    }
   }
 }
