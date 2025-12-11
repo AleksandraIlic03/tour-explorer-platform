@@ -18,14 +18,16 @@ export class ShoppingCartComponent implements OnInit {
 
   ngOnInit(): void {
     this.authService.user$.subscribe(user => {
-      if (user) this.touristId = user.id;
+      if (user) {
+        if (user.role != "tourist") return;
+        this.touristId = user.id;
+      }
     });
 
     this.cartService.cartState.subscribe(state => {
       this.isOpen = state;
       if(this.isOpen) this.loadCart();
     });
-    this.loadCart();
   }
 
   loadCart(): void {
