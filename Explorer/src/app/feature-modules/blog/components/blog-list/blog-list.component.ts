@@ -27,7 +27,7 @@ export class BlogListComponent implements OnInit {
 
   ngOnInit(): void {
     this.user = this.authService.user$.getValue();
-    this.filterBlogs('all');
+    this.loadAllBlogs();
   }
 
   goToDetails(blogId?: number): void {

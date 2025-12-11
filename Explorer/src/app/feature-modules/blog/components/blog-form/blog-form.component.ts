@@ -25,9 +25,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
 
   selectedFiles: File[] = [];
   isSubmitting: boolean = false; // Zaštita od dvostrukog klika
-  // Track specific pending action so template can show per-button loading state
   pendingAction: 'creating' | 'savingDraft' | 'publishing' | 'uploading' | 'updating' | null = null;
-  // editMode: 'full' = draft / new, 'description-only' = published, 'read-only' = archived
   editMode: 'full' | 'description-only' | 'read-only' = 'full';
 
   constructor(private blogService: BlogService, private router: Router, private route: ActivatedRoute,  private snackBar: MatSnackBar) { }
@@ -100,7 +98,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
     this.selectedFiles = Array.from(event.target.files);
   }
 
-  submitForm(action: 'draft' | 'publish' | 'update' = 'update'): void {
+  submitForm(action: 'draft' | 'publish' | 'update' | 'createAndPublish' = 'update'): void {
     if (this.isSubmitting) {
       console.log('Form already submitting, ignoring duplicate click');
       return;
@@ -119,7 +117,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
     this.isSubmitting = true;
     if (action === 'draft') {
       this.pendingAction = this.blog && this.blog.id ? 'savingDraft' : 'creating';
-    } else if (action === 'publish') {
+    } else if (action === 'publish' || action === 'createAndPublish') {
       this.pendingAction = 'publishing';
     } else {
       this.pendingAction = this.blog ? 'updating' : 'creating';
@@ -136,16 +134,13 @@ export class BlogFormComponent implements OnChanges, OnInit {
       description: this.blogForm.value.description || ''
     };
 
-    // Handle actions using dedicated endpoints when appropriate
     if (action === 'draft') {
       if (this.blog && this.blog.id) {
-        // update draft via dedicated endpoint
         this.blogService.updateDraft(this.blog.id, { title: blogData.title, description: blogData.description }).subscribe({
           next: (savedBlog) => this.afterSave(savedBlog, 'Draft saved successfully!'),
           error: (err) => this.handleSaveError(err)
         });
       } else {
-        // create as draft
         blogData.status = 'Draft';
         this.blogService.createBlog(blogData).subscribe({
           next: (savedBlog) => this.afterSave(savedBlog, 'Draft created successfully!'),
@@ -156,9 +151,17 @@ export class BlogFormComponent implements OnChanges, OnInit {
       return;
     }
 
+    if (action === 'createAndPublish') {
+      this.blogService.createAndPublishBlog(blogData).subscribe({
+        next: (savedBlog: BlogPost) => this.afterSave(savedBlog, 'Blog published successfully!'),
+        error: (err: any) => this.handleSaveError(err)
+      });
+
+      return;
+    }
+
     if (action === 'publish') {
       if (this.blog && this.blog.id) {
-        // save changes first (use updateDraft to ensure content saved) then publish
         this.blogService.updateDraft(this.blog.id, { title: blogData.title, description: blogData.description }).subscribe({
           next: () => {
             this.blogService.publishBlog(this.blog!.id!).subscribe({
@@ -169,7 +172,6 @@ export class BlogFormComponent implements OnChanges, OnInit {
           error: (err) => this.handleSaveError(err)
         });
       } else {
-        // create as published
         blogData.status = 'Published';
         this.blogService.createBlog(blogData).subscribe({
           next: (savedBlog) => this.afterSave(savedBlog, 'Blog published successfully!'),
@@ -180,7 +182,6 @@ export class BlogFormComponent implements OnChanges, OnInit {
       return;
     }
 
-    // Default update flow
     const save$ = this.blog ? this.blogService.updateBlog(blogData) : this.blogService.createBlog(blogData);
     save$.subscribe({
       next: (savedBlog) => this.afterSave(savedBlog, this.blog ? 'Blog updated successfully!' : 'Blog created successfully!'),

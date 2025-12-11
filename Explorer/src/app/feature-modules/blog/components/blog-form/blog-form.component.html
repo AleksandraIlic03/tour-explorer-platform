@@ -37,10 +37,22 @@
     </ng-container>
 
     <ng-container *ngIf="editMode === 'full' && (!blog || blog?.status !== 'Draft')">
-      <button mat-raised-button color="primary" type="button" 
-              (click)="blog ? submitForm() : submitForm('draft')" [disabled]="isSubmitting || blogForm.invalid">
-        {{ pendingAction === 'creating' ? 'Creating...' : (pendingAction === 'updating' ? 'Updating...' : (blog ? 'Update' : 'Create')) }}
-      </button>
+      <ng-container *ngIf="!blog">
+        <button mat-raised-button color="primary" type="button" 
+                (click)="submitForm('draft')" [disabled]="isSubmitting || blogForm.invalid">
+          {{ pendingAction === 'creating' ? 'Creating...' : 'Create Draft' }}
+        </button>
+        <button mat-raised-button color="accent" type="button" 
+                (click)="submitForm('createAndPublish')" [disabled]="isSubmitting || blogForm.invalid">
+          {{ pendingAction === 'publishing' ? 'Publishing...' : 'Publish' }}
+        </button>
+      </ng-container>
+      <ng-container *ngIf="blog">
+        <button mat-raised-button color="primary" type="button" 
+                (click)="submitForm('update')" [disabled]="isSubmitting || blogForm.invalid">
+          {{ pendingAction === 'updating' ? 'Updating...' : 'Update' }}
+        </button>
+      </ng-container>
     </ng-container>
 
     <ng-container *ngIf="editMode === 'description-only'">
