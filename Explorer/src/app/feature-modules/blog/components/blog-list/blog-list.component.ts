@@ -21,11 +21,13 @@ export class BlogListComponent implements OnInit {
   selectedStatusTab: string = 'All';
   statusTabs: string[] = ['All', 'Published', 'Archived', 'Active', 'Famous']; 
 
+  selectedFilter: string = 'all';
+
   constructor(private blogService: BlogService, private authService: AuthService, private router: Router, private route: ActivatedRoute) { }
 
   ngOnInit(): void {
-    this.loadAllBlogs();
     this.user = this.authService.user$.getValue();
+    this.filterBlogs('all');
   }
 
   goToDetails(blogId?: number): void {

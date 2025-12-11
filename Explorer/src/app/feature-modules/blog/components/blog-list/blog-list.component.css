@@ -44,3 +44,10 @@
   transform: translateY(-2px);
   transition: transform 0.2s;
 }
+
+.no-blogs-msg {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-medium);
+  font-family: var(--font);
+}
