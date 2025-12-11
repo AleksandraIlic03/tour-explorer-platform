@@ -254,11 +254,11 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     const start = this.originMarker.getLatLng();
     const end = this.destinationMarker.getLatLng();
 
-    if (this.routeControl) this.map.removeControl(this.routeControl);
+    if (this.routeControl) this.routeControl.setWaypoints([]);
 
     this.routeControl = L.Routing.control({
       waypoints: [start, end],
-      router: L.routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', {profile: 'mapbox/walking'})
+      router: L.Routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', {profile: 'mapbox/walking'})
     }).addTo(this.map);
 
     this.routeControl.on('routesfound', (e: any) => {
@@ -280,8 +280,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     }
 
     if (this.routeControl) {
-      this.map.removeControl(this.routeControl);
-      this.routeControl = null;
+      this.routeControl.setWaypoints([]);
     }
   }
 
@@ -304,7 +303,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     // Create routing control for key points route
     this.keyPointsRouteControl = L.Routing.control({
       waypoints: waypoints,
-      router: L.routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', {profile: 'mapbox/walking'}),
+      router: L.Routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', {profile: 'mapbox/walking'}),
       routeWhileDragging: false,
       addWaypoints: false,
       fitSelectedRoutes: false,
@@ -315,8 +314,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
 
   private clearKeyPointsRoute(): void {
     if (this.keyPointsRouteControl) {
-      this.map.removeControl(this.keyPointsRouteControl);
-      this.keyPointsRouteControl = null;
+      this.keyPointsRouteControl.setWaypoints([]);
     }
   }
 
@@ -332,8 +330,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     }
 
     if (this.routeControl) {
-      this.map.removeControl(this.routeControl);
-      this.routeControl = null;
+      this.routeControl.setWaypoints([]);
     }
   }
    
@@ -385,12 +382,12 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     if (!this.map) return;
 
     if (this.routeControl) {
-       this.map.removeControl(this.routeControl);
-       this.routeControl = null;
+      this.routeControl.setWaypoints([]);
     }  
 
     this.routeControl = L.Routing.control({
       waypoints: [L.latLng(user.latitude, user.longitude), L.latLng(keypoint.latitude, keypoint.longitude)],
+      router: L.Routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', {profile: 'mapbox/walking'}),
       lineOptions: { styles: [{ color: '#3b82f6', weight: 4, opacity: 0.8 }], extendToWaypoints: true, missingRouteTolerance: 0},
       // @ts-ignore
       createMarker: () => null,
