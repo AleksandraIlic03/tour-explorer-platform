@@ -1,0 +1,27 @@
+.toast-container {
+  position: fixed;
+  bottom: 70px;
+  left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 3000;
+}
+
+.toast {
+  padding: 12px 20px;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+  font-size: large;
+  min-width: 150px;
+  min-height: 50px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  opacity: 0.95;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.toast.success { background-color: rgba(134, 231, 125, 1); }
+.toast.error { background-color: rgba(180, 13, 13, 1); }
+.toast.info { background-color: rgba(13, 127, 180, 1); }
+.toast.warning { background-color: rgba(240, 198, 60, 1); }
