@@ -1,0 +1,64 @@
+<div class="review-form-container">
+
+  <!-- Edit form with tabs, only when editing existing review -->
+  <ng-container *ngIf="shouldEdit && review?.id">
+    <mat-tab-group [(selectedIndex)]="selectedTabIndex" class="review-tabs">
+      <mat-tab label="Review Details">
+        <div class="tab-content">
+          <form [formGroup]="reviewForm" (ngSubmit)="updateReview()">
+            <div class="form-fields">
+              <mat-form-field appearance="outline">
+                <mat-label>Rating</mat-label>
+                <mat-select formControlName="rating">
+                  <mat-option *ngFor="let r of ratings" [value]="r">{{ r }}</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Comment</mat-label>
+                <textarea matInput
+                          cdkTextareaAutosize
+                          cdkAutosizeMinRows="3"
+                          cdkAutosizeMaxRows="6"
+                          formControlName="comment"></textarea>
+              </mat-form-field>
+
+              <div class="form-actions">
+                <button color="primary" type="button" (click)="updateReview()" mat-raised-button>
+                  Save Changes
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </ng-container>
+
+  <!-- New review form -->
+  <form [formGroup]="reviewForm" *ngIf="!shouldEdit" (ngSubmit)="addReview()">
+    <div class="form-fields">
+      <mat-form-field appearance="outline">
+        <mat-label>Rating</mat-label>
+        <mat-select formControlName="rating">
+          <mat-option *ngFor="let r of ratings" [value]="r">{{ r }}</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Comment</mat-label>
+        <textarea matInput
+                  cdkTextareaAutosize
+                  cdkAutosizeMinRows="3"
+                  cdkAutosizeMaxRows="6"
+                  formControlName="comment"></textarea>
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button color="primary" type="button" (click)="addReview()" mat-raised-button>
+          Add Review
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

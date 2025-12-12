@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { KeyPointDisplay, TourDisplay } from '../models/tour-display.model';
 import { environment } from 'src/env/environment';
+import { ReviewEdit } from '../models/review.model';
 
 @Injectable({
     providedIn: 'root'
@@ -27,5 +28,13 @@ export class TourDisplayService {
         `${this.apiUrl}/${tourId}/keypoints/${keyPointId}`
     );
 }
+
+    addReview(review: ReviewEdit): Observable<any> {
+        return this.http.post(`${this.apiUrl}/${review.tourId}/reviews`, review);
+    }
+
+    updateReview(reviewId: number, review: ReviewEdit): Observable<any> {
+        return this.http.put(`${this.apiUrl}/reviews/${reviewId}`, review);
+    }
 
 }
