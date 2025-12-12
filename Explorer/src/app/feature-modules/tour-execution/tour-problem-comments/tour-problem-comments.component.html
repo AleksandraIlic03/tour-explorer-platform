@@ -1,4 +1,24 @@
 <div class="comments-container">
+
+  <h2 class="mini-header">Problem Status</h2>
+  <div class="status-wrapper">
+    <div class="current-status-display" *ngIf="problem">
+      <span class="label">Current Status:</span> 
+      <span class="status-badge" [ngClass]="{'resolved': problem.isResolved, 'unresolved': !problem.isResolved}">
+        <i *ngIf="problem.isResolved" class="fas fa-check-circle"></i> 
+        <i *ngIf="!problem.isResolved" class="fas fa-exclamation-triangle"></i>  {{ problem.isResolved ? 'Resolved' : 'Unresolved' }}
+      </span>
+    </div>
+
+    <div class="status-change-control" *ngIf="problem && canChangeStatus()">
+      <label for="statusSelect">Change Status:</label>
+      <select id="statusSelect" [ngModel]="resolvedStatusModel" (ngModelChange)="updateResolvedStatus($event)">
+        <option value="true">Resolved</option>
+        <option value="false">Unresolved</option>
+      </select>
+    </div>
+  </div>
+
   <h2 class="mini-header">Comments</h2>
 
   <div class="no-comments" *ngIf="comments.length === 0">No comments yet.</div>

@@ -86,3 +86,156 @@ textarea { width: 100%;
     margin-top: 50px;
     font-style: italic;
 }
+
+
+
+
+
+
+
+
+.comments-container { 
+    max-width: 800px; 
+    margin: 20px auto; 
+}
+h2 {
+    margin-top: 20px;
+    color: #51abbb;
+};
+h3 {
+    color:#008080;
+    margin-top: 50px;
+    font-style: italic;
+}
+.comment-item { 
+    background: #f5f5f5; 
+    padding: 12px; 
+    border-radius: 6px; 
+    margin-bottom: 20px; 
+}
+.comment-header { 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 13px; 
+    color: #666; 
+}
+.comment-body { 
+    margin-top: 6px; 
+    font-size: 15px; 
+    margin-bottom: 10px;
+}
+.comment-body {
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 5px;
+}
+.author.Tourist {
+    color: #427ed3; 
+    font-weight: bold;
+}
+
+.author.Author {
+    color: #a86008;
+    font-weight: bold;
+}
+
+.author.Administrator {
+    color: #805858;
+    font-weight: bold;
+}
+.Tourist {
+  background-color: #eef6ff;
+}
+.Author {
+  background-color: #fff7e6;
+}
+.Administrator {
+  background-color: #f1f1f1;
+}
+textarea { width: 100%; 
+    min-height: 80px; 
+    padding: 10px; 
+    margin-top: 10px; 
+    border-radius: 6px; 
+    border: 1px solid #ccc; 
+}
+.btn-primary { 
+    margin-top: 10px; 
+    padding: 10px 20px;
+    border: 1px solid #409743;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    background-color: #4CAF50;
+}
+.btn-primary:hover {
+    background-color: #436e45;
+    color: white;
+    border: 1px solid #225524;
+}
+.no-comments {
+    font-style: italic;
+    color: #c9bebe;
+    margin-bottom: 20px;
+}
+.add-comment-title {
+    color:#008080;
+    margin-top: 50px;
+    font-style: italic;
+}
+
+.status-wrapper {
+    display: flex;
+    align-items: center; 
+    gap: 20px; 
+}
+
+.current-status-display .label {
+    font-weight: 600;
+    color: #333;
+    margin-right: 12px;
+}
+
+.status-badge {
+    width: 110px;
+    height: 32px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 4px 10px; 
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    color: #fff;
+    box-sizing: border-box;
+    line-height: 1;
+}
+
+.resolved {
+    background-color: #28a745;
+}
+
+.unresolved {
+    background-color: #dc3545;
+}
+
+.status-badge i {
+    margin-right: 2px;
+}
+
+.status-change-control label {
+    font-weight: 600;
+    color: #333;
+    margin-right: 12px;
+}
+
+.status-change-control select {
+    font-weight: 600;
+    padding: 5px 8px;
+    height: 32px;
+    line-height: 1.2;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    background-color: #f8f8f8;
+    cursor: pointer;
+}
