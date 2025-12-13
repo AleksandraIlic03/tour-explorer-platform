@@ -22,6 +22,8 @@ export interface TourProblem {
   description: string;
   occurredAt: Date;
   createdAt?: Date;
+  isResolved?: boolean;
+  deadline?: Date;
 }
 
 export interface Comment {

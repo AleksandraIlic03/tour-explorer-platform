@@ -20,7 +20,7 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let problem of problems">
+        <tr *ngFor="let problem of problems" [ngClass]="{'overdue-problem': user?.role === 'administrator' && isOverdue(problem)}">
           <td>{{ problem.tourId }}</td>
           <td>{{ getCategoryLabel(problem.category) }}</td>
           <td>
