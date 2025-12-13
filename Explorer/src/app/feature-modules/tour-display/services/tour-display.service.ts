@@ -4,11 +4,18 @@ import { Observable } from 'rxjs';
 import { KeyPointDisplay, TourDisplay } from '../models/tour-display.model';
 import { environment } from 'src/env/environment';
 
+export interface TourPurchaseToken {
+  tourId: number;
+  touristId: number;
+  token: string; 
+}
+
 @Injectable({
     providedIn: 'root'
 })
 export class TourDisplayService {
     private apiUrl = environment.apiHost + 'public/tours';
+    private tokenUrl = environment.apiHost + 'tour-purchase-token';
 
     constructor(private http: HttpClient) { }
 
@@ -26,6 +33,9 @@ export class TourDisplayService {
     return this.http.get<KeyPointDisplay>(
         `${this.apiUrl}/${tourId}/keypoints/${keyPointId}`
     );
-}
+    }
 
+    isTourPurchased(tourId: number, touristId: number): Observable<TourPurchaseToken> {
+      return this.http.get<TourPurchaseToken>(`${this.tokenUrl}/${touristId}`, { params: { tourId } });
+    }
 }
