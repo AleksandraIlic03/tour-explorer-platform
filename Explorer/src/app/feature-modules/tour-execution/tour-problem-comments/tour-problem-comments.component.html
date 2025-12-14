@@ -10,7 +10,8 @@
       </span>
     </div>
 
-    <div class="status-change-control" *ngIf="problem && canChangeStatus()">
+    <div class="status-change-control" 
+     *ngIf="problem && canChangeStatus() && problem.deadline">
       <label for="statusSelect">Change Status:</label>
       <select id="statusSelect" [ngModel]="resolvedStatusModel" (ngModelChange)="updateResolvedStatus($event)">
         <option value="true">Resolved</option>
@@ -19,6 +20,53 @@
     </div>
   </div>
 
+
+  <div *ngIf="user?.role === 'administrator' && problem && !problem.isResolved && !problem.deadline" class="deadline-section">
+    <h3>Set Deadline</h3>
+
+    <div class="form-group">
+      <label>Deadline Date *</label>
+      <input type="date" class="form-control" [(ngModel)]="deadlineDate"/>
+    </div>
+
+    <div class="form-group">
+      <label>Deadline Time (24h format) *</label>
+      <div class="time-picker">
+        <select [(ngModel)]="deadlineHour" class="time-select">
+          <option value="" disabled>HH</option>
+          <option *ngFor="let h of hours" [value]="h">{{ h }}</option>
+        </select>
+        <span class="time-separator">:</span>
+        <select [(ngModel)]="deadlineMinute" class="time-select">
+          <option value="" disabled>MM</option>
+          <option *ngFor="let m of minutes" [value]="m">{{ m }}</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-submit" (click)="setDeadline()">Set Deadline</button>
+    <div *ngIf="isDeadlineInvalid && (deadlineDate || deadlineHour !== undefined || deadlineMinute !== undefined)" class="deadline-error">
+      Deadline cannot be in the past.
+    </div>
+
+  </div>
+
+
+  <div *ngIf="problem?.deadline" 
+     class="deadline-display" 
+     [ngClass]="{'past-deadline': isDeadlinePast}">
+    <span class="deadline-label">Deadline:</span>
+    <span class="deadline-value">{{ problem.deadline | date:'dd/MM/yyyy HH:mm' }}</span>
+  </div>
+
+  <button *ngIf="user?.role === 'administrator'" 
+        class="btn-close-tour" 
+        [disabled]="isTourClosed || !canCloseTour()" 
+        (click)="closeTour()">
+    {{ closeTourButtonText }}
+  </button>
+
+  
   <h2 class="mini-header">Comments</h2>
 
   <div class="no-comments" *ngIf="comments.length === 0">No comments yet.</div>

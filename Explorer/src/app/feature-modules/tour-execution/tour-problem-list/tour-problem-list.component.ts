@@ -36,7 +36,12 @@ export class TourProblemListComponent implements OnInit {
   loadProblems(): void {
     this.tourProblemService.getProblems(this.page, this.pageSize).subscribe({
       next: (result: PagedResults<TourProblem>) => {
-        this.problems = result.results;
+        this.problems = result.results.map(p => ({
+        ...p,
+        createdAt: p.createdAt ? new Date(p.createdAt) : undefined,
+        occurredAt: new Date(p.occurredAt),
+        deadline: p.deadline ? new Date(p.deadline) : undefined
+      }));
         this.totalCount = result.totalCount;
       },
       error: (err) => {
@@ -101,4 +106,14 @@ export class TourProblemListComponent implements OnInit {
     };
     return classes[priority];
   }
+
+  isOverdue(problem: TourProblem): boolean {
+  if (problem.isResolved || !problem.createdAt) return false;
+
+  const now = new Date();
+  const diffMs = now.getTime() - problem.createdAt.getTime();
+  const diffDays = diffMs / (1000 * 60 * 60 * 24);
+  return diffDays > 5;
+}
+
 }

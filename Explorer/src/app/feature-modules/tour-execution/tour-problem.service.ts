@@ -66,14 +66,36 @@ export class TourProblemService {
     return this.http.put(`${environment.apiHost}tourist/problemreporting/${id}/problem-resolved?isResolved=${isResolved}`, {});
   }
 
-  getProblemById(id: number): Observable<TourProblem & { isResolved?: boolean }> {
+  getProblemById(id: number): Observable<TourProblem> {
     const token = this.tokenStorage.getAccessToken();
     if (!token) throw new Error('JWT token not found');
 
-    return this.http.get<TourProblem & { isResolved?: boolean }>(
+    return this.http.get<TourProblem>(
       `${environment.apiHost}tourist/problemreporting/${id}`,
       { headers: { Authorization: `Bearer ${token}` } }
     );
   }
+
+  setDeadline(problemId: number, deadline: Date): Observable<TourProblem> {
+    return this.http.put<TourProblem>(
+      `${environment.apiHost}tourist/problemreporting/${problemId}/deadline`,
+      { deadline: deadline.toISOString() }
+    );
+  }
+
+  closeTour(tourId: number) {
+    return this.http.post(`${environment.apiHost}admin/tours/${tourId}/close`, {});
+  }
+
+  getTourStatus(tourId: number) {
+    const token = this.tokenStorage.getAccessToken();
+    if (!token) throw new Error('JWT token not found');
+
+    return this.http.get<{ status: number }>(
+      `${environment.apiHost}admin/tours/${tourId}/tour-status`,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+  }
+
 
 }

@@ -148,3 +148,8 @@ tr:hover {
   color: #999;
   font-size: 18px;
 }
+
+.overdue-problem {
+  background-color: #f0b5b5;
+  font-weight: bold;
+}
