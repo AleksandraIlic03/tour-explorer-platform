@@ -29,6 +29,8 @@
                 My Profile
             </button>
 
+            <!-- Notification Bell (prikazuje se za turistu, autora i admina) -->
+            <xp-notification-bell *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')"></xp-notification-bell>
 
 
         </div>
