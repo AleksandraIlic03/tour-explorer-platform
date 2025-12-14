@@ -58,11 +58,10 @@
           </div>
         </div>
 
-        <div class="map-container">
-          <div class="map-placeholder">
-            <p>Map view</p>
-            <small>Lat: {{ keyPoint.location.latitude }}, Lon: {{ keyPoint.location.longitude }}</small>
-          </div>
+        <div class="keypoint-map">
+          <app-map
+            [keyPoints]="[keyPoint]">
+          </app-map>
         </div>
       </div>
     </div>
