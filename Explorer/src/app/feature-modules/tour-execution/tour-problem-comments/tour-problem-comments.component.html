@@ -56,15 +56,16 @@
      class="deadline-display" 
      [ngClass]="{'past-deadline': isDeadlinePast}">
     <span class="deadline-label">Deadline:</span>
-    <span class="deadline-value">{{ problem.deadline | date:'dd/MM/yyyy HH:mm':'UTC' }}</span>
+    <span class="deadline-value">{{ problem.deadline | date:'dd/MM/yyyy HH:mm' }}</span>
   </div>
 
-  <button *ngIf="user?.role === 'administrator' && problem?.deadline" 
+  <button *ngIf="user?.role === 'administrator'" 
         class="btn-close-tour" 
-        [disabled]="isTourClosed" 
+        [disabled]="isTourClosed || !canCloseTour()" 
         (click)="closeTour()">
     {{ closeTourButtonText }}
   </button>
+
   
   <h2 class="mini-header">Comments</h2>
 

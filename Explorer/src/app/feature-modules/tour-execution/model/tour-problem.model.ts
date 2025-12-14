@@ -24,6 +24,7 @@ export interface TourProblem {
   createdAt?: Date;
   isResolved?: boolean;
   deadline?: Date;
+  tourStatus: number | undefined;
 }
 
 export interface Comment {

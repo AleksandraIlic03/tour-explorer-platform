@@ -18,14 +18,14 @@ export class TourProblemCommentsComponent implements OnInit {
   problem!: TourProblem;
   resolvedStatusModel: string | undefined;
   deadlineModel?: string;
-  deadlineDate?: Date;
+  deadlineDate?: string;
   deadlineHour?: number;
   deadlineMinute?: number;
   hours = Array.from({ length: 24 }, (_, i) => i);
   minutes = Array.from({ length: 60 }, (_, i) => i);
   today = new Date();
   allProblems: TourProblem[] = [];
-
+  tourStatus?: number;
 
   constructor(
     private route: ActivatedRoute,
@@ -47,6 +47,7 @@ export class TourProblemCommentsComponent implements OnInit {
       this.problem = problem;
       this.resolvedStatusModel = this.problem.isResolved ? 'true' : 'false'; 
       this.loadAllProblems();
+      this.loadTourStatus();
     },
     error: (err) => console.error('Failed to load problem', err)
     });
@@ -109,30 +110,35 @@ export class TourProblemCommentsComponent implements OnInit {
   }
 
   setDeadline(): void {
-    if (!this.deadlineDate || this.deadlineHour === undefined || this.deadlineMinute === undefined || !this.problem) return;
-
-    const localDate = new Date(this.deadlineDate);
-    const deadlineUTC = new Date(Date.UTC(
-      localDate.getFullYear(),
-      localDate.getMonth(),
-      localDate.getDate(),
-      this.deadlineHour,
-      this.deadlineMinute,
-      0
-    ));
-
-    this.service.setDeadline(this.problem.id!, deadlineUTC).subscribe({
-      next: (updatedProblem) => {
-        updatedProblem.deadline = updatedProblem.deadline ? new Date(updatedProblem.deadline) : undefined;
-        this.problem.deadline = updatedProblem.deadline;
-
-        this.deadlineDate = undefined;
-        this.deadlineHour = undefined;
-        this.deadlineMinute = undefined;
-      },
-      error: (err) => console.error('Failed to set deadline', err)
-    });
+  if (!this.deadlineDate || this.deadlineHour === undefined || this.deadlineMinute === undefined || !this.problem) {
+    return;
   }
+
+  const dateParts = this.deadlineDate.split('-').map(Number);
+
+  const localDate = new Date(
+    dateParts[0],        // year
+    dateParts[1] - 1,    // month (0-based)
+    dateParts[2],        // day
+    this.deadlineHour,
+    this.deadlineMinute,
+    0
+  );
+
+  this.service.setDeadline(this.problem.id!, localDate).subscribe({
+    next: (updatedProblem) => {
+      this.problem.deadline = updatedProblem.deadline
+        ? new Date(updatedProblem.deadline)
+        : undefined;
+
+      this.deadlineDate = undefined;
+      this.deadlineHour = undefined;
+      this.deadlineMinute = undefined;
+    },
+    error: (err) => console.error('Failed to set deadline', err)
+  });
+}
+
 
   get isDeadlinePast(): boolean {
     if (!this.problem?.deadline) return false;
@@ -141,26 +147,37 @@ export class TourProblemCommentsComponent implements OnInit {
   }
 
   get isDeadlineInvalid(): boolean {
-    if (!this.deadlineDate || this.deadlineHour === undefined || this.deadlineMinute === undefined) return true;
-
-    const localDate = new Date(this.deadlineDate);
-    const selectedDeadline = new Date(
-      localDate.getFullYear(),
-      localDate.getMonth(),
-      localDate.getDate(),
-      this.deadlineHour,
-      this.deadlineMinute,
-      0
-    );
-
-    return selectedDeadline <= new Date();
+  if (!this.deadlineDate || this.deadlineHour === undefined || this.deadlineMinute === undefined) {
+    return true;
   }
+
+  const [y, m, d] = this.deadlineDate.split('-').map(Number);
+
+  const selectedDeadline = new Date(
+    y,
+    m - 1,
+    d,
+    this.deadlineHour,
+    this.deadlineMinute,
+    0
+  );
+
+  return selectedDeadline <= new Date();
+}
+
 
   canCloseTour(): boolean {
-    if (!this.allProblems || this.allProblems.length === 0) return false;
+  if (!this.allProblems || this.allProblems.length === 0) return false;
 
-    return this.allProblems.some(p => !p.isResolved && p.deadline && new Date(p.deadline) <= new Date());
+  // Tura može da se zatvori ako postoji bar jedan problem čiji je deadline prošao
+  return this.allProblems.some(p => !p.isResolved && p.deadline && new Date(p.deadline) <= new Date());
+}
+
+  get isTourClosed(): boolean {
+    // Dugme je disabled samo ako je tura zaista zatvorena
+    return this.tourStatus === 3;
   }
+
 
   closeTour(): void {
     if (!this.problem || !this.problem.tourId) return;
@@ -170,14 +187,17 @@ export class TourProblemCommentsComponent implements OnInit {
       error: (err: any) => console.error(err)
     });
   }
-
-  get isTourClosed(): boolean {
-    return !this.canCloseTour();
-  }
-
   get closeTourButtonText(): string {
     return 'Close Tour';
   }
 
+  loadTourStatus(): void {
+  if (!this.problem?.tourId) return;
+
+    this.service.getTourStatus(this.problem.tourId).subscribe({
+      next: (res) => this.tourStatus = res.status,
+      error: (err) => console.error('Failed to get tour status', err)
+    });
+  }
 
 }
