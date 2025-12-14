@@ -15,6 +15,7 @@ export class TourDetailComponent implements OnInit {
   loading = true;
   error: string | null = null;
   touristId: number;
+  isPurchased = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -25,8 +26,8 @@ export class TourDetailComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.loadTour();
     this.touristId = this.authService.user$.value.id;
+    this.loadTour();
   }
 
   goBack(): void {
@@ -38,23 +39,23 @@ export class TourDetailComponent implements OnInit {
     this.router.navigate(['/public/tours', this.tour.id, 'keypoints', keyPointId]);
   }
 
-  loadTour(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+ loadTour(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!id) {
       this.error = 'Tour not found';
       this.loading = false;
       return;
     }
 
-    this.tourService.getTourById(+id).subscribe({
-      next: (tour) => {
+    this.tourService.getTourById(id).subscribe({
+      next: tour => {
         this.tour = tour;
         this.loading = false;
+        this.checkIfPurchased(tour.id);
       },
-      error: (err) => {
-        this.error = 'An error occurred while loading tour';
+      error: err => {
+        this.error = 'Error loading tour';
         this.loading = false;
-        console.error('Error loading tour:', err);
       }
     });
   }
@@ -79,4 +80,36 @@ export class TourDetailComponent implements OnInit {
     this.cartService.addToCart(this.touristId, this.tour.id).subscribe();
     this.goBack();
   }
+
+  private checkIfPurchased(tourId: number): void {
+    this.tourService.isTourPurchased(tourId, this.touristId).subscribe({
+      next: _ => {
+        this.isPurchased = true;
+      },
+      error: err => {
+        if (err.status === 404) {
+          this.isPurchased = false;
+        } else {
+          console.error('Error checking purchase', err);
+          this.isPurchased = false;
+        }
+      }
+    });
+  }
+
+  onActionButtonClick(): void {
+    if (!this.tour?.id) return;
+
+    if (this.isPurchased) {
+      this.router.navigate(['/tour-session', this.tour.id]);
+    } else {
+      this.cartService.addToCart(this.touristId, this.tour.id).subscribe({
+        next: () => {
+          alert('Tour added to cart. You can now start it after checkout.');
+        },
+        error: err => console.error('Error adding to cart', err)
+      });
+    }
+  }
+
 }
