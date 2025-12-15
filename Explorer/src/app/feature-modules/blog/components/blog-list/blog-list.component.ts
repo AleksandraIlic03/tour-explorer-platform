@@ -5,6 +5,8 @@ import { Router } from '@angular/router';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ActivatedRoute } from '@angular/router';
+import { forkJoin, of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 
 @Component({
@@ -38,8 +40,40 @@ export class BlogListComponent implements OnInit {
   loadAllBlogs(): void {
     this.blogService.getAllBlogs().subscribe({
       next: (data) => {
-        this.blogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
-        this.filterBlogsByStatus();
+        const sortedBlogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
+        
+        // Load images for all blogs before displaying
+        if (sortedBlogs.length === 0) {
+          this.blogs = [];
+          this.filterBlogsByStatus();
+          return;
+        }
+
+        const imageRequests = sortedBlogs.map(blog => 
+          blog.id 
+            ? this.blogService.getImagesByBlogId(blog.id).pipe(
+                catchError(err => {
+                  console.error(`Failed to load images for blog ${blog.id}:`, err);
+                  return of([]);
+                })
+              )
+            : of([])
+        );
+
+        forkJoin(imageRequests).subscribe({
+          next: (imagesArray) => {
+            sortedBlogs.forEach((blog, index) => {
+              blog.images = imagesArray[index];
+            });
+            this.blogs = sortedBlogs;
+            this.filterBlogsByStatus();
+          },
+          error: (err) => {
+            console.error('Error loading images:', err);
+            this.blogs = sortedBlogs;
+            this.filterBlogsByStatus();
+          }
+        });
       }
     });
   }
@@ -47,8 +81,41 @@ export class BlogListComponent implements OnInit {
   loadMyBlogs(): void {
     this.blogService.getMyBlogs().subscribe({
       next: (data) => {
-        this.blogs = data.filter(blog => blog.status === 'Draft').sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
-        this.filterBlogsByStatus();
+        const draftBlogs = data.filter(blog => blog.status === 'Draft').sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
+        
+        if (draftBlogs.length === 0) {
+          this.blogs = [];
+          this.filterBlogsByStatus();
+          return;
+        }
+
+        // Load images for all draft blogs before displaying
+        const imageRequests = draftBlogs.map(blog => 
+          blog.id 
+            ? this.blogService.getImagesByBlogId(blog.id).pipe(
+                catchError(err => {
+                  console.error(`Failed to load images for blog ${blog.id}:`, err);
+                  return of([]);
+                })
+              )
+            : of([])
+        );
+
+        forkJoin(imageRequests).subscribe({
+          next: (imagesArray) => {
+            draftBlogs.forEach((blog, index) => {
+              blog.images = imagesArray[index];
+              console.log(`Blog ${blog.id} loaded with ${imagesArray[index].length} images`);
+            });
+            this.blogs = draftBlogs;
+            this.filterBlogsByStatus();
+          },
+          error: (err) => {
+            console.error('Error loading images for drafts:', err);
+            this.blogs = draftBlogs;
+            this.filterBlogsByStatus();
+          }
+        });
       }
     });
   }

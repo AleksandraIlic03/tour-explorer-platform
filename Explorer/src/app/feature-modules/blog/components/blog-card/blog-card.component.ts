@@ -20,23 +20,28 @@ export class BlogCardComponent {
     this.click.emit();
   }
 
-  constructor(private authService: AuthService, private blogService: BlogService) {}
+  constructor(private authService: AuthService, private blogService: BlogService) {}    
 
   ngOnInit(): void {
-  this.user = this.authService.user$.getValue();
+    this.user = this.authService.user$.getValue();
+    console.log('Blog card initialized with blog:', this.blog);
+    console.log('Blog images:', this.blog.images);
 
-  if (this.blog.images?.length) {
-    this.blog.images.forEach(img => {
-      if (img.id != null) {
-        this.blogService.getImageBlob(img.id).subscribe(blob => {
-          this.imageUrls.push(URL.createObjectURL(blob));
-        });
-      }
-    });
-  }
-}
-
-  nextImage(event: Event): void {
+    if (this.blog.images?.length) {
+      this.blog.images.forEach(img => {
+        console.log('Processing image:', img);
+        if (img.id != null) {
+          this.blogService.getImageBlob(img.id).subscribe(blob => {
+            const url = URL.createObjectURL(blob);
+            console.log('Image URL created:', url);
+            this.imageUrls.push(url);
+          });
+        }
+      });
+    } else {
+      console.log('No images found for blog:', this.blog.id);
+    }
+  }  nextImage(event: Event): void {
     event.stopPropagation();
     if (this.imageUrls.length > 0) {
       this.currentImageIndex = (this.currentImageIndex + 1) % this.imageUrls.length;
