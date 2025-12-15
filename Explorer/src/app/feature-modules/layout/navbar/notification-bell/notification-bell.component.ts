@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
 import { NotificationService } from 'src/app/shared/notification/notification.service';
 import { Notification } from 'src/app/shared/model/notification.model';
 import { Router } from '@angular/router';
@@ -8,7 +8,8 @@ import { switchMap } from 'rxjs/operators';
 @Component({
   selector: 'xp-notification-bell',
   templateUrl: './notification-bell.component.html',
-  styleUrls: ['./notification-bell.component.css']
+  styleUrls: ['./notification-bell.component.css'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class NotificationBellComponent implements OnInit, OnDestroy {
   unreadCount: number = 0;
@@ -18,7 +19,8 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
 
   constructor(
     private notificationService: NotificationService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
@@ -26,7 +28,10 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     // Osvežavanje svakih 10 sekundi
     this.refreshSubscription = interval(10000)
       .pipe(switchMap(() => this.notificationService.getMyUnreadCount()))
-      .subscribe(count => this.unreadCount = count);
+      .subscribe(count => {
+        this.unreadCount = count;
+        this.cdr.markForCheck();
+      });
   }
 
   ngOnDestroy(): void {
@@ -38,11 +43,13 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
   loadUnreadCount(): void {
     this.notificationService.getMyUnreadCount().subscribe(count => {
       this.unreadCount = count;
+      this.cdr.markForCheck();
     });
   }
 
   toggleDropdown(): void {
     this.showDropdown = !this.showDropdown;
+    this.cdr.markForCheck();
     if (this.showDropdown) {
       this.loadNotifications();
     }
@@ -51,14 +58,18 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
   loadNotifications(): void {
     this.notificationService.getMyUnreadNotifications().subscribe(notifications => {
       this.notifications = notifications.slice(0, 5); // Prikazujemo prvih 5
+      this.cdr.markForCheck();
     });
   }
 
   onNotificationClick(notification: Notification): void {
+    // Prvo zatvori dropdown
+    this.showDropdown = false;
+    this.cdr.markForCheck();
+    
     // Označavamo kao pročitanu
     this.notificationService.markAsRead(notification.id).subscribe(() => {
       this.loadUnreadCount();
-      this.showDropdown = false;
       
       // Navigacija na actionUrl
       if (notification.actionUrl) {
@@ -75,10 +86,14 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     Promise.all(markPromises).then(() => {
       this.loadUnreadCount();
       this.loadNotifications();
+      this.cdr.markForCheck();
       
-      // Ako smo na stranici notifikacija, osveži je
+      // Ako smo na stranici notifikacija, ponovo učitaj podatke umesto reload
       if (this.router.url === '/notifications') {
-        window.location.reload();
+        // Navigate to the same route to trigger reload
+        this.router.navigateByUrl('/', {skipLocationChange: true}).then(() => {
+          this.router.navigate(['/notifications']);
+        });
       }
     });
   }
@@ -94,6 +109,7 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
         if (wasUnread && this.unreadCount > 0) {
           this.unreadCount--;
         }
+        this.cdr.markForCheck();
         // I ponovo učitaj sa servera da budeš siguran
         setTimeout(() => this.loadUnreadCount(), 200);
       });
@@ -108,6 +124,7 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
       if (this.unreadCount > 0) {
         this.unreadCount--;
       }
+      this.cdr.markForCheck();
       // I ponovo učitaj sa servera da budeš siguran
       setTimeout(() => this.loadUnreadCount(), 200);
     });
@@ -115,6 +132,7 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
 
   viewAllNotifications(): void {
     this.showDropdown = false;
+    this.cdr.markForCheck();
     this.router.navigate(['/notifications']);
   }
 
@@ -145,5 +163,16 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     if (diffDays < 7) return `${diffDays}d ago`;
     
     return created.toLocaleDateString();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent): void {
+    const target = event.target as HTMLElement;
+    const clickedInside = target.closest('.notification-bell-container');
+    
+    if (!clickedInside && this.showDropdown) {
+      this.showDropdown = false;
+      this.cdr.markForCheck();
+    }
   }
 }

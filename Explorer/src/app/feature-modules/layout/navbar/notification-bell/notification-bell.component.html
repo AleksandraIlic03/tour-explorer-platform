@@ -1,6 +1,6 @@
 <div class="notification-bell-container">
   <button mat-icon-button class="notification-button" (click)="toggleDropdown()">
-    <mat-icon [matBadge]="unreadCount" [matBadgeHidden]="unreadCount === 0" matBadgeColor="warn" matBadgeSize="small">
+    <mat-icon [matBadge]="unreadCount" [matBadgeHidden]="unreadCount === 0" matBadgeColor="warn" matBadgeSize="small" aria-hidden="false">
       notifications
     </mat-icon>
   </button>

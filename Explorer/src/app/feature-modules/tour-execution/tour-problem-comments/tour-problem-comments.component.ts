@@ -47,7 +47,10 @@ export class TourProblemCommentsComponent implements OnInit {
       this.problem = problem;
       this.resolvedStatusModel = this.problem.isResolved ? 'true' : 'false'; 
       this.loadAllProblems();
-      this.loadTourStatus();
+      // Učitaj tour status samo za administratore
+      if (this.user?.role === 'administrator') {
+        this.loadTourStatus();
+      }
     },
     error: (err) => console.error('Failed to load problem', err)
     });
@@ -185,8 +188,10 @@ export class TourProblemCommentsComponent implements OnInit {
     this.service.closeTour(this.problem.tourId).subscribe({
       next: () => {
         alert('Tour successfully closed');
-        // Osvežavanje statusa ture da bi dugme bilo disabled
-        this.loadTourStatus();
+        // Osvežavanje statusa ture da bi dugme bilo disabled (samo za admin-e)
+        if (this.user?.role === 'administrator') {
+          this.loadTourStatus();
+        }
       },
       error: (err: any) => console.error(err)
     });
