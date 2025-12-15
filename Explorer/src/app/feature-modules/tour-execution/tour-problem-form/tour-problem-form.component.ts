@@ -121,7 +121,8 @@ export class TourProblemFormComponent implements OnInit {
       priority: +formValue.priority,
       description: formValue.description,
       occurredAt: dateObj,
-      createdAt: this.isEditMode ? this.originalCreatedAt : undefined // Sačuvaj originalni createdAt pri edit-u
+      createdAt: this.isEditMode ? this.originalCreatedAt : undefined, // Sačuvaj originalni createdAt pri edit-u
+      tourStatus: undefined
     };
 
     if (this.isEditMode) {
