@@ -1,0 +1,56 @@
+#user-management {
+  margin: 20px;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+p {
+  font-size: 20px;
+  margin: 0;
+}
+
+/* CONTENT LAYOUT */
+#user-management-content {
+  display: flex;
+  gap: 40px;
+}
+
+/* TABLE */
+.user-table {
+  flex: 1;
+}
+
+/* RIGHT PANEL */
+.right-panel {
+  width: 350px;
+}
+
+/* FORM */
+.user-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* STATUS BADGES */
+.status {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.status.active {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status.blocked {
+  background-color: #ffebee;
+  color: #c62828;
+}

@@ -1,37 +1,111 @@
-<h2>Admin User Management</h2>
+<div id="user-management">
 
-<form [formGroup]="createForm" (ngSubmit)="onCreateUser()">
-  <input formControlName="username" placeholder="Username">
-  <input formControlName="password" placeholder="Password" type="password">
-  <input formControlName="email" placeholder="Email">
-  
-  <select formControlName="role">
-    <option value="Administrator">Administrator</option>
-    <option value="Author">Author</option>
-  </select> <button type="submit" [disabled]="createForm.invalid">Create User</button>
-</form>
+  <!-- HEADER -->
+  <div class="header">
+    <p>User Management</p>
 
-<table *ngIf="users.length > 0">
-  <thead>
-    <tr>
-      <th>Username</th>
-      <th>Email</th>
-      <th>Role</th>
-      <th>Status</th>
-      <th>Actions</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let user of users">
-      <td>{{user.username}}</td>
-      <td>{{user.email}}</td>
-      
-      <td>{{ user.role | titlecase }}</td>
-      <td>{{user.isActive ? 'Active' : 'Blocked'}}</td>
-      <td>
-        <button *ngIf="user.role?.toLowerCase() !== 'administrator'" (click)="onBlockUser(user)" [disabled]="!user.isActive">Block</button>
-        <span *ngIf="user.role?.toLowerCase() === 'administrator'"></span>
-      </td>
-    </tr>
-  </tbody>
-</table>
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="toggleCreateForm()">
+      <mat-icon>{{ showCreateForm ? 'close' : 'person_add' }}</mat-icon>
+      {{ showCreateForm ? 'Cancel' : 'Add new user' }}
+    </button>
+  </div>
+
+  <hr />
+
+  <!-- CONTENT -->
+  <div id="user-management-content">
+
+    <!-- TABLE -->
+    <div class="user-table">
+      <table *ngIf="users.length > 0">
+        <thead>
+          <tr>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Status</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.username }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.role | titlecase }}</td>
+            <td>
+              <span
+                class="status"
+                [class.active]="user.isActive"
+                [class.blocked]="!user.isActive">
+                {{ user.isActive ? 'Active' : 'Blocked' }}
+              </span>
+            </td>
+            <td>
+              <button
+                *ngIf="user.role?.toLowerCase() !== 'administrator' && user.isActive"
+                mat-icon-button
+                color="warn"
+                (click)="onBlockUser(user)">
+                <mat-icon>block</mat-icon>
+              </button>
+
+              <button
+                *ngIf="user.role?.toLowerCase() !== 'administrator' && !user.isActive"
+                mat-icon-button
+                color="primary"
+                (click)="onUnblockUser(user)">
+                <mat-icon>lock_open</mat-icon>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+      <!-- CREATE FORM -->
+      <div class="user-form" *ngIf="showCreateForm">
+        <form [formGroup]="createForm" (ngSubmit)="onCreateUser()">
+          <mat-form-field appearance="outline">
+            <mat-label>Username</mat-label>
+            <input matInput formControlName="username">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Password</mat-label>
+            <input matInput type="password" formControlName="password">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Role</mat-label>
+            <mat-select formControlName="role">
+              <mat-option value="Administrator">Administrator</mat-option>
+              <mat-option value="Author">Author</mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="createForm.invalid">
+            Create user
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+  </div>
+</div>
