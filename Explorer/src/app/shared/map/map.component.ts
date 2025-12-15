@@ -312,6 +312,63 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     } as any).addTo(this.map);
   }
 
+  public getTourLength(newLocation?: { latitude: number, longitude: number }): Promise<number> {
+    return new Promise((resolve, reject) => {
+      let pointsToRoute = this.keyPoints ? [...this.keyPoints] : [];
+      
+      // If new location is provided, add it to the route calculation
+      if (newLocation) {
+        pointsToRoute.push({
+          location: newLocation,
+          position: pointsToRoute.length,
+          name: '',
+          description: ''
+        } as KeyPoint);
+      }
+      
+      if (!this.map || pointsToRoute.length < 2) {
+        resolve(0);
+        return;
+      }
+
+      // Sort key points by position
+      const sortedKeyPoints = [...pointsToRoute].sort((a, b) => a.position - b.position);
+
+      // Create waypoints array from key points
+      const waypoints = sortedKeyPoints.map(kp =>
+        L.latLng(kp.location.latitude, kp.location.longitude)
+      );
+
+      // Create temporary routing control to calculate distance
+      const tempRouteControl = L.Routing.control({
+        waypoints: waypoints,
+        router: L.Routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', { profile: 'mapbox/walking' }),
+        show: false,
+        addWaypoints: false,
+        createMarker: function () { return null; }
+      } as any);
+
+      tempRouteControl.on('routesfound', (e: any) => {
+        const routes = e.routes;
+        const summary = routes[0].summary;
+        const totalDistanceInKm = summary.totalDistance / 1000;
+        
+        // Remove temporary control
+        tempRouteControl.remove();
+        
+        resolve(totalDistanceInKm);
+      });
+
+      tempRouteControl.on('routingerror', (e: any) => {
+        tempRouteControl.remove();
+        reject(e);
+      });
+
+      // Add to map temporarily to trigger route calculation
+      tempRouteControl.addTo(this.map);
+    });
+  }
+
   private clearKeyPointsRoute(): void {
     if (this.keyPointsRouteControl) {
       this.keyPointsRouteControl.setWaypoints([]);

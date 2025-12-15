@@ -19,8 +19,10 @@ export interface CreateKeyPointDto {
     location: Location;
     image?: string | null;
     secret?: string | null;
+    tourLength?: number | null;
 }
 
 export interface ReorderKeyPointsDto {
     orderedKeyPointIds: number[];
+    tourLength?: number | null;
 }

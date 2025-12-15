@@ -77,6 +77,7 @@
         <!-- Route Map -->
         <div *ngIf="showRoute && keyPoints.length >= 2" class="route-map-container">
           <app-map
+            #routeMap
             [keyPoints]="keyPoints"
             [showKeyPointsRoute]="true">
           </app-map>
