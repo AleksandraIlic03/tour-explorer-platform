@@ -16,6 +16,8 @@ export class TourDetailComponent implements OnInit {
   error: string | null = null;
   touristId: number;
   isPurchased = false;
+  backUrl = '/public/tours';
+  backLabel = 'Back to All Tours';
 
   constructor(
     private route: ActivatedRoute,
@@ -26,12 +28,17 @@ export class TourDetailComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    const from = this.route.snapshot.queryParamMap.get('from');
+    if (from === 'my-tours') {
+      this.backUrl = '/my-tours';
+      this.backLabel = 'Back to My Tours';
+    }
     this.touristId = this.authService.user$.value.id;
     this.loadTour();
   }
 
   goBack(): void {
-    this.router.navigate(['/public/tours']);
+    this.router.navigate([this.backUrl]);
   }
 
   openKeyPoint(keyPointId: number) {
