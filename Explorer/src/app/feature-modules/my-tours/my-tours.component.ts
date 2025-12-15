@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { TourExecution } from './models/tour-execution.model';
+import { TourExecution } from '../tour-execution/model/execution.model';
 import { MyToursService } from './services/my-tours.service';
 
 export type MyToursTab = 'ALL' | 'ACTIVE' | 'COMPLETED' | 'ABANDONED';

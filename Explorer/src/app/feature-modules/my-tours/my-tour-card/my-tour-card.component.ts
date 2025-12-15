@@ -1,5 +1,5 @@
 import { Component, Input, OnInit } from "@angular/core";
-import { TourExecution } from "../models/tour-execution.model";
+import { TourExecution } from "../../tour-execution/model/execution.model";
 import { Tour } from '../../tour-authoring/model/tour.model';
 import { Router, ActivatedRoute } from "@angular/router";
 import { MyToursService } from "../services/my-tours.service";
@@ -24,7 +24,6 @@ export class MyTourCardComponent implements OnInit {
     const from = this.router.url.startsWith('/my-tours') ? 'my-tours' : 'all-tours';
     this.router.navigate(['/public/tours', this.execution.tourId], { queryParams: { from } });
   }
-
 
   get statusClass() {
     return this.execution.status.toLowerCase();

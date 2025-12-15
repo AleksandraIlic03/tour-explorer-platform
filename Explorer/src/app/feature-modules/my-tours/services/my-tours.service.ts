@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { TourExecution } from '../models/tour-execution.model';
+import { TourExecution } from '../../tour-execution/model/execution.model';
 import { Tour } from '../../tour-authoring/model/tour.model';
 import { Observable, forkJoin } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
