@@ -1,7 +1,7 @@
 <div class="tour-problem-container">
   <div class="header">
     <h2>Reported Problems</h2>
-    <button class="btn-primary" (click)="onCreateNew()">
+    <button *ngIf="user && user.role === 'tourist'" class="btn-primary" (click)="onCreateNew()">
       Report New Problem
     </button>
   </div>

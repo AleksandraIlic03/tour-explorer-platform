@@ -3,7 +3,7 @@ export interface ProfileDto {
   name: string;
   surname: string;
   email: string;
-  biography?: string;
-  motto?: string;
+  biography: string;  // Required na backendu, prazan string ako nema vrednost
+  motto: string;      // Required na backendu, prazan string ako nema vrednost
   profileImageBase64?: string | null;
 }

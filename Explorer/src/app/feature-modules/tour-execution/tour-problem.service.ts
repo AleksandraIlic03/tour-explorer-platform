@@ -91,7 +91,7 @@ export class TourProblemService {
     const token = this.tokenStorage.getAccessToken();
     if (!token) throw new Error('JWT token not found');
 
-    return this.http.get<{ status: number }>(
+    return this.http.get<{ status: string | number }>(
       `${environment.apiHost}admin/tours/${tourId}/tour-status`,
       { headers: { Authorization: `Bearer ${token}` } }
     );

@@ -25,7 +25,7 @@ export class TourProblemCommentsComponent implements OnInit {
   minutes = Array.from({ length: 60 }, (_, i) => i);
   today = new Date();
   allProblems: TourProblem[] = [];
-  tourStatus?: number;
+  tourStatus?: string | number;
 
   constructor(
     private route: ActivatedRoute,
@@ -47,7 +47,10 @@ export class TourProblemCommentsComponent implements OnInit {
       this.problem = problem;
       this.resolvedStatusModel = this.problem.isResolved ? 'true' : 'false'; 
       this.loadAllProblems();
-      this.loadTourStatus();
+      // Učitaj tour status samo za administratore
+      if (this.user?.role === 'administrator') {
+        this.loadTourStatus();
+      }
     },
     error: (err) => console.error('Failed to load problem', err)
     });
@@ -174,8 +177,8 @@ export class TourProblemCommentsComponent implements OnInit {
 }
 
   get isTourClosed(): boolean {
-    // Dugme je disabled samo ako je tura zaista zatvorena
-    return this.tourStatus === 3;
+    // Dugme je disabled ako je tura zatvorena (status je 'Closed' ili broj 3)
+    return this.tourStatus === 'Closed' || this.tourStatus === 3;
   }
 
 
@@ -183,7 +186,13 @@ export class TourProblemCommentsComponent implements OnInit {
     if (!this.problem || !this.problem.tourId) return;
 
     this.service.closeTour(this.problem.tourId).subscribe({
-      next: () => alert('Tour successfully closed'),
+      next: () => {
+        alert('Tour successfully closed');
+        // Osvežavanje statusa ture da bi dugme bilo disabled (samo za admin-e)
+        if (this.user?.role === 'administrator') {
+          this.loadTourStatus();
+        }
+      },
       error: (err: any) => console.error(err)
     });
   }
