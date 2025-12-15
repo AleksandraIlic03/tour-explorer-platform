@@ -1,23 +1,10 @@
 <div id="user-management">
 
-  <!-- HEADER -->
-  <div class="header">
-    <p>User Management</p>
-
-    <button
-      mat-raised-button
-      color="primary"
-      (click)="toggleCreateForm()">
-      <mat-icon>{{ showCreateForm ? 'close' : 'person_add' }}</mat-icon>
-      {{ showCreateForm ? 'Cancel' : 'Add new user' }}
-    </button>
-  </div>
-
+  <p>User Management</p>
   <hr />
 
-  <!-- CONTENT -->
   <div id="user-management-content">
-
+    
     <!-- TABLE -->
     <div class="user-table">
       <table *ngIf="users.length > 0">
@@ -30,9 +17,8 @@
             <th></th>
           </tr>
         </thead>
-
         <tbody>
-          <tr *ngFor="let user of users">
+          <tr *ngFor="let user of users" style="cursor: default;">
             <td>{{ user.username }}</td>
             <td>{{ user.email }}</td>
             <td>{{ user.role | titlecase }}</td>
@@ -52,7 +38,6 @@
                 (click)="onBlockUser(user)">
                 <mat-icon>block</mat-icon>
               </button>
-
               <button
                 *ngIf="user.role?.toLowerCase() !== 'administrator' && !user.isActive"
                 mat-icon-button
@@ -66,10 +51,17 @@
       </table>
     </div>
 
-    <!-- RIGHT PANEL -->
+    <!-- RIGHT PANEL (ADD USER FORM) -->
     <div class="right-panel">
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="toggleCreateForm()"
+        style="margin-bottom: 10px;">
+        <mat-icon>{{ showCreateForm ? 'close' : 'person_add' }}</mat-icon>
+        {{ showCreateForm ? 'Cancel' : 'Add new user' }}
+      </button>
 
-      <!-- CREATE FORM -->
       <div class="user-form" *ngIf="showCreateForm">
         <form [formGroup]="createForm" (ngSubmit)="onCreateUser()">
           <mat-form-field appearance="outline">
@@ -95,16 +87,11 @@
             </mat-select>
           </mat-form-field>
 
-          <button
-            mat-raised-button
-            color="primary"
-            type="submit"
-            [disabled]="createForm.invalid">
+          <button mat-raised-button color="primary" type="submit" [disabled]="createForm.invalid">
             Create user
           </button>
         </form>
       </div>
-
     </div>
 
   </div>

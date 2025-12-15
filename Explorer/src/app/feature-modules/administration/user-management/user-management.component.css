@@ -1,56 +1,89 @@
 #user-management {
-  margin: 20px;
+    margin: 20px;
 }
 
 /* HEADER */
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-p {
-  font-size: 20px;
-  margin: 0;
+#user-management > p {
+    font-size: 20px;
+    margin: 0 0 10px 0;
 }
 
 /* CONTENT LAYOUT */
 #user-management-content {
-  display: flex;
-  gap: 40px;
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
 }
 
 /* TABLE */
 .user-table {
-  flex: 1;
+    flex: 0 0 auto;  /* tabela ne raste automatski */
+    max-width: 600px; /* ili koliko želiš da zauzima */
+}
+.user-table table {
+    border-collapse: collapse;
+    font-size: 0.9em;
+    font-family: sans-serif;
+    min-width: 400px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
 }
 
-/* RIGHT PANEL */
-.right-panel {
-  width: 350px;
+.user-table thead tr {
+    background-color: #3f51b5;
+    color: #ffffff;
+    text-align: left;
 }
 
-/* FORM */
-.user-form form {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+.user-table th, .user-table td {
+    padding: 12px 15px;
+}
+
+.user-table tbody tr {
+    border-bottom: 1px solid #dddddd;
+    transition: background-color 0.2s ease;
+}
+
+.user-table tbody tr:hover {
+    background-color: #e3f2fd !important;
+}
+
+.user-table tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+.user-table tbody tr:last-of-type {
+    border-bottom: 2px solid #3f51b5;
 }
 
 /* STATUS BADGES */
 .status {
-  padding: 4px 10px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
 }
 
 .status.active {
-  background-color: #e8f5e9;
-  color: #2e7d32;
+    background-color: #e8f5e9;
+    color: #2e7d32;
 }
 
 .status.blocked {
-  background-color: #ffebee;
-  color: #c62828;
+    background-color: #ffebee;
+    color: #c62828;
+}
+
+/* RIGHT PANEL (FORM) */
+.right-panel {
+    width: 320px; 
+}
+
+.user-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    background: #fafafa;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
