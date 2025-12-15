@@ -64,7 +64,13 @@ const routes: Routes = [
     path: 'tour-session/:tourId',
     component: SessionViewComponent
   }, 
-
+  
+  // My Tours
+  {
+     path: 'my-tours',
+     loadChildren: () => import('../../feature-modules/my-tours/my-tours.module').then(m => m.MyToursModule)
+           
+  },
 
   // Blog 
   {

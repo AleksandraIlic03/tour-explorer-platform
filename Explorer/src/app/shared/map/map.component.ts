@@ -382,6 +382,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
     if (!this.map) return;
 
     if (this.routeControl) {
+      this.map.removeControl(this.routeControl);
       this.routeControl.setWaypoints([]);
     }
 
