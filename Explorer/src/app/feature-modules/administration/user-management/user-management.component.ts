@@ -12,6 +12,7 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 export class UserManagementComponent {
   users: UserDto[] = [];
   createForm: FormGroup;
+  showCreateForm = false;
 
   constructor(
     private adminService: AdministrationService,
@@ -64,4 +65,20 @@ export class UserManagementComponent {
       user.isActive = false;
     });
   }
+
+  onUnblockUser(user: UserDto): void {
+    if(!confirm(`Are you sure you want to unblock ${user.username}?`)) return;
+
+    this.adminService.unblockUser(user.id).subscribe(() => {
+      user.isActive = true;
+    });
+  }
+
+  toggleCreateForm(): void {
+  this.showCreateForm = !this.showCreateForm;
+
+  if (!this.showCreateForm) {
+    this.createForm.reset({ role: 'Author' });
+  }
+}
 }
