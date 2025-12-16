@@ -18,6 +18,7 @@ export class ReviewFormComponent implements OnInit {
   reviewId?: number;
   shouldEdit = false;
   images: { file?: File, url: string, base64: string, contentType?: string }[] = [];
+  existingProgress: number = 0; // Store existing progress value
 
   constructor(
     private route: ActivatedRoute,
@@ -50,18 +51,33 @@ export class ReviewFormComponent implements OnInit {
       this.tourService.getTourById(this.tourId).subscribe(tour => {
         const existingReview = tour.reviews?.find(r => r.id === this.reviewId);
         if (existingReview) {
+          // Sačuvaj postojeći progress
+          this.existingProgress = existingReview.progress ?? 0;
+          
           // Popuni formu
           this.reviewForm.patchValue({
             grade: existingReview.grade,
             comment: existingReview.comment
           });
 
-          this.images = existingReview.images?.map(img => ({
-            file: undefined, 
-            url: `data:${img.contentType};base64,${img.data}`,
-            base64: `data:${img.contentType};base64,${img.data}`,
-            contentType: img.contentType
-          })) || [];
+          this.images = existingReview.images?.map(img => {
+            // Type guard: check if img is ReviewImage (object) or string
+            if (typeof img === 'string') {
+              return {
+                file: undefined,
+                url: img,
+                base64: img,
+                contentType: 'image/jpeg'
+              };
+            } else {
+              return {
+                file: undefined,
+                url: `data:${img.contentType};base64,${img.data}`,
+                base64: `data:${img.contentType};base64,${img.data}`,
+                contentType: img.contentType
+              };
+            }
+          }) || [];
         } else {
           console.warn('Review not found in tour data');
         }
@@ -108,7 +124,7 @@ export class ReviewFormComponent implements OnInit {
       comment: this.reviewForm.value.comment,
       images: backendImages,
       reviewTime: new Date().toISOString(), // trenutno vreme
-      progress: 0, // default vrednost
+      progress: this.shouldEdit ? this.existingProgress : 0, // Use existing progress for edit, 0 for new
       touristID: Number(userId),
       tourID: this.tourId,
       touristUsername: username || 'Unknown'
@@ -157,16 +173,20 @@ export class ReviewFormComponent implements OnInit {
 
   onFileSelected(event: any) {
     const files: FileList = event.target.files;
+    console.log('Files selected:', files.length);
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
+      console.log('Processing file:', file.name, file.type);
       const reader = new FileReader();
       reader.onload = (e: any) => {
+        console.log('File loaded, adding to images array');
         this.images.push({ 
           file, 
           url: e.target.result,
           base64: e.target.result,
           contentType: file.type
         });
+        console.log('Images array length:', this.images.length);
       };
       reader.readAsDataURL(file);
     }

@@ -16,14 +16,14 @@
                             <strong>Published:</strong>
                             <span class="value">{{ tour.publishedDate | date:'dd.MM.yyyy.' }}</span>
                         </div>
-                        <div class="meta-item" *ngIf="averageRating !== null">
+                        <div class="meta-item" *ngIf="tour.averageRating !== null && tour.averageRating !== undefined">
                             <strong>Average Rating:</strong>
                             <span class="value rating-value">
                                 <span class="star-rating">
-                                    <span *ngFor="let filled of getStarArray(averageRating)" 
+                                    <span *ngFor="let filled of getStarArray(tour.averageRating)" 
                                           [class.filled]="filled">★</span>
                                 </span>
-                                {{ averageRating | number:'1.1-1' }} / 5.0
+                                {{ tour.averageRating | number:'1.1-1' }} / 5.0
                             </span>
                         </div>
                     </div>
@@ -31,11 +31,11 @@
                         <button class="action-button" (click)="onActionButtonClick()">
                            {{ isPurchased ? 'Start Tour' : 'Buy Tour' }}
                         </button>
-                        <button *ngIf="reviewButtonState === 1" mat-raised-button color="primary"
+                        <button *ngIf="reviewButtonState === 1" class="action-button"
                             [routerLink]="['/tours', tour.id, 'review']">
                             Add Review
                         </button>
-                        <button *ngIf="reviewButtonState === 2" mat-raised-button color="accent"
+                        <button *ngIf="reviewButtonState === 2" class="action-button"
                             [routerLink]="['/tours', tour.id, 'review', existingReview?.id]">
                             Edit Review
                         </button>
@@ -112,13 +112,13 @@
                 </div>
 
                 <!-- Reviews Section -->
-                <div class="reviews-section" *ngIf="reviews && reviews.length > 0">
+                <div class="reviews-section" *ngIf="tour.reviews && tour.reviews.length > 0">
                     <h3>Reviews</h3>
                     <div class="reviews-list">
-                        <div *ngFor="let review of reviews" class="review-card">
+                        <div *ngFor="let review of tour.reviews" class="review-card">
                             <div class="review-header">
                                 <div class="review-author">
-                                    <strong>{{ review.touristName || 'Anonymous Tourist' }}</strong>
+                                    <strong>{{ getReviewAuthorName(review) }}</strong>
                                     <span class="review-date">{{ review.reviewTime | date:'dd.MM.yyyy.' }}</span>
                                 </div>
                                 <div class="review-rating">
@@ -130,16 +130,44 @@
                                 </div>
                             </div>
                             <p class="review-comment" *ngIf="review.comment">{{ review.comment }}</p>
-                            <div class="review-progress" *ngIf="review.progress">
+                            <div class="review-images" *ngIf="review.images && review.images.length > 0">
+                                <div class="review-images-grid">
+                                    <div *ngFor="let img of $any(review.images); let i = index" class="review-image-item" (click)="openImageLightbox(review, i)">
+                                        <img [src]="getReviewImageUrl(img)" alt="Review image" class="review-image">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-progress" *ngIf="review.progress !== null && review.progress !== undefined">
                                 <small>Tour Progress: {{ review.progress }}%</small>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="no-reviews" *ngIf="!reviews || reviews.length === 0">
+                <div class="no-reviews" *ngIf="!tour.reviews || tour.reviews.length === 0">
                     <p>No reviews yet for this tour.</p>
                 </div>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- Image Lightbox Modal -->
+<div class="lightbox-overlay" *ngIf="lightboxOpen" (click)="closeLightbox()">
+    <div class="lightbox-container" (click)="$event.stopPropagation()">
+        <button class="lightbox-close" (click)="closeLightbox()">
+            <mat-icon>close</mat-icon>
+        </button>
+        <button class="lightbox-nav lightbox-prev" *ngIf="lightboxImages.length > 1" (click)="previousImage()">
+            <mat-icon>chevron_left</mat-icon>
+        </button>
+        <div class="lightbox-image-wrapper">
+            <img [src]="lightboxCurrentImage" alt="Review image" class="lightbox-image">
+        </div>
+        <button class="lightbox-nav lightbox-next" *ngIf="lightboxImages.length > 1" (click)="nextImage()">
+            <mat-icon>chevron_right</mat-icon>
+        </button>
+        <div class="lightbox-counter" *ngIf="lightboxImages.length > 1">
+            {{ lightboxCurrentIndex + 1 }} / {{ lightboxImages.length }}
         </div>
     </div>
 </div>

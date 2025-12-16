@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TourDisplayService } from '../../services/tour-display.service';
-import { TourDisplay, TourReview } from '../../models/tour-display.model';
+import { TourDisplay } from '../../models/tour-display.model';
 import { ShoppingCartService } from 'src/app/feature-modules/marketplace/shopping-cart/shopping-cart.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { catchError, of } from 'rxjs';
 import { ReviewEdit } from '../../models/review.model';
 
 @Component({
@@ -17,14 +16,18 @@ export class TourDetailComponent implements OnInit {
   loading = true;
   error: string | null = null;
   touristId: number;
-  reviews: TourReview[] = [];
-  averageRating: number | null = null;
   isPurchased = false;
   backUrl = '/public/tours';
   backLabel = 'Back to All Tours';
 
   reviewButtonState: number = 0; // 0 - hidden, 1 - add, 2 - edit
   existingReview?: ReviewEdit;
+  
+  // Lightbox properties
+  lightboxOpen = false;
+  lightboxImages: string[] = [];
+  lightboxCurrentIndex = 0;
+  lightboxCurrentImage = '';
 
   constructor(
     private route: ActivatedRoute,
@@ -61,7 +64,6 @@ export class TourDetailComponent implements OnInit {
       return;
     }
 
-    // First load the tour
     this.tourService.getTourById(id).subscribe({
       next: (tour) => {
         this.tour = tour;
@@ -70,34 +72,6 @@ export class TourDetailComponent implements OnInit {
         // Check if purchased and review button state
         this.checkIfPurchased(tour.id);
         this.checkReviewButtonState(tour.id);
-        
-        // Then try to load reviews (optional - won't fail if endpoint doesn't exist)
-        this.tourService.getTourReviews(id)
-          .pipe(catchError((err) => {
-            console.error('Error loading reviews:', err);
-            return of({ results: [], totalCount: 0 });
-          }))
-          .subscribe(response => {
-            console.log('Reviews loaded:', response);
-            this.reviews = response.results || [];
-            
-            // Calculate average rating from reviews if not provided by backend
-            if (this.reviews.length > 0 && !this.averageRating) {
-              const sum = this.reviews.reduce((acc, review) => acc + review.grade, 0);
-              this.averageRating = sum / this.reviews.length;
-            }
-          });
-        
-        // Try to load average rating (optional - won't fail if endpoint doesn't exist)
-        this.tourService.getTourAverageRating(id)
-          .pipe(catchError((err) => {
-            console.error('Error loading average rating:', err);
-            return of({ averageRating: 0 });
-          }))
-          .subscribe(result => {
-            console.log('Average rating loaded:', result);
-            this.averageRating = result?.averageRating || null;
-          });
       },
       error: err => {
         this.error = 'Error loading tour';
@@ -130,6 +104,70 @@ export class TourDetailComponent implements OnInit {
 
   getStarArray(rating: number): boolean[] {
     return Array(5).fill(false).map((_, i) => i < Math.round(rating));
+  }
+
+  getReviewAuthorName(review: any): string {
+    return review.touristName || review.touristUsername || 'Anonymous Tourist';
+  }
+
+  getReviewImageUrl(img: any): string {
+    // If img is already a full data URL string
+    if (typeof img === 'string') {
+      if (img.startsWith('data:image/')) {
+        return img;
+      }
+      // If it's base64 without prefix
+      return `data:image/jpeg;base64,${img}`;
+    }
+    // If img is ReviewImage object with data and contentType
+    if (img.data && img.contentType) {
+      return `data:${img.contentType};base64,${img.data}`;
+    }
+    // If img has url property
+    if (img.url) {
+      return img.url;
+    }
+    // Fallback
+    return '';
+  }
+
+  openImageLightbox(review: any, index: number): void {
+    this.lightboxImages = [];
+    if (review.images && review.images.length > 0) {
+      review.images.forEach((img: any) => {
+        this.lightboxImages.push(this.getReviewImageUrl(img));
+      });
+      this.lightboxCurrentIndex = index;
+      this.lightboxCurrentImage = this.lightboxImages[index];
+      this.lightboxOpen = true;
+    }
+  }
+
+  closeLightbox(): void {
+    this.lightboxOpen = false;
+    this.lightboxImages = [];
+    this.lightboxCurrentIndex = 0;
+    this.lightboxCurrentImage = '';
+  }
+
+  nextImage(): void {
+    if (this.lightboxCurrentIndex < this.lightboxImages.length - 1) {
+      this.lightboxCurrentIndex++;
+      this.lightboxCurrentImage = this.lightboxImages[this.lightboxCurrentIndex];
+    } else {
+      this.lightboxCurrentIndex = 0;
+      this.lightboxCurrentImage = this.lightboxImages[0];
+    }
+  }
+
+  previousImage(): void {
+    if (this.lightboxCurrentIndex > 0) {
+      this.lightboxCurrentIndex--;
+      this.lightboxCurrentImage = this.lightboxImages[this.lightboxCurrentIndex];
+    } else {
+      this.lightboxCurrentIndex = this.lightboxImages.length - 1;
+      this.lightboxCurrentImage = this.lightboxImages[this.lightboxCurrentIndex];
+    }
   }
 
   private checkIfPurchased(tourId: number): void {
