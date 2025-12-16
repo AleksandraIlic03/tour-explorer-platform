@@ -15,21 +15,30 @@ import { catchError } from 'rxjs/operators';
   styleUrls: ['./blog-list.component.css']
 })
 export class BlogListComponent implements OnInit {
-  // Component properties
   blogs: BlogPost[] = [];
   filteredBlogs: BlogPost[] = [];
-  showMyDrafts: boolean = false;
   user: User;
-  selectedStatusTab: string = 'All';
-  statusTabs: string[] = ['All', 'Published', 'Archived', 'Active', 'Famous']; 
-
-  selectedFilter: string = 'all';
+  
+  selectedTab: string = 'all'; // 'all', 'myBlogs', 'myDrafts', 'Published', 'Archived', 'Active', 'Famous'
+  scopeTabs: string[] = ['My Blogs', 'My Drafts'];
+  statusTabs: string[] = ['All','Published', 'Archived', 'Active', 'Famous'];
 
   constructor(private blogService: BlogService, private authService: AuthService, private router: Router, private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.user = this.authService.user$.getValue();
-    this.loadAllBlogs();
+    
+    this.route.queryParams.subscribe(params => {
+      const tab = params['tab'];
+      if (tab === 'myDrafts') {
+        this.selectedTab = 'myDrafts';
+      } else if (tab === 'myBlogs') {
+        this.selectedTab = 'myBlogs';
+      } else {
+        this.selectedTab = 'all';
+      }
+      this.loadAndFilterBlogs();
+    });
   }
 
   goToDetails(blogId?: number): void {
@@ -37,15 +46,79 @@ export class BlogListComponent implements OnInit {
      this.router.navigate(['details', blogId], { relativeTo: this.route });
   }
 
-  loadAllBlogs(): void {
+  loadMyDrafts(): void {
+    this.blogService.getMyBlogs().subscribe({
+      next: (data) => {
+        const draftBlogs = data.filter(blog => blog.status === 'Draft').sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
+        
+        if (draftBlogs.length === 0) {
+          this.blogs = [];
+          this.filteredBlogs = [];
+          return;
+        }
+
+        const imageRequests = draftBlogs.map(blog => 
+          blog.id 
+            ? this.blogService.getImagesByBlogId(blog.id).pipe(
+                catchError(err => {
+                  console.error(`Failed to load images for blog ${blog.id}:`, err);
+                  return of([]);
+                })
+              )
+            : of([])
+        );
+
+        forkJoin(imageRequests).subscribe({
+          next: (imagesArray) => {
+            draftBlogs.forEach((blog, index) => {
+              blog.images = imagesArray[index];
+            });
+            this.blogs = draftBlogs;
+            this.filteredBlogs = [...this.blogs];
+          },
+          error: (err) => {
+            console.error('Error loading images for drafts:', err);
+            this.blogs = draftBlogs;
+            this.filteredBlogs = [...this.blogs];
+          }
+        });
+      }
+    });
+  }
+
+  selectTab(tab: string): void {
+    if (tab === 'All Blogs') {
+      this.selectedTab = 'all';
+    } else if (tab === 'My Blogs') {
+      this.selectedTab = 'myBlogs';
+    } else if (tab === 'My Drafts') {
+      this.selectedTab = 'myDrafts';
+    } else {
+      this.selectedTab = tab;
+    }
+    this.loadAndFilterBlogs();
+  }
+
+  loadAndFilterBlogs(): void {
+    if (this.selectedTab === 'all') {
+      this.loadAllBlogsAndFilter('All');
+    } else if (this.selectedTab === 'myBlogs') {
+      this.loadMyBlogsAndFilter('All');
+    } else if (this.selectedTab === 'myDrafts') {
+      this.loadMyDrafts();
+    } else {
+      this.loadAllBlogsAndFilter(this.selectedTab);
+    }
+  }
+
+  loadAllBlogsAndFilter(status: string): void {
     this.blogService.getAllBlogs().subscribe({
       next: (data) => {
         const sortedBlogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
         
-        // Load images for all blogs before displaying
         if (sortedBlogs.length === 0) {
           this.blogs = [];
-          this.filterBlogsByStatus();
+          this.filteredBlogs = [];
           return;
         }
 
@@ -66,31 +139,38 @@ export class BlogListComponent implements OnInit {
               blog.images = imagesArray[index];
             });
             this.blogs = sortedBlogs;
-            this.filterBlogsByStatus();
+            if (status === 'All') {
+              this.filteredBlogs = [...this.blogs];
+            } else {
+              this.filteredBlogs = this.blogs.filter(blog => blog.status === status);
+            }
           },
           error: (err) => {
             console.error('Error loading images:', err);
             this.blogs = sortedBlogs;
-            this.filterBlogsByStatus();
+            if (status === 'All') {
+              this.filteredBlogs = [...this.blogs];
+            } else {
+              this.filteredBlogs = this.blogs.filter(blog => blog.status === status);
+            }
           }
         });
       }
     });
   }
 
-  loadMyBlogs(): void {
+  loadMyBlogsAndFilter(status: string): void {
     this.blogService.getMyBlogs().subscribe({
       next: (data) => {
-        const draftBlogs = data.filter(blog => blog.status === 'Draft').sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
+        const myBlogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
         
-        if (draftBlogs.length === 0) {
+        if (myBlogs.length === 0) {
           this.blogs = [];
-          this.filterBlogsByStatus();
+          this.filteredBlogs = [];
           return;
         }
 
-        // Load images for all draft blogs before displaying
-        const imageRequests = draftBlogs.map(blog => 
+        const imageRequests = myBlogs.map(blog => 
           blog.id 
             ? this.blogService.getImagesByBlogId(blog.id).pipe(
                 catchError(err => {
@@ -103,39 +183,29 @@ export class BlogListComponent implements OnInit {
 
         forkJoin(imageRequests).subscribe({
           next: (imagesArray) => {
-            draftBlogs.forEach((blog, index) => {
+            myBlogs.forEach((blog, index) => {
               blog.images = imagesArray[index];
-              console.log(`Blog ${blog.id} loaded with ${imagesArray[index].length} images`);
             });
-            this.blogs = draftBlogs;
-            this.filterBlogsByStatus();
+            this.blogs = myBlogs;
+            // Apply status filter
+            if (status === 'All') {
+              this.filteredBlogs = [...this.blogs];
+            } else {
+              this.filteredBlogs = this.blogs.filter(blog => blog.status === status);
+            }
           },
           error: (err) => {
-            console.error('Error loading images for drafts:', err);
-            this.blogs = draftBlogs;
-            this.filterBlogsByStatus();
+            console.error('Error loading images for my blogs:', err);
+            this.blogs = myBlogs;
+            if (status === 'All') {
+              this.filteredBlogs = [...this.blogs];
+            } else {
+              this.filteredBlogs = this.blogs.filter(blog => blog.status === status);
+            }
           }
         });
       }
     });
-  }
-
-  toggleMyDrafts(): void {
-    this.showMyDrafts = !this.showMyDrafts;
-    this.showMyDrafts ? this.loadMyBlogs() : this.loadAllBlogs();
-  }
-
-  selectStatusTab(status: string): void {
-    this.selectedStatusTab = status;
-    this.filterBlogsByStatus();
-  }
-
-  filterBlogsByStatus(): void {
-    if (this.selectedStatusTab === 'All') {
-      this.filteredBlogs = [...this.blogs];
-    } else {
-      this.filteredBlogs = this.blogs.filter(blog => blog.status === this.selectedStatusTab);
-    }
   }
 
   getStatusBadgeClass(status: string | undefined): string {

@@ -19,6 +19,7 @@ export class BlogDetailsComponent implements OnInit {
   imageUrls: string[] = [];
   currentImageIndex: number = 0;
   isArchiving: boolean = false;
+  isPublishing: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -81,6 +82,25 @@ export class BlogDetailsComponent implements OnInit {
         console.error('Failed to archive blog', err);
         this.isArchiving = false;
         alert('Failed to archive the blog.');
+      }
+    });
+  }
+
+  publishDraftBlog(): void {
+    if (!this.blog || !this.blog.id) return;
+    const ok = confirm('Are you sure you want to publish this draft?');
+    if (!ok) return;
+    this.isPublishing = true;
+    this.blogService.publishBlog(this.blog.id).subscribe({
+      next: (updated) => {
+        this.isPublishing = false;
+        this.snackBar.open('Blog published successfully', 'Close', { duration: 3000 });
+        this.router.navigate(['/blog']);
+      },
+      error: (err) => {
+        console.error('Failed to publish blog', err);
+        this.isPublishing = false;
+        alert('Failed to publish the blog.');
       }
     });
   }
