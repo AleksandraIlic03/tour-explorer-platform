@@ -21,7 +21,17 @@
 </div>
 
   <div *ngIf="editMode === 'full'">
-    <input type="file" (change)="onFileSelected($event)" multiple [disabled]="isSubmitting" />
+    <input type="file" (change)="onFileSelected($event)" multiple [disabled]="isSubmitting" accept="image/*" />
+  </div>
+
+  <div class="selected-images" *ngIf="selectedImagePreviews.length > 0">
+    <p>Selected images (to be uploaded):</p>
+    <div class="image-container">
+      <div class="image-wrapper" *ngFor="let preview of selectedImagePreviews; let i = index">
+        <img [src]="preview" class="preview-image" alt="Selected image preview" />
+        <button type="button" class="delete-btn" (click)="removeSelectedImage(i)" [disabled]="isSubmitting">✕</button>
+      </div>
+    </div>
   </div>
 
   <div class="button-container">

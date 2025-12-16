@@ -1,16 +1,23 @@
 <div class="blog-list-header">
-  <div class="left-buttons">
-    <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" (click)="toggleMyDrafts()" mat-raised-button color="primary">
-      {{ showMyDrafts ? 'All Blogs' : 'My Drafts' }}
+  <div class="left-section">
+    <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" routerLink="/blog/create" mat-raised-button color="primary" class="create-btn">Create a Blog</button>
+    <button 
+      *ngFor="let scope of scopeTabs" 
+      [class.active]="(scope === 'All Blogs' && selectedTab === 'all') ||
+                      (scope === 'My Blogs' && selectedTab === 'myBlogs') || 
+                      (scope === 'My Drafts' && selectedTab === 'myDrafts')"
+      (click)="selectTab(scope)"
+      mat-raised-button
+      class="main-section-btn">
+      {{ scope }}
     </button>
-    <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" routerLink="/blog/create" mat-raised-button color="primary">Create a Blog</button>
   </div>
   
   <div class="status-tabs">
     <button 
       *ngFor="let tab of statusTabs" 
-      [class.active]="selectedStatusTab === tab"
-      (click)="selectStatusTab(tab)"
+      [class.active]="selectedTab === tab"
+      (click)="selectTab(tab)"
       mat-stroked-button
       class="status-tab">
       {{ tab }}
