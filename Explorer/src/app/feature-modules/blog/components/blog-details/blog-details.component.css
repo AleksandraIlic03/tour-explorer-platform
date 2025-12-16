@@ -152,13 +152,13 @@
 }
 
 .vote-btn.upvote.active {
-  background-color: #e8f5e9;
-  color: #2e7d32;            
+  background-color: #dcfce7;
+  color: #15803d;
 }
 
 .vote-btn.downvote.active {
-  background-color: #ffebee;
-  color: #c62828;            
+  background-color: #fee2e2;
+  color: #b91c1c;            
 }
 
 .vote-count-wrapper {

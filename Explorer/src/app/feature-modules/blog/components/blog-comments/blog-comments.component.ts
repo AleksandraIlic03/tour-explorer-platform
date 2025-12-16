@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter} from '@angular/core';
 import { BlogComment } from '../../models/blog-comment.model';
 import { BlogCommentsService } from '../../services/blog-comments.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -11,6 +11,7 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 export class BlogCommentsComponent implements OnInit {
   @Input() blogId!: number;
   @Input() blogStatus!: string; // da znamo da li je blog objavljen
+  @Output() commentAdded = new EventEmitter<void>();
   
   comments: BlogComment[] = [];
   editingComment: BlogComment | null = null;
@@ -73,6 +74,7 @@ export class BlogCommentsComponent implements OnInit {
           this.showMessage('Komentar uspešno dodat!', false);
           this.showAddForm = false; // Zatvori formu nakon dodavanja
           this.loadComments();
+          this.commentAdded.emit();
         },
         error: (err) => {
           console.error('Create error:', err);
@@ -111,6 +113,7 @@ export class BlogCommentsComponent implements OnInit {
       next: () => {
         this.showMessage('Komentar uspešno obrisan!', false);
         this.loadComments();
+        this.commentAdded.emit();
       },
       error: (err) => {
         console.error('Delete error:', err);

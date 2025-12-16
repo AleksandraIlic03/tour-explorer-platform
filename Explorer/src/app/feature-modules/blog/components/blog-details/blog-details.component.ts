@@ -133,4 +133,18 @@ export class BlogDetailsComponent implements OnInit {
       error: (err) => console.error('Vote failed', err)
     });
   }
+
+  onCommentAction(): void {
+    if (this.blog && this.blog.id) {
+      this.blogService.getAllBlogs().subscribe({
+        next: (blogs) => {
+          const updatedBlog = blogs.find(b => b.id === this.blog?.id);
+          if (updatedBlog) {
+            this.blog = updatedBlog;
+          }
+        },
+        error: (err) => console.error('Error refreshing blog:', err)
+      });
+    }
+  }
 }
