@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter} from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, OnDestroy} from '@angular/core';
 import { BlogComment } from '../../models/blog-comment.model';
 import { BlogCommentsService } from '../../services/blog-comments.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -8,7 +8,7 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
   templateUrl: './blog-comments.component.html',
   styleUrls: ['./blog-comments.component.css']
 })
-export class BlogCommentsComponent implements OnInit {
+export class BlogCommentsComponent implements OnInit, OnDestroy {
   @Input() blogId!: number;
   @Input() blogStatus!: string; // da znamo da li je blog objavljen
   @Output() commentAdded = new EventEmitter<void>();
@@ -19,6 +19,7 @@ export class BlogCommentsComponent implements OnInit {
   message: string = '';
   isError: boolean = false;
   currentUserId: number = 0;
+  private timerInterval: any;
 
   constructor(
     private commentsService: BlogCommentsService,
@@ -28,6 +29,18 @@ export class BlogCommentsComponent implements OnInit {
   ngOnInit(): void {
     this.currentUserId = this.authService.user$.value.id;
     this.loadComments();
+    // Pokreni timer koji se osvežava svake sekunde
+    this.timerInterval = setInterval(() => {
+      // Forsiraj Angular da detektuje promene
+      this.comments = [...this.comments];
+    }, 1000);
+  }
+
+  ngOnDestroy(): void {
+    // Očisti timer kada se komponenta uništi
+    if (this.timerInterval) {
+      clearInterval(this.timerInterval);
+    }
   }
 
   loadComments(): void {
@@ -128,6 +141,13 @@ export class BlogCommentsComponent implements OnInit {
       return false;
     }
 
+    // Ne dozvoli izmenu/brisanje ako je blog arhiviran ili zatvoren
+    // "Autor može da arhivira blog koji je objavljen, nakon čega nije moguće menjati sadržaj."
+    // "Blog koji ima ocenu ispod -10 se automatski zatvara i nije moguće menjati ništa na njemu"
+    if (this.blogStatus === 'Archived' || this.blogStatus === 'Closed') {
+      return false;
+    }
+
     // Provera da li je prošlo manje od 15 minuta
     const now = new Date();
     const createdAt = new Date(comment.createdAt);
@@ -153,6 +173,24 @@ export class BlogCommentsComponent implements OnInit {
       return 'rok istekao';
     }
     return `preostalo ${remaining} min`;
+  }
+
+  getEditDisabledReason(comment: BlogComment): string {
+    // Ako je blog arhiviran ili zatvoren
+    if (this.blogStatus === 'Archived') {
+      return '📦 Blog je arhiviran';
+    }
+    if (this.blogStatus === 'Closed') {
+      return '🔒 Blog je zatvoren';
+    }
+    
+    // Inače, istekao je rok
+    return '⏱️ Rok za izmenu/brisanje je istekao (15 minuta)';
+  }
+
+  shouldShowEditDisabledMessage(): boolean {
+    // Ne prikazuj poruku ako je blog arhiviran ili zatvoren
+    return this.blogStatus !== 'Archived' && this.blogStatus !== 'Closed';
   }
 
   showMessage(msg: string, error: boolean): void {

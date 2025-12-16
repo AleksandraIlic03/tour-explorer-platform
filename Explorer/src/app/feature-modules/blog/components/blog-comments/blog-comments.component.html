@@ -36,8 +36,8 @@
         {{ getRemainingTime(comment) }}
       </span>
     </div>
-    <div *ngIf="!canEditOrDelete(comment) && comment.userId === currentUserId" class="time-expired">
-      ⏱️ Rok za izmenu/brisanje je istekao (15 minuta)
+    <div *ngIf="!canEditOrDelete(comment) && comment.userId === currentUserId && shouldShowEditDisabledMessage()" class="time-expired">
+      {{ getEditDisabledReason(comment) }}
     </div>
   </div>
 
