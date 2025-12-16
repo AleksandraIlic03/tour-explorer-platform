@@ -1,0 +1,59 @@
+<div class="review-form-container">
+  <h2>{{ shouldEdit ? 'Edit Review' : 'Add Review' }}</h2>
+  <form [formGroup]="reviewForm" (ngSubmit)="onSubmit()">
+    <div class="form-fields">
+      <!-- Rating (sada se zove grade) -->
+      <mat-form-field appearance="outline">
+        <mat-label>Grade *</mat-label>
+        <mat-select formControlName="grade" required>
+          <mat-option *ngFor="let r of ratings" [value]="r">{{ r }}</mat-option>
+        </mat-select>
+        <mat-error *ngIf="reviewForm.get('grade')?.hasError('required') && reviewForm.get('grade')?.touched">
+          Grade is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Comment -->
+      <mat-form-field appearance="outline">
+        <mat-label>Comment *</mat-label>
+        <textarea matInput formControlName="comment" rows="4" required></textarea>
+        <mat-error *ngIf="reviewForm.get('comment')?.hasError('required') && reviewForm.get('comment')?.touched">
+          Comment is required
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Images -->
+      <div class="image-upload-section">
+        <h3>Upload Images</h3>
+        <div class="file-upload-wrapper">
+          <input type="file" 
+                 id="fileInput" 
+                 (change)="onFileSelected($event)" 
+                 multiple 
+                 accept="image/*">
+        </div>
+
+        <!-- Image Preview -->
+        <div class="image-preview-container" *ngIf="images.length > 0">
+          <h4>Selected Images ({{ images.length }})</h4>
+          <div class="image-grid">
+            <div class="image-preview-item" *ngFor="let img of images; let i = index">
+              <div class="image-wrapper">
+                <img [src]="img.url" alt="Preview" class="preview-image">
+                <button mat-raised-button type="button" class="remove-btn" (click)="removeImage(i)">
+                  <span>×</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button mat-raised-button color="primary" type="submit" [disabled]="reviewForm.invalid">
+          {{ shouldEdit ? 'Save Changes' : 'Add Review' }}
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

@@ -4,6 +4,7 @@ import { TourDisplayService } from '../../services/tour-display.service';
 import { TourDisplay } from '../../models/tour-display.model';
 import { ShoppingCartService } from 'src/app/feature-modules/marketplace/shopping-cart/shopping-cart.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { ReviewEdit } from '../../models/review.model';
 
 @Component({
   selector: 'app-tour-detail',
@@ -18,6 +19,9 @@ export class TourDetailComponent implements OnInit {
   isPurchased = false;
   backUrl = '/public/tours';
   backLabel = 'Back to All Tours';
+
+  reviewButtonState: number = 0; // 0 - hidden, 1 - add, 2 - edit
+  existingReview?: ReviewEdit;
 
   constructor(
     private route: ActivatedRoute,
@@ -59,6 +63,7 @@ export class TourDetailComponent implements OnInit {
         this.tour = tour;
         this.loading = false;
         this.checkIfPurchased(tour.id);
+        this.checkReviewButtonState(tour.id);
       },
       error: err => {
         this.error = 'Error loading tour';
@@ -66,6 +71,7 @@ export class TourDetailComponent implements OnInit {
       }
     });
   }
+  
 
   getImageWithPrefix(imageData: string | undefined): string {
     if (!imageData) return '';
@@ -119,4 +125,26 @@ export class TourDetailComponent implements OnInit {
     }
   }
 
+  private checkReviewButtonState(tourId: number): void {
+    console.log('checkReviewButtonState CALLED', {
+    tourId,
+    touristId: this.touristId
+    });
+    this.tourService.canReview(tourId, this.touristId).subscribe({
+      next: state => {
+        console.log('canReview RESPONSE:', state);
+        this.reviewButtonState = state; // 0 = nema, 1 = može da doda, 2 = može da edituje
+        if (state === 2) {
+          console.log('EDIT MODE');
+          const review = this.tour?.reviews?.find(r => r.touristID === this.touristId);
+          console.log('FOUND REVIEW:', review);
+          if (review) this.existingReview = review;
+        }
+      },
+      error: err => {
+        console.error('Error checking review button state', err);
+      }
+      
+    });
+  }
 }

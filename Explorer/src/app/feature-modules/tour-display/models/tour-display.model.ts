@@ -1,4 +1,5 @@
 // src/frontend/tour-display/models/TourDisplay.ts
+import { ReviewEdit } from './review.model';
 
 export interface Location {
   latitude: number;
@@ -26,4 +27,5 @@ export interface TourDisplay {
   status: 'Published';
   publishedDate?: string;
   keyPoints: KeyPointDisplay[];
+  reviews?: ReviewEdit[];
 }
