@@ -81,6 +81,9 @@ const routes: Routes = [
   // Tour Display
     { path: 'public/tours', loadChildren: () => import('src/app/feature-modules/tour-display/tour-display.module').then(m => m.TourDisplayModule), canActivate: [AuthGuard] },
 
+  // Tour review
+  { path: 'tours/:tourId/review', loadChildren: () => import('src/app/feature-modules/tour-display/review-form.module').then(m => m.ReviewFormModule), canActivate: [AuthGuard]}
+
 ];
 
 

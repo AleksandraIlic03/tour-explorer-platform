@@ -12,7 +12,6 @@ import { TourCardComponent } from './components/tour-card/tour-card.component';
 import { TourDetailComponent } from './components/tour-detail/tour-detail.component';
 import { KeyPointDetailComponent } from './components/keypoint-detail/keypoint-detail.component';
 import { MarketplaceModule } from '../marketplace/marketplace.module';
-import { ReviewFormComponent } from './components/review-form/review-form.component';
 
 const routes: Routes = [
   { path: '', component: TourListComponent },
@@ -26,8 +25,7 @@ const routes: Routes = [
     TourListComponent,
     TourCardComponent,
     TourDetailComponent,
-    KeyPointDetailComponent,
-    ReviewFormComponent  
+    KeyPointDetailComponent
   ],
   imports: [
     CommonModule,

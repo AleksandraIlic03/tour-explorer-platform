@@ -1,85 +1,178 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit } from '@angular/core';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TourDisplayService } from '../../services/tour-display.service';
-
-export interface Review {
-  id?: number;
-  tourId: number;
-  userId: number;
-  rating: number;
-  comment: string;
-}
+import { ReviewEdit } from '../../models/review.model';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 
 @Component({
   selector: 'app-review-form',
   templateUrl: './review-form.component.html',
-  styleUrls: ['./review-form.component.scss']
+  styleUrls: ['./review-form.component.css']
 })
-export class ReviewFormComponent implements OnChanges {
-
-  @Output() reviewUpdated = new EventEmitter<Review>();
-  @Input() review?: Review;
-  @Input() tourId!: number; // tour za koji se dodaje/menja review
-  @Input() userId!: number; // id trenutnog korisnika
-  @Input() shouldEdit: boolean = false;
+export class ReviewFormComponent implements OnInit {
 
   reviewForm: FormGroup;
   ratings = [1, 2, 3, 4, 5];
-  selectedTabIndex: number = 0;
+  tourId!: number;
+  reviewId?: number;
+  shouldEdit = false;
+  images: { file?: File, url: string, base64: string, contentType?: string }[] = [];
 
-  constructor(private tourDisplayService: TourDisplayService) {
+  constructor(
+    private route: ActivatedRoute,
+    private router: Router,
+    private tourService: TourDisplayService,
+    private authService: AuthService
+  ) {
     this.reviewForm = new FormGroup({
-      rating: new FormControl(5, [Validators.required]),
-      comment: new FormControl('', [Validators.required])
+      grade: new FormControl(5, Validators.required),
+      comment: new FormControl('', Validators.required)
     });
   }
 
-  ngOnChanges(): void {
-    if (this.shouldEdit && this.review) {
-      this.reviewForm.patchValue({
-        rating: this.review.rating,
-        comment: this.review.comment
+  ngOnInit(): void {
+  this.route.paramMap.subscribe(params => {
+    console.log('PARAMS:', params.keys);
+
+    this.tourId = Number(params.get('tourId'));
+
+    if (params.has('reviewId')) {
+      this.reviewId = Number(params.get('reviewId'));
+      this.shouldEdit = true;
+    } else {
+      this.shouldEdit = false;
+    }
+
+    console.log('shouldEdit:', this.shouldEdit, 'reviewId:', this.reviewId);
+    if (this.shouldEdit && this.reviewId) {
+      // Učitaj celu turu i pronađi review po reviewId
+      this.tourService.getTourById(this.tourId).subscribe(tour => {
+        const existingReview = tour.reviews?.find(r => r.id === this.reviewId);
+        if (existingReview) {
+          // Popuni formu
+          this.reviewForm.patchValue({
+            grade: existingReview.grade,
+            comment: existingReview.comment
+          });
+
+          this.images = existingReview.images?.map(img => ({
+            file: undefined, 
+            url: `data:${img.contentType};base64,${img.data}`,
+            base64: `data:${img.contentType};base64,${img.data}`,
+            contentType: img.contentType
+          })) || [];
+        } else {
+          console.warn('Review not found in tour data');
+        }
+      });
+    }
+  });
+}
+
+  onSubmit() {
+    if (this.reviewForm.invalid) {
+      Object.keys(this.reviewForm.controls).forEach(key => {
+        this.reviewForm.get(key)?.markAsTouched();
+      });
+      return;
+    }
+
+    const user = this.authService.user$.value;
+    console.log('User object:', user);
+    
+    const userId = user?.id;
+    const username = user?.username || 'Unknown';
+    
+    if (!userId) {
+      alert('User ID not found. Please log in again.');
+      return;
+    }
+
+    const backendImages = this.images.map((img, index) => {
+      let base64Data = img.base64;
+      if (base64Data.includes(',')) {
+        base64Data = base64Data.split(',')[1];
+      }
+      
+      return {
+        data: base64Data,
+        contentType: img.contentType,
+        order: index
+      };
+    });
+
+    // Kreiraj payload sa SVIM poljima koje backend očekuje
+    const payload: any = {
+      grade: this.reviewForm.value.grade,
+      comment: this.reviewForm.value.comment,
+      images: backendImages,
+      reviewTime: new Date().toISOString(), // trenutno vreme
+      progress: 0, // default vrednost
+      touristID: Number(userId),
+      tourID: this.tourId,
+      touristUsername: username || 'Unknown'
+    };
+
+    if (this.shouldEdit && this.reviewId) {
+      payload.id = this.reviewId;
+    }
+
+    console.log('Sending FULL payload to backend:', JSON.stringify(payload, null, 2));
+
+    if (this.shouldEdit && this.reviewId) {
+      this.tourService.updateReview(this.reviewId, payload).subscribe({
+        next: () => {
+          this.router.navigate([`/public/tours/${this.tourId}`]);
+        },
+        error: (error) => {
+          console.error('Error updating review:', error);
+          console.error('Error response:', error.error);
+          // Pokušajte da pročitate detalje greške
+          if (error.error) {
+            alert(`Failed to update review: ${JSON.stringify(error.error)}`);
+          } else {
+            alert('Failed to update review. Please try again.');
+          }
+        }
       });
     } else {
-      this.reviewForm.reset({
-        rating: 5,
-        comment: ''
+      this.tourService.addReview(payload).subscribe({
+        next: () => {
+          this.router.navigate([`/public/tours/${this.tourId}`]);
+        },
+        error: (error) => {
+          console.error('Error adding review:', error);
+          console.error('Error response:', error.error);
+          // Pokušajte da pročitate detalje greške
+          if (error.error) {
+            alert(`Failed to add review: ${JSON.stringify(error.error)}`);
+          } else {
+            alert('Failed to add review. Please try again.');
+          }
+        }
       });
     }
   }
 
-  addReview(): void {
-    if (this.reviewForm.invalid) return;
-
-    const payload: Review = {
-      ...this.reviewForm.value,
-      tourId: this.tourId,
-      userId: this.userId
-    };
-
-    this.tourDisplayService.addReview(payload).subscribe({
-      next: (createdReview) => {
-        this.reviewUpdated.emit(createdReview);
-        this.reviewForm.reset({ rating: 5, comment: '' });
-      },
-      error: (err) => {
-        console.error('Error adding review:', err);
-        alert('Error adding review.');
-      }
-    });
+  onFileSelected(event: any) {
+    const files: FileList = event.target.files;
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.images.push({ 
+          file, 
+          url: e.target.result,
+          base64: e.target.result,
+          contentType: file.type
+        });
+      };
+      reader.readAsDataURL(file);
+    }
   }
 
-  updateReview(): void {
-    if (this.reviewForm.invalid || !this.review?.id) return;
-
-    this.tourDisplayService.updateReview(this.review.id, this.reviewForm.value).subscribe({
-      next: (updatedReview) => {
-        this.reviewUpdated.emit(updatedReview);
-      },
-      error: (err) => {
-        console.error('Error updating review:', err);
-        alert('Error updating review.');
-      }
-    });
+  removeImage(index: number) {
+    this.images.splice(index, 1);
   }
 }

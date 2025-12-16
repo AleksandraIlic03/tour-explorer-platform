@@ -4,6 +4,7 @@ import { TourDisplayService } from '../../services/tour-display.service';
 import { TourDisplay } from '../../models/tour-display.model';
 import { ShoppingCartService } from 'src/app/feature-modules/marketplace/shopping-cart/shopping-cart.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { ReviewEdit } from '../../models/review.model';
 
 @Component({
   selector: 'app-tour-detail',
@@ -15,6 +16,10 @@ export class TourDetailComponent implements OnInit {
   loading = true;
   error: string | null = null;
   touristId: number;
+  isPurchased = false;
+
+  reviewButtonState: number = 0; // 0 - hidden, 1 - add, 2 - edit
+  existingReview?: ReviewEdit;
 
   constructor(
     private route: ActivatedRoute,
@@ -25,8 +30,8 @@ export class TourDetailComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.loadTour();
     this.touristId = this.authService.user$.value.id;
+    this.loadTour();
   }
 
   goBack(): void {
@@ -38,26 +43,28 @@ export class TourDetailComponent implements OnInit {
     this.router.navigate(['/public/tours', this.tour.id, 'keypoints', keyPointId]);
   }
 
-  loadTour(): void {
-    const id = this.route.snapshot.paramMap.get('id');
+ loadTour(): void {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!id) {
       this.error = 'Tour not found';
       this.loading = false;
       return;
     }
 
-    this.tourService.getTourById(+id).subscribe({
-      next: (tour) => {
+    this.tourService.getTourById(id).subscribe({
+      next: tour => {
         this.tour = tour;
         this.loading = false;
+        this.checkIfPurchased(tour.id);
+        this.checkReviewButtonState(tour.id);
       },
-      error: (err) => {
-        this.error = 'An error occurred while loading tour';
+      error: err => {
+        this.error = 'Error loading tour';
         this.loading = false;
-        console.error('Error loading tour:', err);
       }
     });
   }
+  
 
   getImageWithPrefix(imageData: string | undefined): string {
     if (!imageData) return '';
@@ -78,5 +85,59 @@ export class TourDetailComponent implements OnInit {
     if (!this.tour?.id) return;
     this.cartService.addToCart(this.touristId, this.tour.id).subscribe();
     this.goBack();
+  }
+
+  private checkIfPurchased(tourId: number): void {
+    this.tourService.isTourPurchased(tourId, this.touristId).subscribe({
+      next: _ => {
+        this.isPurchased = true;
+      },
+      error: err => {
+        if (err.status === 404) {
+          this.isPurchased = false;
+        } else {
+          console.error('Error checking purchase', err);
+          this.isPurchased = false;
+        }
+      }
+    });
+  }
+
+  onActionButtonClick(): void {
+    if (!this.tour?.id) return;
+
+    if (this.isPurchased) {
+      this.router.navigate(['/tour-session', this.tour.id]);
+    } else {
+      this.cartService.addToCart(this.touristId, this.tour.id).subscribe({
+        next: () => {
+          alert('Tour added to cart. You can now start it after checkout.');
+        },
+        error: err => console.error('Error adding to cart', err)
+      });
+    }
+  }
+
+  private checkReviewButtonState(tourId: number): void {
+    console.log('checkReviewButtonState CALLED', {
+    tourId,
+    touristId: this.touristId
+    });
+    this.tourService.canReview(tourId, this.touristId).subscribe({
+      next: state => {
+        console.log('canReview RESPONSE:', state);
+        this.reviewButtonState = state; // 0 = nema, 1 = može da doda, 2 = može da edituje
+        if (state === 2) {
+          console.log('EDIT MODE');
+          const review = this.tour?.reviews?.find(r => r.touristID === this.touristId);
+          console.log('FOUND REVIEW:', review);
+          if (review) this.existingReview = review;
+        }
+      },
+      error: err => {
+        console.error('Error checking review button state', err);
+      }
+      
+    });
   }
 }
