@@ -152,9 +152,7 @@ export class SessionViewComponent implements AfterViewInit {
 
 
   goToReview() {
-    // TODO: navigacija ka stranici za recenzije
-
-    this.router.navigate(['/home']); // ovo je za sad, menjace se
+    this.router.navigate(['/tours', this.tourId, 'review']);
   }
 
   cancelReview() {
