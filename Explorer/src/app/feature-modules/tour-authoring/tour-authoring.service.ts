@@ -46,8 +46,9 @@ export class TourAuthoringService {
     return this.http.put<Tour>(environment.apiHost + `tours/${tourId}/keypoints/${keyPointId}`, keyPoint);
   }
 
-  removeKeyPoint(tourId: number, keyPointId: number): Observable<Tour> {
-    return this.http.delete<Tour>(environment.apiHost + `tours/${tourId}/keypoints/${keyPointId}`);
+  removeKeyPoint(tourId: number, keyPointId: number, tourLength?: number | null): Observable<Tour> {
+    const params = tourLength !== null && tourLength !== undefined ? `?tourLength=${tourLength}` : '';
+    return this.http.delete<Tour>(environment.apiHost + `tours/${tourId}/keypoints/${keyPointId}${params}`);
   }
 
   reorderKeyPoints(tourId: number, reorderDto: ReorderKeyPointsDto): Observable<Tour> {
