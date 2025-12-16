@@ -4,6 +4,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
+import { TextFieldModule } from '@angular/cdk/text-field';
+import { MatTabsModule } from '@angular/material/tabs';
 
 import { TourListComponent } from './components/tour-list/tour-list.component';
 import { TourCardComponent } from './components/tour-card/tour-card.component';
@@ -23,13 +25,15 @@ const routes: Routes = [
     TourListComponent,
     TourCardComponent,
     TourDetailComponent,
-    KeyPointDetailComponent   
+    KeyPointDetailComponent
   ],
   imports: [
     CommonModule,
     MaterialModule,
     ReactiveFormsModule,
     MatSnackBarModule,
+    TextFieldModule, 
+    MatTabsModule,
     RouterModule.forChild(routes),
     MarketplaceModule
   ]

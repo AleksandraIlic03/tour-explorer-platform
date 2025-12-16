@@ -13,6 +13,7 @@ export class TourCardComponent {
   constructor(private router: Router) {}
 
   goToDetail(): void {
+    const from = this.router.url.startsWith('/my-tours') ? 'my-tours' : 'all-tours';
     this.router.navigate(['/public/tours', this.tour.id]);
   }
 

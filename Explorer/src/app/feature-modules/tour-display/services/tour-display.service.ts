@@ -3,14 +3,25 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { KeyPointDisplay, TourDisplay, TourReview } from '../models/tour-display.model';
 import { environment } from 'src/env/environment';
+import { ReviewEdit } from '../models/review.model';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+
+export interface TourPurchaseToken {
+  tourId: number;
+  touristId: number;
+  token: string; 
+}
+
 
 @Injectable({
     providedIn: 'root'
 })
 export class TourDisplayService {
     private apiUrl = environment.apiHost + 'public/tours';
+    private apiUrl1 = environment.apiHost + 'tours';
+    private tokenUrl = environment.apiHost + 'tour-purchase-token';
 
-    constructor(private http: HttpClient) { }
+    constructor(private http: HttpClient, private authService: AuthService) { }
 
     getAllTours(page = 1, pageSize = 20): Observable<{ results: TourDisplay[], totalCount: number }> {
         return this.http.get<{ results: TourDisplay[], totalCount: number }>(
@@ -42,5 +53,31 @@ export class TourDisplayService {
 
     getUserById(userId: number): Observable<{ id: number, username: string }> {
         return this.http.get<{ id: number, username: string }>(`${environment.apiHost}users/${userId}`);
+    }
+
+    addReview(review: ReviewEdit): Observable<any> {
+      return this.http.post(
+        `${this.apiUrl1}/${review.tourID}/reviews`,
+        review,
+        { params: { userId: review.touristID.toString(), username: review.touristUsername } }
+      );
+    }
+
+    updateReview(reviewId: number, review: ReviewEdit): Observable<any> {
+      return this.http.put(
+        `${this.apiUrl1}/${review.tourID}/reviews/${reviewId}`,
+        review,
+        { params: { userId: review.touristID.toString() } } 
+      );
+    }
+
+    canReview(tourId: number, userId: number): Observable<number> {
+      return this.http.get<number>(
+        `${environment.apiHost}tours/${tourId}/reviews/can-review`,
+        { params: { userId } });
+    }
+
+    isTourPurchased(tourId: number, touristId: number): Observable<TourPurchaseToken> {
+      return this.http.get<TourPurchaseToken>(`${this.tokenUrl}/${touristId}`, { params: { tourId } });
     }
 }

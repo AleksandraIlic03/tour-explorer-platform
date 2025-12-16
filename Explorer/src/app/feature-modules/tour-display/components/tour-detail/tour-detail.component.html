@@ -2,7 +2,7 @@
     <div class="back-button-container">
         <button mat-button (click)="goBack()" class="back-button">
             <mat-icon>arrow_back</mat-icon>
-            Back to All Tours
+            {{ backLabel}}
         </button>
     </div>
 
@@ -28,8 +28,17 @@
                         </div>
                     </div>
                     <div class="tour-actions">
-                        <button class="action-button" (click)="addToCart()">Buy Tour</button>
-                        <button class="action-button" (click)="startTour()">Start Tour</button>
+                        <button class="action-button" (click)="onActionButtonClick()">
+                           {{ isPurchased ? 'Start Tour' : 'Buy Tour' }}
+                        </button>
+                        <button *ngIf="reviewButtonState === 1" mat-raised-button color="primary"
+                            [routerLink]="['/tours', tour.id, 'review']">
+                            Add Review
+                        </button>
+                        <button *ngIf="reviewButtonState === 2" mat-raised-button color="accent"
+                            [routerLink]="['/tours', tour.id, 'review', existingReview?.id]">
+                            Edit Review
+                        </button>
                     </div>
                 </div>
             </div>
