@@ -1,9 +1,10 @@
 import { Component, EventEmitter, Input, OnChanges, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Tour, TourDifficulty, TourStatus } from '../model/tour.model';
+import { Tour, TourDifficulty, TourStatus, TransportType } from '../model/tour.model';
 import { TourAuthoringService } from '../tour-authoring.service';
 import { CreateKeyPointDto, KeyPoint } from '../model/key-point.model';
 import { MapComponent } from 'src/app/shared/map/map.component';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-tour-form',
@@ -29,12 +30,24 @@ export class TourFormComponent implements OnChanges {
   showRoute: boolean = false;
   @ViewChild(MapComponent) routeMapComponent?: MapComponent;
 
-  constructor(private service: TourAuthoringService) {
+  constructor(
+    private service: TourAuthoringService,
+    private toastService: ToastService
+  ) {
   }
 
   ngOnChanges(): void {
     if (this.shouldEdit && this.tour) {
-        this.tourForm.patchValue(this.tour);
+        const walkingDuration = this.tour.durations?.find(d => d.transportType === 'Walking')?.durationMinutes || null;
+        const bicycleDuration = this.tour.durations?.find(d => d.transportType === 'Bicycle')?.durationMinutes || null;
+        const carDuration = this.tour.durations?.find(d => d.transportType === 'Car')?.durationMinutes || null;
+        
+        this.tourForm.patchValue({
+          ...this.tour,
+          durationWalking: walkingDuration,
+          durationBicycle: bicycleDuration,
+          durationCar: carDuration
+        });
         this.keyPoints = this.tour.keyPoints ? [...this.tour.keyPoints].sort((a, b) => a.position - b.position) : [];
     } else {
         this.tourForm.reset({
@@ -43,7 +56,10 @@ export class TourFormComponent implements OnChanges {
           difficulty: null,
           tags: [],
           price: 0,
-          status: 'Draft'
+          status: 'Draft',
+          durationWalking: null,
+          durationBicycle: null,
+          durationCar: null
         });
         this.keyPoints = [];
     }
@@ -57,7 +73,10 @@ export class TourFormComponent implements OnChanges {
     difficulty: new FormControl<TourDifficulty | null>(null, [Validators.required]),
     tags: new FormControl<string[]>([]),
     price: new FormControl(0.0, [Validators.required]),
-    status: new FormControl<TourStatus>('Draft')
+    status: new FormControl<TourStatus>('Draft'),
+    durationWalking: new FormControl<number | null>(null, [Validators.min(0)]),
+    durationBicycle: new FormControl<number | null>(null, [Validators.min(0)]),
+    durationCar: new FormControl<number | null>(null, [Validators.min(0)])
   });
 
   get canEditKeyPoints(): boolean {
@@ -85,6 +104,17 @@ export class TourFormComponent implements OnChanges {
   }
 
   updateTour(): void {
+    const durations: any[] = [];
+    if (this.tourForm.value.durationWalking) {
+      durations.push({ transportType: 'Walking', durationMinutes: this.tourForm.value.durationWalking });
+    }
+    if (this.tourForm.value.durationBicycle) {
+      durations.push({ transportType: 'Bicycle', durationMinutes: this.tourForm.value.durationBicycle });
+    }
+    if (this.tourForm.value.durationCar) {
+      durations.push({ transportType: 'Car', durationMinutes: this.tourForm.value.durationCar });
+    }
+
     const tour: Tour = {
       name: this.tourForm.value.name || "",
       description: this.tourForm.value.description || "",
@@ -93,14 +123,31 @@ export class TourFormComponent implements OnChanges {
       price: this.tourForm.value.price || 0.0,
       status: this.tourForm.value.status || 'Draft',
       authorId: this.authorId,
-      keyPoints: this.keyPoints
+      keyPoints: this.keyPoints,
+      durations: durations.length > 0 ? durations : undefined
     };
     tour.id = this.tour.id;
     this.service.updateTour(tour).subscribe({
-      next: (tour) => { 
-        this.tour = tour;
-        this.keyPoints = tour.keyPoints ? [...tour.keyPoints].sort((a, b) => a.position - b.position) : [];
-        this.tourUpdated.emit(tour);
+      next: (updatedTour) => { 
+        this.tour = updatedTour;
+        this.keyPoints = updatedTour.keyPoints ? [...updatedTour.keyPoints].sort((a, b) => a.position - b.position) : [];
+        // Update form with returned values including durations
+        const walkingDuration = updatedTour.durations?.find(d => d.transportType === 'Walking')?.durationMinutes || null;
+        const bicycleDuration = updatedTour.durations?.find(d => d.transportType === 'Bicycle')?.durationMinutes || null;
+        const carDuration = updatedTour.durations?.find(d => d.transportType === 'Car')?.durationMinutes || null;
+        
+        this.tourForm.patchValue({
+          ...updatedTour,
+          durationWalking: walkingDuration,
+          durationBicycle: bicycleDuration,
+          durationCar: carDuration
+        });
+        this.toastService.success('Tour was successfully updated!');
+        this.tourUpdated.emit(updatedTour);
+      },
+      error: (err) => {
+        console.error('Error updating tour:', err);
+        this.toastService.error('Failed to update tour. Please try again.');
       }
     });
   }
