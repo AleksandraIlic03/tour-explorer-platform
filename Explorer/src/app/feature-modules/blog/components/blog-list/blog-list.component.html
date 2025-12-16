@@ -1,10 +1,23 @@
 <div class="blog-list-header">
-  <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" (click)="toggleMyBlogs()" mat-raised-button color="primary">
-    {{ showMyBlogs ? 'All Blogs' : 'My Blogs' }}
-  </button>
-  <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" routerLink="/blog/create" mat-raised-button color="primary">Create a Blog</button>
+  <div class="left-buttons">
+    <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" (click)="toggleMyDrafts()" mat-raised-button color="primary">
+      {{ showMyDrafts ? 'All Blogs' : 'My Drafts' }}
+    </button>
+    <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" routerLink="/blog/create" mat-raised-button color="primary">Create a Blog</button>
+  </div>
+  
+  <div class="status-tabs">
+    <button 
+      *ngFor="let tab of statusTabs" 
+      [class.active]="selectedStatusTab === tab"
+      (click)="selectStatusTab(tab)"
+      mat-stroked-button
+      class="status-tab">
+      {{ tab }}
+    </button>
+  </div>
 </div>
 
 <div class="blog-list">
-  <xp-blog-card *ngFor="let blog of blogs" [blog]="blog" (click)="goToDetails(blog.id!)"> </xp-blog-card>
+  <xp-blog-card *ngFor="let blog of filteredBlogs" [blog]="blog" (click)="goToDetails(blog.id!)"> </xp-blog-card>
 </div>

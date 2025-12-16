@@ -1,9 +1,23 @@
 <div class="blog-card" (click)="onClick()">
-  <img *ngIf="imageUrl" [src]="imageUrl" alt="Blog image" class="blog-card-image">
+  <div class="image-container" *ngIf="currentImageUrl">
+    <img [src]="currentImageUrl" alt="Blog image" class="blog-card-image">
+    <div class="image-navigation" *ngIf="hasMultipleImages">
+      <button class="nav-btn prev" (click)="previousImage($event)" mat-icon-button>
+        <span>‹</span>
+      </button>
+      <button class="nav-btn next" (click)="nextImage($event)" mat-icon-button>
+        <span>›</span>
+      </button>
+      <div class="image-counter">{{ currentImageIndex + 1 }} / {{ imageUrls.length }}</div>
+    </div>
+  </div>
   <div class="blog-card-content">
     <h3>{{ blog.title }}</h3>
     <p>{{ blog.description | slice:0:100 }}{{ blog.description.length > 100 ? '...' : '' }}</p>
     <small>{{ blog.createdAt | date:'medium' }}</small>
+  </div>
+  <div class="status-badge" [ngClass]="getStatusBadgeClass(blog.status)">
+    {{ blog.status || 'Draft' }}
   </div>
 </div>
 
