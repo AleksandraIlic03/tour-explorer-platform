@@ -16,4 +16,8 @@ export class TourCardComponent {
     const from = this.router.url.startsWith('/my-tours') ? 'my-tours' : 'all-tours';
     this.router.navigate(['/public/tours', this.tour.id]);
   }
+
+  getStarArray(rating: number): boolean[] {
+    return Array(5).fill(false).map((_, i) => i < Math.round(rating));
+  }
 }

@@ -3,6 +3,13 @@
   <div class="tour-card-header">
     <h3>{{ tour.name }}</h3>
     <p class="tour-description">{{ tour.description || 'No description available' }}</p>
+    <div class="tour-rating" *ngIf="tour.averageRating">
+      <span class="star-rating">
+        <span *ngFor="let filled of getStarArray(tour.averageRating)" 
+              [class.filled]="filled">★</span>
+      </span>
+      <span class="rating-text">{{ tour.averageRating | number:'1.1-1' }}</span>
+    </div>
   </div>
   
   <div class="tags">

@@ -26,11 +26,16 @@
       <div class="image-upload-section">
         <h3>Upload Images</h3>
         <div class="file-upload-wrapper">
+          <label for="fileInput" class="file-upload-label">
+            <mat-icon>add_photo_alternate</mat-icon>
+            Choose Images
+          </label>
           <input type="file" 
                  id="fileInput" 
                  (change)="onFileSelected($event)" 
                  multiple 
-                 accept="image/*">
+                 accept="image/*"
+                 style="display: none;">
         </div>
 
         <!-- Image Preview -->
