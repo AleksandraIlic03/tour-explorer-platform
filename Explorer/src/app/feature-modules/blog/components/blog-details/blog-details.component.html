@@ -53,7 +53,8 @@
   <!-- Sekcija za komentare -->
   <app-blog-comments 
     [blogId]="blog.id!" 
-    [blogStatus]="blog.status || 'Draft'">
+    [blogStatus]="blog.status || 'Draft'"
+    (commentAdded)="onCommentAction()">>
   </app-blog-comments>
 
 </div>
