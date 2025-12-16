@@ -28,8 +28,33 @@
                         <button color="primary" (click)="onEditClicked(tour)" mat-icon-button>
                             <mat-icon>edit</mat-icon>
                         </button>
+                        <!-- Delete samo za Draft -->
                         <button *ngIf="tour.status === 'Draft'" color="accent" (click)="deleteTour(tour.id || 0)" mat-icon-button>
                             <mat-icon>delete</mat-icon>
+                        </button>
+
+                        <!-- Publish samo za Draft -->
+                        <button *ngIf="tour.status === 'Draft'"
+                                color="primary"
+                                (click)="publishTour(tour)" 
+                                mat-icon-button>
+                            <mat-icon>cloud_upload</mat-icon>
+                        </button>
+
+                        <!-- Archive samo za Published -->
+                        <button *ngIf="tour.status === 'Published'"
+                                color="warn"
+                                (click)="archiveTour(tour)" 
+                                mat-icon-button>
+                            <mat-icon>archive</mat-icon>
+                        </button>
+
+                        <!-- Reactivate samo za Archived -->
+                        <button *ngIf="tour.status === 'Archived'"
+                                color="primary"
+                                (click)="reactivateTour(tour)" 
+                                mat-icon-button>
+                            <mat-icon>unarchive</mat-icon>
                         </button>
                     </td>
                 </tr>

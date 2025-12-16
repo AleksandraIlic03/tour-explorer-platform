@@ -51,5 +51,41 @@ export class ToursComponent implements OnInit {
   onAddClicked(): void {
     this.router.navigate(['/tours/new']);
   }
+
+  // tours.component.ts
+
+  publishTour(tour: Tour): void {
+    if (!tour.id) return;
+
+    this.service.publishTour(tour.id).subscribe({
+      next: () => this.getTours(),
+      error: (err) => {
+        console.error('Publish failed', err);
+        // ovdje možeš staviti snack-bar / alert poruku korisniku
+      }
+    });
+  }
+
+  archiveTour(tour: Tour): void {
+    if (!tour.id) return;
+
+    this.service.archiveTour(tour.id).subscribe({
+      next: () => this.getTours(),
+      error: (err) => {
+        console.error('Archive failed', err);
+      }
+    });
+  }
+
+  reactivateTour(tour: Tour): void {
+    if (!tour.id) return;
+
+    this.service.reactivateTour(tour.id).subscribe({
+      next: () => this.getTours(),
+      error: (err) => {
+        console.error('Reactivate failed', err);
+      }
+    });
+  }
 }
 
