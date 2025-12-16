@@ -99,9 +99,24 @@ export class KeyPointFormComponent implements OnChanges {
     this.imagePreview = null;
   }
 
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     if (this.keyPointForm.valid) {
       const formValue = this.keyPointForm.value;
+      
+      // Calculate tour length from map, including the new location being added
+      let tourLength: number | null = null;
+      if (this.mapComponent) {
+        try {
+          const newLocation = {
+            latitude: formValue.latitude!,
+            longitude: formValue.longitude!
+          };
+          tourLength = await this.mapComponent.getTourLength(newLocation);
+        } catch (error) {
+          console.error('Error calculating tour length:', error);
+          tourLength = null;
+        }
+      }
       
       if (this.selectedImage) {
         // Convert image to base64 string
@@ -117,7 +132,8 @@ export class KeyPointFormComponent implements OnChanges {
               longitude: formValue.longitude!
             },
             image: base64String as any,
-            secret: formValue.secret || null
+            secret: formValue.secret || null,
+            tourLength: tourLength
           };
           this.keyPointSubmitted.emit(keyPointDto);
           this.keyPointForm.reset();
@@ -135,7 +151,8 @@ export class KeyPointFormComponent implements OnChanges {
             longitude: formValue.longitude!
           },
           image: null,
-          secret: formValue.secret || null
+          secret: formValue.secret || null,
+          tourLength: tourLength
         };
         this.keyPointSubmitted.emit(keyPointDto);
         this.keyPointForm.reset();

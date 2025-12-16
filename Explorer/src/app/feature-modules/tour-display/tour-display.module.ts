@@ -12,6 +12,7 @@ import { TourCardComponent } from './components/tour-card/tour-card.component';
 import { TourDetailComponent } from './components/tour-detail/tour-detail.component';
 import { KeyPointDetailComponent } from './components/keypoint-detail/keypoint-detail.component';
 import { MarketplaceModule } from '../marketplace/marketplace.module';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 const routes: Routes = [
   { path: '', component: TourListComponent },
@@ -35,7 +36,8 @@ const routes: Routes = [
     TextFieldModule, 
     MatTabsModule,
     RouterModule.forChild(routes),
-    MarketplaceModule
+    MarketplaceModule,
+    SharedModule
   ]
 })
 export class TourDisplayModule { }
