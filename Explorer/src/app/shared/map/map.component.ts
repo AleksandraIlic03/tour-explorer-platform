@@ -354,13 +354,13 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
         const totalDistanceInKm = summary.totalDistance / 1000;
         
         // Remove temporary control
-        tempRouteControl.remove();
+        tempRouteControl.setWaypoints([]);
         
         resolve(totalDistanceInKm);
       });
 
       tempRouteControl.on('routingerror', (e: any) => {
-        tempRouteControl.remove();
+        tempRouteControl.setWaypoints([]);
         reject(e);
       });
 
