@@ -22,6 +22,12 @@ export class TourDetailComponent implements OnInit {
 
   reviewButtonState: number = 0; // 0 - hidden, 1 - add, 2 - edit
   existingReview?: ReviewEdit;
+  
+  // Lightbox properties
+  lightboxOpen = false;
+  lightboxImages: string[] = [];
+  lightboxCurrentIndex = 0;
+  lightboxCurrentImage = '';
 
   constructor(
     private route: ActivatedRoute,
@@ -59,9 +65,11 @@ export class TourDetailComponent implements OnInit {
     }
 
     this.tourService.getTourById(id).subscribe({
-      next: tour => {
+      next: (tour) => {
         this.tour = tour;
         this.loading = false;
+        
+        // Check if purchased and review button state
         this.checkIfPurchased(tour.id);
         this.checkReviewButtonState(tour.id);
       },
@@ -92,6 +100,74 @@ export class TourDetailComponent implements OnInit {
     if (!this.tour?.id) return;
     this.cartService.addToCart(this.touristId, this.tour.id).subscribe();
     this.goBack();
+  }
+
+  getStarArray(rating: number): boolean[] {
+    return Array(5).fill(false).map((_, i) => i < Math.round(rating));
+  }
+
+  getReviewAuthorName(review: any): string {
+    return review.touristName || review.touristUsername || 'Anonymous Tourist';
+  }
+
+  getReviewImageUrl(img: any): string {
+    // If img is already a full data URL string
+    if (typeof img === 'string') {
+      if (img.startsWith('data:image/')) {
+        return img;
+      }
+      // If it's base64 without prefix
+      return `data:image/jpeg;base64,${img}`;
+    }
+    // If img is ReviewImage object with data and contentType
+    if (img.data && img.contentType) {
+      return `data:${img.contentType};base64,${img.data}`;
+    }
+    // If img has url property
+    if (img.url) {
+      return img.url;
+    }
+    // Fallback
+    return '';
+  }
+
+  openImageLightbox(review: any, index: number): void {
+    this.lightboxImages = [];
+    if (review.images && review.images.length > 0) {
+      review.images.forEach((img: any) => {
+        this.lightboxImages.push(this.getReviewImageUrl(img));
+      });
+      this.lightboxCurrentIndex = index;
+      this.lightboxCurrentImage = this.lightboxImages[index];
+      this.lightboxOpen = true;
+    }
+  }
+
+  closeLightbox(): void {
+    this.lightboxOpen = false;
+    this.lightboxImages = [];
+    this.lightboxCurrentIndex = 0;
+    this.lightboxCurrentImage = '';
+  }
+
+  nextImage(): void {
+    if (this.lightboxCurrentIndex < this.lightboxImages.length - 1) {
+      this.lightboxCurrentIndex++;
+      this.lightboxCurrentImage = this.lightboxImages[this.lightboxCurrentIndex];
+    } else {
+      this.lightboxCurrentIndex = 0;
+      this.lightboxCurrentImage = this.lightboxImages[0];
+    }
+  }
+
+  previousImage(): void {
+    if (this.lightboxCurrentIndex > 0) {
+      this.lightboxCurrentIndex--;
+      this.lightboxCurrentImage = this.lightboxImages[this.lightboxCurrentIndex];
+    } else {
+      this.lightboxCurrentIndex = this.lightboxImages.length - 1;
+      this.lightboxCurrentImage = this.lightboxImages[this.lightboxCurrentIndex];
+    }
   }
 
   private checkIfPurchased(tourId: number): void {
@@ -138,7 +214,27 @@ export class TourDetailComponent implements OnInit {
           console.log('EDIT MODE');
           const review = this.tour?.reviews?.find(r => r.touristID === this.touristId);
           console.log('FOUND REVIEW:', review);
-          if (review) this.existingReview = review;
+          if (review) {
+            // Convert to ReviewEdit format if it's TourReview
+            if ('touristUsername' in review) {
+              this.existingReview = review as ReviewEdit;
+            } else {
+              // Convert TourReview to ReviewEdit
+              this.existingReview = {
+                id: review.id,
+                grade: review.grade,
+                comment: review.comment || '',
+                images: review.images?.map(img => 
+                  typeof img === 'string' ? { data: img, contentType: 'image/jpeg' } : img
+                ),
+                reviewTime: review.reviewTime,
+                progress: review.progress,
+                touristID: review.touristID,
+                tourID: review.tourID,
+                touristUsername: review.touristName || 'Unknown'
+              };
+            }
+          }
         }
       },
       error: err => {
