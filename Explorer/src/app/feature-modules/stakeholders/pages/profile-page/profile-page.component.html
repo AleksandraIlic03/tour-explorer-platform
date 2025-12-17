@@ -10,11 +10,8 @@
     <div class="profile-content">
       <div class="profile-image-section">
         <div class="image-wrapper">
-          <img 
-            *ngIf="profile.profileImageBase64" 
-            [src]="'data:image/png;base64,' + profile.profileImageBase64" 
-            alt="Profile picture"
-            class="profile-image">
+          <img *ngIf="profile.profileImageBase64" [src]="'data:image/png;base64,' + profile.profileImageBase64"
+            alt="Profile picture" class="profile-image">
           <div *ngIf="!profile.profileImageBase64" class="no-image">
             <span class="no-image-icon">👤</span>
           </div>
@@ -49,8 +46,30 @@
       </div>
     </div>
   </div>
+  <div class="statistics-container">
+    <div class="statistics-section" *ngIf="statistics">
+      <h2>Tour Statistics</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <label>Purchased Tours:</label>
+          <p>{{ statistics.purchasedToursCount }}</p>
+        </div>
+        <div class="stat-item">
+          <label>Completed Tours:</label>
+          <p>{{ statistics.completedToursCount }}</p>
+        </div>
+        <div class="stat-item" *ngIf="statistics.mostCommonDifficulty">
+          <label>Most Common Difficulty:</label>
+          <p>{{ statistics.mostCommonDifficulty }}</p>
+        </div>
+        <div class="stat-item" *ngIf="statistics.mostCommonTag">
+          <label>Most Common Tag:</label>
+          <p>{{ statistics.mostCommonTag }}</p>
+        </div>
+      </div>
+    </div>
 
-  <div class="error-message" *ngIf="errorMessage">
-    <p>{{ errorMessage }}</p>
+    <div class="error-message" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </div>
   </div>
-</div>
