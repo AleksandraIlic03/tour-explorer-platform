@@ -1,10 +1,347 @@
-.ratings-root{max-width:800px;margin:16px auto;padding:8px}
-.message{padding:12px;margin-bottom:16px;border-radius:4px;font-weight:500}
-.message.success{background:#d4edda;color:#155724;border:1px solid #c3e6cb}
-.message.error{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
-.rating-card{border:1px solid #eee;padding:12px;margin-bottom:8px;border-radius:4px}
-.rating-header{display:flex;gap:12px;align-items:center}
-.score{margin-left:auto;font-weight:600}
-.time{margin-left:8px;color:#666;font-size:12px}
-.card-actions{margin-top:8px}
-.empty{color:#666;padding:12px}
+.ratings-container {
+  max-width: 900px;
+  margin: 24px auto;
+  padding: 16px;
+}
+
+.page-title {
+  text-align: center;
+  color: #333;
+  font-size: 32px;
+  margin-bottom: 32px;
+  font-weight: 700;
+}
+
+.message {
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.message.success {
+  background: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.message.error {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Main rating card (user's own rating) */
+.rating-card-main {
+  background: #ffffff;
+  border: 2px solid #51abbb;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.card-header h3 {
+  margin: 0;
+  color: #2c7a7b;
+  font-size: 20px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.edit-mode-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.edit-badge {
+  display: inline-block;
+  background: #fff3cd;
+  color: #856404;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 700;
+  border: 2px solid #ffc107;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.stars-section {
+  text-align: center;
+  margin-bottom: 24px;
+  padding: 20px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 8px;
+}
+
+.stars-label {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.stars-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.star {
+  font-size: 48px;
+  color: #ddd;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.star.filled {
+  color: #ffd700;
+  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+.star.hovered {
+  color: #ffd700;
+  transform: scale(1.1);
+}
+
+.star:not(.disabled):hover {
+  transform: scale(1.2);
+}
+
+.star.disabled {
+  cursor: default;
+}
+
+.rating-text {
+  font-size: 24px;
+  font-weight: 700;
+  color: #51abbb;
+  margin-top: 8px;
+}
+
+.comment-section {
+  margin-bottom: 20px;
+}
+
+.comment-section label {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.comment-section textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.3s;
+  box-sizing: border-box;
+}
+
+.comment-section textarea:focus {
+  outline: none;
+  border-color: #51abbb;
+  box-shadow: 0 0 0 3px rgba(81, 171, 187, 0.1);
+}
+
+.comment-display {
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 8px;
+  border-left: 4px solid #51abbb;
+  margin-bottom: 16px;
+}
+
+.comment-display p {
+  margin: 0;
+  color: #333;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.rating-meta {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.time-info {
+  font-weight: 500;
+}
+
+.edited-label {
+  font-style: italic;
+  color: #999;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.btn-submit,
+.btn-cancel {
+  padding: 14px 40px;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #51abbb 0%, #3d8a97 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(81, 171, 187, 0.4);
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #3d8a97 0%, #2c6b75 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(81, 171, 187, 0.6);
+}
+
+.btn-cancel {
+  background: #f8f9fa;
+  color: #666;
+  border: 2px solid #ddd;
+}
+
+.btn-cancel:hover {
+  background: #e9ecef;
+  border-color: #999;
+  transform: translateY(-2px);
+}
+
+.btn-edit,
+.btn-delete {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-edit {
+  background: #51abbb;
+  color: white;
+}
+
+.btn-edit:hover {
+  background: #3d8a97;
+  transform: translateY(-2px);
+}
+
+.btn-delete {
+  background: #dc3545;
+  color: white;
+}
+
+.btn-delete:hover {
+  background: #c82333;
+  transform: translateY(-2px);
+}
+
+/* Other users' ratings section */
+.section-title {
+  font-size: 22px;
+  color: #333;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.other-ratings-section {
+  margin-top: 40px;
+}
+
+.rating-card-compact {
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  transition: box-shadow 0.3s;
+}
+
+.rating-card-compact:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.rating-header-compact {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.rating-header-compact strong {
+  color: #333;
+  font-size: 15px;
+}
+
+.stars-inline {
+  display: flex;
+  gap: 2px;
+}
+
+.star-small {
+  font-size: 16px;
+  color: #ddd;
+}
+
+.star-small.filled {
+  color: #ffd700;
+}
+
+.time-small {
+  margin-left: auto;
+  color: #999;
+  font-size: 12px;
+}
+
+.comment-compact {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.5;
+  padding-left: 8px;
+  border-left: 3px solid #f0f0f0;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-size: 16px;
+}
