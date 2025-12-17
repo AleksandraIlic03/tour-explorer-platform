@@ -41,7 +41,7 @@
               
               <mat-form-field appearance="outline">
                 <mat-label>Walking (minutes)</mat-label>
-                <input matInput type="number" formControlName="durationWalking" min="0" placeholder="e.g. 45">
+                <input matInput type="number" formControlName="durationWalking" min="0" placeholder="e.g. 45" [readonly]="!canEditKeyPoints">
                 <mat-icon matPrefix>directions_walk</mat-icon>
                 <mat-error *ngIf="tourForm.get('durationWalking')?.hasError('min')">
                   Duration must be positive
@@ -50,7 +50,7 @@
 
               <mat-form-field appearance="outline">
                 <mat-label>Bicycle (minutes)</mat-label>
-                <input matInput type="number" formControlName="durationBicycle" min="0" placeholder="e.g. 20">
+                <input matInput type="number" formControlName="durationBicycle" min="0" placeholder="e.g. 20" [readonly]="!canEditKeyPoints">
                 <mat-icon matPrefix>directions_bike</mat-icon>
                 <mat-error *ngIf="tourForm.get('durationBicycle')?.hasError('min')">
                   Duration must be positive
@@ -59,7 +59,7 @@
 
               <mat-form-field appearance="outline">
                 <mat-label>Car (minutes)</mat-label>
-                <input matInput type="number" formControlName="durationCar" min="0" placeholder="e.g. 10">
+                <input matInput type="number" formControlName="durationCar" min="0" placeholder="e.g. 10" [readonly]="!canEditKeyPoints">
                 <mat-icon matPrefix>directions_car</mat-icon>
                 <mat-error *ngIf="tourForm.get('durationCar')?.hasError('min')">
                   Duration must be positive

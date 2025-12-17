@@ -55,4 +55,18 @@ export class TourAuthoringService {
     return this.http.put<Tour>(environment.apiHost + `tours/${tourId}/keypoints/reorder`, reorderDto);
   }
 
+  // tour-authoring.service.ts
+
+  publishTour(tourId: number): Observable<Tour> {
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/publish`,{});
+  }
+
+  archiveTour(tourId: number): Observable<Tour> {
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/archive`,{});
+  }
+
+  reactivateTour(tourId: number): Observable<Tour> {
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/reactivate`,{});
+  }
+
 }

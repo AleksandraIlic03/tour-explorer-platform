@@ -43,9 +43,7 @@ export class SessionViewComponent implements AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    this.route.paramMap.subscribe(params => {
-      this.tourId = Number(params.get('id'));
-    });
+    // Map component is now ready
   }
 
   startSession() {
@@ -152,7 +150,7 @@ export class SessionViewComponent implements AfterViewInit {
 
 
   goToReview() {
-    this.router.navigate(['/tours', this.tourId, 'review']);
+    this.router.navigate(['public/tours', this.tourId]);
   }
 
   cancelReview() {
