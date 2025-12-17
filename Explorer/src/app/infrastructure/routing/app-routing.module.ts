@@ -17,6 +17,9 @@ import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages
 import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/edit-profile-page/edit-profile-page.component';
 import { RatingsComponent } from 'src/app/feature-modules/stakeholders/ratings/ratings.component';
 import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholders/tourist-preferences/tourist-preferences.component';
+import { DiaryListComponent } from 'src/app/feature-modules/stakeholders/diary-list/diary-list.component';
+import { DiaryFormComponent } from 'src/app/feature-modules/stakeholders/diary-form/diary-form.component';
+import { DiaryDetailsComponent } from 'src/app/feature-modules/stakeholders/diary-details/diary-details.component';
 
 // Tours
 import { ToursComponent } from 'src/app/feature-modules/tour-authoring/tours/tours.component';
@@ -68,6 +71,12 @@ const routes: Routes = [
   },
   // Tourist preferences
   {path: 'tourist/preferences', component: TouristPreferencesComponent, canActivate: [AuthGuard]},
+
+  // Diaries
+  { path: 'diaries', component: DiaryListComponent, canActivate: [AuthGuard] },
+  { path: 'diaries/new', component: DiaryFormComponent, canActivate: [AuthGuard] },
+  { path: 'diaries/:id', component: DiaryDetailsComponent, canActivate: [AuthGuard] },
+  { path: 'diaries/edit/:id', component: DiaryFormComponent, canActivate: [AuthGuard] },
 
   // Tour Problem Module
   { path: 'tour-problem', loadChildren: () => import('src/app/feature-modules/tour-execution/tour-problem.module').then(m => m.TourProblemModule), canActivate: [AuthGuard] },
