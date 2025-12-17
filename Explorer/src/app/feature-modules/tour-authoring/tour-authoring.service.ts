@@ -5,6 +5,7 @@ import { CreateKeyPointDto, ReorderKeyPointsDto } from './model/key-point.model'
 import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { Equipment } from 'src/app/feature-modules/administration/model/equipment.model';
 
 @Injectable({
   providedIn: 'root'
@@ -69,4 +70,17 @@ export class TourAuthoringService {
     return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/reactivate`,{});
   }
 
+    // Equipment operations
+
+  getAllEquipment(): Observable<PagedResults<Equipment>> {
+    return this.http.get<PagedResults<Equipment>>(environment.apiHost + 'administration/equipment?page=0&pageSize=0');
+  }
+
+  addEquipmentToTour(tourId: number, equipmentId: number): Observable<Tour> {
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/equipment/${equipmentId}`,{});
+  }
+
+  removeEquipmentFromTour(tourId: number, equipmentId: number): Observable<Tour> {
+    return this.http.delete<Tour>(environment.apiHost + `tours/${tourId}/equipment/${equipmentId}`);
+  }
 }

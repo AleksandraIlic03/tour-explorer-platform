@@ -20,6 +20,7 @@ import { TourEditComponent } from './tour-edit/tour-edit.component';
 import { TourCreateComponent } from './tour-create/tour-create.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { MatCheckboxModule } from '@angular/material/checkbox';
 
 @NgModule({
   declarations: [
@@ -46,7 +47,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
     FormsModule,
     DragDropModule,
     MatProgressSpinnerModule,
-    SharedModule
+    SharedModule,
+    MatCheckboxModule
   ],
   exports: [
     ToursComponent,
