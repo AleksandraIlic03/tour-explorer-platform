@@ -135,6 +135,45 @@
       </div>
     </mat-tab>
 
+    <mat-tab label="Required Equipment" [disabled]="!tour || !tour.id">
+      <div class="tab-content">
+        <h3>Required Equipment</h3>
+        <p class="duration-hint">Select which equipment is needed for this tour.</p>
+
+        <div *ngIf="allEquipment.length === 0">
+          <span>No equipment defined.</span>
+        </div>
+
+        <div class="equipment-list" *ngIf="allEquipment.length > 0">
+          <mat-checkbox
+            *ngFor="let eq of allEquipment"
+            class="equipment-item"
+            [checked]="selectedEquipmentIds.includes(eq.id ?? 0)"
+            [disabled]="!canEditEquipment"
+            (change)="onEquipmentToggle(eq, $event.checked)">
+            {{ eq.name }}
+          </mat-checkbox>
+        </div>
+      </div>
+      <div *ngIf="selectedEquipment.length > 0" class="selected-equipment">
+        <h3>Selected equipment</h3>
+        <table class="selected-equipment-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let eq of selectedEquipment">
+              <td>{{ eq.name }}</td>
+              <td>{{ eq.description || '-' }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </mat-tab>
+
   </mat-tab-group>
 
   <!-- Simple form for creating new tour -->

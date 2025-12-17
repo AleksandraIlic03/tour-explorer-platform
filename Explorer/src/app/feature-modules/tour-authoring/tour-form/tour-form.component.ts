@@ -5,6 +5,7 @@ import { TourAuthoringService } from '../tour-authoring.service';
 import { CreateKeyPointDto, KeyPoint } from '../model/key-point.model';
 import { MapComponent } from 'src/app/shared/map/map.component';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
+import { Equipment } from 'src/app/feature-modules/administration/model/equipment.model';
 
 @Component({
   selector: 'xp-tour-form',
@@ -28,6 +29,8 @@ export class TourFormComponent implements OnChanges {
   editingKeyPoint?: KeyPoint;
   selectedTabIndex: number = 0;
   showRoute: boolean = false;
+  allEquipment: Equipment[] = [];
+  selectedEquipmentIds: number[] = [];
   @ViewChild(MapComponent) routeMapComponent?: MapComponent;
 
   constructor(
@@ -49,6 +52,14 @@ export class TourFormComponent implements OnChanges {
           durationCar: carDuration
         });
         this.keyPoints = this.tour.keyPoints ? [...this.tour.keyPoints].sort((a, b) => a.position - b.position) : [];
+
+        this.selectedEquipmentIds = this.tour.requiredEquipmentIds
+          ? [...this.tour.requiredEquipmentIds]
+          : [];
+        if (this.allEquipment.length === 0) {
+          this.loadEquipment();
+        }
+
     } else {
         this.tourForm.reset({
           name: '',
@@ -62,9 +73,22 @@ export class TourFormComponent implements OnChanges {
           durationCar: null
         });
         this.keyPoints = [];
+        this.selectedEquipmentIds = [];
     }
     this.editingKeyPoint = undefined;
     this.showKeyPointForm = false;
+  }
+
+  private loadEquipment(): void {
+    this.service.getAllEquipment().subscribe({
+      next: (res) => {
+        this.allEquipment = res.results;
+      },
+      error: (err) => {
+        console.error('Error loading equipment', err);
+        this.toastService.error('Failed to load equipment list.');
+      }
+    });
   }
 
   tourForm = new FormGroup({
@@ -81,6 +105,16 @@ export class TourFormComponent implements OnChanges {
 
   get canEditKeyPoints(): boolean {
     return this.tourForm.value.status === 'Draft';
+  }
+
+  get canEditEquipment(): boolean {
+    return this.tourForm.value.status !== 'Archived';
+  }
+
+  get selectedEquipment(): Equipment[] {
+    if (!this.selectedEquipmentIds || this.selectedEquipmentIds.length === 0) return [];
+    const ids = this.selectedEquipmentIds;
+    return this.allEquipment.filter(eq => ids.includes(eq.id ?? 0));
   }
 
   addTour(): void {
@@ -319,6 +353,45 @@ export class TourFormComponent implements OnChanges {
         });
       });
     });
+  }
+
+  onEquipmentToggle(equipment: Equipment, checked: boolean): void {
+    const tourId = this.tour?.id;
+    const equipmentId = equipment.id;
+
+    if (!tourId || !equipmentId) {
+      this.toastService.error('Invalid tour or equipment id.');
+      return;
+    }
+
+    if (!this.canEditEquipment) {
+      this.toastService.error('Equipment can only be modified for tours that are not archived.');
+      return;
+    }
+
+    if (checked) {
+      this.service.addEquipmentToTour(tourId, equipmentId).subscribe({
+        next: (updatedTour) => {
+          this.tour = updatedTour;
+          this.selectedEquipmentIds = updatedTour.requiredEquipmentIds ?? [];
+        },
+        error: (err) => {
+          console.error('Error adding equipment', err);
+          this.toastService.error('Failed to add equipment.');
+        }
+      });
+    } else {
+      this.service.removeEquipmentFromTour(tourId, equipmentId).subscribe({
+        next: (updatedTour) => {
+          this.tour = updatedTour;
+          this.selectedEquipmentIds = updatedTour.requiredEquipmentIds ?? [];
+        },
+        error: (err) => {
+          console.error('Error removing equipment', err);
+          this.toastService.error('Failed to remove equipment.');
+        }
+      });
+    }
   }
 
   toggleRoute(): void {

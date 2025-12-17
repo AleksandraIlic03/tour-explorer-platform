@@ -20,4 +20,5 @@ export interface Tour {
     status: TourStatus;
     durations?: Duration[];
     keyPoints?: KeyPoint[];
+    requiredEquipmentIds?: number[];
 }
