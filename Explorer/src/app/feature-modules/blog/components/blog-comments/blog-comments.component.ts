@@ -44,10 +44,8 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
   }
 
   loadComments(): void {
-    console.log('Loading comments for blogId:', this.blogId);
     this.commentsService.getCommentsByBlogId(this.blogId).subscribe({
       next: (comments) => {
-        console.log('Loaded comments:', comments);
         this.comments = comments;
       },
       error: (err) => {
@@ -60,11 +58,6 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
   onCommentSubmitted(formData: { text: string }): void {
     if (this.editingComment) {
       // Izmena postojećeg komentara
-      console.log('Updating comment:', {
-        blogId: this.blogId,
-        commentId: this.editingComment.id,
-        text: formData.text
-      });
       this.commentsService.update(this.blogId, this.editingComment.id!, formData.text).subscribe({
         next: () => {
           this.showMessage('Komentar uspešno izmenjen!', false);
@@ -78,10 +71,6 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
       });
     } else {
       // Kreiranje novog komentara
-      console.log('Creating comment:', {
-        blogId: this.blogId,
-        text: formData.text
-      });
       this.commentsService.create(this.blogId, formData.text).subscribe({
         next: () => {
           this.showMessage('Komentar uspešno dodat!', false);
@@ -116,11 +105,6 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
     if (!confirm('Da li ste sigurni da želite da obrišete komentar?')) {
       return;
     }
-
-    console.log('Deleting comment:', {
-      blogId: this.blogId,
-      commentId: commentId
-    });
 
     this.commentsService.delete(this.blogId, commentId).subscribe({
       next: () => {

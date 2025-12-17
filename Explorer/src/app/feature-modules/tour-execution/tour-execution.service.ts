@@ -5,11 +5,16 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { environment } from 'src/env/environment';
 import { TouristEquipment } from './model/tourist-equipment.model';
 import { Equipment } from '../administration/model/equipment.model';
+import { StartExecutionResult } from './model/start-execution-result.model';
+import { CheckProximityResult } from './model/check-proximity.model';
+import { TourExecution } from './model/execution.model';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TouristEquipmentService {
+
+  private readonly baseUrl = 'tourist/execution';
 
   constructor(private http: HttpClient) { }
 
@@ -30,5 +35,25 @@ export class TouristEquipmentService {
 
   getAllEquipment(): Observable<PagedResults<Equipment>> {
     return this.http.get<PagedResults<Equipment>>(environment.apiHost + 'administration/equipment');
+  }
+
+  start(tourId: number): Observable<StartExecutionResult> {
+    return this.http.post<StartExecutionResult>(environment.apiHost + `${this.baseUrl}/start/${tourId}`, {});
+  }
+
+  checkProximity(executionId: number, location: { latitude: number; longitude: number }): Observable<CheckProximityResult> {
+    return this.http.post<CheckProximityResult>(environment.apiHost + `${this.baseUrl}/check-proximity/${executionId}`, location);
+  }
+
+  complete(executionId: number): Observable<void> {
+    return this.http.post<void>(environment.apiHost + `${this.baseUrl}/complete/${executionId}`, {});
+  }
+
+  abandon(executionId: number): Observable<void> {
+    return this.http.post<void>(environment.apiHost + `${this.baseUrl}/abandon/${executionId}`, {});
+  }
+
+  getExecution(executionId: number): Observable<TourExecution> {
+    return this.http.get<TourExecution>(environment.apiHost + `${this.baseUrl}/${executionId}`);
   }
 }

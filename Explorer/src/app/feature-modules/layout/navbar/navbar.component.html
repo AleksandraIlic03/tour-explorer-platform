@@ -29,10 +29,17 @@
                 My Profile
             </button>
 
+            <button *ngIf="user && user.role === 'tourist'" mat-raised-button color="primary" [routerLink]="['/my-tours']">
+                My Tours
+            </button>
+            
             <!-- Notification Bell (prikazuje se za turistu, autora i admina) -->
             <xp-notification-bell *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')"></xp-notification-bell>
 
-
+            <button *ngIf="user && user.role == 'tourist'" mat-raised-button color="primary" class="cart-button" (click)="toggleShoppingCart()">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="cart-icon"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            </button>
+            <app-shopping-cart></app-shopping-cart>
         </div>
     </div>
 </mat-toolbar>

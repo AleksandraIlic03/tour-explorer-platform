@@ -17,7 +17,6 @@ export class BlogCommentsService {
 
   getCommentsByBlogId(blogId: number): Observable<BlogComment[]> {
     const url = `${environment.apiHost}blogs/${blogId}/comments`;
-    console.log('GET comments URL:', url);
     return this.http.get<any[]>(url).pipe(
       map(comments => comments.map(c => this.mapToComment(c)))
     );
@@ -28,7 +27,6 @@ export class BlogCommentsService {
     const payload = {
       content: text
     };
-    console.log('POST comment URL:', url, 'Payload:', payload);
     return this.http.post<void>(url, payload);
   }
 
@@ -37,18 +35,15 @@ export class BlogCommentsService {
     const payload = {
       content: text
     };
-    console.log('PUT comment URL:', url, 'Payload:', payload);
     return this.http.put<void>(url, payload);
   }
 
   delete(blogId: number, commentId: number): Observable<void> {
     const url = `${environment.apiHost}blogs/${blogId}/comments/${commentId}`;
-    console.log('DELETE comment URL:', url);
     return this.http.delete<void>(url);
   }
 
   private mapToComment(dto: any): BlogComment {
-    console.log('Mapping DTO to Comment:', dto);
     const mapped = {
       id: dto.commentId || dto.CommentId || dto.id,
       blogId: dto.blogId || dto.blogPostId || dto.BlogPostId,
@@ -58,7 +53,6 @@ export class BlogCommentsService {
       createdAt: dto.createdAt || dto.CreatedAt || dto.creationTime,
       updatedAt: dto.updatedAt || dto.UpdatedAt || dto.lastEditTime
     };
-    console.log('Mapped comment:', mapped);
     return mapped;
   }
 }

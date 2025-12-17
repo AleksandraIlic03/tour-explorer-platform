@@ -110,21 +110,6 @@ export class BlogFormComponent implements OnChanges, OnInit {
   }
 
   submitForm(action: 'draft' | 'publish' | 'update' | 'createAndPublish' = 'update'): void {
-    if (this.isSubmitting) {
-      console.log('Form already submitting, ignoring duplicate click');
-      return;
-    }
-
-    if (this.editMode === 'read-only') {
-      console.log('Cannot edit archived blog');
-      return;
-    }
-
-    if (this.blogForm.invalid) {
-      console.log('Form is invalid');
-      return;
-    }
-
     this.isSubmitting = true;
     if (action === 'draft') {
       this.pendingAction = this.blog && this.blog.id ? 'savingDraft' : 'creating';
@@ -133,11 +118,6 @@ export class BlogFormComponent implements OnChanges, OnInit {
     } else {
       this.pendingAction = this.blog ? 'updating' : 'creating';
     }
-    console.log('Submitting form...', {
-      blog: this.blog,
-      selectedFiles: this.selectedFiles.length,
-      action: action
-    });
 
     const blogData: any = {
       id: this.blog?.id,
@@ -201,7 +181,6 @@ export class BlogFormComponent implements OnChanges, OnInit {
   }
 
   private afterSave(savedBlog: BlogPost, message: string, action: 'draft' | 'publish' | 'update') {
-    console.log('Blog saved:', savedBlog);
     this.snackBar.open(message, 'Close', {
       duration: 3000,
       horizontalPosition: 'right',
@@ -212,7 +191,6 @@ export class BlogFormComponent implements OnChanges, OnInit {
     this.pendingAction = null;
 
     if (this.selectedFiles.length > 0) {
-      console.log('Uploading images for blog:', savedBlog.id);
       // Start upload in background
       this.uploadImages(savedBlog.id!, action);
       // Navigate after a short delay to allow some images to upload
@@ -242,16 +220,12 @@ export class BlogFormComponent implements OnChanges, OnInit {
   }
 
   private uploadImages(blogId: number, action: 'draft' | 'publish' | 'update') {
-    console.log('Starting image upload for blog:', blogId, 'Files:', this.selectedFiles.length);
     const uploads = this.selectedFiles.map((file, index) => {
-      console.log(`Uploading image ${index + 1}/${this.selectedFiles.length}:`, file.name);
       return this.uploadImage(blogId, file, index);
     });
 
     forkJoin(uploads).subscribe({
-      next: () => {
-       console.log('All images uploaded successfully');
-      },
+      next: () => {},
       error: err => {
         console.error('Upload failed:', err);
         this.snackBar.open('Failed to upload images', 'Close', { duration: 3000 });
@@ -266,15 +240,12 @@ export class BlogFormComponent implements OnChanges, OnInit {
       reader.onload = () => {
         const base64 = (reader.result as string).split(',')[1];
 
-        console.log(`Sending image to backend:`, { blogId, fileName: file.name, order });
-
         this.blogService.addBlogImage(blogId, {
           Base64: base64,
           ContentType: file.type,
           Order: order
         }).subscribe({
           next: () => {
-            console.log(`Image ${file.name} uploaded successfully`);
             observer.complete();
           },
           error: err => {

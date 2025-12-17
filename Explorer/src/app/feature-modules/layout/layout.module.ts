@@ -8,6 +8,7 @@ import { NotificationBellComponent } from './navbar/notification-bell/notificati
 import { NotificationsPageComponent } from './notifications-page/notifications-page.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { RouterModule } from '@angular/router';
+import { MarketplaceModule } from '../marketplace/marketplace.module';
 
 @NgModule({
   declarations: [
@@ -21,7 +22,8 @@ import { RouterModule } from '@angular/router';
   imports: [
     CommonModule,
     MaterialModule,
-    RouterModule
+    RouterModule,
+    MarketplaceModule
   ],
   exports: [
     NavbarComponent,

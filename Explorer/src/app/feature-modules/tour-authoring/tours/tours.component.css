@@ -18,7 +18,7 @@ table {
     border-collapse: collapse;
     font-size: 0.9em;
     font-family: sans-serif;
-    min-width: 300px;
+    width: 100%;
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
 }
 
@@ -30,6 +30,47 @@ thead tr {
 
 th, td {
     padding: 12px 15px;
+    vertical-align: top;
+}
+
+th:nth-child(1) { /* Name */
+    width: 15%;
+}
+
+th:nth-child(2) { /* Description */
+    width: 30%;
+}
+
+th:nth-child(3) { /* Difficulty */
+    width: 10%;
+}
+
+th:nth-child(4) { /* Tags */
+    width: 20%;
+}
+
+th:nth-child(5) { /* Price */
+    width: 8%;
+}
+
+th:nth-child(6) { /* Status */
+    width: 10%;
+}
+
+th:nth-child(7) { /* Actions */
+    width: 7%;
+}
+
+td:nth-child(4) .tag-pill { /* Tags wrapping */
+    margin-bottom: 4px;
+}
+
+.action-buttons {
+    white-space: nowrap;
+}
+
+.action-buttons button {
+    margin: 0 2px;
 }
 
 tbody tr {

@@ -1,0 +1,21 @@
+<div class="tour-edit-page">
+  <div class="page-header">
+    <button mat-button (click)="onCancel()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Tours
+    </button>
+    <h1>{{ tour ? 'Edit Tour' : 'Loading...' }}</h1>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <xp-tour-form 
+    *ngIf="!isLoading && tour"
+    [tour]="tour"
+    [shouldEdit]="true"
+    [authorId]="authorId"
+    (tourUpdated)="onTourUpdated($event)">
+  </xp-tour-form>
+</div>

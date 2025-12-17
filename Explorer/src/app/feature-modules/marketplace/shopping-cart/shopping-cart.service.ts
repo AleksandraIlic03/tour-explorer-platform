@@ -1,0 +1,48 @@
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { BehaviorSubject, catchError, Observable, throwError } from 'rxjs';
+import { ShoppingCart } from './model/shopping-cart.model';
+import { environment } from 'src/env/environment';
+
+@Injectable({ providedIn: 'root' })
+export class ShoppingCartService {
+  cartState = new BehaviorSubject<boolean>(false);
+
+  constructor(private http: HttpClient) {}
+
+  toggleCart() : void {
+    this.cartState.next(!this.cartState.value);
+  }
+
+  getCart(touristId: number): Observable<ShoppingCart> {
+    return this.http.get<ShoppingCart>(environment.apiHost + `shopping-cart/${touristId}`);
+  }
+
+  addToCart(touristId: number, tourId: number): Observable<ShoppingCart> {
+    return this.http.post<ShoppingCart>(environment.apiHost + `shopping-cart/${touristId}/items/${tourId}`, {});
+  }
+
+  removeFromCart(touristId: number, tourId: number): Observable<ShoppingCart> {
+    return this.http.delete<ShoppingCart>(environment.apiHost + `shopping-cart/${touristId}/items/${tourId}`);
+  }
+
+  createCart(touristId: number) {
+    return this.http.post<ShoppingCart>(environment.apiHost + `shopping-cart/`, {touristId});
+  }
+
+  getOrCreateCart(touristId: number) {
+    return this.getCart(touristId).pipe(
+      catchError(err => {
+        if (err.status === 404) {
+          return this.createCart(touristId);
+        }
+        return throwError(() => err);
+      })
+    );
+  }
+
+  // TODO: add PurchaseTokens for tours in cart
+  checkout(touristId: number): Observable<ShoppingCart> {
+    return this.http.put<ShoppingCart>(environment.apiHost + `shopping-cart/${touristId}/checkout`, {});
+  }
+}

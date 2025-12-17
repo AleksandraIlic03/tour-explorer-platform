@@ -24,22 +24,16 @@ export class BlogCardComponent {
 
   ngOnInit(): void {
     this.user = this.authService.user$.getValue();
-    console.log('Blog card initialized with blog:', this.blog);
-    console.log('Blog images:', this.blog.images);
 
     if (this.blog.images?.length) {
       this.blog.images.forEach(img => {
-        console.log('Processing image:', img);
         if (img.id != null) {
           this.blogService.getImageBlob(img.id).subscribe(blob => {
             const url = URL.createObjectURL(blob);
-            console.log('Image URL created:', url);
             this.imageUrls.push(url);
           });
         }
       });
-    } else {
-      console.log('No images found for blog:', this.blog.id);
     }
   }  nextImage(event: Event): void {
     event.stopPropagation();

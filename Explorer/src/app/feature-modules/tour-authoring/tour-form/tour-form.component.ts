@@ -1,7 +1,11 @@
-import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Tour, TourDifficulty, TourStatus } from '../model/tour.model';
+import { Tour, TourDifficulty, TourStatus, TransportType } from '../model/tour.model';
 import { TourAuthoringService } from '../tour-authoring.service';
+import { CreateKeyPointDto, KeyPoint } from '../model/key-point.model';
+import { MapComponent } from 'src/app/shared/map/map.component';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
+import { Equipment } from 'src/app/feature-modules/administration/model/equipment.model';
 
 @Component({
   selector: 'xp-tour-form',
@@ -18,13 +22,44 @@ export class TourFormComponent implements OnChanges {
   difficulties = ["Easy", "Medium", "Hard"];
   statuses = ["Draft", "Published", "Archived"];
   tags: string[] = [];
+  
+  // Key Points management
+  keyPoints: KeyPoint[] = [];
+  showKeyPointForm: boolean = false;
+  editingKeyPoint?: KeyPoint;
+  selectedTabIndex: number = 0;
+  showRoute: boolean = false;
+  allEquipment: Equipment[] = [];
+  selectedEquipmentIds: number[] = [];
+  @ViewChild(MapComponent) routeMapComponent?: MapComponent;
 
-  constructor(private service: TourAuthoringService) {
+  constructor(
+    private service: TourAuthoringService,
+    private toastService: ToastService
+  ) {
   }
 
   ngOnChanges(): void {
     if (this.shouldEdit && this.tour) {
-        this.tourForm.patchValue(this.tour);
+        const walkingDuration = this.tour.durations?.find(d => d.transportType === 'Walking')?.durationMinutes || null;
+        const bicycleDuration = this.tour.durations?.find(d => d.transportType === 'Bicycle')?.durationMinutes || null;
+        const carDuration = this.tour.durations?.find(d => d.transportType === 'Car')?.durationMinutes || null;
+        
+        this.tourForm.patchValue({
+          ...this.tour,
+          durationWalking: walkingDuration,
+          durationBicycle: bicycleDuration,
+          durationCar: carDuration
+        });
+        this.keyPoints = this.tour.keyPoints ? [...this.tour.keyPoints].sort((a, b) => a.position - b.position) : [];
+
+        this.selectedEquipmentIds = this.tour.requiredEquipmentIds
+          ? [...this.tour.requiredEquipmentIds]
+          : [];
+        if (this.allEquipment.length === 0) {
+          this.loadEquipment();
+        }
+
     } else {
         this.tourForm.reset({
           name: '',
@@ -32,9 +67,28 @@ export class TourFormComponent implements OnChanges {
           difficulty: null,
           tags: [],
           price: 0,
-          status: 'Draft'
+          status: 'Draft',
+          durationWalking: null,
+          durationBicycle: null,
+          durationCar: null
         });
+        this.keyPoints = [];
+        this.selectedEquipmentIds = [];
     }
+    this.editingKeyPoint = undefined;
+    this.showKeyPointForm = false;
+  }
+
+  private loadEquipment(): void {
+    this.service.getAllEquipment().subscribe({
+      next: (res) => {
+        this.allEquipment = res.results;
+      },
+      error: (err) => {
+        console.error('Error loading equipment', err);
+        this.toastService.error('Failed to load equipment list.');
+      }
+    });
   }
 
   tourForm = new FormGroup({
@@ -43,8 +97,25 @@ export class TourFormComponent implements OnChanges {
     difficulty: new FormControl<TourDifficulty | null>(null, [Validators.required]),
     tags: new FormControl<string[]>([]),
     price: new FormControl(0.0, [Validators.required]),
-    status: new FormControl<TourStatus>('Draft')
+    status: new FormControl<TourStatus>('Draft'),
+    durationWalking: new FormControl<number | null>(null, [Validators.min(0)]),
+    durationBicycle: new FormControl<number | null>(null, [Validators.min(0)]),
+    durationCar: new FormControl<number | null>(null, [Validators.min(0)])
   });
+
+  get canEditKeyPoints(): boolean {
+    return this.tourForm.value.status === 'Draft';
+  }
+
+  get canEditEquipment(): boolean {
+    return this.tourForm.value.status !== 'Archived';
+  }
+
+  get selectedEquipment(): Equipment[] {
+    if (!this.selectedEquipmentIds || this.selectedEquipmentIds.length === 0) return [];
+    const ids = this.selectedEquipmentIds;
+    return this.allEquipment.filter(eq => ids.includes(eq.id ?? 0));
+  }
 
   addTour(): void {
     const tour: Tour = {
@@ -54,14 +125,30 @@ export class TourFormComponent implements OnChanges {
       tags: this.tourForm.value.tags || [],
       price: 0.0,
       status: 'Draft',
-      authorId: this.authorId
+      authorId: this.authorId,
+      keyPoints: []
     };
     this.service.addTour(tour).subscribe({
-      next: (tour) => { this.tourUpdated.emit(tour) }
+      next: (tour) => { 
+        this.tour = tour;
+        this.keyPoints = tour.keyPoints ? [...tour.keyPoints].sort((a, b) => a.position - b.position) : [];
+        this.tourUpdated.emit(tour);
+      }
     });
   }
 
   updateTour(): void {
+    const durations: any[] = [];
+    if (this.tourForm.value.durationWalking) {
+      durations.push({ transportType: 'Walking', durationMinutes: this.tourForm.value.durationWalking });
+    }
+    if (this.tourForm.value.durationBicycle) {
+      durations.push({ transportType: 'Bicycle', durationMinutes: this.tourForm.value.durationBicycle });
+    }
+    if (this.tourForm.value.durationCar) {
+      durations.push({ transportType: 'Car', durationMinutes: this.tourForm.value.durationCar });
+    }
+
     const tour: Tour = {
       name: this.tourForm.value.name || "",
       description: this.tourForm.value.description || "",
@@ -69,11 +156,245 @@ export class TourFormComponent implements OnChanges {
       tags: this.tourForm.value.tags || [],
       price: this.tourForm.value.price || 0.0,
       status: this.tourForm.value.status || 'Draft',
-      authorId: this.authorId
+      authorId: this.authorId,
+      keyPoints: this.keyPoints,
+      durations: durations.length > 0 ? durations : undefined
     };
     tour.id = this.tour.id;
     this.service.updateTour(tour).subscribe({
-      next: (tour) => { this.tourUpdated.emit(tour);}
+      next: (updatedTour) => { 
+        this.tour = updatedTour;
+        this.keyPoints = updatedTour.keyPoints ? [...updatedTour.keyPoints].sort((a, b) => a.position - b.position) : [];
+        // Update form with returned values including durations
+        const walkingDuration = updatedTour.durations?.find(d => d.transportType === 'Walking')?.durationMinutes || null;
+        const bicycleDuration = updatedTour.durations?.find(d => d.transportType === 'Bicycle')?.durationMinutes || null;
+        const carDuration = updatedTour.durations?.find(d => d.transportType === 'Car')?.durationMinutes || null;
+        
+        this.tourForm.patchValue({
+          ...updatedTour,
+          durationWalking: walkingDuration,
+          durationBicycle: bicycleDuration,
+          durationCar: carDuration
+        });
+        this.toastService.success('Tour was successfully updated!');
+        this.tourUpdated.emit(updatedTour);
+      },
+      error: (err) => {
+        console.error('Error updating tour:', err);
+        this.toastService.error('Failed to update tour. Please try again.');
+      }
     });
+  }
+
+  // Key Point operations
+  onShowAddKeyPointForm(): void {
+    this.editingKeyPoint = undefined;
+    this.showKeyPointForm = true;
+  }
+
+  onEditKeyPoint(keyPoint: KeyPoint): void {
+    this.editingKeyPoint = keyPoint;
+    this.showKeyPointForm = true;
+  }
+
+  onKeyPointSubmitted(keyPointDto: CreateKeyPointDto): void {
+    if (!this.tour?.id) {
+      alert('Please save the tour first before adding key points.');
+      return;
+    }
+
+    if (this.editingKeyPoint && this.editingKeyPoint.id) {
+      // Update existing key point
+      this.service.updateKeyPoint(this.tour.id, this.editingKeyPoint.id, keyPointDto).subscribe({
+        next: (updatedTour) => {
+          this.tour = updatedTour;
+          this.keyPoints = updatedTour.keyPoints ? [...updatedTour.keyPoints].sort((a, b) => a.position - b.position) : [];
+          this.showKeyPointForm = false;
+          this.editingKeyPoint = undefined;
+          // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
+        },
+        error: (err) => {
+          console.error('Error updating key point:', err);
+          alert('Error updating key point.');
+        }
+      });
+    } else {
+      // Add new key point
+      this.service.addKeyPoint(this.tour.id, keyPointDto).subscribe({
+        next: (updatedTour) => {
+          this.tour = updatedTour;
+          this.keyPoints = updatedTour.keyPoints ? [...updatedTour.keyPoints].sort((a, b) => a.position - b.position) : [];
+          this.showKeyPointForm = false;
+          // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
+        },
+        error: (err) => {
+          console.error('Error adding key point:', err);
+          alert('Error adding key point.');
+        }
+      });
+    }
+  }
+
+  onKeyPointFormCancelled(): void {
+    this.showKeyPointForm = false;
+    this.editingKeyPoint = undefined;
+  }
+
+  async onDeleteKeyPoint(keyPointId: number): Promise<void> {
+    if (!this.tour?.id) return;
+
+    if (confirm('Are you sure you want to delete this key point?')) {
+      // Calculate tour length after deletion (without the deleted key point)
+      let tourLength: number | null = null;
+      const remainingKeyPoints = this.keyPoints.filter(kp => kp.id !== keyPointId);
+      
+      if (remainingKeyPoints.length >= 2) {
+        try {
+          tourLength = await this.calculateRouteLength(remainingKeyPoints);
+        } catch (error) {
+          console.error('Error calculating tour length:', error);
+          tourLength = null;
+        }
+      }
+
+      this.service.removeKeyPoint(this.tour.id, keyPointId, tourLength).subscribe({
+        next: (updatedTour) => {
+          this.tour = updatedTour;
+          this.keyPoints = updatedTour.keyPoints ? [...updatedTour.keyPoints].sort((a, b) => a.position - b.position) : [];
+          // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
+        },
+        error: (err) => {
+          console.error('Error deleting key point:', err);
+          alert('Error deleting key point.');
+        }
+      });
+    }
+  }
+
+  async onReorderKeyPoints(orderedIds: number[]): Promise<void> {
+    if (!this.tour?.id) return;
+
+    // Calculate tour length after reordering
+    let tourLength: number | null = null;
+    if (this.keyPoints.length >= 2) {
+      try {
+        // Reorder keyPoints to match new order for calculation
+        const reorderedKeyPoints = orderedIds.map(id => this.keyPoints.find(kp => kp.id === id)!).filter(kp => kp);
+        
+        // Calculate route length using Leaflet directly
+        tourLength = await this.calculateRouteLength(reorderedKeyPoints);
+      } catch (error) {
+        console.error('Error calculating tour length:', error);
+        tourLength = null;
+      }
+    }
+
+    this.service.reorderKeyPoints(this.tour.id, { orderedKeyPointIds: orderedIds, tourLength: tourLength }).subscribe({
+      next: (updatedTour) => {
+        this.tour = updatedTour;
+        this.keyPoints = updatedTour.keyPoints ? [...updatedTour.keyPoints].sort((a, b) => a.position - b.position) : [];
+        // Ne emitujemo tourUpdated da ne bismo osvježili parent komponentu i vratili se na listu
+      },
+      error: (err) => {
+        console.error('Error reordering key points:', err);
+        alert('Error reordering key points.');
+      }
+    });
+  }
+
+  private calculateRouteLength(keyPoints: KeyPoint[]): Promise<number> {
+    return new Promise((resolve, reject) => {
+      if (!keyPoints || keyPoints.length < 2) {
+        resolve(0);
+        return;
+      }
+
+      // Import Leaflet dynamically to calculate route
+      import('leaflet').then(L => {
+        import('leaflet-routing-machine').then(() => {
+          // Create waypoints from key points
+          const waypoints = keyPoints.map(kp =>
+            (L as any).latLng(kp.location.latitude, kp.location.longitude)
+          );
+
+          // Create temporary routing control to calculate distance
+          const tempRouteControl = (L as any).Routing.control({
+            waypoints: waypoints,
+            router: (L as any).Routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', { profile: 'mapbox/walking' }),
+            show: false,
+            addWaypoints: false,
+            createMarker: function () { return null; }
+          });
+
+          tempRouteControl.on('routesfound', (e: any) => {
+            const routes = e.routes;
+            const summary = routes[0].summary;
+            const totalDistanceInKm = summary.totalDistance / 1000;
+            resolve(totalDistanceInKm);
+          });
+
+          tempRouteControl.on('routingerror', (e: any) => {
+            reject(e);
+          });
+
+          // Need to add to a map temporarily - create hidden map
+          const hiddenDiv = document.createElement('div');
+          hiddenDiv.style.display = 'none';
+          document.body.appendChild(hiddenDiv);
+          
+          const tempMap = (L as any).map(hiddenDiv).setView([45.2396, 19.8227], 13);
+          tempRouteControl.addTo(tempMap);
+          
+          // Clean up after calculation
+          setTimeout(() => {
+            tempMap.remove();
+            document.body.removeChild(hiddenDiv);
+          }, 5000);
+        });
+      });
+    });
+  }
+
+  onEquipmentToggle(equipment: Equipment, checked: boolean): void {
+    const tourId = this.tour?.id;
+    const equipmentId = equipment.id;
+
+    if (!tourId || !equipmentId) {
+      this.toastService.error('Invalid tour or equipment id.');
+      return;
+    }
+
+    if (!this.canEditEquipment) {
+      this.toastService.error('Equipment can only be modified for tours that are not archived.');
+      return;
+    }
+
+    if (checked) {
+      this.service.addEquipmentToTour(tourId, equipmentId).subscribe({
+        next: (updatedTour) => {
+          this.tour = updatedTour;
+          this.selectedEquipmentIds = updatedTour.requiredEquipmentIds ?? [];
+        },
+        error: (err) => {
+          console.error('Error adding equipment', err);
+          this.toastService.error('Failed to add equipment.');
+        }
+      });
+    } else {
+      this.service.removeEquipmentFromTour(tourId, equipmentId).subscribe({
+        next: (updatedTour) => {
+          this.tour = updatedTour;
+          this.selectedEquipmentIds = updatedTour.requiredEquipmentIds ?? [];
+        },
+        error: (err) => {
+          console.error('Error removing equipment', err);
+          this.toastService.error('Failed to remove equipment.');
+        }
+      });
+    }
+  }
+
+  toggleRoute(): void {
+    this.showRoute = !this.showRoute;
   }
 }

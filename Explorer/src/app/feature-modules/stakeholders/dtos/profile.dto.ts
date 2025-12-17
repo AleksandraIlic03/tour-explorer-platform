@@ -1,3 +1,5 @@
+import { TouristStatisticsDto } from "./tourist-statistics.dto";
+
 export interface ProfileDto {
   id: number;
   name: string;
@@ -6,4 +8,5 @@ export interface ProfileDto {
   biography: string;  // Required na backendu, prazan string ako nema vrednost
   motto: string;      // Required na backendu, prazan string ako nema vrednost
   profileImageBase64?: string | null;
+  statistics?: TouristStatisticsDto;
 }
