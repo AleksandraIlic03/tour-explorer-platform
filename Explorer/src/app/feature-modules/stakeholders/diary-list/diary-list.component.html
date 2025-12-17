@@ -1,0 +1,69 @@
+<div class="diary-list-container">
+  <div class="diary-list-section">
+    <div class="header-row">
+      <h2>My Diaries</h2>
+      <button type="button" (click)="onCreate()">New Diary</button>
+    </div>
+
+    <div *ngIf="isLoading" class="info-message">
+      Loading diaries...
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div *ngIf="!isLoading && diaries.length === 0 && !errorMessage" class="info-message">
+      You don't have any diaries yet. Create your first one by clicking "New Diary".
+    </div>
+
+    <table *ngIf="!isLoading && diaries.length > 0" class="diary-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Created Date</th>
+          <th>Status</th>
+          <th>Location</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let diary of diaries">
+          <td>{{ diary.name }}</td>
+          <td>{{ diary.createdAt | date: 'dd.MM.yyyy' }}</td>
+          <td>{{ diary.status === 0 ? 'Draft' : 'Published' }}</td>
+          <td>
+            <ng-container *ngIf="diary.city || diary.country; else noLocation">
+              {{ diary.city }}<span *ngIf="diary.city && diary.country">, </span>{{ diary.country }}
+            </ng-container>
+            <ng-template #noLocation>
+              Not set
+            </ng-template>
+          </td>
+          <td>
+            <button type="button" (click)="onView(diary)">View</button>
+            <button type="button" (click)="onEdit(diary)">Edit</button>
+            <button type="button" (click)="onDelete(diary)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="diary-details-section" *ngIf="shouldRenderDiaryDetails && selectedDiary">
+    <xp-diary-details 
+      [diary]="selectedDiary"
+      (diaryDeleted)="onDiaryDeleted($event)"
+      (editRequested)="onEditRequested($event)">
+    </xp-diary-details>
+  </div>
+
+  <div class="diary-form-section" *ngIf="shouldRenderDiaryForm">
+    <xp-diary-form 
+      [diary]="selectedDiary"
+      [shouldEdit]="shouldEdit"
+      (diaryUpdated)="onDiaryUpdated($event)"
+      (cancelled)="onFormCancelled()">
+    </xp-diary-form>
+  </div>
+</div>
