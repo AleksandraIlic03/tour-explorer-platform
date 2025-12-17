@@ -105,7 +105,8 @@ tr:hover {
 }
 
 .btn-edit,
-.btn-delete {
+.btn-delete,
+.btn-comments {
   padding: 6px 12px;
   border: none;
   border-radius: 4px;
@@ -123,6 +124,15 @@ tr:hover {
   background-color: #1976D2;
 }
 
+.btn-comments {
+  color: white;
+  background-color: #36c2d4;
+}
+
+.btn-comments:hover {
+  background-color: #2d9caa;
+}
+
 .btn-delete {
   background-color: #f44336;
   color: white;
@@ -137,4 +147,9 @@ tr:hover {
   padding: 40px;
   color: #999;
   font-size: 18px;
+}
+
+.overdue-problem {
+  background-color: #f0b5b5;
+  font-weight: bold;
 }

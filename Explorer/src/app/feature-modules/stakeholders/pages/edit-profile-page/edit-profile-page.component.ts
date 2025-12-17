@@ -71,12 +71,15 @@ export class EditProfilePageComponent implements OnInit {
 
     const updatedProfile: ProfileDto = {
       ...this.profileForm.value,
-      id: this.userId
+      id: this.userId,
+      // Konvertuj null u prazan string za biography i motto
+      biography: this.profileForm.value.biography || '',
+      motto: this.profileForm.value.motto || ''
     };
 
     this.profileService.updateProfile(updatedProfile).subscribe({
       next: () => this.router.navigate(['/profile']),
-      error: err => this.router.navigate(['/profile'])
+      error: err => console.error('Error updating profile:', err)
     });
   }
 

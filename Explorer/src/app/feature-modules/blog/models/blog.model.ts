@@ -6,6 +6,13 @@ export interface BlogImage {
   Order?: number;
 }
 
+export interface BlogVote {
+    userId: number;
+    blogId: number;
+    voteType: string;
+    voteDate: string;
+}
+
 export interface BlogPost {
   id?: number;
   authorId?: number;
@@ -13,4 +20,7 @@ export interface BlogPost {
   description: string;
   createdAt?: string;    
   images?: BlogImage[];
+  status?: string; // Draft, Published, Active, Famous, Closed
+  voteScore?: number;
+  votes?: BlogVote[];
 }

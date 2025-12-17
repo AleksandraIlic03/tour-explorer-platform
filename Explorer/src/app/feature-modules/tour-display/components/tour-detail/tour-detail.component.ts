@@ -87,7 +87,7 @@ export class TourDetailComponent implements OnInit {
   }
 
   onImageError(event: any): void {
-    console.log('Image failed to load');
+    console.error('Image failed to load');
     event.target.style.display = 'none';
   }
 
@@ -202,18 +202,11 @@ export class TourDetailComponent implements OnInit {
   }
 
   private checkReviewButtonState(tourId: number): void {
-    console.log('checkReviewButtonState CALLED', {
-    tourId,
-    touristId: this.touristId
-    });
     this.tourService.canReview(tourId, this.touristId).subscribe({
       next: state => {
-        console.log('canReview RESPONSE:', state);
         this.reviewButtonState = state; // 0 = nema, 1 = može da doda, 2 = može da edituje
         if (state === 2) {
-          console.log('EDIT MODE');
           const review = this.tour?.reviews?.find(r => r.touristID === this.touristId);
-          console.log('FOUND REVIEW:', review);
           if (review) {
             // Convert to ReviewEdit format if it's TourReview
             if ('touristUsername' in review) {

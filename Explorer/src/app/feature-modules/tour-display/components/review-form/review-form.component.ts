@@ -34,8 +34,6 @@ export class ReviewFormComponent implements OnInit {
 
   ngOnInit(): void {
   this.route.paramMap.subscribe(params => {
-    console.log('PARAMS:', params.keys);
-
     this.tourId = Number(params.get('tourId'));
 
     if (params.has('reviewId')) {
@@ -45,7 +43,6 @@ export class ReviewFormComponent implements OnInit {
       this.shouldEdit = false;
     }
 
-    console.log('shouldEdit:', this.shouldEdit, 'reviewId:', this.reviewId);
     if (this.shouldEdit && this.reviewId) {
       // Učitaj celu turu i pronađi review po reviewId
       this.tourService.getTourById(this.tourId).subscribe(tour => {
@@ -95,7 +92,6 @@ export class ReviewFormComponent implements OnInit {
     }
 
     const user = this.authService.user$.value;
-    console.log('User object:', user);
     
     const userId = user?.id;
     const username = user?.username || 'Unknown';
@@ -134,8 +130,6 @@ export class ReviewFormComponent implements OnInit {
       payload.id = this.reviewId;
     }
 
-    console.log('Sending FULL payload to backend:', JSON.stringify(payload, null, 2));
-
     if (this.shouldEdit && this.reviewId) {
       this.tourService.updateReview(this.reviewId, payload).subscribe({
         next: () => {
@@ -173,20 +167,16 @@ export class ReviewFormComponent implements OnInit {
 
   onFileSelected(event: any) {
     const files: FileList = event.target.files;
-    console.log('Files selected:', files.length);
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-      console.log('Processing file:', file.name, file.type);
       const reader = new FileReader();
       reader.onload = (e: any) => {
-        console.log('File loaded, adding to images array');
         this.images.push({ 
           file, 
           url: e.target.result,
           base64: e.target.result,
           contentType: file.type
         });
-        console.log('Images array length:', this.images.length);
       };
       reader.readAsDataURL(file);
     }

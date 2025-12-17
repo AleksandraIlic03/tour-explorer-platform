@@ -51,14 +51,16 @@
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['tourist/preferences']">Preferences</button>
 
-  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
-    [routerLink]="['tour-problem']">Report</button>
+  <button *ngIf="user && (user.role === 'tourist' || user.role === 'administrator' || user.role === 'author')" color="primary" mat-raised-button
+    [routerLink]="['tour-problem']">Reports</button>
 
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['tourist-equipment']">Equipment</button>
 
-    <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
+  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['public/tours']">All Tours</button>
 
+  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
+    [routerLink]="['diaries']">Diaries</button>
 
 </mat-toolbar>

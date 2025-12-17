@@ -52,7 +52,7 @@ export class KeyPointDetailComponent implements OnInit {
   }
 
   onImageError(event: any): void {
-    console.log('Image failed to load');
+    console.error('Image failed to load');
     event.target.style.display = 'none';
   }
 

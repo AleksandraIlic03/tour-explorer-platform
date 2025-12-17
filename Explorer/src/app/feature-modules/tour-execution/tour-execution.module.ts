@@ -5,6 +5,8 @@ import { RouterModule, Routes } from '@angular/router';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { SessionViewComponent } from './session-view/session-view.component';
 import { KeypointInfoComponent } from './keypoint-info/keypoint-info.component';
+import { TourProblemCommentsComponent } from './tour-problem-comments/tour-problem-comments.component';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 const routes: Routes = [
   { path: 'tourist-equipment', component: TouristEquipmentComponent },
@@ -12,16 +14,19 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [ TouristEquipmentComponent, SessionViewComponent, KeypointInfoComponent ],
+  declarations: [ TouristEquipmentComponent, SessionViewComponent, KeypointInfoComponent, TourProblemCommentsComponent ],
   imports: [
     CommonModule, 
     RouterModule.forChild(routes), 
+    FormsModule,
     SharedModule
   ],
   exports: [
     TouristEquipmentComponent,
     SessionViewComponent,
-    KeypointInfoComponent
+    KeypointInfoComponent,
+    TourProblemCommentsComponent
   ]
 })
+
 export class TourExecutionModule { }

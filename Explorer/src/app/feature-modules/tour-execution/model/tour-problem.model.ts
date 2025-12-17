@@ -22,4 +22,19 @@ export interface TourProblem {
   description: string;
   occurredAt: Date;
   createdAt?: Date;
+  isResolved?: boolean;
+  deadline?: Date;
+  tourStatus: number | undefined;
 }
+
+export interface Comment {
+  id: number;
+  authorId: number;
+  content: string;
+  createdAt: string;
+}
+
+export interface CreateCommentDto {
+  content: string;
+}
+

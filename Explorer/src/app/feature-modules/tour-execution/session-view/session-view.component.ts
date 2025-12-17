@@ -75,11 +75,6 @@ export class SessionViewComponent implements AfterViewInit {
       }
 
       if (res.isNearKeyPoint) {
-
-        if (res.completedKeyPointId) {
-          console.log("Completed keypoint:", res.completedKeyPointId);
-        }
-
         if (res.unlockedSecret && res.secretText) {
           this.toastService.info('Secred for this keypoint is unlocked!');
           if (this.nextKeypoint) {

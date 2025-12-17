@@ -18,8 +18,9 @@ import { RatingFormComponent } from './rating-form/rating-form.component';
 import { TouristPreferencesComponent } from './tourist-preferences/tourist-preferences.component';
 import { TouristPreferencesFormComponent } from './tourist-preferences-form/tourist-preferences-form.component';
 import { TourAuthoringModule } from '../tour-authoring/tour-authoring.module';
-
-
+import { DiaryListComponent } from './diary-list/diary-list.component';
+import { DiaryFormComponent } from './diary-form/diary-form.component';
+import { DiaryDetailsComponent } from './diary-details/diary-details.component';
 
 @NgModule({
   declarations: [    
@@ -30,7 +31,10 @@ import { TourAuthoringModule } from '../tour-authoring/tour-authoring.module';
     RatingsComponent,
     RatingFormComponent,
     TouristPreferencesComponent,
-    TouristPreferencesFormComponent
+    TouristPreferencesFormComponent,
+    DiaryListComponent,
+    DiaryFormComponent,
+    DiaryDetailsComponent
   ],
   imports: [
     CommonModule,
@@ -48,7 +52,10 @@ import { TourAuthoringModule } from '../tour-authoring/tour-authoring.module';
     ProfilePageComponent,
     EditProfilePageComponent,
     RatingsComponent,
-    RatingFormComponent
+    RatingFormComponent,
+    DiaryListComponent,
+    DiaryFormComponent,
+    DiaryDetailsComponent
   ]
 })
 export class StakeholdersModule { }

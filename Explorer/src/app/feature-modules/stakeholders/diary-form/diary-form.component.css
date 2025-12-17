@@ -1,0 +1,75 @@
+.diary-form-container {
+  max-width: 600px;
+  margin: 24px auto;
+  padding: 16px;
+  background-color: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.diary-form-container h2 {
+  margin-top: 0;
+}
+
+.form-field {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-field label {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 6px 8px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  font-family: inherit;
+  resize: vertical;
+}
+
+.form-field textarea {
+  min-height: 150px;
+  width: 100%;
+}
+
+.char-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  text-align: right;
+}
+
+.button-row {
+  margin-top: 16px;
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+button.secondary {
+  border-color: var(--border-color);
+}
+
+button:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+.error {
+  color: var(--error-color);
+  font-size: 0.85rem;
+  margin-top: 4px;
+}
