@@ -188,13 +188,33 @@ export class TourFormComponent implements OnChanges {
 
   // Key Point operations
   onShowAddKeyPointForm(): void {
-    this.editingKeyPoint = undefined;
-    this.showKeyPointForm = true;
+    // Close route view before opening form to avoid map conflicts
+    if (this.showRoute) {
+      this.showRoute = false;
+      // Give time for the route map to be destroyed before creating a new map
+      setTimeout(() => {
+        this.editingKeyPoint = undefined;
+        this.showKeyPointForm = true;
+      }, 100);
+    } else {
+      this.editingKeyPoint = undefined;
+      this.showKeyPointForm = true;
+    }
   }
 
   onEditKeyPoint(keyPoint: KeyPoint): void {
-    this.editingKeyPoint = keyPoint;
-    this.showKeyPointForm = true;
+    // Close route view before opening form to avoid map conflicts
+    if (this.showRoute) {
+      this.showRoute = false;
+      // Give time for the route map to be destroyed before creating a new map
+      setTimeout(() => {
+        this.editingKeyPoint = keyPoint;
+        this.showKeyPointForm = true;
+      }, 100);
+    } else {
+      this.editingKeyPoint = keyPoint;
+      this.showKeyPointForm = true;
+    }
   }
 
   onKeyPointSubmitted(keyPointDto: CreateKeyPointDto): void {

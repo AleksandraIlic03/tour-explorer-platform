@@ -1,4 +1,4 @@
-import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit } from '@angular/core';
+import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit, OnDestroy } from '@angular/core';
 import * as L from 'leaflet';
 import 'leaflet-routing-machine';
 import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
@@ -16,7 +16,7 @@ import { KeyPoint } from 'src/app/feature-modules/tour-authoring/model/key-point
   templateUrl: './map.component.html',
   styleUrls: ['./map.component.css'],
 })
-export class MapComponent implements OnInit, AfterViewInit, OnChanges {
+export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
   private map: any;
   private originMarker: L.Marker | null = null;
   private destinationMarker: L.Marker | null = null;
@@ -345,7 +345,14 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
         router: L.Routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', { profile: 'mapbox/walking' }),
         show: false,
         addWaypoints: false,
-        createMarker: function () { return null; }
+        routeWhileDragging: false,
+        fitSelectedRoutes: false, // Don't fit bounds - prevents zoom/pan animations
+        createMarker: function () { return null; },
+        lineOptions: {
+          styles: [{ opacity: 0 }], // Make route invisible
+          extendToWaypoints: false,
+          missingRouteTolerance: 0
+        }
       } as any);
 
       tempRouteControl.on('routesfound', (e: any) => {
@@ -353,19 +360,38 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
         const summary = routes[0].summary;
         const totalDistanceInKm = summary.totalDistance / 1000;
         
-        // Remove temporary control
-        tempRouteControl.setWaypoints([]);
+        // Remove temporary control safely
+        try {
+          tempRouteControl.setWaypoints([]);
+          if (this.map) {
+            this.map.removeControl(tempRouteControl);
+          }
+        } catch (error) {
+          console.warn('Error removing temp route control:', error);
+        }
         
         resolve(totalDistanceInKm);
       });
 
       tempRouteControl.on('routingerror', (e: any) => {
-        tempRouteControl.setWaypoints([]);
+        try {
+          tempRouteControl.setWaypoints([]);
+          if (this.map) {
+            this.map.removeControl(tempRouteControl);
+          }
+        } catch (error) {
+          console.warn('Error removing temp route control on error:', error);
+        }
         reject(e);
       });
 
       // Add to map temporarily to trigger route calculation
-      tempRouteControl.addTo(this.map);
+      try {
+        tempRouteControl.addTo(this.map);
+      } catch (error) {
+        console.error('Error adding temp route control:', error);
+        reject(error);
+      }
     });
   }
 
@@ -477,6 +503,35 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges {
       this.fitMap(user, keypoint.location);
     } else {
       this.map.setView([keypoint.location.latitude, keypoint.location.longitude], 15);
+    }
+  }
+
+  ngOnDestroy(): void {
+    // Clean up map instance and controls when component is destroyed
+    if (this.routeControl) {
+      try {
+        this.routeControl.setWaypoints([]);
+      } catch (e) {
+        console.warn('Error clearing route control:', e);
+      }
+    }
+
+    if (this.keyPointsRouteControl) {
+      try {
+        this.keyPointsRouteControl.setWaypoints([]);
+      } catch (e) {
+        console.warn('Error clearing key points route control:', e);
+      }
+    }
+
+    if (this.map) {
+      try {
+        this.map.off();
+        this.map.remove();
+        this.map = null;
+      } catch (e) {
+        console.warn('Error removing map:', e);
+      }
     }
   }
 } 
