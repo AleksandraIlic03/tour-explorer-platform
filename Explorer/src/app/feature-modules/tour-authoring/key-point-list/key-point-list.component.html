@@ -1,0 +1,76 @@
+<div class="key-point-list">
+  <div *ngIf="keyPoints.length === 0" class="empty-state">
+    <mat-icon>location_off</mat-icon>
+    <p>No key points added yet.</p>
+    <p class="hint">Add your first key point using the form above.</p>
+  </div>
+
+  <div 
+    cdkDropList 
+    class="key-point-items"
+    (cdkDropListDropped)="drop($event)"
+    [cdkDropListDisabled]="!canEdit">
+    
+    <div 
+      *ngFor="let keyPoint of keyPoints; let i = index" 
+      class="key-point-card"
+      cdkDrag
+      [cdkDragDisabled]="!canEdit">
+      
+      <div class="drag-handle" *ngIf="canEdit" cdkDragHandle>
+        <mat-icon>drag_indicator</mat-icon>
+      </div>
+
+      <div class="key-point-position">
+        <span class="position-number">{{ i + 1 }}</span>
+      </div>
+
+      <div class="key-point-image" *ngIf="keyPoint.image">
+        <img [src]="getImageUrl(keyPoint.image)" [alt]="keyPoint.name">
+      </div>
+
+      <div class="key-point-content">
+        <div class="key-point-title">
+          <h4>{{ keyPoint.name }}</h4>
+        </div>
+        <p class="description">{{ keyPoint.description }}</p>
+      </div>
+
+      <div class="key-point-actions" *ngIf="canEdit">
+        <button 
+          type="button" 
+          (click)="onEdit(keyPoint)"
+          mat-icon-button
+          color="primary"
+          title="Edit">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button 
+          type="button" 
+          (click)="onDelete(keyPoint.id)"
+          mat-icon-button
+          color="accent"
+          title="Delete">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </div>
+
+      <div class="drag-preview" *cdkDragPreview>
+        <div class="preview-content">
+          <span class="preview-position">{{ i + 1 }}</span>
+          <strong>{{ keyPoint.name }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="keyPoints.length > 0 && canEdit" class="info-box">
+    <mat-icon>info</mat-icon>
+    <span>Drag and drop key points to reorder them</span>
+  </div>
+  
+  <div *ngIf="!canEdit && keyPoints.length > 0" class="warning-box">
+    <mat-icon>warning</mat-icon>
+    <span>Tour must be in "Draft" status to modify key points</span>
+  </div>
+</div>

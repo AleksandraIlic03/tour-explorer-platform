@@ -11,7 +11,8 @@ export class RatingFormComponent implements OnInit, OnChanges {
   @Output() ratingSubmitted = new EventEmitter<{ score: number; comment: string }>();
   @Output() cancelled = new EventEmitter<void>();
 
-  formData: { score: number; comment: string } = { score: 5, comment: '' };
+  formData: { score: number; comment: string } = { score: 0, comment: '' };
+  hoveredStar: number = 0;
 
   ngOnInit(): void {
     this.updateFormData();
@@ -30,12 +31,17 @@ export class RatingFormComponent implements OnInit, OnChanges {
       };
     } else {
       
-      this.formData = { score: 5, comment: '' };
+      this.formData = { score: 0, comment: '' };
     }
+  }
+
+  setRating(star: number): void {
+    this.formData.score = star;
   }
 
   onSubmit(): void {
     if (!this.formData.score || this.formData.score < 1 || this.formData.score > 5) {
+      alert('Please select a rating from 1 to 5 stars.');
       return;
     }
     this.ratingSubmitted.emit(this.formData);

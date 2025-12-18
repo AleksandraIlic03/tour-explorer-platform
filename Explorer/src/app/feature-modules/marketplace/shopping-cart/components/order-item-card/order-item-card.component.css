@@ -1,0 +1,43 @@
+.order-item-card {
+    background: var(--header-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-light);
+    padding: 20px;
+    cursor: pointer;
+    display: flex;
+    transition: all 0.2s ease;
+    font-family: var(--font);
+    width: auto;
+    justify-content: space-between;
+    overflow: hidden; 
+}
+
+.order-item-card>* {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9em;
+}
+
+.item-pricing {
+    text-align: right;
+    color: var(--primary-color);
+}
+
+.item-name:hover {
+    color: var(--primary-color);
+}
+
+.item-desc {
+    color: var(--text-medium);
+    font-size: 0.7em;
+}
+
+.item-remove {
+    color: var(--text-medium);
+    font-size: 0.6em;
+}
+
+.item-remove:hover {
+    color: var(--primary-color);
+}

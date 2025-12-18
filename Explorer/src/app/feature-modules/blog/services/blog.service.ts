@@ -67,5 +67,23 @@ export class BlogService {
     return this.http.delete<void>(`${this.apiUrl}images/${imageId}`);
   }
 
+  vote(blogId: number, voteType: string): Observable<BlogPost> {
+   return this.http.put<BlogPost>(`${this.apiUrl}${blogId}/vote/${voteType}`, {});
+  }
+  publishBlog(postId: number): Observable<BlogPost> {
+    return this.http.put<BlogPost>(`${this.apiUrl}${postId}/publish`, {});
+  }
+
+  archiveBlog(postId: number): Observable<BlogPost> {
+    return this.http.put<BlogPost>(`${this.apiUrl}${postId}/archive`, {});
+  }
+
+  updateDraft(postId: number, dto: any): Observable<BlogPost> {
+    return this.http.put<BlogPost>(`${this.apiUrl}${postId}/draft`, dto);
+  }
+
+  createAndPublishBlog(blog: any): Observable<BlogPost> {
+    return this.http.post<BlogPost>(`${this.apiUrl}publish`, blog);
+  }
 
 }

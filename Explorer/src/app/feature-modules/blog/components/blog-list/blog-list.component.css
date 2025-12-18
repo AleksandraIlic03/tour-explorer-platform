@@ -1,8 +1,51 @@
 .blog-list-header {
   display: flex;
-  gap: 15px;
+  justify-content: space-between;
+  align-items: center;
   margin: 20px 0;
   padding: 0 20px;
+}
+
+.left-section {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.main-section-btn {
+  min-width: 100px;
+  transition: all 0.3s ease;
+}
+
+.main-section-btn.active {
+  background-color: #3f51b5 !important;
+  color: white !important;
+}
+
+.create-btn {
+  margin-left: 5px;
+}
+
+.status-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.status-tab {
+  border: 1px solid #3f51b5 !important;
+  color: #3f51b5;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.status-tab:hover {
+  background-color: #f0f0f0;
+}
+
+.status-tab.active {
+  background-color: #3f51b5 !important;
+  color: white !important;
 }
 
 .blog-list {
@@ -15,4 +58,11 @@
 .blog-list xp-blog-card:hover {
   transform: translateY(-2px);
   transition: transform 0.2s;
+}
+
+.no-blogs-msg {
+  text-align: center;
+  padding: 40px;
+  color: var(--text-medium);
+  font-family: var(--font);
 }

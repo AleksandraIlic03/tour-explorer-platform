@@ -1,12 +1,12 @@
 <form [formGroup]="blogForm" (ngSubmit)="submitForm()">
   <mat-form-field>
     <mat-label>Title</mat-label>
-    <input matInput formControlName="title" />
+    <input matInput formControlName="title" [readonly]="editMode === 'description-only' || editMode === 'read-only'" />
   </mat-form-field>
 
   <mat-form-field>
     <mat-label>Description</mat-label>
-    <textarea matInput formControlName="description" rows="5"></textarea>
+    <textarea matInput formControlName="description" rows="5" [readonly]="editMode === 'read-only'"></textarea>
   </mat-form-field>
 
   <div class="existing-images" *ngIf="existingImages.length > 0">
@@ -14,15 +14,65 @@
   <div class="image-container">
    <div class="image-wrapper" *ngFor="let img of existingImages">
     <img [src]="img.url" class="preview-image" alt="Existing blog image" />
-    <button type="button" class="delete-btn" (click)="removeExistingImage(img)">✕</button>
+    <button type="button" class="delete-btn" (click)="removeExistingImage(img)" 
+            *ngIf="editMode === 'full'" [disabled]="isSubmitting">✕</button>
   </div>
   </div>
 </div>
 
+  <div *ngIf="editMode === 'full'">
+    <input type="file" (change)="onFileSelected($event)" multiple [disabled]="isSubmitting" accept="image/*" />
+  </div>
 
-  <input type="file" (change)="onFileSelected($event)" multiple />
+  <div class="selected-images" *ngIf="selectedImagePreviews.length > 0">
+    <p>Selected images (to be uploaded):</p>
+    <div class="image-container">
+      <div class="image-wrapper" *ngFor="let preview of selectedImagePreviews; let i = index">
+        <img [src]="preview" class="preview-image" alt="Selected image preview" />
+        <button type="button" class="delete-btn" (click)="removeSelectedImage(i)" [disabled]="isSubmitting">✕</button>
+      </div>
+    </div>
+  </div>
 
-  <button mat-raised-button color="primary" type="submit">
-    {{ blog ? 'Update' : 'Create' }}
+  <div class="button-container">
+    <ng-container *ngIf="editMode === 'full' && blog?.status === 'Draft'">
+  <button mat-raised-button color="primary" type="button" 
+      (click)="submitForm('draft')" [disabled]="(pendingAction === 'savingDraft' || pendingAction === 'creating') || blogForm.invalid">
+    {{ pendingAction === 'savingDraft' ? 'Saving...' : (pendingAction === 'creating' ? 'Creating...' : 'Save Draft') }}
   </button>
+  <button mat-raised-button color="accent" type="button" 
+      (click)="submitForm('publish')" [disabled]="(pendingAction === 'publishing' || pendingAction === 'savingDraft' || pendingAction === 'creating') || blogForm.invalid">
+    {{ pendingAction === 'publishing' ? 'Publishing...' : 'Publish' }}
+  </button>
+    </ng-container>
+
+    <ng-container *ngIf="editMode === 'full' && (!blog || blog?.status !== 'Draft')">
+      <ng-container *ngIf="!blog">
+        <button mat-raised-button color="primary" type="button" 
+                (click)="submitForm('draft')" [disabled]="isSubmitting || blogForm.invalid">
+          {{ pendingAction === 'creating' ? 'Creating...' : 'Create Draft' }}
+        </button>
+        <button mat-raised-button color="accent" type="button" 
+                (click)="submitForm('createAndPublish')" [disabled]="isSubmitting || blogForm.invalid">
+          {{ pendingAction === 'publishing' ? 'Publishing...' : 'Publish' }}
+        </button>
+      </ng-container>
+      <ng-container *ngIf="blog">
+        <button mat-raised-button color="primary" type="button" 
+                (click)="submitForm('update')" [disabled]="isSubmitting || blogForm.invalid">
+          {{ pendingAction === 'updating' ? 'Updating...' : 'Update' }}
+        </button>
+      </ng-container>
+    </ng-container>
+
+    <ng-container *ngIf="editMode === 'description-only'">
+      <button mat-raised-button color="primary" type="submit" [disabled]="isSubmitting || blogForm.invalid">
+        {{ isSubmitting ? 'Updating...' : 'Update Description' }}
+      </button>
+    </ng-container>
+
+    <ng-container *ngIf="editMode === 'read-only'">
+      <p style="color: #666; font-style: italic;">This blog is archived and cannot be edited.</p>
+    </ng-container>
+  </div>
 </form>

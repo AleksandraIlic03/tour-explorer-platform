@@ -1,0 +1,43 @@
+<div class="notification-bell-container">
+  <button mat-icon-button class="notification-button" (click)="toggleDropdown()">
+    <mat-icon [matBadge]="unreadCount" [matBadgeHidden]="unreadCount === 0" matBadgeColor="warn" matBadgeSize="small" aria-hidden="false">
+      notifications
+    </mat-icon>
+  </button>
+
+  <div class="notification-dropdown" *ngIf="showDropdown">
+    <div class="notification-header">
+      <h3>Notifications</h3>
+      <button mat-button color="primary" (click)="markAllAsRead()" *ngIf="notifications.length > 0">
+        Mark all as read
+      </button>
+    </div>
+
+    <div class="notification-list" *ngIf="notifications.length > 0">
+      <div class="notification-item" 
+           *ngFor="let notification of notifications" 
+           (click)="onNotificationClick(notification)"
+           [class.unread]="!notification.isRead">
+        <div class="notification-icon">
+          <mat-icon>{{ getNotificationIcon(notification.type) }}</mat-icon>
+        </div>
+        <div class="notification-content">
+          <div class="notification-title">{{ notification.title }}</div>
+          <div class="notification-message">{{ notification.message }}</div>
+          <div class="notification-time">{{ getTimeAgo(notification.createdAt) }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notification-empty" *ngIf="notifications.length === 0">
+      <mat-icon>notifications_none</mat-icon>
+      <p>No new notifications</p>
+    </div>
+
+    <div class="notification-footer">
+      <button mat-button color="primary" (click)="viewAllNotifications()">
+        View all notifications
+      </button>
+    </div>
+  </div>
+</div>

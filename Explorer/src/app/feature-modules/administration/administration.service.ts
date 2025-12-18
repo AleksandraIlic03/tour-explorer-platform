@@ -76,4 +76,8 @@ export class AdministrationService {
   blockUser(userId: number): Observable<void> {
     return this.http.post<void>(`${environment.apiHost}administration/users/${userId}/block`, {});
   }
+
+  unblockUser(userId: number): Observable<void> {
+    return this.http.post<void>(`${environment.apiHost}administration/users/${userId}/unblock`, {});
+  }
 }

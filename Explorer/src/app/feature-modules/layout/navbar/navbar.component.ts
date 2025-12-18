@@ -3,6 +3,7 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { Router, NavigationEnd } from '@angular/router';
 import { filter } from 'rxjs/operators';
+import { ShoppingCartService } from '../../marketplace/shopping-cart/shopping-cart.service';
 
 @Component({
   selector: 'xp-navbar',
@@ -13,23 +14,26 @@ export class NavbarComponent implements OnInit {
 
   user: User | undefined;
 
-constructor(private authService: AuthService, private router: Router) {}
+constructor(private authService: AuthService, private router: Router, private cartService: ShoppingCartService) {}
 currentRoute: string = '';
 
   ngOnInit(): void {
-  this.authService.user$.subscribe(user => {
-    this.user = user;
-  });
-
-  this.router.events
-    .pipe(filter(event => event instanceof NavigationEnd))
-    .subscribe((event: any) => {
-      this.currentRoute = event.urlAfterRedirects;
+    this.authService.user$.subscribe(user => {
+      this.user = user;
     });
-}
 
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: any) => {
+        this.currentRoute = event.urlAfterRedirects;
+      });
+  }
 
   onLogout(): void {
     this.authService.logout();
+  }
+
+  toggleShoppingCart(): void {
+    this.cartService.toggleCart();
   }
 }

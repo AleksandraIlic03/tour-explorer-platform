@@ -1,38 +1,46 @@
-<div class="rating-form">
-  <h3>{{ isEditMode ? 'Edit Rating' : 'Add Rating' }}</h3>
+<div class="rating-form-card">
+  <div class="form-header" *ngIf="isEditMode">
+    <span class="edit-badge">✏️ Editing Your Rating</span>
+  </div>
   
   <form (ngSubmit)="onSubmit()">
-    <div class="form-group">
-      <label for="score">Rating (1-5):</label>
-      <select 
-        id="score" 
-        [(ngModel)]="formData.score" 
-        name="score" 
-        required>
-        <option *ngFor="let s of [1,2,3,4,5]" [ngValue]="s">{{s}}</option>
-      </select>
+    <div class="stars-section">
+      <label class="stars-label">Rate the Application:</label>
+      <div class="stars-container">
+        <span 
+          *ngFor="let star of [1,2,3,4,5]" 
+          class="star"
+          [class.filled]="star <= formData.score"
+          [class.hovered]="star <= hoveredStar"
+          (click)="setRating(star)"
+          (mouseenter)="hoveredStar = star"
+          (mouseleave)="hoveredStar = 0">
+          ★
+        </span>
+      </div>
+      <div class="rating-text">{{ formData.score }}/5</div>
     </div>
 
-    <div class="form-group">
+    <div class="comment-section">
       <label for="comment">Comment (optional):</label>
       <textarea 
         id="comment" 
         [(ngModel)]="formData.comment" 
         name="comment" 
-        rows="3" 
-        placeholder="Enter your comment..."></textarea>
+        rows="4" 
+        placeholder="Share your thoughts about the application..."></textarea>
     </div>
 
     <div class="form-actions">
-      <button type="submit" class="btn-primary">
-        {{ isEditMode ? 'Save Changes' : 'Submit Rating' }}
+      <button type="submit" class="btn-submit">
+        {{ isEditMode ? '💾 Save Changes' : '✅ Submit Rating' }}
       </button>
       <button 
         type="button" 
-        class="btn-secondary" 
+        class="btn-cancel" 
         (click)="onCancel()" 
         *ngIf="isEditMode">
-        Cancel
+        ✖️ Cancel
       </button>
     </div>
   </form>
