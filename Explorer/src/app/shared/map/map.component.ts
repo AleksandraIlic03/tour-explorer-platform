@@ -32,19 +32,17 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
   private keyPointsRouteControl: any = null; // Routing control za rutu između key points
 
   basicIcon = L.icon({
-    iconUrl: 'https://unpkg.com/leaflet@1.6.0/dist/images/marker-icon.png',
-    shadowUrl: 'https://unpkg.com/leaflet@1.6.0/dist/images/marker-shadow.png',
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34],
-    shadowSize: [41, 41]
+    iconUrl: 'https://cdn-icons-png.flaticon.com/512/14090/14090292.png',
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+    popupAnchor: [0, -30]
   });
 
   keyPointIcon = L.icon({
-    iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
-    iconSize: [25, 41],
-    iconAnchor: [12, 41],
-    popupAnchor: [1, -34]
+    iconUrl: 'https://cdn-icons-png.flaticon.com/512/14090/14090313.png',
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+    popupAnchor: [0, -30]
   });
 
 
@@ -432,7 +430,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
       this.nextKeypointMarker.off('click');
     } else {
       this.nextKeypointMarker = L.marker([keypoint.location.latitude, keypoint.location.longitude], { icon: this.basicIcon })
-      .addTo(this.map);
+        .addTo(this.map);
     }
 
     this.nextKeypointMarker.on('click', () => { this.keypointClicked.emit(keypoint); });
