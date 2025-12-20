@@ -6,26 +6,26 @@ import { RegistrationComponent } from '../auth/registration/registration.compone
 import { AuthGuard } from '../auth/auth.guard';
 
 // Administration
-import { EquipmentComponent } from 'src/app/feature-modules/administration/equipment/equipment.component';
-import { MonumentComponent } from 'src/app/feature-modules/administration/monument/monument.component';
-import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
-import { RatingsOverviewComponent } from 'src/app/feature-modules/administration/ratings-overview/ratings-overview.component';
-import { FacilitiesComponent } from 'src/app/feature-modules/administration/facilities/facilities.component';
+import { EquipmentComponent } from 'src/app/feature-modules/administration/components/equipment/equipment.component';
+import { MonumentComponent } from 'src/app/feature-modules/administration/components/monument/monument.component';
+import { UserManagementComponent } from 'src/app/feature-modules/administration/components/user-management/user-management.component';
+import { RatingsOverviewComponent } from 'src/app/feature-modules/administration/components/ratings-overview/ratings-overview.component';
+import { FacilitiesComponent } from 'src/app/feature-modules/administration/components/facilities/facilities.component';
 
 // Stakeholders
 import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/profile-page/profile-page.component';
 import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/edit-profile-page/edit-profile-page.component';
-import { RatingsComponent } from 'src/app/feature-modules/stakeholders/ratings/ratings.component';
-import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholders/tourist-preferences/tourist-preferences.component';
-import { DiaryListComponent } from 'src/app/feature-modules/stakeholders/diary-list/diary-list.component';
-import { DiaryFormComponent } from 'src/app/feature-modules/stakeholders/diary-form/diary-form.component';
-import { DiaryDetailsComponent } from 'src/app/feature-modules/stakeholders/diary-details/diary-details.component';
+import { RatingsComponent } from 'src/app/feature-modules/stakeholders/components/ratings/ratings.component';
+import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholders/components/tourist-preferences/tourist-preferences.component';
+import { DiaryListComponent } from 'src/app/feature-modules/stakeholders/components/diary-list/diary-list.component';
+import { DiaryFormComponent } from 'src/app/feature-modules/stakeholders/components/diary-form/diary-form.component';
+import { DiaryDetailsComponent } from 'src/app/feature-modules/stakeholders/components/diary-details/diary-details.component';
 
 // Tours
-import { ToursComponent } from 'src/app/feature-modules/tour-authoring/tours/tours.component';
-import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/tour-edit/tour-edit.component';
-import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/tour-create/tour-create.component';
-import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/session-view/session-view.component';
+import { ToursComponent } from 'src/app/feature-modules/tour-authoring/components/tours/tours.component';
+import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/components/tour-edit/tour-edit.component';
+import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-create/tour-create.component';
+import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/components/session-view/session-view.component';
 
 // Notifications
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
