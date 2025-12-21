@@ -1,4 +1,4 @@
-import { TouristStatisticsDto } from "./tourist-statistics.dto";
+import { TouristStatisticsDto } from "../dtos/tourist-statistics.dto";
 
 export interface ProfileDto {
   id: number;

@@ -19,7 +19,7 @@
             </button>
 
 
-            <button mat-raised-button color="primary" [routerLink]="['home']">
+            <button *ngIf="currentRoute !== '/home'" mat-raised-button color="primary" [routerLink]="['home']">
                 Home
             </button>
 
@@ -29,7 +29,7 @@
                 My Profile
             </button>
 
-            <button *ngIf="user && user.role === 'tourist'" mat-raised-button color="primary" [routerLink]="['/my-tours']">
+            <button *ngIf="user && user.role === 'tourist' && currentRoute !== '/my-tours'" mat-raised-button color="primary" [routerLink]="['/my-tours']">
                 My Tours
             </button>
             

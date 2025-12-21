@@ -1,12 +1,15 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, catchError, Observable, throwError } from 'rxjs';
+import { BehaviorSubject, catchError, Observable, tap, throwError } from 'rxjs';
 import { ShoppingCart } from './model/shopping-cart.model';
 import { environment } from 'src/env/environment';
 
 @Injectable({ providedIn: 'root' })
 export class ShoppingCartService {
   cartState = new BehaviorSubject<boolean>(false);
+
+  private purchasedToursSubject = new BehaviorSubject<number[]>([]); 
+  purchasedTours$ = this.purchasedToursSubject.asObservable();
 
   constructor(private http: HttpClient) {}
 
@@ -19,9 +22,12 @@ export class ShoppingCartService {
   }
 
   addToCart(touristId: number, tourId: number): Observable<ShoppingCart> {
-    return this.http.post<ShoppingCart>(environment.apiHost + `shopping-cart/${touristId}/items/${tourId}`, {});
-  }
-
+  return this.http.post<ShoppingCart>(`${environment.apiHost}shopping-cart/${touristId}/items/${tourId}`, {}).pipe(
+    tap(cart => {
+      this.cartState.next(true);
+    })
+  );
+}
   removeFromCart(touristId: number, tourId: number): Observable<ShoppingCart> {
     return this.http.delete<ShoppingCart>(environment.apiHost + `shopping-cart/${touristId}/items/${tourId}`);
   }
