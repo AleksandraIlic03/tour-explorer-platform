@@ -1,0 +1,53 @@
+<div class="tour-card" (click)="goToDetail()">
+  <div class="tour-card-header">
+
+    <div class="tour-authoring" *ngIf="authorTours">
+      <div class="tour-status-container">
+        <div class="tour-status {{tour.status.toLowerCase()}}">
+          {{ tour.status }}
+        </div>
+        <button mat-icon-button *ngIf="tour.status === 'Draft'" (click)="onTourPublish()" matTooltip="Publish tour">
+          <mat-icon [inline]="true">rocket_launch</mat-icon>
+        </button>
+        <button mat-icon-button *ngIf="tour.status === 'Published'" (click)="onTourArchive()" matTooltip="Archive tour">
+          <mat-icon [inline]="true">archive</mat-icon>
+        </button>
+        <button mat-icon-button *ngIf="tour.status === 'Archived'" (click)="onTourReactivate()" matTooltip="Reactivate tour">
+          <mat-icon [inline]="true">restore</mat-icon>
+        </button>
+      </div>
+
+      <div class="tour-modifications">
+        <button mat-icon-button (click)="onTourEdit()" matTooltip="Edit tour">
+          <mat-icon [inline]="true">edit</mat-icon>
+        </button>
+        <button mat-icon-button *ngIf="tour.status === 'Draft'" (click)="onTourDelete()" matTooltip="Delete tour">
+          <mat-icon [inline]="true">delete</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <h3>{{ tour.name }}</h3>
+    <p class="tour-description">{{ tour.description || 'No description available' }}</p>
+
+    <ng-container *ngIf="!authorTours && isTourDisplay(tour)">
+      <div class="tour-rating" *ngIf="tour.averageRating !== null && tour.averageRating !== undefined">
+        <span class="star-rating">
+          <span *ngFor="let filled of getStarArray(tour.averageRating)" [class.filled]="filled">★</span>
+        </span>
+        <span class="rating-text">{{ tour.averageRating | number:'1.1-1' }}</span>
+      </div>
+    </ng-container>
+  </div>
+  
+  <div class="tags">
+    <span class="tag" *ngFor="let tag of tour.tags">{{ tag }}</span>
+  </div>
+  
+  <div class="tour-footer">
+    <div class="tour-price">{{ tour.price | currency:'USD':'symbol':'1.0-0' }}</div>
+    <div class="tour-difficulty {{tour.difficulty.toLowerCase()}}">
+      {{ tour.difficulty }}
+    </div>
+  </div>
+</div>
