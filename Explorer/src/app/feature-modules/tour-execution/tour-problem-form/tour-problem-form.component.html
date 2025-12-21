@@ -5,44 +5,39 @@
 
   <form [formGroup]="problemForm" (ngSubmit)="onSubmit()">
     <div class="form-group">
-      <label for="tourId">Tour ID *</label>
-      <input 
-        type="number" 
-        id="tourId" 
-        formControlName="tourId"
-        placeholder="Enter tour ID"
-        class="form-control"
-      />
-      <div class="error-message" *ngIf="problemForm.get('tourId')?.invalid && problemForm.get('tourId')?.touched">
-        <span *ngIf="problemForm.get('tourId')?.errors?.['required']">Tour ID is required</span>
-        <span *ngIf="problemForm.get('tourId')?.errors?.['min']">Tour ID must be a positive number</span>
-      </div>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Select Tour *</mat-label>
+        <mat-select formControlName="tourId">
+          <mat-option *ngFor="let tour of userTours" [value]="tour.id">
+            {{ tour.name }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="problemForm.get('tourId')?.invalid && problemForm.get('tourId')?.touched">
+          Tour selection is required
+        </mat-error>
+      </mat-form-field>
     </div>
 
     <div class="form-group">
-      <label for="category">Problem Category *</label>
-      <select 
-        id="category" 
-        formControlName="category"
-        class="form-control"
-      >
-        <option *ngFor="let cat of categories" [value]="cat.value">
-          {{ cat.label }}
-        </option>
-      </select>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Problem Category *</mat-label>
+        <mat-select formControlName="category">
+          <mat-option *ngFor="let cat of categories" [value]="cat.value">
+            {{ cat.label }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
     </div>
 
     <div class="form-group">
-      <label for="priority">Priority *</label>
-      <select 
-        id="priority" 
-        formControlName="priority"
-        class="form-control"
-      >
-        <option *ngFor="let prio of priorities" [value]="prio.value">
-          {{ prio.label }}
-        </option>
-      </select>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Priority *</mat-label>
+        <mat-select formControlName="priority">
+          <mat-option *ngFor="let prio of priorities" [value]="prio.value">
+            {{ prio.label }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
     </div>
 
     <div class="form-group">
@@ -63,25 +58,21 @@
     </div>
 
     <div class="form-group">
-      <label>Time of Occurrence (24h format) *</label>
+      <label class="time-label">Time of Occurrence (24h format) *</label>
       <div class="time-picker">
-        <select 
-          id="occurredHour" 
-          formControlName="occurredHour"
-          class="form-control time-select"
-        >
-          <option value="" disabled>HH</option>
-          <option *ngFor="let hour of hours" [value]="hour">{{ hour }}</option>
-        </select>
+        <mat-form-field appearance="outline" class="time-field">
+          <mat-label>Hour</mat-label>
+          <mat-select formControlName="occurredHour">
+            <mat-option *ngFor="let hour of hours" [value]="hour">{{ hour }}</mat-option>
+          </mat-select>
+        </mat-form-field>
         <span class="time-separator">:</span>
-        <select 
-          id="occurredMinute" 
-          formControlName="occurredMinute"
-          class="form-control time-select"
-        >
-          <option value="" disabled>MM</option>
-          <option *ngFor="let minute of minutes" [value]="minute">{{ minute }}</option>
-        </select>
+        <mat-form-field appearance="outline" class="time-field">
+          <mat-label>Minute</mat-label>
+          <mat-select formControlName="occurredMinute">
+            <mat-option *ngFor="let minute of minutes" [value]="minute">{{ minute }}</mat-option>
+          </mat-select>
+        </mat-form-field>
       </div>
       <div class="error-message" *ngIf="(problemForm.get('occurredHour')?.invalid && problemForm.get('occurredHour')?.touched) || (problemForm.get('occurredMinute')?.invalid && problemForm.get('occurredMinute')?.touched)">
         Time of occurrence is required
@@ -89,29 +80,26 @@
     </div>
 
     <div class="form-group">
-      <label for="description">Problem Description *</label>
-      <textarea 
-        id="description" 
-        formControlName="description"
-        rows="6"
-        placeholder="Describe the problem in detail..."
-        class="form-control"
-        maxlength="2000"
-      ></textarea>
-      <div class="character-count">
-        {{ problemForm.get('description')?.value?.length || 0 }} / 2000
-      </div>
-      <div class="error-message" *ngIf="problemForm.get('description')?.invalid && problemForm.get('description')?.touched">
-        <span *ngIf="problemForm.get('description')?.errors?.['required']">Description is required</span>
-        <span *ngIf="problemForm.get('description')?.errors?.['maxlength']">Description cannot be longer than 2000 characters</span>
-      </div>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Problem Description *</mat-label>
+        <textarea 
+          matInput
+          formControlName="description"
+          rows="6"
+          placeholder="Describe the problem in detail..."
+          maxlength="2000"
+        ></textarea>
+        <mat-hint align="end">{{ problemForm.get('description')?.value?.length || 0 }} / 2000</mat-hint>
+        <mat-error *ngIf="problemForm.get('description')?.errors?.['required']">Description is required</mat-error>
+        <mat-error *ngIf="problemForm.get('description')?.errors?.['maxlength']">Description cannot be longer than 2000 characters</mat-error>
+      </mat-form-field>
     </div>
 
     <div class="form-actions">
-      <button type="button" class="btn-cancel" (click)="onCancel()">
+      <button type="button" mat-raised-button (click)="onCancel()">
         Cancel
       </button>
-      <button type="submit" class="btn-submit" [disabled]="problemForm.invalid">
+      <button type="submit" mat-raised-button color="primary" [disabled]="problemForm.invalid">
         {{ isEditMode ? 'Save Changes' : 'Report Problem' }}
       </button>
     </div>
