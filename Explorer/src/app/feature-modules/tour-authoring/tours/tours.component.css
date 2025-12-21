@@ -1,101 +1,72 @@
-#tours {
-    margin-top: 20px;
-    margin-left: 20px;
+.tour-list-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: var(--font);
 }
 
-#tour-details {
+.tour-list-header {
+    margin-bottom: 32px;
     display: flex;
-    flex-direction: row;
-    gap: 50px;
-    align-items: flex-start;
+    gap: 8px;
+    align-items: top;
 }
 
-p {
-    font-size: 20px;
-}
-
-table {
-    border-collapse: collapse;
-    font-size: 0.9em;
-    font-family: sans-serif;
-    width: 100%;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
-}
-
-thead tr {
-    background-color: #3f51b5;
-    color: #ffffff;
-    text-align: left;
-}
-
-th, td {
-    padding: 12px 15px;
-    vertical-align: top;
-}
-
-th:nth-child(1) { /* Name */
-    width: 15%;
-}
-
-th:nth-child(2) { /* Description */
-    width: 30%;
-}
-
-th:nth-child(3) { /* Difficulty */
-    width: 10%;
-}
-
-th:nth-child(4) { /* Tags */
-    width: 20%;
-}
-
-th:nth-child(5) { /* Price */
-    width: 8%;
-}
-
-th:nth-child(6) { /* Status */
-    width: 10%;
-}
-
-th:nth-child(7) { /* Actions */
-    width: 7%;
-}
-
-td:nth-child(4) .tag-pill { /* Tags wrapping */
-    margin-bottom: 4px;
-}
-
-.action-buttons {
+.tour-list-header button {
     white-space: nowrap;
+    width: fit-content;
 }
 
-.action-buttons button {
-    margin: 0 2px;
+.tour-list-header h1 {
+    color: var(--text-dark);
+    font-size: 2rem;
+    font-weight: 300;
+    margin: 0 0 8px 0;
 }
 
-tbody tr {
-    border-bottom: 1px solid #dddddd;
+.tour-list-header p {
+    color: var(--text-medium);
+    margin: 0;
+    font-size: 1rem;
 }
 
-tbody tr:nth-of-type(even) {
-    background-color: #f3f3f3;
+.tour-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    padding: 0;
 }
 
-tbody tr:last-of-type {
-    border-bottom: 2px solid #3f51b5;
+.tour-list-empty {
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--header-bg);
+    border-radius: var(--radius);
+    border: 2px dashed var(--border-light);
 }
 
-tbody tr.active-row {
-    font-weight: bold;
-    color: #3f51b5;
+.tour-list-empty mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: var(--text-medium);
+    opacity: 0.5;
+    margin-bottom: 16px;
 }
 
-.tag-pill {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #e0e7ff;
-  color: #1e3a8a;
-  margin-right: 4px;
-  font-size: 12px;
-  display: inline-block;
+.tour-list-empty h3 {
+    color: var(--text-dark);
+    font-size: 1.5rem;
+    margin: 0 0 8px 0;
+    font-weight: 400;
+}
+
+.tour-list-empty p {
+    color: var(--text-medium);
+    margin: 0;
+    font-size: 1rem;
+}
+
+.tour-list-empty:hover {
+    cursor: pointer;
 }
