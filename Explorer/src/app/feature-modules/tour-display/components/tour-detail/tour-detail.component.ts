@@ -56,7 +56,7 @@ export class TourDetailComponent implements OnInit {
     this.router.navigate(['/public/tours', this.tour.id, 'keypoints', keyPointId]);
   }
 
- loadTour(): void {
+  loadTour(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!id) {
       this.error = 'Tour not found';
@@ -80,6 +80,9 @@ export class TourDetailComponent implements OnInit {
     });
   }
   
+  get visibleKeyPoints() {
+    return this.isPurchased ? this.tour?.keyPoints : this.tour?.keyPoints?.slice(0, 1);
+  }
 
   getImageWithPrefix(imageData: string | undefined): string {
     if (!imageData) return '';
