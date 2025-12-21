@@ -1,7 +1,7 @@
 <div class="tour-problem-container">
   <div class="header">
     <h2>Reported Problems</h2>
-    <button *ngIf="user && user.role === 'tourist'" class="btn-primary" (click)="onCreateNew()">
+    <button *ngIf="user && user.role === 'tourist'" mat-raised-button color="primary" (click)="onCreateNew()">
       Report New Problem
     </button>
   </div>
@@ -10,7 +10,7 @@
     <table>
       <thead>
         <tr>
-          <th>Tour ID</th>
+          <th>Tour</th>
           <th>Category</th>
           <th>Priority</th>
           <th>Description</th>
@@ -21,7 +21,7 @@
       </thead>
       <tbody>
         <tr *ngFor="let problem of problems" [ngClass]="{'overdue-problem': user?.role === 'administrator' && isOverdue(problem)}">
-          <td>{{ problem.tourId }}</td>
+          <td>{{ problem.tourName || 'Tour #' + problem.tourId }}</td>
           <td>{{ getCategoryLabel(problem.category) }}</td>
           <td>
             <span [class]="'priority-badge ' + getPriorityClass(problem.priority)">
@@ -32,9 +32,9 @@
           <td>{{ problem.occurredAt | date: 'dd/MM/yyyy HH:mm':'':'en-GB' }}</td>
           <td>{{ problem.createdAt | date: 'dd/MM/yyyy HH:mm':'':'en-GB' }}</td>
           <td class="actions">
-            <button *ngIf="user && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')" class="btn-comments" (click)="onViewComments(problem)">Details</button>
-            <button *ngIf="user && user.role === 'tourist'" class="btn-edit" (click)="onEdit(problem)">Edit</button>
-            <button *ngIf="user && user.role === 'tourist'"  class="btn-delete" (click)="onDelete(problem.id!)">Delete</button>
+            <button *ngIf="user && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')" mat-raised-button (click)="onViewComments(problem)">Details</button>
+            <button *ngIf="user && user.role === 'tourist'" mat-raised-button color="primary" (click)="onEdit(problem)">Edit</button>
+            <button *ngIf="user && user.role === 'tourist'" mat-raised-button color="accent" (click)="onDelete(problem.id!)">Delete</button>
           </td>
         </tr>
       </tbody>
