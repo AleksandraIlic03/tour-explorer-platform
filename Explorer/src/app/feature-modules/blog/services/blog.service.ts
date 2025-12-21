@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { switchMap } from 'rxjs/operators';
 import { BlogPost, BlogImage } from '../models/blog.model';
 import { environment } from 'src/env/environment';
 import { TokenStorage } from '../../../infrastructure/auth/jwt/token.service';
@@ -43,20 +44,19 @@ export class BlogService {
     return this.http.put<BlogPost>(this.apiUrl + blog.id, blog);
   }
 
-  addBlogImage(blogId: number, image: BlogImage): Observable<BlogImage> {
-    return this.http.post<BlogImage>(this.apiUrl + blogId + '/images', image);
+  // Upload image using multipart/form-data
+  addBlogImageMultipart(blogId: number, formData: FormData): Observable<BlogImage> {
+    return this.http.post<BlogImage>(`${this.apiUrl}${blogId}/images`, formData);
   }
 
-  updateBlogImage(image: BlogImage): Observable<BlogImage> {
-    return this.http.put<BlogImage>(this.apiUrl + 'images/' + image.id, image);
-  }
-
-  getImageBlob(imageId: number): Observable<Blob> {
-    return this.http.get(`${environment.apiHost}blog/images/${imageId}`, { responseType: 'blob' });
-  }
-
-  addBlogImageMultipart(blogId: number, formData: FormData) {
-    return this.http.post(`${this.apiUrl}${blogId}/images`, formData);
+  // Convert relative image path to full URL
+  getFullImageUrl(relativeUrl: string): string {
+    if (!relativeUrl) return '';
+    if (relativeUrl.startsWith('http')) return relativeUrl;
+    
+    const baseUrl = environment.apiHost.replace('/api/', '/');
+    const cleanPath = relativeUrl.startsWith('/') ? relativeUrl.substring(1) : relativeUrl;
+    return baseUrl + cleanPath;
   }
 
   getImagesByBlogId(blogId: number): Observable<BlogImage[]> {
@@ -83,7 +83,10 @@ export class BlogService {
   }
 
   createAndPublishBlog(blog: any): Observable<BlogPost> {
-    return this.http.post<BlogPost>(`${this.apiUrl}publish`, blog);
+    // Create draft first, then publish it
+    return this.createBlog(blog).pipe(
+      switchMap((createdBlog: BlogPost) => this.publishBlog(createdBlog.id!))
+    );
   }
 
 }
