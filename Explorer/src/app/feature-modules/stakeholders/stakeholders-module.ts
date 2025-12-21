@@ -8,8 +8,8 @@ import { ClubListComponent } from './club-list/club-list.component';
 import { ClubFormComponent } from './club-form/club-form.component';
 
 // Stranice profila
-import { ProfilePageComponent } from './pages/profile-page/profile-page.component';
-import { EditProfilePageComponent } from './pages/edit-profile-page/edit-profile-page.component';
+import { ProfilePageComponent } from './user-profile/profile-page/profile-page.component';
+import { EditProfilePageComponent } from './user-profile/edit-profile-page/edit-profile-page.component';
 
 // Rating funkcionalnosti
 import { RatingsComponent } from './ratings/ratings.component';
