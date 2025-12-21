@@ -108,12 +108,6 @@ export class TourDetailComponent implements OnInit {
     this.router.navigate(['/tour-session', this.tour.id]);
   }
 
-  addToCart(): void {
-    if (!this.tour?.id) return;
-    this.cartService.addToCart(this.touristId, this.tour.id).subscribe();
-    this.goBack();
-  }
-
   getStarArray(rating: number): boolean[] {
     return Array(5).fill(false).map((_, i) => i < Math.round(rating));
   }
@@ -201,14 +195,18 @@ export class TourDetailComponent implements OnInit {
   onActionButtonClick(): void {
     if (!this.tour?.id) return;
 
-    if (this.isPurchased) {
-      this.router.navigate(['/tour-session', this.tour.id]);
-    } else {
+    if (this.isPurchased) this.router.navigate(['/tour-session', this.tour.id]);
+
+    else {
       this.cartService.addToCart(this.touristId, this.tour.id).subscribe({
-        next: () => {
-          this.toastService.info("Tour added to chart. Please proceed to checkout to so you may start the tour.")
-        },
-        error: err => console.error('Error adding to cart', err)
+        next: () => this.toastService.info("Tour added to cart. Please proceed to checkout so you may start the tour."),
+        error: err => {
+          if (err.status === 409) this.toastService.info('Tour is already in your cart');
+          else {
+            console.error(err);
+            this.toastService.error('Failed to add tour to cart');
+          }
+        }
       });
     }
   }

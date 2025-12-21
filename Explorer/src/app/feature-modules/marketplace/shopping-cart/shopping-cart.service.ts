@@ -22,12 +22,13 @@ export class ShoppingCartService {
   }
 
   addToCart(touristId: number, tourId: number): Observable<ShoppingCart> {
-  return this.http.post<ShoppingCart>(`${environment.apiHost}shopping-cart/${touristId}/items/${tourId}`, {}).pipe(
-    tap(cart => {
-      this.cartState.next(true);
-    })
-  );
-}
+    return this.http.post<ShoppingCart>(`${environment.apiHost}shopping-cart/${touristId}/items/${tourId}`, {}).pipe(
+      tap(cart => {
+        this.cartState.next(true);
+      })
+    );
+  }
+
   removeFromCart(touristId: number, tourId: number): Observable<ShoppingCart> {
     return this.http.delete<ShoppingCart>(environment.apiHost + `shopping-cart/${touristId}/items/${tourId}`);
   }
@@ -47,7 +48,6 @@ export class ShoppingCartService {
     );
   }
 
-  // TODO: add PurchaseTokens for tours in cart
   checkout(touristId: number): Observable<ShoppingCart> {
     return this.http.put<ShoppingCart>(environment.apiHost + `shopping-cart/${touristId}/checkout`, {});
   }
