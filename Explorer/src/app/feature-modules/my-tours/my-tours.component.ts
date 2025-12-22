@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { TourExecution } from '../tour-execution/model/execution.model';
 import { MyToursService } from './services/my-tours.service';
+import { MyTourItem } from './models/my-tour-item.model';
 
-export type MyToursTab = 'ALL' | 'ACTIVE' | 'COMPLETED' | 'ABANDONED';
+export type MyToursTab = 'PURCHASED' | 'SESSIONS';
 
 @Component({
   selector: 'app-my-tours',
@@ -11,33 +11,40 @@ export type MyToursTab = 'ALL' | 'ACTIVE' | 'COMPLETED' | 'ABANDONED';
 })
 export class MyToursComponent implements OnInit {
 
-  executions: TourExecution[] = [];
-  filtered: TourExecution[] = [];
-  selectedTab: MyToursTab = 'ALL';
+  items: MyTourItem[] = [];
+  filtered: MyTourItem[] = [];
+  selectedTab: MyToursTab = 'PURCHASED';
 
   constructor(private service: MyToursService) {}
 
   ngOnInit(): void {
-    this.service.getForUser().subscribe(data => {
-      this.executions = data;
-      this.applyFilter();
-    });
+    this.loadPurchased();
   }
 
-  setTab(tab: MyToursTab): void {
+  setTab(tab: MyToursTab) {
     this.selectedTab = tab;
-    this.applyFilter();
-  }
 
-  applyFilter(): void {
-    if (this.selectedTab === 'ALL') {
-      this.filtered = this.executions;
-      return;
+    if (tab === 'PURCHASED') {
+      this.loadPurchased();
+    } else {
+      this.loadSessions();
     }
-
-    this.filtered = this.executions.filter(
-      e => e.status.toUpperCase() === this.selectedTab
-    );
   }
 
+  private loadPurchased() {
+    this.service.getPurchasedTourItems()
+      .subscribe(items => {
+        this.items = items;
+        this.filtered = items;
+      });
+  }
+
+  private loadSessions() {
+    this.service.getSessionTours()
+      .subscribe(items => {
+        this.items = items;
+        this.filtered = items;
+      });
+  }
 }
+

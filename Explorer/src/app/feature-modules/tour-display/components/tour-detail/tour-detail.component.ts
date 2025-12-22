@@ -41,6 +41,15 @@ export class TourDetailComponent implements OnInit {
 
   ngOnInit(): void {
     this.touristId = this.authService.user$.value.id;
+    const from = this.route.snapshot.queryParamMap.get('from');
+
+    if (from === 'my-tours') {
+      this.backUrl = '/my-tours';
+      this.backLabel = 'Back to My Tours';
+    } else {
+      this.backUrl = '/public/tours';
+      this.backLabel = 'Back to Explore Tours';
+    }
 
     this.loadTour();
 

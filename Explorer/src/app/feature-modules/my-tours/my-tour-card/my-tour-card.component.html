@@ -1,21 +1,12 @@
 <div class="tour-card" (click)="goToDetails()">
   <div class="tour-card-header">
-    <h3>{{ tour?.name || execution.tourName }}</h3>
+    <h3>{{ tourName }}</h3>
     <p class="tour-description">
-      {{ tour?.description || execution.tourDescription || 'No description available' }}
-    </p>
-     <p class="tour-start-time">
-      Start time: {{ execution.startTime | date:'short' }}
+      {{ tourDescription || 'No description available' }}
     </p>
   </div>
 
   <div class="tags">
-    <span class="tag" *ngFor="let tag of tour?.tags || execution.tags">{{ tag }}</span>
-  </div>
-
-  <div class="tour-footer">
-    <div class="tour-status {{ statusClass }}">
-      {{ execution.status }}
-    </div>
+    <span class="tag" *ngFor="let tag of tags">{{ tag }}</span>
   </div>
 </div>
