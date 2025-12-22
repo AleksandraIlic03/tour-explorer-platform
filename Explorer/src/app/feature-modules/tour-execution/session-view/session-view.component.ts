@@ -1,6 +1,6 @@
 import { Component, AfterViewInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TouristEquipmentService } from '../tour-execution.service';
+import { TourExecutionService } from '../tour-execution.service';
 import { MapComponent } from 'src/app/shared/map/map.component';
 import { CheckProximityResult } from '../model/check-proximity.model';
 import { KeypointInfo } from '../model/keypoint-info.model';
@@ -27,7 +27,7 @@ export class SessionViewComponent implements AfterViewInit {
 
   constructor(
     private route: ActivatedRoute,
-    private tourService: TouristEquipmentService,
+    private tourService: TourExecutionService,
     private router: Router,
     private confirmService: ConfirmService,
     private toastService: ToastService

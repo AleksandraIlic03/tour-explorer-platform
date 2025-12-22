@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { TouristEquipmentService } from '../tour-execution.service';
+import { TouristEquipmentService } from '../tourist-equipment.service';
 import { Equipment } from '../../administration/model/equipment.model';
 import { TouristEquipment } from '../model/tourist-equipment.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
