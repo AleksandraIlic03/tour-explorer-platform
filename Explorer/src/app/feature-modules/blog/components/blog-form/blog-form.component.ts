@@ -183,14 +183,11 @@ export class BlogFormComponent implements OnChanges, OnInit {
 
     if (action === 'publish') {
       if (this.blog && this.blog.id) {
-        // First update draft with text changes
         this.blogService.updateDraft(this.blog.id, { title: blogData.title, description: blogData.description }).subscribe({
           next: () => {
-            // If there are new images to upload, upload them first then publish
             if (this.selectedFiles.length > 0) {
               this.uploadImagesAndPublish(this.blog!.id!);
             } else {
-              // No new images, just publish
               this.blogService.publishBlog(this.blog!.id!).subscribe({
                 next: (published) => this.afterSave(published, 'Blog published successfully!', 'publish'),
                 error: (err) => this.handleSaveError(err)

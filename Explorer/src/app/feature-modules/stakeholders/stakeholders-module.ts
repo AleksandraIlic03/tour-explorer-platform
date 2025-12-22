@@ -2,14 +2,15 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router'; 
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 
 // Club komponente
 import { ClubListComponent } from './club-list/club-list.component';
 import { ClubFormComponent } from './club-form/club-form.component';
 
 // Stranice profila
-import { ProfilePageComponent } from './pages/profile-page/profile-page.component';
-import { EditProfilePageComponent } from './pages/edit-profile-page/edit-profile-page.component';
+import { ProfilePageComponent } from './user-profile/profile-page/profile-page.component';
+import { EditProfilePageComponent } from './user-profile/edit-profile-page/edit-profile-page.component';
 
 // Rating funkcionalnosti
 import { RatingsComponent } from './ratings/ratings.component';
@@ -41,6 +42,7 @@ import { DiaryDetailsComponent } from './diary-details/diary-details.component';
     RouterModule,
     ReactiveFormsModule,
     FormsModule,
+    MaterialModule,
     TourAuthoringModule,
     RouterModule.forChild([
       { path: '', component: ClubListComponent },

@@ -38,11 +38,9 @@ export class ProfileService {
     }
 
     const parts = relativeUrl.split('/');
-    // Support both "profile/4/file.jpg" and "profiles/4/file.jpg"
-    if (parts.length >= 3 && (parts[0] === 'profile' || parts[0] === 'profiles')) {
+    if (parts.length >= 3 && parts[0] === 'profile') {
       const userId = parts[1];
       const fileName = parts.slice(2).join('/'); 
-      console.log('Constructing profile image URL:', `${this.baseUrl}/${userId}/images/${fileName}`);
       return `${this.baseUrl}/${userId}/images/${fileName}`;
     }
 
