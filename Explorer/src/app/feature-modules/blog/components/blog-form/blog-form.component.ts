@@ -47,12 +47,12 @@ export class BlogFormComponent implements OnChanges, OnInit {
           this.setEditMode(blog.status);
 
           this.blogService.getImagesByBlogId(blog.id!).subscribe((images: any[]) => {
-             this.existingImages = images.filter(img => img.base64 && img.id != null).map(img => ({
-                 id: img.id,
-                 Base64: img.base64,
-                 ContentType: img.contentType,
-                 url: `data:${img.contentType};base64,${img.base64}`
-             }));
+            this.existingImages = images.map(img => ({
+              id: img.id,
+              url: this.blogService.getFullImageUrl(img.url),
+              ContentType: img.contentType,
+              Order: img.order
+            }));
           });
 
         },
@@ -110,6 +110,21 @@ export class BlogFormComponent implements OnChanges, OnInit {
   }
 
   submitForm(action: 'draft' | 'publish' | 'update' | 'createAndPublish' = 'update'): void {
+    if (this.isSubmitting) {
+      console.log('Form already submitting, ignoring duplicate click');
+      return;
+    }
+
+    if (this.editMode === 'read-only') {
+      console.log('Cannot edit archived blog');
+      return;
+    }
+
+    if (this.blogForm.invalid) {
+      console.log('Form is invalid');
+      return;
+    }
+
     this.isSubmitting = true;
     if (action === 'draft') {
       this.pendingAction = this.blog && this.blog.id ? 'savingDraft' : 'creating';
@@ -118,6 +133,11 @@ export class BlogFormComponent implements OnChanges, OnInit {
     } else {
       this.pendingAction = this.blog ? 'updating' : 'creating';
     }
+    console.log('Submitting form...', {
+      blog: this.blog,
+      selectedFiles: this.selectedFiles.length,
+      action: action
+    });
 
     const blogData: any = {
       id: this.blog?.id,
@@ -143,8 +163,18 @@ export class BlogFormComponent implements OnChanges, OnInit {
     }
 
     if (action === 'createAndPublish') {
-      this.blogService.createAndPublishBlog(blogData).subscribe({
-        next: (savedBlog: BlogPost) => this.afterSave(savedBlog, 'Blog published successfully!', 'publish'),
+      blogData.status = 'Draft';
+      this.blogService.createBlog(blogData).subscribe({
+        next: (savedBlog: BlogPost) => {
+          if (this.selectedFiles.length > 0) {
+            this.uploadImagesAndPublish(savedBlog.id!);
+          } else {
+            this.blogService.publishBlog(savedBlog.id!).subscribe({
+              next: (published) => this.afterSave(published, 'Blog published successfully!', 'publish'),
+              error: (err) => this.handleSaveError(err)
+            });
+          }
+        },
         error: (err: any) => this.handleSaveError(err)
       });
 
@@ -155,10 +185,14 @@ export class BlogFormComponent implements OnChanges, OnInit {
       if (this.blog && this.blog.id) {
         this.blogService.updateDraft(this.blog.id, { title: blogData.title, description: blogData.description }).subscribe({
           next: () => {
-            this.blogService.publishBlog(this.blog!.id!).subscribe({
-              next: (published) => this.afterSave(published, 'Blog published successfully!', 'publish'),
-              error: (err) => this.handleSaveError(err)
-            });
+            if (this.selectedFiles.length > 0) {
+              this.uploadImagesAndPublish(this.blog!.id!);
+            } else {
+              this.blogService.publishBlog(this.blog!.id!).subscribe({
+                next: (published) => this.afterSave(published, 'Blog published successfully!', 'publish'),
+                error: (err) => this.handleSaveError(err)
+              });
+            }
           },
           error: (err) => this.handleSaveError(err)
         });
@@ -191,20 +225,16 @@ export class BlogFormComponent implements OnChanges, OnInit {
     this.pendingAction = null;
 
     if (this.selectedFiles.length > 0) {
-      // Start upload in background
       this.uploadImages(savedBlog.id!, action);
-      // Navigate after a short delay to allow some images to upload
       setTimeout(() => {
         this.navigateAfterSave(action);
       }, 800);
     } else {
-      // No images to upload, navigate immediately
       this.navigateAfterSave(action);
     }
   }
 
   private navigateAfterSave(action: 'draft' | 'publish' | 'update') {
-    // Navigate based on action type
     if (action === 'draft') {
       this.router.navigate(['/blog'], { queryParams: { tab: 'myDrafts' } });
     } else {
@@ -225,7 +255,8 @@ export class BlogFormComponent implements OnChanges, OnInit {
     });
 
     forkJoin(uploads).subscribe({
-      next: () => {},
+      next: () => {
+      },
       error: err => {
         console.error('Upload failed:', err);
         this.snackBar.open('Failed to upload images', 'Close', { duration: 3000 });
@@ -233,29 +264,65 @@ export class BlogFormComponent implements OnChanges, OnInit {
     });
   }
 
-  private uploadImage(blogId: number, file: File, order: number) {
-    const reader = new FileReader();
+  private uploadImagesAndPublish(blogId: number) {
+    console.log('Starting image upload for blog:', blogId, 'Files:', this.selectedFiles.length);
+    const uploads = this.selectedFiles.map((file, index) => {
+      return this.uploadImage(blogId, file, index);
+    });
 
-    return new Observable<void>(observer => {
-      reader.onload = () => {
-        const base64 = (reader.result as string).split(',')[1];
-
-        this.blogService.addBlogImage(blogId, {
-          Base64: base64,
-          ContentType: file.type,
-          Order: order
-        }).subscribe({
-          next: () => {
-            observer.complete();
+    forkJoin(uploads).subscribe({
+      next: () => {
+        this.blogService.publishBlog(blogId).subscribe({
+          next: (published) => {
+            this.afterSaveWithoutImageUpload(published, 'Blog published successfully!', 'publish');
           },
           error: err => {
-            console.error(`Image ${file.name} upload failed:`, err);
-            observer.error(err);
+            console.error('Publish failed:', err);
+            this.snackBar.open('Images uploaded but failed to publish', 'Close', { duration: 3000 });
+            this.isSubmitting = false;
+            this.pendingAction = null;
           }
         });
-      };
+      },
+      error: err => {
+        console.error('Upload failed:', err);
+        this.snackBar.open('Failed to upload images', 'Close', { duration: 3000 });
+        this.isSubmitting = false;
+        this.pendingAction = null;
+      }
+    });
+  }
 
-      reader.readAsDataURL(file);
+  private afterSaveWithoutImageUpload(savedBlog: BlogPost, message: string, action: 'draft' | 'publish' | 'update') {
+    this.snackBar.open(message, 'Close', {
+      duration: 3000,
+      horizontalPosition: 'right',
+      verticalPosition: 'top'
+    });
+
+    this.isSubmitting = false;
+    this.pendingAction = null;
+    this.navigateAfterSave(action);
+  }
+
+  private uploadImage(blogId: number, file: File, order: number) {
+    return new Observable<void>(observer => {
+      const formData = new FormData();
+      formData.append('File', file, file.name);
+      formData.append('Order', order.toString());
+
+      this.blogService.addBlogImageMultipart(blogId, formData).subscribe({
+        next: () => {
+          console.log(`Image ${file.name} uploaded successfully`);
+          observer.next();
+          observer.complete();
+        },
+        error: err => {
+          console.error(`Image ${file.name} upload failed:`, err);
+          console.error('Full error details:', JSON.stringify(err.error, null, 2));
+          observer.error(err);
+        }
+      });
     });
   }
 

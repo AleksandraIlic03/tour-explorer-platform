@@ -7,6 +7,7 @@ export interface ProfileDto {
   email: string;
   biography: string;  // Required na backendu, prazan string ako nema vrednost
   motto: string;      // Required na backendu, prazan string ako nema vrednost
-  profileImageBase64?: string | null;
+  profileImagePath?: string | null; // Now stores file path instead of base64
+  profileImageBase64?: string | null; // Kept for backward compatibility
   statistics?: TouristStatisticsDto;
 }
