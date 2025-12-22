@@ -44,14 +44,15 @@ export class BlogService {
     return this.http.put<BlogPost>(this.apiUrl + blog.id, blog);
   }
 
-  // Upload image using multipart/form-data
   addBlogImageMultipart(blogId: number, formData: FormData): Observable<BlogImage> {
     return this.http.post<BlogImage>(`${this.apiUrl}${blogId}/images`, formData);
   }
 
-  // Convert relative image path to full URL
   getFullImageUrl(relativeUrl: string): string {
     if (!relativeUrl) return '';
+    
+    if (relativeUrl.startsWith('data:')) return relativeUrl;
+    
     if (relativeUrl.startsWith('http')) return relativeUrl;
     
     const baseUrl = environment.apiHost.replace('/api/', '/');
@@ -83,7 +84,6 @@ export class BlogService {
   }
 
   createAndPublishBlog(blog: any): Observable<BlogPost> {
-    // Create draft first, then publish it
     return this.createBlog(blog).pipe(
       switchMap((createdBlog: BlogPost) => this.publishBlog(createdBlog.id!))
     );

@@ -15,6 +15,7 @@ export class EditProfilePageComponent implements OnInit {
   userId!: number;
   selectedFile?: File;
   imagePreview?: string;
+  existingImagePath?: string;
 
   constructor(
     private fb: FormBuilder,
@@ -23,26 +24,22 @@ export class EditProfilePageComponent implements OnInit {
     public router: Router
   ) {}
 
- onFileSelected(event: Event): void {
-  const input = event.target as HTMLInputElement;
-  
-  if (input.files && input.files[0]) {
-    this.selectedFile = input.files[0];
-    const reader = new FileReader();
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
     
-    reader.onload = (e: ProgressEvent<FileReader>) => {
-      if (e.target && e.target.result) {
-        this.imagePreview = e.target.result as string;
-        const base64 = (e.target.result as string).split(',')[1];
-        this.profileForm.patchValue({ 
-          profileImageBase64: base64
-        });
-      }
-    };
-    
-    reader.readAsDataURL(this.selectedFile);
+    if (input.files && input.files[0]) {
+      this.selectedFile = input.files[0];
+      const reader = new FileReader();
+      
+      reader.onload = (e: ProgressEvent<FileReader>) => {
+        if (e.target && e.target.result) {
+          this.imagePreview = e.target.result as string;
+        }
+      };
+      
+      reader.readAsDataURL(this.selectedFile);
+    }
   }
-}
 
   ngOnInit(): void {
     const user = this.authService.user$.value;
@@ -51,8 +48,14 @@ export class EditProfilePageComponent implements OnInit {
     this.userId = user.id;
 
     this.profileService.getProfile(this.userId).subscribe(profile => {
-      if (profile.profileImageBase64) {
-        this.imagePreview = 'data:image/jpeg;base64,' + profile.profileImageBase64;
+      this.existingImagePath = profile.profileImagePath || profile.profileImageBase64 || undefined;
+      
+      if (this.existingImagePath) {
+        if (this.existingImagePath.startsWith('data:')) {
+          this.imagePreview = this.existingImagePath;
+        } else {
+          this.imagePreview = this.profileService.getFullImageUrl(this.existingImagePath);
+        }
       }
 
       this.profileForm = this.fb.group({
@@ -60,8 +63,7 @@ export class EditProfilePageComponent implements OnInit {
         surname: [profile.surname],
         email: [profile.email],
         biography: [profile.biography],
-        motto: [profile.motto],
-        profileImageBase64: [profile.profileImageBase64 || null]
+        motto: [profile.motto]
       });
     });
   }
@@ -69,15 +71,18 @@ export class EditProfilePageComponent implements OnInit {
   save(): void {
     if (!this.profileForm.valid) return;
 
-    const updatedProfile: ProfileDto = {
-      ...this.profileForm.value,
-      id: this.userId,
-      // Konvertuj null u prazan string za biography i motto
-      biography: this.profileForm.value.biography || '',
-      motto: this.profileForm.value.motto || ''
-    };
+    const formData = new FormData();
+    formData.append('Name', this.profileForm.value.name || '');
+    formData.append('Surname', this.profileForm.value.surname || '');
+    formData.append('Email', this.profileForm.value.email || '');
+    formData.append('Biography', this.profileForm.value.biography || '');
+    formData.append('Motto', this.profileForm.value.motto || '');
+    
+    if (this.selectedFile) {
+      formData.append('ProfileImage', this.selectedFile, this.selectedFile.name);
+    }
 
-    this.profileService.updateProfile(updatedProfile).subscribe({
+    this.profileService.updateProfile(this.userId, formData).subscribe({
       next: () => this.router.navigate(['/profile']),
       error: err => console.error('Error updating profile:', err)
     });
@@ -90,6 +95,6 @@ export class EditProfilePageComponent implements OnInit {
   removeProfileImage(): void {
     this.imagePreview = undefined;
     this.selectedFile = undefined;
-    this.profileForm.patchValue({ profileImageBase64: null });
+    this.existingImagePath = undefined;
   }
 }
