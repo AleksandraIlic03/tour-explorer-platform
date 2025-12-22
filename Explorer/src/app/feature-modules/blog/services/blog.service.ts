@@ -55,6 +55,13 @@ export class BlogService {
     
     if (relativeUrl.startsWith('http')) return relativeUrl;
     
+    const parts = relativeUrl.split('/');
+    if (parts.length >= 3 && parts[0] === 'blog') {
+      const blogId = parts[1];
+      const fileName = parts.slice(2).join('/'); 
+      return `${this.apiUrl}${blogId}/images/${fileName}`;
+    }
+    
     const baseUrl = environment.apiHost.replace('/api/', '/');
     const cleanPath = relativeUrl.startsWith('/') ? relativeUrl.substring(1) : relativeUrl;
     return baseUrl + cleanPath;

@@ -66,16 +66,24 @@ export class ClubService {
     });
   }
 
-  // Construct full image URL from relative path
   getFullImageUrl(relativeUrl: string): string {
     if (!relativeUrl) return '';
     
-    // If already a full URL, return as-is
     if (relativeUrl.startsWith('http://') || relativeUrl.startsWith('https://')) {
       return relativeUrl;
     }
+    
+    if (relativeUrl.startsWith('data:')) {
+      return relativeUrl;
+    }
 
-    // Construct full URL
+    const parts = relativeUrl.split('/');
+    if (parts.length >= 3 && parts[0] === 'club') {
+      const clubId = parts[1];
+      const fileName = parts.slice(2).join('/'); 
+      return `${this.baseUrl}/${clubId}/images/${fileName}`;
+    }
+
     const baseUrl = environment.apiHost.replace('/api/', '/');
     const cleanPath = relativeUrl.startsWith('/') ? relativeUrl.substring(1) : relativeUrl;
     return baseUrl + cleanPath;

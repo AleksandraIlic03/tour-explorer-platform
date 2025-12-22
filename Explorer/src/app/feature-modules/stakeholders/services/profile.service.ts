@@ -17,32 +17,35 @@ export class ProfileService {
     return this.http.get<ProfileDto>(`${this.baseUrl}/${userId}`).pipe(
       map((profile: any) => ({
         ...profile,
-        // Map profileImagePath to profileImageBase64 for compatibility
         profileImageBase64: profile.profileImagePath || profile.profileImageBase64
       }))
     );
   }
 
-  // Updated to use FormData for multipart/form-data upload
   updateProfile(userId: number, formData: FormData): Observable<ProfileDto> {
     return this.http.put<ProfileDto>(`${this.baseUrl}/${userId}`, formData);
   }
 
-  // Construct full image URL from relative path
   getFullImageUrl(relativeUrl: string): string {
     if (!relativeUrl) return '';
     
-    // If already a full URL, return as-is
     if (relativeUrl.startsWith('http://') || relativeUrl.startsWith('https://')) {
       return relativeUrl;
     }
     
-    // If it's base64 data (for backward compatibility), return as-is
     if (relativeUrl.startsWith('data:')) {
       return relativeUrl;
     }
 
-    // Otherwise, it's a relative path - construct full URL
+    const parts = relativeUrl.split('/');
+    // Support both "profile/4/file.jpg" and "profiles/4/file.jpg"
+    if (parts.length >= 3 && (parts[0] === 'profile' || parts[0] === 'profiles')) {
+      const userId = parts[1];
+      const fileName = parts.slice(2).join('/'); 
+      console.log('Constructing profile image URL:', `${this.baseUrl}/${userId}/images/${fileName}`);
+      return `${this.baseUrl}/${userId}/images/${fileName}`;
+    }
+
     const baseUrl = environment.apiHost.replace('/api/', '/');
     const cleanPath = relativeUrl.startsWith('/') ? relativeUrl.substring(1) : relativeUrl;
     return baseUrl + cleanPath;
