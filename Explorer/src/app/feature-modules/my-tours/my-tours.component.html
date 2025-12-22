@@ -23,7 +23,8 @@
   <div class="tour-list">
     <app-my-tour-card
       *ngFor="let item of filtered"
-      [item]="item">
+      [item]="item"
+      [showStartButton]="selectedTab === 'PURCHASED'">
     </app-my-tour-card>
   </div>
 

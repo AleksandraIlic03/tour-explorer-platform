@@ -10,6 +10,7 @@ import { MyTourItem } from "../models/my-tour-item.model";
 })
 export class MyTourCardComponent {
   @Input() item!: MyTourItem;
+  @Input() showStartButton: boolean = false;
 
   constructor(private router: Router, private route: ActivatedRoute, private myToursService: MyToursService) {}
 
@@ -18,6 +19,12 @@ export class MyTourCardComponent {
     const from = this.router.url.startsWith('/my-tours') ? 'my-tours' : 'all-tours';
     this.router.navigate(['/public/tours', tourId], { queryParams: { from } });
   }
+
+  startTour() {
+    const tourId = this.item.hasSession ? this.item.execution!.tourId : this.item.tour!.id;
+    this.router.navigate(['/tour-session', tourId]);
+  }
+
 
   get tourName(): string {
     if (this.item.hasSession) {
