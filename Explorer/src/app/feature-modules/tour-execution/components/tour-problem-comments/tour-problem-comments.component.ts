@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { TourProblemService } from '../../services/tour-problem.service';
 import { TourProblem, Comment, CreateCommentDto } from '../../models/tour-problem.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { ProblemPriority } from '../../models/tour-problem.model';
 
 @Component({
   selector: 'xp-tour-problem-comments',
@@ -35,9 +36,11 @@ export class TourProblemCommentsComponent implements OnInit {
 
   ngOnInit(): void {
     this.problemId = Number(this.route.snapshot.paramMap.get('id'));
-    this.authService.user$.subscribe(u => this.user = u);
-    this.loadProblem();
-    this.loadComments();
+    this.authService.user$.subscribe(u => {
+      this.user = u;
+      this.loadProblem();
+      this.loadComments();
+    });
     this.today = new Date();
   }
 
@@ -208,5 +211,16 @@ export class TourProblemCommentsComponent implements OnInit {
       error: (err) => console.error('Failed to get tour status', err)
     });
   }
+
+  getPriorityLabel(priority: ProblemPriority): string {
+  const labels: { [key in ProblemPriority]: string } = {
+    [ProblemPriority.Low]: 'Low',
+    [ProblemPriority.Medium]: 'Medium',
+    [ProblemPriority.High]: 'High',
+    [ProblemPriority.Critical]: 'Critical'
+  };
+  return labels[priority];
+}
+
 
 }
