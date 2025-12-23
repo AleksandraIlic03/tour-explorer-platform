@@ -50,7 +50,7 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
       },
       error: (err) => {
         console.error('Load comments error:', err);
-        this.showMessage('Greška pri učitavanju komentara.', true);
+        this.showMessage('Error loading comments.', true);
       }
     });
   }
@@ -60,27 +60,27 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
       // Izmena postojećeg komentara
       this.commentsService.update(this.blogId, this.editingComment.id!, formData.text).subscribe({
         next: () => {
-          this.showMessage('Komentar uspešno izmenjen!', false);
+          this.showMessage('Comment successfully updated!', false);
           this.editingComment = null;
           this.loadComments();
         },
         error: (err) => {
           console.error('Update error:', err);
-          this.showMessage(`Greška pri izmeni komentara: ${err.error?.message || err.message || 'Nepoznata greška'}`, true);
+          this.showMessage(`Error updating comment: ${err.error?.message || err.message || 'Unknown error'}`, true);
         }
       });
     } else {
       // Kreiranje novog komentara
       this.commentsService.create(this.blogId, formData.text).subscribe({
         next: () => {
-          this.showMessage('Komentar uspešno dodat!', false);
+          this.showMessage('Comment successfully added!', false);
           this.showAddForm = false; // Zatvori formu nakon dodavanja
           this.loadComments();
           this.commentAdded.emit();
         },
         error: (err) => {
           console.error('Create error:', err);
-          this.showMessage(`Greška pri dodavanju komentara: ${err.error?.message || err.message || 'Nepoznata greška'}`, true);
+          this.showMessage(`Error adding comment: ${err.error?.message || err.message || 'Unknown error'}`, true);
         }
       });
     }
@@ -102,19 +102,19 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
   }
 
   deleteComment(commentId: number): void {
-    if (!confirm('Da li ste sigurni da želite da obrišete komentar?')) {
+    if (!confirm('Are you sure you want to delete this comment?')) {
       return;
     }
 
     this.commentsService.delete(this.blogId, commentId).subscribe({
       next: () => {
-        this.showMessage('Komentar uspešno obrisan!', false);
+        this.showMessage('Comment successfully deleted!', false);
         this.loadComments();
         this.commentAdded.emit();
       },
       error: (err) => {
         console.error('Delete error:', err);
-        this.showMessage(`Greška pri brisanju komentara: ${err.error?.message || err.message || 'Nepoznata greška'}`, true);
+        this.showMessage(`Error deleting comment: ${err.error?.message || err.message || 'Unknown error'}`, true);
       }
     });
   }
@@ -154,22 +154,22 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
     const remaining = Math.max(0, 15 - Math.floor(diffMinutes));
     
     if (remaining === 0) {
-      return 'rok istekao';
+      return 'deadline expired';
     }
-    return `preostalo ${remaining} min`;
+    return `remains ${remaining} min`;
   }
 
   getEditDisabledReason(comment: BlogComment): string {
     // Ako je blog arhiviran ili zatvoren
     if (this.blogStatus === 'Archived') {
-      return '📦 Blog je arhiviran';
+      return '📦 Blog is archived';
     }
     if (this.blogStatus === 'Closed') {
-      return '🔒 Blog je zatvoren';
+      return '🔒 Blog is closed';
     }
     
     // Inače, istekao je rok
-    return '⏱️ Rok za izmenu/brisanje je istekao (15 minuta)';
+    return '⏱️ Deadline for editing/deleting has expired (15 minutes)';
   }
 
   shouldShowEditDisabledMessage(): boolean {

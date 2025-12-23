@@ -1,5 +1,5 @@
 <div class="comments-container">
-  <h3>Komentari ({{ comments.length }})</h3>
+  <h3>Comments ({{ comments.length }})</h3>
 
   <div *ngIf="message" [class]="isError ? 'message error' : 'message success'">
     {{ message }}
@@ -7,14 +7,14 @@
 
   <!-- Lista komentara -->
   <div *ngIf="comments.length === 0" class="empty-message">
-    Nema komentara za ovaj blog.
+    The are no comments for this blog.
   </div>
 
   <div *ngFor="let comment of comments" class="comment-card">
     <div class="comment-header">
       <strong>{{ comment.username }}</strong>
       <span class="time">{{ (comment.updatedAt || comment.createdAt) | date:'medium' }}</span>
-      <span *ngIf="comment.updatedAt" class="edited-label">(izmenjeno)</span>
+      <span *ngIf="comment.updatedAt" class="edited-label">(edited)</span>
     </div>
     
     <!-- Prikaži tekst komentara samo ako se NE menja -->
@@ -30,8 +30,8 @@
     </div>
 
     <div class="comment-actions" *ngIf="canEditOrDelete(comment) && editingComment?.id !== comment.id">
-      <button (click)="startEdit(comment)" class="btn-edit">✏️ Izmeni</button>
-      <button (click)="deleteComment(comment.id!)" class="btn-delete">🗑️ Obriši</button>
+      <button (click)="startEdit(comment)" class="btn-edit">✏️ Edit</button>
+      <button (click)="deleteComment(comment.id!)" class="btn-delete">🗑️ Delete</button>
       <span class="time-remaining">
         {{ getRemainingTime(comment) }}
       </span>
@@ -44,7 +44,7 @@
   <!-- Floating button za dodavanje novog komentara -->
   <div *ngIf="canAddComment() && !showAddForm && !editingComment" class="floating-add-button">
     <button (click)="toggleAddForm()" class="btn-floating">
-      ➕ Dodaj komentar
+      ➕ Add comment
     </button>
   </div>
 
@@ -58,6 +58,6 @@
   </div>
 
   <div *ngIf="!canAddComment() && blogStatus !== 'Published'" class="info-message">
-    💬 Komentari se mogu dodavati samo na objavljene blogove.
+    💬 Comments can only be added to published blogs.
   </div>
 </div>
