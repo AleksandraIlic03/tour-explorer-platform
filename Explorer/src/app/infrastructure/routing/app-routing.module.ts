@@ -32,6 +32,7 @@ import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notif
 
 
 const routes: Routes = [
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
 
   // Auth
