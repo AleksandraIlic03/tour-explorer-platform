@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { MyToursService } from './services/my-tours.service';
 import { MyTourItem } from './models/my-tour-item.model';
+import { TourExecution } from '../tour-execution/model/execution.model';
+import { Router } from '@angular/router';
 
 export type MyToursTab = 'PURCHASED' | 'SESSIONS';
 
@@ -14,8 +16,10 @@ export class MyToursComponent implements OnInit {
   items: MyTourItem[] = [];
   filtered: MyTourItem[] = [];
   selectedTab: MyToursTab = 'PURCHASED';
+  selectedTourItemForModal?: MyTourItem;
+  showSessionsModal = false;
 
-  constructor(private service: MyToursService) {}
+  constructor(private service: MyToursService, private router: Router) {}
 
   ngOnInit(): void {
     this.loadPurchased();
@@ -45,6 +49,26 @@ export class MyToursComponent implements OnInit {
         this.items = items;
         this.filtered = items;
       });
+  }
+
+  startTour(execution: TourExecution) {
+    if (!execution) return;
+    this.router.navigate(['/tour-session', execution.tourId]);
+    this.closeSessionsModal(); 
+  }
+
+  openSessionsModal(item: MyTourItem) {
+     this.selectedTourItemForModal = item;
+     this.showSessionsModal = true;
+  }
+
+  closeSessionsModal() {
+    this.showSessionsModal = false;
+  }
+
+  startTourAgain(item: MyTourItem) {
+    this.router.navigate(['/tour-session', item.tour.id]);
+    this.closeSessionsModal();
   }
 }
 

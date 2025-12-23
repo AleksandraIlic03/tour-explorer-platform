@@ -24,10 +24,19 @@
     <app-my-tour-card
       *ngFor="let item of filtered"
       [item]="item"
-      [showStartButton]="selectedTab === 'PURCHASED'">
+      [showStartButton]="selectedTab === 'PURCHASED'"
+      (openSessionsModal)="openSessionsModal($event)">
     </app-my-tour-card>
   </div>
 
+  <app-tour-sessions-modal
+    *ngIf="selectedTourItemForModal"
+    [showModal]="showSessionsModal"
+    [tourItem]="selectedTourItemForModal"
+    (close)="closeSessionsModal()"
+    (continueTour)="startTour($event)"
+    (startAgain)="startTourAgain(selectedTourItemForModal)">
+  </app-tour-sessions-modal>
 
   <div class="tour-list-empty" *ngIf="filtered.length === 0">
     <h3>No tours available</h3>

@@ -4,5 +4,6 @@ import { TourExecution } from "../../tour-execution/model/execution.model";
 export interface MyTourItem {
   tour: Tour;
   execution?: TourExecution; 
+  executions?: TourExecution[];
   hasSession: boolean;
 }
