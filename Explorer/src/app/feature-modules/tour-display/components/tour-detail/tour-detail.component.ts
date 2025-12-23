@@ -178,8 +178,8 @@ export class TourDetailComponent implements OnInit {
 
   private checkIfPurchased(tourId: number): void {
     this.tourService.isTourPurchased(tourId, this.touristId).subscribe({
-      next: _ => {
-        this.isPurchased = true;
+      next: token => {
+        this.isPurchased = token != null;
       },
       error: err => {
         if (err.status === 404) {
