@@ -101,6 +101,15 @@ h3 {
   pointer-events: none;
 }
 
+.button-wrapper {
+  display: inline-block;
+  cursor: pointer;
+}
+
+.button-wrapper:has(button:disabled) {
+  cursor: not-allowed;
+}
+
 /* Floating button za dodavanje komentara */
 .floating-add-button {
   position: sticky;

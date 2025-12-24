@@ -30,24 +30,25 @@
     </div>
 
     <div class="comment-actions" *ngIf="comment.userId === currentUserId && editingComment?.id !== comment.id">
-      <button 
-        mat-raised-button
-        color="primary"
-        (click)="startEdit(comment)" 
-        class="mat-mdc-raised-button mat-primary" 
-        [disabled]="!canEditOrDelete(comment)"
-        [title]="canEditOrDelete(comment) ? '' : getEditDisabledReason(comment)">
-        ✏️ Izmeni
-      </button>
-      <button 
-        mat-raised-button
-        color="warn"
-        (click)="deleteComment(comment.id!)" 
-        class="mat-mdc-raised-button mat-warn"
-        [disabled]="!canEditOrDelete(comment)"
-        [title]="canEditOrDelete(comment) ? '' : getEditDisabledReason(comment)">
-        🗑️ Obriši
-      </button>
+      <span class="button-wrapper" [title]="!canEditOrDelete(comment) ? getEditDisabledReason(comment) : ''">
+        <button 
+          mat-raised-button
+          (click)="startEdit(comment)" 
+          class="mat-mdc-raised-button" 
+          [disabled]="!canEditOrDelete(comment)">
+          ✏️ Izmeni
+        </button>
+      </span>
+      <span class="button-wrapper" [title]="!canEditOrDelete(comment) ? getEditDisabledReason(comment) : ''">
+        <button 
+          mat-raised-button
+          color="accent"
+          (click)="deleteComment(comment.id!)" 
+          class="mat-mdc-raised-button mat-accent"
+          [disabled]="!canEditOrDelete(comment)">
+          🗑️ Obriši
+        </button>
+      </span>
     </div>
   </div>
 

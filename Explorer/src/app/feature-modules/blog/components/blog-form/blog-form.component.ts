@@ -24,8 +24,8 @@ export class BlogFormComponent implements OnChanges, OnInit {
   });
 
   selectedFiles: File[] = [];
-  selectedImagePreviews: string[] = []; // URLs for image previews
-  isSubmitting: boolean = false; // Zaštita od dvostrukog klika
+  selectedImagePreviews: string[] = []; 
+  isSubmitting: boolean = false; 
   pendingAction: 'creating' | 'savingDraft' | 'publishing' | 'uploading' | 'updating' | null = null;
   editMode: 'full' | 'description-only' | 'read-only' = 'full';
 
