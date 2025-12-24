@@ -29,21 +29,35 @@
       </app-comment-form>
     </div>
 
-    <div class="comment-actions" *ngIf="canEditOrDelete(comment) && editingComment?.id !== comment.id">
-      <button (click)="startEdit(comment)" class="btn-edit">✏️ Izmeni</button>
-      <button (click)="deleteComment(comment.id!)" class="btn-delete">🗑️ Obriši</button>
-      <span class="time-remaining">
-        {{ getRemainingTime(comment) }}
-      </span>
-    </div>
-    <div *ngIf="!canEditOrDelete(comment) && comment.userId === currentUserId && shouldShowEditDisabledMessage()" class="time-expired">
-      {{ getEditDisabledReason(comment) }}
+    <div class="comment-actions" *ngIf="comment.userId === currentUserId && editingComment?.id !== comment.id">
+      <button 
+        mat-raised-button
+        color="primary"
+        (click)="startEdit(comment)" 
+        class="mat-mdc-raised-button mat-primary" 
+        [disabled]="!canEditOrDelete(comment)"
+        [title]="canEditOrDelete(comment) ? '' : getEditDisabledReason(comment)">
+        ✏️ Izmeni
+      </button>
+      <button 
+        mat-raised-button
+        color="warn"
+        (click)="deleteComment(comment.id!)" 
+        class="mat-mdc-raised-button mat-warn"
+        [disabled]="!canEditOrDelete(comment)"
+        [title]="canEditOrDelete(comment) ? '' : getEditDisabledReason(comment)">
+        🗑️ Obriši
+      </button>
     </div>
   </div>
 
   <!-- Floating button za dodavanje novog komentara -->
   <div *ngIf="canAddComment() && !showAddForm && !editingComment" class="floating-add-button">
-    <button (click)="toggleAddForm()" class="btn-floating">
+    <button 
+      mat-raised-button 
+      color="primary"
+      (click)="toggleAddForm()" 
+      class="mat-mdc-raised-button mat-primary">
       ➕ Dodaj komentar
     </button>
   </div>

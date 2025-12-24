@@ -95,18 +95,22 @@ export class BlogFormComponent implements OnChanges, OnInit {
   }
 
   onFileSelected(event: any) {
-    this.selectedFiles = Array.from(event.target.files);
+    const newFiles = Array.from(event.target.files) as File[];
     
-    this.selectedImagePreviews.forEach(url => URL.revokeObjectURL(url));
-    this.selectedImagePreviews = [];
+    // Dodaj nove fajlove uz postojeće
+    this.selectedFiles = [...this.selectedFiles, ...newFiles];
     
-    this.selectedFiles.forEach(file => {
+    // Kreiraj preview-e samo za nove fajlove
+    newFiles.forEach(file => {
       const reader = new FileReader();
       reader.onload = (e: any) => {
         this.selectedImagePreviews.push(e.target.result);
       };
       reader.readAsDataURL(file);
     });
+    
+    // Resetuj input da bi mogao ponovo da bira iste fajlove ako treba
+    event.target.value = '';
   }
 
   submitForm(action: 'draft' | 'publish' | 'update' | 'createAndPublish' = 'update'): void {
