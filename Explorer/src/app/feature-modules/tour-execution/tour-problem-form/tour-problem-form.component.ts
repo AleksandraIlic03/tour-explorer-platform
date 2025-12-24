@@ -17,7 +17,7 @@ export class TourProblemFormComponent implements OnInit {
   problemId?: number;
   currentUserId: number = 0;
   originalCreatedAt?: Date;
-  userTours: { id: number, name: string }[] = [];
+  userTours: { tourId: number, name: string }[] = [];
 
   hours: string[] = [];
   minutes: string[] = [];
@@ -77,33 +77,19 @@ export class TourProblemFormComponent implements OnInit {
   }
 
   loadUserTours(): void {
-    // TODO: Implementiraj poziv ka backendu za dobijanje tura korisnika
-    // Placeholder - backend treba da vrati ture na kojima je korisnik bio
-    // this.tourExecutionService.getUserCompletedTours(this.currentUserId).subscribe({
-    //   next: (tours) => {
-    //     this.userTours = tours;
-    //     if (this.userTours.length === 0 && !this.isEditMode) {
-    //       this.toastService.info("You haven't been on any tours");
-    //       this.router.navigate(['/tour-problem']);
-    //     }
-    //   },
-    //   error: (err) => {
-    //     console.error('Error loading user tours:', err);
-    //     this.toastService.error('Failed to load your tours');
-    //   }
-    // });
-    
-    // Temporary mock data - zameni sa pozivom ka backendu
-    this.userTours = [
-      { id: 1, name: 'City Tour' },
-      { id: 2, name: 'Mountain Adventure' },
-      { id: 3, name: 'Historical Sites' }
-    ];
-    
-    if (this.userTours.length === 0 && !this.isEditMode) {
-      this.toastService.info("You haven't been on any tours");
-      this.router.navigate(['/tour-problem']);
-    }
+    this.tourProblemService.getUserCompletedTours(this.currentUserId).subscribe({
+      next: (tours) => {
+        this.userTours = tours;
+        if (this.userTours.length === 0 && !this.isEditMode) {
+          this.toastService.info("You haven't been on any tours");
+          this.router.navigate(['/tour-problem']);
+        }
+      },
+      error: (err) => {
+        console.error('Error loading user tours:', err);
+        this.toastService.error('Failed to load your tours');
+      }
+    });
   }
 
   loadProblem(id: number): void {
