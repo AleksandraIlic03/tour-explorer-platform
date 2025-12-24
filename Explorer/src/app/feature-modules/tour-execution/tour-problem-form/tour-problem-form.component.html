@@ -7,11 +7,12 @@
     <div class="form-group">
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Select Tour *</mat-label>
-        <mat-select formControlName="tourId">
+        <mat-select formControlName="tourId" *ngIf="!isEditMode">
           <mat-option *ngFor="let tour of userTours" [value]="tour.tourId">
             {{ tour.name }}
           </mat-option>
         </mat-select>
+        <input matInput [value]="problem?.tourName || 'Tour #' + problem?.tourId" readonly *ngIf="isEditMode">
         <mat-error *ngIf="problemForm.get('tourId')?.invalid && problemForm.get('tourId')?.touched">
           Tour selection is required
         </mat-error>

@@ -18,6 +18,7 @@ export class TourProblemFormComponent implements OnInit {
   currentUserId: number = 0;
   originalCreatedAt?: Date;
   userTours: { tourId: number, name: string }[] = [];
+  problem?: TourProblem;
 
   hours: string[] = [];
   minutes: string[] = [];
@@ -64,7 +65,6 @@ export class TourProblemFormComponent implements OnInit {
   ngOnInit(): void {
     this.authService.user$.subscribe(user => {
       this.currentUserId = user.id;
-      this.loadUserTours();
     });
 
     this.route.params.subscribe(params => {
@@ -72,6 +72,8 @@ export class TourProblemFormComponent implements OnInit {
         this.isEditMode = true;
         this.problemId = +params['id'];
         this.loadProblem(this.problemId);
+      } else {
+        this.loadUserTours();
       }
     });
   }
@@ -97,6 +99,7 @@ export class TourProblemFormComponent implements OnInit {
       next: (result) => {
         const problem = result.results.find(p => p.id === id);
         if (problem) {
+          this.problem = problem;
           // Sačuvaj originalni createdAt da bi se sačuvao pri update-u
           this.originalCreatedAt = problem.createdAt;
           
