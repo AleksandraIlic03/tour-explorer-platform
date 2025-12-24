@@ -1,18 +1,18 @@
 .comments-container {
   margin-top: 30px;
   padding: 20px;
-  background-color: #f9f9f9;
-  border-radius: 8px;
+  background-color: var(--background-color);
+  border-radius: var(--radius);
 }
 
 h3 {
   margin-bottom: 20px;
-  color: #333;
+  color: var(--text-dark);
 }
 
 .message {
   padding: 12px;
-  border-radius: 5px;
+  border-radius: var(--radius);
   margin-bottom: 15px;
   font-weight: 500;
 }
@@ -34,24 +34,24 @@ h3 {
   background-color: #d1ecf1;
   color: #0c5460;
   border: 1px solid #bee5eb;
-  border-radius: 5px;
+  border-radius: var(--radius);
   margin-bottom: 15px;
 }
 
 .empty-message {
   padding: 20px;
   text-align: center;
-  color: #666;
+  color: var(--text-muted);
   font-style: italic;
 }
 
 .comment-card {
-  background: white;
+  background: var(--card-bg);
   padding: 15px;
   margin-bottom: 15px;
-  border-radius: 6px;
-  border: 1px solid #ddd;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
 }
 
 .comment-header {
@@ -63,17 +63,17 @@ h3 {
 }
 
 .comment-header strong {
-  color: #007bff;
+  color: var(--primary-color);
   font-size: 14px;
 }
 
 .time {
-  color: #666;
+  color: var(--text-muted);
   font-size: 12px;
 }
 
 .edited-label {
-  color: #999;
+  color: var(--text-medium);
   font-size: 11px;
   font-style: italic;
 }
@@ -81,53 +81,33 @@ h3 {
 .comment-text {
   margin-bottom: 10px;
   line-height: 1.5;
-  color: #333;
+  color: var(--text-dark);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .comment-actions {
   display: flex;
   gap: 10px;
   align-items: center;
+  justify-content: center;
 }
 
-.btn-edit, .btn-delete {
-  padding: 6px 12px;
-  border: none;
-  border-radius: 4px;
+/* Disabled stanje za dugmad */
+.comment-actions .mat-mdc-raised-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.button-wrapper {
+  display: inline-block;
   cursor: pointer;
-  font-size: 13px;
-  transition: background-color 0.2s;
 }
 
-.btn-edit {
-  background-color: #007bff;
-  color: white;
-}
-
-.btn-edit:hover {
-  background-color: #0056b3;
-}
-
-.btn-delete {
-  background-color: #dc3545;
-  color: white;
-}
-
-.btn-delete:hover {
-  background-color: #c82333;
-}
-
-.time-remaining {
-  color: #28a745;
-  font-size: 12px;
-  font-weight: 500;
-}
-
-.time-expired {
-  color: #dc3545;
-  font-size: 12px;
-  font-style: italic;
-  margin-top: 5px;
+.button-wrapper:has(button:disabled) {
+  cursor: not-allowed;
 }
 
 /* Floating button za dodavanje komentara */
@@ -139,37 +119,28 @@ h3 {
   z-index: 100;
 }
 
-.btn-floating {
-  background: #51abbb;
-  color: white;
-  border: none;
-  padding: 15px 30px;
-  font-size: 16px;
-  font-weight: 600;
-  border-radius: 50px;
-  cursor: pointer;
-  box-shadow: 0 4px 15px rgba(81, 171, 187, 0.4);
-  transition: all 0.3s ease;
+.floating-add-button .mat-mdc-raised-button {
+  padding: 12px 24px !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  box-shadow: var(--shadow) !important;
+  background-color: rgba(81, 171, 187, 0.9) !important;
+  color: white !important;
 }
 
-.btn-floating:hover {
-  background: #008080;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(81, 171, 187, 0.6);
-}
-
-.btn-floating:active {
-  transform: translateY(0);
+.floating-add-button .mat-mdc-raised-button:hover {
+  background-color: rgba(101, 191, 207, 1) !important;
 }
 
 /* Forma za dodavanje komentara */
 .add-comment-form {
   position: sticky;
   bottom: 0;
-  background: white;
+  background: var(--card-bg);
   padding: 20px;
-  border-radius: 12px;
-  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
   margin-top: 20px;
   z-index: 99;
   animation: slideUp 0.3s ease;
@@ -179,9 +150,9 @@ h3 {
 .inline-edit-form {
   margin-top: 15px;
   padding: 15px;
-  background: #f0f4ff;
-  border-radius: 8px;
-  border-left: 4px solid #667eea;
+  background: var(--background-color);
+  border-radius: var(--radius);
+  border-left: 4px solid var(--primary-color);
   animation: fadeIn 0.3s ease;
 }
 
