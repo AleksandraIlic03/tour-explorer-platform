@@ -7,20 +7,25 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 
 @Injectable({ providedIn: 'root' })
 export class ClubService {
-  // Backend endpoint appeared to be just '/clubs' (404 was returned for '/stakeholders/clubs')
-  // Use the root 'clubs' path. If your API uses a different route, change this value accordingly.
   private readonly baseUrl = environment.apiHost + 'clubs';
 
   constructor(private http: HttpClient) { }
 
-  // Return all clubs. Publicly viewable by all tourists.
-  // Map both plain-array responses and paged responses { results: [...], totalCount }
   getClubs(): Observable<any[]> {
     return this.http.get<any>(this.baseUrl).pipe(
       map((res: any) => {
-        if (Array.isArray(res)) return res;
-        if (res && Array.isArray(res.results)) return res.results;
-        return [];
+        let clubs: any[] = [];
+        if (Array.isArray(res)) {
+          clubs = res;
+        } else if (res && Array.isArray(res.results)) {
+          clubs = res.results;
+        }
+        
+        // Map imagePaths to images for frontend compatibility
+        return clubs.map(club => ({
+          ...club,
+          images: club.imagePaths || club.images || []
+        }));
       })
     );
   }
@@ -30,19 +35,58 @@ export class ClubService {
   }
 
   getClub(id: number): Observable<any> {
-    return this.http.get<any>(`${this.baseUrl}/${id}`);
+    return this.http.get<any>(`${this.baseUrl}/${id}`).pipe(
+      map((club: any) => ({
+        ...club,
+        images: club.imagePaths || club.images || []
+      }))
+    );
   }
 
-  createClub(payload: { name: string; description?: string | null; images: string[] }): Observable<any> {
-    return this.http.post<any>(this.baseUrl, payload);
+  // Updated to use multipart/form-data with FormData
+  createClub(formData: FormData): Observable<any> {
+    return this.http.post<any>(this.baseUrl, formData);
   }
 
-  updateClub(id: number, payload: { name: string; description?: string | null; images: string[] }): Observable<any> {
-    return this.http.put<any>(`${this.baseUrl}/${id}`, payload);
+  // Updated to use multipart/form-data with FormData
+  updateClub(id: number, formData: FormData): Observable<any> {
+    return this.http.put<any>(`${this.baseUrl}/${id}`, formData);
   }
  
   deleteClub(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
+  removeImage(clubId: number, imagePath: string): Observable<any> {
+    return this.http.delete<any>(`${this.baseUrl}/${clubId}/images`, {
+      body: JSON.stringify(imagePath),
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    });
+  }
+
+  getFullImageUrl(relativeUrl: string): string {
+    if (!relativeUrl) return '';
+    
+    if (relativeUrl.startsWith('http://') || relativeUrl.startsWith('https://')) {
+      return relativeUrl;
+    }
+    
+    if (relativeUrl.startsWith('data:')) {
+      return relativeUrl;
+    }
+
+    const parts = relativeUrl.split('/');
+    if (parts.length >= 3 && parts[0] === 'club') {
+      const clubId = parts[1];
+      const fileName = parts.slice(2).join('/'); 
+      return `${this.baseUrl}/${clubId}/images/${fileName}`;
+    }
+
+    const baseUrl = environment.apiHost.replace('/api/', '/');
+    const cleanPath = relativeUrl.startsWith('/') ? relativeUrl.substring(1) : relativeUrl;
+    return baseUrl + cleanPath;
   }
 }
 

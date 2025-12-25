@@ -47,14 +47,9 @@ export class BlogDetailsComponent implements OnInit {
       this.isMyBlog = this.blog.authorId === this.user?.id;
 
       if (this.blog.images?.length) {
-        this.blog.images.forEach(img => {
-          if (img.id != null) {
-            this.blogService.getImageBlob(img.id).subscribe(blob => {
-              const url = URL.createObjectURL(blob);
-              this.imageUrls.push(url);
-            });
-          }
-        });
+        this.imageUrls = this.blog.images
+          .filter(img => img.url)
+          .map(img => this.blogService.getFullImageUrl(img.url!));
       }
     }
   });
