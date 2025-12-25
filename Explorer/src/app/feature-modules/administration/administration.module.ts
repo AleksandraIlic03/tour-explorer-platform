@@ -15,6 +15,8 @@ import { MonumentComponent } from './monument/monument.component';
 import { UserManagementComponent } from './user-management/user-management.component';
 import { RatingsOverviewComponent } from './ratings-overview/ratings-overview.component';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { ChallengeListComponent } from './challenge-list/challenge-list.component';
+import { ChallengeFormComponent } from './challenge-form/challenge-form.component';
 
 
 
@@ -27,7 +29,9 @@ import { SharedModule } from 'src/app/shared/shared.module';
     MonumentFormComponent,
     MonumentComponent,
     UserManagementComponent,
-    RatingsOverviewComponent
+    RatingsOverviewComponent,
+    ChallengeListComponent,
+    ChallengeFormComponent
   ],
   imports: [
     CommonModule,
@@ -47,7 +51,9 @@ import { SharedModule } from 'src/app/shared/shared.module';
     MonumentFormComponent,
     MonumentComponent,
     UserManagementComponent,
-    RatingsOverviewComponent
+    RatingsOverviewComponent,
+    ChallengeListComponent,
+    ChallengeFormComponent
   ]
 })
 export class AdministrationModule { }
