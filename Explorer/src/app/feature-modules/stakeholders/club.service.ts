@@ -111,6 +111,18 @@ export class ClubService {
   removeMember(clubId: number, memberId: number): Observable<any> {
     return this.http.post<any>(`${this.baseUrl}/${clubId}/removeMember/${memberId}`, {});
   }
+
+  getMyInvite(clubId: number): Observable<ClubInvite | null> {
+    return this.http.get<ClubInvite | null>(`${this.membershipUrl}/${clubId}/my-invite`);
+  }
+
+  acceptInvite(inviteId: number): Observable<void> {
+    return this.http.post<void>(`${this.membershipUrl}/invites/${inviteId}/accept`, {});
+  }
+
+  rejectInvite(inviteId: number): Observable<void> {
+    return this.http.post<void>(`${this.membershipUrl}/invites/${inviteId}/reject`, {});
+  }
 }
 
 export default ClubService;

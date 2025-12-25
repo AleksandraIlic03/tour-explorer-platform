@@ -19,6 +19,9 @@ export class ClubListComponent implements OnInit, OnChanges {
   imageIndexes: Record<string | number, number> = {};
   currentUserId: number | null = null;
   currentUserRole: string | null = null;
+  activeTab: 'all' | 'my' = 'all';
+  allClubs: any[] = [];
+  myClubs: any[] = [];
 
   constructor(private clubService: ClubService, private router: Router, private auth: AuthService) { }
 
@@ -54,7 +57,8 @@ export class ClubListComponent implements OnInit, OnChanges {
     this.error = null;
     this.clubService.getClubs().subscribe({
       next: (clubs) => {
-        this.clubs = clubs || [];
+        this.allClubs = clubs || [];
+        this.filterClubsByTab();
         this.clubs.forEach((c: any, i: number) => {
           const key = c.id ?? i;
           this.imageIndexes[key] = 0;
@@ -142,5 +146,22 @@ export class ClubListComponent implements OnInit, OnChanges {
         this.error = 'Error deleting club';
       }
     });
+  }
+
+  switchTab(tab: 'all' | 'my'): void {
+    this.activeTab = tab;
+    this.filterClubsByTab();
+  }
+
+  private filterClubsByTab(): void {
+    if (this.activeTab === 'all') {
+      this.clubs = this.allClubs;
+    } else {
+      this.myClubs = this.allClubs.filter(club => 
+        club.creatorId === this.currentUserId || 
+        club.members?.some((m: any) => m.id === this.currentUserId)
+      );
+      this.clubs = this.myClubs;
+    }
   }
 }

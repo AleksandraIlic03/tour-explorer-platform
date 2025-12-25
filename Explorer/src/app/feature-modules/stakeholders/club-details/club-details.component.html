@@ -10,6 +10,14 @@
     </div>
   </div>
 
+  <div class="invite-actions" *ngIf="myInvite && !isOwner">
+    <p class="invite-message">You have been invited to join this club</p>
+    <div class="invite-buttons">
+      <button mat-raised-button color="primary" (click)="acceptInvite()">✓ Accept</button>
+      <button mat-raised-button color="warn" (click)="rejectInvite()">✕ Reject</button>
+    </div>
+  </div>
+
   <h2>{{ club.name }}</h2>
   <p class="description">{{ club.description }}</p>
 

@@ -8,5 +8,6 @@ export interface Notification {
   createdAt: Date;
   tourProblemId?: number;
   tourId?: number;
+  clubId?: number;
   actionUrl: string;
 }

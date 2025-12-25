@@ -5,6 +5,7 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ClubInviteDialogComponent } from '../club-invite-dialog/club-invite-dialog.component';
 import { ClubMembersDialogComponent } from '../club-members-dialog/club-members-dialog.component';
+import { ClubInvite } from '../model/club-invite.model';
 
 @Component({
   selector: 'app-club-details',
@@ -17,6 +18,7 @@ export class ClubDetailsComponent implements OnInit {
   currentUserId: number | null = null;
   isOwner: boolean = false;
   currentImageIndex: number = 0;
+  myInvite: ClubInvite | null = null;
 
   constructor(
     private route: ActivatedRoute,
@@ -45,10 +47,25 @@ export class ClubDetailsComponent implements OnInit {
           return;
         }
         this.isOwner = this.currentUserId !== null && this.club.creatorId === this.currentUserId;
+        
+        if (!this.isOwner) {
+          this.checkForInvite(id);
+        }
       },
       error: (err) => {
         console.error('Failed to load club', err);
         this.router.navigate(['/clubs']);
+      }
+    });
+  }
+
+  checkForInvite(clubId: number): void {
+    this.clubService.getMyInvite(clubId).subscribe({
+      next: (invite) => {
+        this.myInvite = invite;
+      },
+      error: (err) => {
+        console.error('Failed to check invite', err);
       }
     });
   }
@@ -122,6 +139,39 @@ export class ClubDetailsComponent implements OnInit {
     this.dialog.open(ClubMembersDialogComponent, {
       width: '500px',
       data: { clubId: this.club.id }
+    });
+  }
+
+  acceptInvite(): void {
+    if (!this.myInvite?.id) return;
+    
+    this.clubService.acceptInvite(this.myInvite.id).subscribe({
+      next: () => {
+        alert('You have successfully joined the club!');
+        this.myInvite = null;
+      },
+      error: (err) => {
+        console.error('Failed to accept invite', err);
+        alert('Failed to accept the invitation.');
+      }
+    });
+  }
+
+  rejectInvite(): void {
+    if (!this.myInvite?.id) return;
+    
+    const confirmed = window.confirm('Are you sure you want to reject this invitation?');
+    if (!confirmed) return;
+
+    this.clubService.rejectInvite(this.myInvite.id).subscribe({
+      next: () => {
+        alert('Invitation rejected.');
+        this.myInvite = null;
+      },
+      error: (err) => {
+        console.error('Failed to reject invite', err);
+        alert('Failed to reject the invitation.');
+      }
     });
   }
 }

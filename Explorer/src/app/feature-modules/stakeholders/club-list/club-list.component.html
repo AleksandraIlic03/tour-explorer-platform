@@ -1,13 +1,27 @@
 <div class="club-list">
-  <div class="list-header">
-    <h2>Clubs</h2>
-    <div class="toolbar">
-      <button routerLink="new" class="create" *ngIf="currentUserRole === 'tourist'">Create Club</button>
+  <div class="club-list-header">
+    <div class="left-section">
+      <button 
+        mat-raised-button
+        class="tab-btn"
+        [class.active]="activeTab === 'all'" 
+        (click)="switchTab('all')">
+        All Clubs
+      </button>
+      <button 
+        mat-raised-button
+        class="tab-btn"
+        [class.active]="activeTab === 'my'" 
+        (click)="switchTab('my')">
+        My Clubs
+      </button>
     </div>
+    <button routerLink="new" mat-raised-button color="primary" class="create-btn" *ngIf="currentUserRole === 'tourist'">Create Club</button>
   </div>
-  <div *ngIf="loading">loading...</div>
-  <div *ngIf="error" class="error">{{ error }}</div>
-  <div *ngIf="!loading && !error && clubs.length === 0" class="empty">
+
+  <div *ngIf="loading" class="loading-msg">Loading clubs...</div>
+  <div *ngIf="error" class="error-msg">{{ error }}</div>
+  <div *ngIf="!loading && !error && clubs.length === 0" class="no-clubs-msg">
     <span>No clubs to display.</span>
   </div>
   <div *ngFor="let c of clubs; let i = index" class="club-item" (click)="viewClubDetails(c)">
