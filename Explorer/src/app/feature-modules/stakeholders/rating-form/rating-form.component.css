@@ -15,13 +15,13 @@
 
 .edit-badge {
   display: inline-block;
-  background: #fff3cd;
-  color: #856404;
+  background: rgba(81, 171, 187, 0.1);
+  color: var(--primary-dark);
   padding: 8px 16px;
   border-radius: 20px;
   font-size: 16px;
   font-weight: 700;
-  border: 2px solid #ffc107;
+  border: 2px solid var(--primary-color);
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
@@ -120,6 +120,7 @@
   transition: all 0.3s;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  min-width: 180px;
 }
 
 .btn-submit {

@@ -1,0 +1,43 @@
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Router } from '@angular/router';
+import { TourDisplay } from 'src/app/feature-modules/tour-display/models/tour-display.model';
+import { Tour } from 'src/app/feature-modules/tour-authoring/model/tour.model';
+
+@Component({
+  selector: 'app-tour-card',
+  templateUrl: './tour-card.component.html',
+  styleUrls: ['./tour-card.component.css']
+})
+export class TourCardComponent {
+  @Input() tour!: TourDisplay | Tour;
+  @Input() authorTours: boolean;
+
+  @Output() editTour = new EventEmitter<Tour>();
+  @Output() deleteTour = new EventEmitter<number>();
+  @Output() publishTour = new EventEmitter<Tour>();
+  @Output() archiveTour = new EventEmitter<Tour>();
+  @Output() reactivateTour = new EventEmitter<Tour>();
+
+  constructor(private router: Router) {}
+
+  isTourDisplay(tour: Tour | TourDisplay): tour is TourDisplay {
+    return 'averageRating' in tour;
+  }
+
+  goToDetail(): void {
+    if(this.authorTours) return;
+
+    const from = this.router.url.startsWith('/my-tours') ? 'my-tours' : 'all-tours';
+    this.router.navigate(['/public/tours', this.tour.id]);
+  }
+
+  getStarArray(rating: number): boolean[] {
+    return Array(5).fill(false).map((_, i) => i < Math.round(rating));
+  }
+
+  onTourEdit(): void { this.editTour.emit(this.tour as Tour); }
+  onTourDelete(): void { this.deleteTour.emit(this.tour.id || 0); }
+  onTourPublish(): void { this.publishTour.emit(this.tour as Tour); }
+  onTourArchive(): void { this.archiveTour.emit(this.tour as Tour); }
+  onTourReactivate(): void { this.reactivateTour.emit(this.tour as Tour); }
+}

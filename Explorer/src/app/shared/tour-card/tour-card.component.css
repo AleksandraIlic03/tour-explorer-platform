@@ -9,8 +9,8 @@
   flex-direction: column;
   transition: all 0.2s ease;
   font-family: var(--font);
-  height: 280px; 
-  overflow: hidden; 
+  height: 280px;
+  overflow: hidden;
 }
 
 .tour-card:hover {
@@ -30,7 +30,7 @@
   font-weight: 500;
   line-height: 1.3;
   display: -webkit-box;
-  line-clamp: 2; 
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -41,10 +41,10 @@
   font-size: 0.9rem;
   line-height: 1.5;
   display: -webkit-box;
-  line-clamp: 3; 
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  flex: 1; 
+  flex: 1;
   min-height: 66px;
 }
 
@@ -58,7 +58,7 @@
 .tour-card .tour-rating .star-rating {
   display: inline-flex;
   gap: 2px;
-  font-size: 14px;
+  font-size: 18px;
 }
 
 .tour-card .tour-rating .star-rating span {
@@ -66,7 +66,7 @@
 }
 
 .tour-card .tour-rating .star-rating span.filled {
-  color: #ffd700;
+  color: #ffc400;
   text-shadow: 0 0 2px rgba(255, 215, 0, 0.5);
 }
 
@@ -74,16 +74,18 @@
   font-size: 0.85rem;
   color: var(--text-dark);
   font-weight: 600;
+  transform: translateY(1px);
 }
 
 .tour-card .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin: 12px 0;
-  min-height: 32px; 
-  max-height: 64px; 
-  overflow: hidden; 
+  margin-top: auto;
+  margin-bottom: 12px;
+  min-height: 32px;
+  max-height: 64px;
+  overflow: hidden;
 }
 
 .tour-card .tags .tag {
@@ -94,7 +96,7 @@
   border-radius: var(--radius);
   border: 1px solid var(--border-light);
   transition: all 0.2s ease;
-  height: 26px; 
+  height: 26px;
   display: flex;
   align-items: center;
 }
@@ -119,10 +121,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: auto; 
   padding-top: 12px;
   border-top: 1px solid var(--border-light);
-  flex-shrink: 0; 
+  flex-shrink: 0;
 }
 
 .tour-card .tour-price {
@@ -131,7 +132,8 @@
   font-size: 1.2rem;
 }
 
-.tour-card .tour-difficulty {
+.tour-card .tour-difficulty,
+.tour-card .tour-status {
   font-weight: 500;
   font-size: 0.9rem;
   padding: 4px 10px;
@@ -151,4 +153,66 @@
 .tour-card .tour-difficulty.hard {
   background: rgba(239, 68, 68, 0.1);
   color: #dc2626;
+}
+
+.tour-authoring {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.tour-status-container {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  height: 28px;
+  align-items: center;
+}
+
+.tour-card .tour-status.draft {
+  background: rgba(13, 148, 136, 0.1);
+  color: #0d9488;
+}
+
+.tour-card .tour-status.published {
+  background: rgba(102, 51, 153, 0.1);
+  color: #661199;
+}
+
+.tour-card .tour-status.archived {
+  background: rgba(107, 114, 128, 0.1);
+  color: #6b7280;
+}
+
+.tour-modifications {
+  display: flex;
+  height: 28px;
+  align-items: center;
+}
+
+.tour-modifications button, .tour-status-container button {
+  color: var(--text-dark);
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  &>*[role=img] {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .mat-mdc-button-touch-target {
+    width: 32px !important;
+    height: 32px !important;
+  }
 }

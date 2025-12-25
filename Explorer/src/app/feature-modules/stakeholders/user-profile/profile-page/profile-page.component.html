@@ -10,9 +10,9 @@
     <div class="profile-content">
       <div class="profile-image-section">
         <div class="image-wrapper">
-          <img *ngIf="profile.profileImageBase64" [src]="'data:image/png;base64,' + profile.profileImageBase64"
+          <img *ngIf="profileImageUrl" [src]="profileImageUrl"
             alt="Profile picture" class="profile-image">
-          <div *ngIf="!profile.profileImageBase64" class="no-image">
+          <div *ngIf="!profileImageUrl" class="no-image">
             <span class="no-image-icon">👤</span>
           </div>
         </div>

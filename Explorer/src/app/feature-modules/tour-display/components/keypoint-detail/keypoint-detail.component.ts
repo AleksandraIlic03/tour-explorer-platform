@@ -12,6 +12,7 @@ export class KeyPointDetailComponent implements OnInit {
   keyPoint: KeyPointDisplay | null = null;
   loading = true;
   errorMessage: string | null = null;
+  lightboxOpen = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -59,5 +60,13 @@ export class KeyPointDetailComponent implements OnInit {
   goBack(): void {
     const tourId = this.route.snapshot.paramMap.get('tourId');
     this.router.navigate(['/public/tours', tourId]);
+  }
+
+  openLightbox(): void {
+    this.lightboxOpen = true;
+  }
+
+  closeLightbox(): void {
+    this.lightboxOpen = false;
   }
 }
