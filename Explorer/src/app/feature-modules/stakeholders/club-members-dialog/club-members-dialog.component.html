@@ -1,0 +1,29 @@
+<h2 mat-dialog-title>Club Members</h2>
+
+<mat-dialog-content>
+  <div *ngIf="loading" class="loading">
+    <p>Loading members...</p>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <p>{{ error }}</p>
+  </div>
+
+  <div *ngIf="!loading && !error && members.length === 0" class="empty">
+    <p>No members yet. Invite tourists to join your club!</p>
+  </div>
+
+  <div *ngIf="!loading && !error && members.length > 0" class="members-list">
+    <div *ngFor="let member of members" class="member-item">
+      <div class="member-info">
+        <span class="member-name">{{ member.name }} {{ member.surname }}</span>
+        <span class="member-username">@{{ member.username }}</span>
+      </div>
+      <button class="remove-btn" (click)="removeMember(member)" title="Remove member">✕</button>
+    </div>
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Close</button>
+</mat-dialog-actions>

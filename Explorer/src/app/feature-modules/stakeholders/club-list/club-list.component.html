@@ -1,21 +1,37 @@
 <div class="club-list">
-  <div class="list-header">
-    <h2>Clubs</h2>
-    <div class="toolbar">
-      <button routerLink="new" class="create" *ngIf="currentUserRole === 'tourist'">Create Club</button>
+  <div class="club-list-header">
+    <div class="left-section">
+      <button 
+        mat-raised-button
+        color="primary"
+        class="tab-btn"
+        [class.active]="activeTab === 'all'" 
+        (click)="switchTab('all')">
+        All Clubs
+      </button>
+      <button 
+        mat-raised-button
+        color="primary"
+        class="tab-btn"
+        [class.active]="activeTab === 'my'" 
+        (click)="switchTab('my')">
+        My Clubs
+      </button>
     </div>
+    <button routerLink="new" mat-raised-button color="primary" class="create-btn" *ngIf="currentUserRole === 'tourist'">Create Club</button>
   </div>
-  <div *ngIf="loading">loading...</div>
-  <div *ngIf="error" class="error">{{ error }}</div>
-  <div *ngIf="!loading && !error && clubs.length === 0" class="empty">
+
+  <div *ngIf="loading" class="loading-msg">Loading clubs...</div>
+  <div *ngIf="error" class="error-msg">{{ error }}</div>
+  <div *ngIf="!loading && !error && clubs.length === 0" class="no-clubs-msg">
     <span>No clubs to display.</span>
   </div>
-  <div *ngFor="let c of clubs; let i = index" class="club-item">
+  <div *ngFor="let c of clubs; let i = index" class="club-item" (click)="viewClubDetails(c)">
     <div class="club-image">
-      <button type="button" aria-label="Previous image" title="Previous image" *ngIf="c.images?.length > 1" class="nav prev" (click)="prevImage(c, i)">&#9664;</button>
+      <button type="button" aria-label="Previous image" title="Previous image" *ngIf="c.images?.length > 1" class="nav prev" (click)="prevImage(c, i); $event.stopPropagation()">&#9664;</button>
       <img *ngIf="c.images?.length" [src]="buildImageSrc(c.images[getImageIndexForClub(c, i)])" alt="club image" class="club-main-image" />
       <div *ngIf="!c.images?.length" class="placeholder">No image</div>
-      <button type="button" aria-label="Next image" title="Next image" *ngIf="c.images?.length > 1" class="nav next" (click)="nextImage(c, i)">&#9654;</button>
+      <button type="button" aria-label="Next image" title="Next image" *ngIf="c.images?.length > 1" class="nav next" (click)="nextImage(c, i); $event.stopPropagation()">&#9654;</button>
       <div *ngIf="c.images?.length > 1" class="dots">
         <span *ngFor="let _ of c.images; let j = index" [class.active]="getImageIndexForClub(c, i) === j"></span>
       </div>
@@ -23,10 +39,6 @@
     <div class="club-info">
       <h3>{{ c.name }}</h3>
       <p *ngIf="c.description">{{ c.description }}</p>
-    </div>
-    <div class="owner-actions" *ngIf="isOwner(c)">
-      <button class="icon edit" title="Edit" (click)="editClub(c)">✎</button>
-      <button class="icon delete" title="Delete" (click)="deleteClub(c)">🗑</button>
     </div>
   </div>
 </div>
