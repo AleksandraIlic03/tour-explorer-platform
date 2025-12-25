@@ -13,6 +13,7 @@ export class ChallengeFormComponent implements OnInit {
   challengeForm: FormGroup;
   isEditMode: boolean = false;
   challengeId?: number;
+  showMap: boolean = false;
 
   statuses = [
     { value: ChallengeStatus.Draft, label: 'Draft' },
@@ -40,6 +41,14 @@ export class ChallengeFormComponent implements OnInit {
       experiencePoints: [0, [Validators.required, Validators.min(0)]],
       status: [ChallengeStatus.Draft, Validators.required],
       type: [ChallengeType.Location, Validators.required]
+    });
+
+    // Subscribe to lat/lng changes to update map marker
+    this.challengeForm.get('latitude')?.valueChanges.subscribe(() => {
+      this.updateMapFromForm();
+    });
+    this.challengeForm.get('longitude')?.valueChanges.subscribe(() => {
+      this.updateMapFromForm();
     });
   }
 
@@ -108,5 +117,29 @@ export class ChallengeFormComponent implements OnInit {
 
   onCancel(): void {
     this.router.navigate(['/administration/challenges']);
+  }
+
+  toggleMap(): void {
+    this.showMap = !this.showMap;
+  }
+
+  onLocationSelected(location: { latitude: number, longitude: number }): void {
+    this.challengeForm.patchValue({
+      latitude: location.latitude,
+      longitude: location.longitude
+    }, { emitEvent: false });
+  }
+
+  private updateMapFromForm(): void {
+    // This will be handled by the map component through initialLocation binding
+  }
+
+  get currentLocation(): { latitude: number, longitude: number } | undefined {
+    const lat = this.challengeForm.get('latitude')?.value;
+    const lng = this.challengeForm.get('longitude')?.value;
+    if (lat !== null && lat !== undefined && lng !== null && lng !== undefined) {
+      return { latitude: lat, longitude: lng };
+    }
+    return undefined;
   }
 }

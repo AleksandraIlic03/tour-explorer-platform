@@ -34,31 +34,49 @@
       </mat-form-field>
     </div>
 
-    <div class="form-row">
-      <div class="form-group">
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Latitude *</mat-label>
-          <input matInput type="number" formControlName="latitude" step="0.000001">
-          <mat-error *ngIf="challengeForm.get('latitude')?.hasError('required')">
-            Latitude is required
-          </mat-error>
-          <mat-error *ngIf="challengeForm.get('latitude')?.hasError('min') || challengeForm.get('latitude')?.hasError('max')">
-            Latitude must be between -90 and 90
-          </mat-error>
-        </mat-form-field>
+    <div class="location-section">
+      <div class="form-row">
+        <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Latitude *</mat-label>
+            <input matInput type="number" formControlName="latitude" step="0.000001">
+            <mat-error *ngIf="challengeForm.get('latitude')?.hasError('required')">
+              Latitude is required
+            </mat-error>
+            <mat-error *ngIf="challengeForm.get('latitude')?.hasError('min') || challengeForm.get('latitude')?.hasError('max')">
+              Latitude must be between -90 and 90
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="form-group">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Longitude *</mat-label>
+            <input matInput type="number" formControlName="longitude" step="0.000001">
+            <mat-error *ngIf="challengeForm.get('longitude')?.hasError('required')">
+              Longitude is required
+            </mat-error>
+            <mat-error *ngIf="challengeForm.get('longitude')?.hasError('min') || challengeForm.get('longitude')?.hasError('max')">
+              Longitude must be between -180 and 180
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <button type="button" mat-raised-button color="primary" (click)="toggleMap()" class="map-toggle-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          {{ showMap ? 'Hide Map' : 'Pick on Map' }}
+        </button>
       </div>
 
-      <div class="form-group">
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Longitude *</mat-label>
-          <input matInput type="number" formControlName="longitude" step="0.000001">
-          <mat-error *ngIf="challengeForm.get('longitude')?.hasError('required')">
-            Longitude is required
-          </mat-error>
-          <mat-error *ngIf="challengeForm.get('longitude')?.hasError('min') || challengeForm.get('longitude')?.hasError('max')">
-            Longitude must be between -180 and 180
-          </mat-error>
-        </mat-form-field>
+      <div class="map-container" *ngIf="showMap">
+        <app-map 
+          [isLocationPicker]="true"
+          [initialLocation]="currentLocation"
+          (locationSelected)="onLocationSelected($event)">
+        </app-map>
       </div>
     </div>
 
