@@ -6,34 +6,37 @@
   </div>
 
   <div class="subheader">
-  <button
-    mat-mdc-button
-    [class.active]="selectedTab === 'ALL'"
-    (click)="setTab('ALL')">All</button>
+    <button mat-mdc-button
+      [class.active]="selectedTab === 'PURCHASED'"
+      (click)="setTab('PURCHASED')">
+      Purchased tours
+    </button>
 
-  <button
-    mat-mdc-button
-    [class.active]="selectedTab === 'ACTIVE'"
-    (click)="setTab('ACTIVE')">Active</button>
-
-  <button
-    mat-mdc-button
-    [class.active]="selectedTab === 'COMPLETED'"
-    (click)="setTab('COMPLETED')">Completed</button>
-
-  <button
-    mat-mdc-button
-    [class.active]="selectedTab === 'ABANDONED'"
-    (click)="setTab('ABANDONED')">Abandoned</button>
-</div>
+    <button mat-mdc-button
+      [class.active]="selectedTab === 'SESSIONS'"
+      (click)="setTab('SESSIONS')">
+      Tour sessions
+    </button>
+  </div>
 
 
   <div class="tour-list">
     <app-my-tour-card
-      *ngFor="let exec of filtered"
-      [execution]="exec">
+      *ngFor="let item of filtered"
+      [item]="item"
+      [showStartButton]="selectedTab === 'PURCHASED'"
+      (openSessionsModal)="openSessionsModal($event)">
     </app-my-tour-card>
   </div>
+
+  <app-tour-sessions-modal
+    *ngIf="selectedTourItemForModal"
+    [showModal]="showSessionsModal"
+    [tourItem]="selectedTourItemForModal"
+    (close)="closeSessionsModal()"
+    (continueTour)="startTour($event)"
+    (startAgain)="startTourAgain(selectedTourItemForModal)">
+  </app-tour-sessions-modal>
 
   <div class="tour-list-empty" *ngIf="filtered.length === 0">
     <h3>No tours available</h3>

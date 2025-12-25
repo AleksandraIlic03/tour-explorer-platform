@@ -2,8 +2,9 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { TourExecution } from '../../tour-execution/model/execution.model';
 import { Tour } from '../../tour-authoring/model/tour.model';
-import { Observable, forkJoin } from 'rxjs';
+import { Observable, forkJoin, of } from 'rxjs';
 import { map, switchMap } from 'rxjs/operators';
+import { MyTourItem } from '../models/my-tour-item.model';
 
 @Injectable({ providedIn: 'root' })
 export class MyToursService {
@@ -31,4 +32,68 @@ export class MyToursService {
       })
     );
   }
+
+  getExecutions(): Observable<TourExecution[]> {
+    return this.http.get<TourExecution[]>(
+      `${this.apiUrl}/tourist/execution`
+    );
+  }
+
+  getPurchasedTours(): Observable<Tour[]> {
+    return this.http.get<Tour[]>(`${this.apiUrl}/tourist/execution/purchased`);
+  }
+
+  getSessionTours(): Observable<MyTourItem[]> {
+  return this.getExecutions().pipe(
+    switchMap(executions => {
+
+      const validExecutions = executions.filter(e => e.tourId != null);
+
+      const uniqueTourIds = Array.from(
+        new Set(validExecutions.map(e => e.tourId))
+      );
+
+      if (uniqueTourIds.length === 0) {
+        return of([]);
+      }
+
+      const requests = uniqueTourIds.map(id =>
+        this.getTourDetails(id)
+      );
+
+      return forkJoin(requests).pipe(
+        map(tours =>
+          tours.map(tour => {
+            const tourExecutions = validExecutions
+              .filter(e => e.tourId === tour.id)
+              .sort((a, b) =>
+                new Date(b.startTime!).getTime() -
+                new Date(a.startTime!).getTime()
+              );
+
+            return {
+              tour,
+              executions: tourExecutions,
+              hasSession: tourExecutions.length > 0
+            } as MyTourItem;
+          })
+        )
+      );
+    })
+  );
 }
+
+
+
+  getPurchasedTourItems(): Observable<MyTourItem[]> {
+    return this.getPurchasedTours().pipe(
+      map(tours =>
+        tours.map(tour => ({
+          tour,
+          hasSession: false
+        }))
+      )
+    );
+  }
+}
+
