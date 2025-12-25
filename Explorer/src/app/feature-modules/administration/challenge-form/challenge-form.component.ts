@@ -36,8 +36,8 @@ export class ChallengeFormComponent implements OnInit {
     this.challengeForm = this.fb.group({
       name: ['', [Validators.required, Validators.maxLength(200)]],
       description: ['', [Validators.required, Validators.maxLength(1000)]],
-      latitude: [0, [Validators.required, Validators.min(-90), Validators.max(90)]],
-      longitude: [0, [Validators.required, Validators.min(-180), Validators.max(180)]],
+      latitude: [45.2671, [Validators.required, Validators.min(-90), Validators.max(90)]],
+      longitude: [19.8335, [Validators.required, Validators.min(-180), Validators.max(180)]],
       experiencePoints: [0, [Validators.required, Validators.min(0)]],
       status: [ChallengeStatus.Draft, Validators.required],
       type: [ChallengeType.Location, Validators.required]
