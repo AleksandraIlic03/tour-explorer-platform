@@ -18,21 +18,25 @@
   align-items: center;
 }
 
+.create-btn {
+  background-color: #51abbb !important;
+  color: white !important;
+  transition: transform 0.3s ease !important;
+}
+
+.create-btn:hover {
+  background-color: #51abbb !important;
+  transform: translateY(-2px);
+}
+
 .tab-btn {
   min-width: 100px;
   transition: all 0.3s ease;
-  border: 1px solid #3f51b5 !important;
-  color: #3f51b5;
-  background: white;
-}
-
-.tab-btn:hover {
-  background-color: #f0f0f0;
 }
 
 .tab-btn.active {
-  background-color: #3f51b5 !important;
-  color: white !important;
+  font-weight: 600;
+  background-color: rgba(33, 150, 243, 0.2) !important;
 }
 
 .loading-msg,
