@@ -1,0 +1,117 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Edit Challenge' : 'Create New Challenge' }}</h2>
+  </div>
+
+  <form [formGroup]="challengeForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Name *</mat-label>
+        <input matInput formControlName="name" placeholder="Challenge name">
+        <mat-error *ngIf="challengeForm.get('name')?.hasError('required')">
+          Name is required
+        </mat-error>
+        <mat-error *ngIf="challengeForm.get('name')?.hasError('maxlength')">
+          Name cannot exceed 200 characters
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description *</mat-label>
+        <textarea 
+          matInput
+          formControlName="description"
+          rows="4"
+          placeholder="Describe what the tourist needs to do..."
+          maxlength="1000"
+        ></textarea>
+        <mat-hint align="end">{{ challengeForm.get('description')?.value?.length || 0 }} / 1000</mat-hint>
+        <mat-error *ngIf="challengeForm.get('description')?.hasError('required')">
+          Description is required
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Latitude *</mat-label>
+          <input matInput type="number" formControlName="latitude" step="0.000001">
+          <mat-error *ngIf="challengeForm.get('latitude')?.hasError('required')">
+            Latitude is required
+          </mat-error>
+          <mat-error *ngIf="challengeForm.get('latitude')?.hasError('min') || challengeForm.get('latitude')?.hasError('max')">
+            Latitude must be between -90 and 90
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Longitude *</mat-label>
+          <input matInput type="number" formControlName="longitude" step="0.000001">
+          <mat-error *ngIf="challengeForm.get('longitude')?.hasError('required')">
+            Longitude is required
+          </mat-error>
+          <mat-error *ngIf="challengeForm.get('longitude')?.hasError('min') || challengeForm.get('longitude')?.hasError('max')">
+            Longitude must be between -180 and 180
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Experience Points (XP) *</mat-label>
+          <input matInput type="number" formControlName="experiencePoints" min="0">
+          <mat-error *ngIf="challengeForm.get('experiencePoints')?.hasError('required')">
+            XP is required
+          </mat-error>
+          <mat-error *ngIf="challengeForm.get('experiencePoints')?.hasError('min')">
+            XP must be a positive number
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Type *</mat-label>
+          <mat-select formControlName="type">
+            <mat-option *ngFor="let type of types" [value]="type.value">
+              {{ type.label }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="challengeForm.get('type')?.hasError('required')">
+            Type is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Status *</mat-label>
+        <mat-select formControlName="status">
+          <mat-option *ngFor="let status of statuses" [value]="status.value">
+            {{ status.label }}
+          </mat-option>
+        </mat-select>
+        <mat-error *ngIf="challengeForm.get('status')?.hasError('required')">
+          Status is required
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" mat-raised-button (click)="onCancel()">
+        Cancel
+      </button>
+      <button type="submit" mat-raised-button color="primary" [disabled]="challengeForm.invalid">
+        {{ isEditMode ? 'Update' : 'Create' }}
+      </button>
+    </div>
+  </form>
+</div>
