@@ -1,0 +1,36 @@
+<div *ngIf="club" class="club-details">
+  <div class="action-buttons" *ngIf="isOwner">
+    <div class="left-buttons">
+      <button mat-raised-button color="accent" (click)="showMembers()">Show Members</button>
+      <button mat-raised-button color="primary" (click)="inviteMembers()">+ Invite</button>
+    </div>
+    <div class="right-buttons">
+      <button class="icon edit" title="Edit" (click)="goToEdit()">✎</button>
+      <button class="icon delete" title="Delete" (click)="deleteClub()">🗑</button>
+    </div>
+  </div>
+
+  <h2>{{ club.name }}</h2>
+  <p class="description">{{ club.description }}</p>
+
+  <div *ngIf="currentImageUrl" class="image-carousel">
+    <button class="carousel-btn prev" (click)="previousImage()" *ngIf="hasMultipleImages" mat-icon-button>
+      <span>‹</span>
+    </button>
+    <img [src]="currentImageUrl" alt="Club image" class="club-image">
+    <button class="carousel-btn next" (click)="nextImage()" *ngIf="hasMultipleImages" mat-icon-button>
+      <span>›</span>
+    </button>
+    <div class="image-indicator" *ngIf="hasMultipleImages">
+      {{ currentImageIndex + 1 }} / {{ club.images.length }}
+    </div>
+  </div>
+
+  <div *ngIf="!club.images || club.images.length === 0" class="no-image">
+    <p>No images available</p>
+  </div>
+</div>
+
+<div *ngIf="!club" class="not-found">
+  <p>Club not found.</p>
+</div>

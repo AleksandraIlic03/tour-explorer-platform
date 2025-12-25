@@ -112,6 +112,11 @@ export class ClubListComponent implements OnInit, OnChanges {
     return this.currentUserId !== null && c.creatorId === this.currentUserId;
   }
 
+  viewClubDetails(c: any): void {
+    if (!c?.id) return;
+    this.router.navigate(['/clubs/details', c.id]);
+  }
+
   editClub(c: any): void {
     if (!c?.id) return;
     if (this.editClubEvent.observers && this.editClubEvent.observers.length) {
