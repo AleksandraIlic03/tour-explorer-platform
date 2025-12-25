@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TourProblemService } from '../tour-problem.service';
 import { TourProblem, ProblemCategory, ProblemPriority } from '../model/tour-problem.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-tour-problem-form',
@@ -15,7 +16,9 @@ export class TourProblemFormComponent implements OnInit {
   isEditMode = false;
   problemId?: number;
   currentUserId: number = 0;
-  originalCreatedAt?: Date; // Čuva originalni datum kreiranja
+  originalCreatedAt?: Date;
+  userTours: { tourId: number, name: string }[] = [];
+  problem?: TourProblem;
 
   hours: string[] = [];
   minutes: string[] = [];
@@ -40,7 +43,8 @@ export class TourProblemFormComponent implements OnInit {
     private tourProblemService: TourProblemService,
     private router: Router,
     private route: ActivatedRoute,
-    private authService: AuthService
+    private authService: AuthService,
+    private toastService: ToastService
   ) {
     // Generate hours 00-23
     this.hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, '0'));
@@ -59,7 +63,6 @@ export class TourProblemFormComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // Preuzmi ID trenutno ulogovanog korisnika
     this.authService.user$.subscribe(user => {
       this.currentUserId = user.id;
     });
@@ -69,6 +72,24 @@ export class TourProblemFormComponent implements OnInit {
         this.isEditMode = true;
         this.problemId = +params['id'];
         this.loadProblem(this.problemId);
+      } else {
+        this.loadUserTours();
+      }
+    });
+  }
+
+  loadUserTours(): void {
+    this.tourProblemService.getUserCompletedTours(this.currentUserId).subscribe({
+      next: (tours) => {
+        this.userTours = tours;
+        if (this.userTours.length === 0 && !this.isEditMode) {
+          this.toastService.info("You haven't been on any tours");
+          this.router.navigate(['/tour-problem']);
+        }
+      },
+      error: (err) => {
+        console.error('Error loading user tours:', err);
+        this.toastService.error('Failed to load your tours');
       }
     });
   }
@@ -78,6 +99,7 @@ export class TourProblemFormComponent implements OnInit {
       next: (result) => {
         const problem = result.results.find(p => p.id === id);
         if (problem) {
+          this.problem = problem;
           // Sačuvaj originalni createdAt da bi se sačuvao pri update-u
           this.originalCreatedAt = problem.createdAt;
           
@@ -128,21 +150,23 @@ export class TourProblemFormComponent implements OnInit {
     if (this.isEditMode) {
       this.tourProblemService.updateProblem(problem).subscribe({
         next: () => {
+          this.toastService.success('Problem updated successfully');
           this.router.navigate(['/tour-problem']);
         },
         error: (err) => {
           console.error('Error updating problem:', err);
-          alert('Error updating problem');
+          this.toastService.error('Error updating problem');
         }
       });
     } else {
       this.tourProblemService.createProblem(problem).subscribe({
         next: () => {
+          this.toastService.success('Problem reported successfully');
           this.router.navigate(['/tour-problem']);
         },
         error: (err) => {
           console.error('Error creating problem:', err);
-          alert('Error creating problem');
+          this.toastService.error('Error creating problem');
         }
       });
     }

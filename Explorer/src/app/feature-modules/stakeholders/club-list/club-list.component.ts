@@ -75,8 +75,17 @@ export class ClubListComponent implements OnInit, OnChanges {
   buildImageSrc(img: string | undefined | null): string {
     if (!img) return '';
     const trimmed = img.trim();
-    if (trimmed.startsWith('data:')) return trimmed;
-    return 'data:image/png;base64,' + trimmed;
+    
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
+      return trimmed;
+    }
+    
+    if (trimmed.startsWith('data:')) {
+      return trimmed;
+    }
+    
+    const fullUrl = this.clubService.getFullImageUrl(trimmed);
+    return fullUrl;
   }
 
   getImageIndexForClub(c: any, idx?: number): number {

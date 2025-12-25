@@ -14,6 +14,7 @@ export class ProfilePageComponent implements OnInit {
   statistics?: TouristStatisticsDto;
   isLoading = true;
   errorMessage = '';
+  profileImageUrl?: string;
 
   constructor(
     private profileService: ProfileService,
@@ -25,8 +26,25 @@ export class ProfilePageComponent implements OnInit {
     if (user && user.id) {
       this.profileService.getProfile(user.id).subscribe({
         next: (data) => {
+          console.log('Profile data received:', data);
           this.profile = data;
           this.statistics = data.statistics;
+          
+          console.log('profileImagePath:', data.profileImagePath);
+          console.log('profileImageBase64:', data.profileImageBase64);
+          
+          if (data.profileImagePath) {
+            this.profileImageUrl = this.profileService.getFullImageUrl(data.profileImagePath);
+            console.log('Constructed profileImageUrl:', this.profileImageUrl);
+          } else if (data.profileImageBase64) {
+            if (data.profileImageBase64.startsWith('data:')) {
+              this.profileImageUrl = data.profileImageBase64;
+            } else {
+              this.profileImageUrl = 'data:image/png;base64,' + data.profileImageBase64;
+            }
+            console.log('Using base64 profileImageUrl');
+          }
+          
           this.isLoading = false;
         },
         error: (err) => {
@@ -34,7 +52,6 @@ export class ProfilePageComponent implements OnInit {
           this.isLoading = false;
         }
       });
-
     }
   }
 }

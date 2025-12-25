@@ -17,6 +17,9 @@
 .edit-btn {
   text-align: right;
   margin-bottom: 20px;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
 }
 
 .blog-details p {
@@ -98,20 +101,20 @@
 .divider {
   margin: 20px 0;
   border: 0;
-  border-top: 1px solid #e0e0e0;
+  border-top: 1px solid var(--border-color);
 }
 
 .vote-container {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   margin-bottom: 30px;
-  padding-right: 10px;
+  padding: 0;
 }
 
 .vote-label {
   font-size: 14px;
-  color: #666;
+  color: var(--text-muted);
   margin-bottom: 10px;
   font-weight: 500;
 }
@@ -119,7 +122,7 @@
 .vote-actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 0;
 }
 

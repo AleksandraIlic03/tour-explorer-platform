@@ -1,6 +1,7 @@
 export interface BlogImage {
   id?: number;
-  blogPostId?: number;   
+  blogPostId?: number;
+  url?: string;          // Path from backend: "images/blog/abc.jpg"
   Base64?: string;   
   ContentType?: string;
   Order?: number;

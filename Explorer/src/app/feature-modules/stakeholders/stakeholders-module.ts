@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router'; 
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 
 // Club komponente
 import { ClubListComponent } from './club-list/club-list.component';
@@ -41,6 +42,7 @@ import { DiaryDetailsComponent } from './diary-details/diary-details.component';
     RouterModule,
     ReactiveFormsModule,
     FormsModule,
+    MaterialModule,
     TourAuthoringModule,
     RouterModule.forChild([
       { path: '', component: ClubListComponent },
