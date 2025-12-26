@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TourAuthoringService } from '../tour-authoring.service';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
-import { ToursByPrice } from '../model/author-analytics.model';
+import { ToursByPrice, TourReviewStatistics } from '../model/author-analytics.model';
 
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
@@ -62,6 +62,40 @@ export class AuthorAnalyticsComponent implements OnInit {
     ]
   };
 
+  selectedPeriod: string = 'all';
+  reviewStats: TourReviewStatistics | null = null;
+
+  public reviewChartOptions: ChartConfiguration['options'] = {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      y: {
+        beginAtZero: true,
+        ticks: { stepSize: 1, color: '#555' }
+      },
+      x: {
+        ticks: { color: '#555' }
+      }
+    },
+    plugins: {
+      legend: { display: false },
+      tooltip: { enabled: true }
+    }
+  };
+
+  public reviewChartData: ChartConfiguration['data'] = {
+    labels: ['1', '2', '3', '4', '5'], 
+    datasets: [
+      {
+        data: [],
+        label: 'Number of reviews',
+        backgroundColor: '#673ab7',
+        hoverBackgroundColor: '#512da8',
+        borderRadius: 4
+      }
+    ]
+  };
+
   constructor(
     private tourAuthoringService: TourAuthoringService,
     private toastService: ToastService,
@@ -86,6 +120,7 @@ export class AuthorAnalyticsComponent implements OnInit {
 
         this.authorId = user.id;    // OVDE DOBIJAMO authorId
         this.loadToursByPrice();    // tek sad zovemo backend
+        this.loadReviewStatistics();
       });
   }
 
@@ -122,5 +157,34 @@ export class AuthorAnalyticsComponent implements OnInit {
         this.isLoading = false;
       }
     });
+  }
+
+  loadReviewStatistics(): void {
+    if (!this.authorId) return;
+
+    this.tourAuthoringService.getReviewStatistics(this.authorId, this.selectedPeriod).subscribe({
+      next: (stats: TourReviewStatistics) => {
+        this.reviewStats = stats;
+
+        this.reviewChartData = {
+          labels: ['1 Star', '2 Stars', '3 Stars', '4 Stars', '5 Stars'],
+          datasets: [
+            {
+              data: [stats.count1, stats.count2, stats.count3, stats.count4, stats.count5],
+              label: 'Reviews',
+              backgroundColor: '#48d4d1ff'
+            }
+          ]
+        };
+      },
+      error: (err) => {
+        console.error(err);
+        this.toastService.error('Failed to load review statistics.');
+      }
+    });
+  }
+
+  onPeriodChange(): void {
+    this.loadReviewStatistics();
   }
 }
