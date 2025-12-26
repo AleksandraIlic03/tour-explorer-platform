@@ -5,8 +5,8 @@ import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 
 // Club komponente
-import { ClubListComponent } from './club-list/club-list.component';
-import { ClubFormComponent } from './club-form/club-form.component';
+import { ClubListComponent } from './components/club-list/club-list.component';
+import { ClubFormComponent } from './components/club-form/club-form.component';
 import { ClubDetailsComponent } from './club-details/club-details.component';
 import { ClubInviteDialogComponent } from './club-invite-dialog/club-invite-dialog.component';
 import { ClubMembersDialogComponent } from './club-members-dialog/club-members-dialog.component';
@@ -17,15 +17,15 @@ import { ProfilePageComponent } from './user-profile/profile-page/profile-page.c
 import { EditProfilePageComponent } from './user-profile/edit-profile-page/edit-profile-page.component';
 
 // Rating funkcionalnosti
-import { RatingsComponent } from './ratings/ratings.component';
-import { RatingFormComponent } from './rating-form/rating-form.component';
+import { RatingsComponent } from './components/ratings/ratings.component';
+import { RatingFormComponent } from './components/rating-form/rating-form.component';
 
-import { TouristPreferencesComponent } from './tourist-preferences/tourist-preferences.component';
-import { TouristPreferencesFormComponent } from './tourist-preferences-form/tourist-preferences-form.component';
+import { TouristPreferencesComponent } from './components/tourist-preferences/tourist-preferences.component';
+import { TouristPreferencesFormComponent } from './components/tourist-preferences-form/tourist-preferences-form.component';
 import { TourAuthoringModule } from '../tour-authoring/tour-authoring.module';
-import { DiaryListComponent } from './diary-list/diary-list.component';
-import { DiaryFormComponent } from './diary-form/diary-form.component';
-import { DiaryDetailsComponent } from './diary-details/diary-details.component';
+import { DiaryListComponent } from './components/diary-list/diary-list.component';
+import { DiaryFormComponent } from './components/diary-form/diary-form.component';
+import { DiaryDetailsComponent } from './components/diary-details/diary-details.component';
 
 @NgModule({
   declarations: [    

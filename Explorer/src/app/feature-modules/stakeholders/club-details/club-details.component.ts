@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ClubService } from '../club.service';
+import { ClubService } from '../services/club.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ClubInviteDialogComponent } from '../club-invite-dialog/club-invite-dialog.component';
 import { ClubMembersDialogComponent } from '../club-members-dialog/club-members-dialog.component';
 import { ClubPendingRequestsDialogComponent } from '../club-pending-requests-dialog/club-pending-requests-dialog.component';
-import { ClubInvite } from '../model/club-invite.model';
+import { ClubInvite } from '../models/club-invite.model';
 
 @Component({
   selector: 'app-club-details',

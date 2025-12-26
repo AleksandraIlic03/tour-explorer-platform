@@ -1,7 +1,7 @@
 import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { ClubService } from '../club.service';
-import { AvailableTourist } from '../model/club-invite.model';
+import { ClubService } from '../services/club.service';
+import { AvailableTourist } from '../models/club-invite.model';
 
 @Component({
   selector: 'app-club-invite-dialog',

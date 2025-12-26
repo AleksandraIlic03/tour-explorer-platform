@@ -2,10 +2,10 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
-import { TourProblemListComponent } from './tour-problem-list/tour-problem-list.component';
-import { TourProblemFormComponent } from './tour-problem-form/tour-problem-form.component';
+import { TourProblemListComponent } from './components/tour-problem-list/tour-problem-list.component';
+import { TourProblemFormComponent } from './components/tour-problem-form/tour-problem-form.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
-import { TourProblemCommentsComponent } from './tour-problem-comments/tour-problem-comments.component';
+import { TourProblemCommentsComponent } from './components/tour-problem-comments/tour-problem-comments.component';
 
 const routes: Routes = [
   {

@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { TourDisplay } from 'src/app/feature-modules/tour-display/models/tour-display.model';
-import { Tour } from 'src/app/feature-modules/tour-authoring/model/tour.model';
+import { Tour } from 'src/app/feature-modules/tour-authoring/models/tour.model';
 
 @Component({
   selector: 'app-tour-card',

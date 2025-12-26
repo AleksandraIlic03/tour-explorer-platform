@@ -1,6 +1,6 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { ClubService } from '../club.service';
+import { ClubService } from '../services/club.service';
 
 @Component({
   selector: 'app-club-pending-requests-dialog',

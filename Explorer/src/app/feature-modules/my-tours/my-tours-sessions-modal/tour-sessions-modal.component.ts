@@ -1,6 +1,6 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { MyTourItem } from '../models/my-tour-item.model';
-import { TourExecution } from '../../tour-execution/model/execution.model';
+import { TourExecution } from '../../tour-execution/models/execution.model';
 
 @Component({
   selector: 'app-tour-sessions-modal',
