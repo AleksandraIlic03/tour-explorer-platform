@@ -18,6 +18,9 @@
     Ratings Overview
   </button>
 
+  <button *ngIf="user && user.role === 'author'" mat-raised-button color="primary" [routerLink]="['tours']">
+    Manage tours
+  </button>
 
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['monument']">
     Manage monument
