@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Challenge, ChallengeStatus, ChallengeType } from '../model/challenge.model';
+import { Challenge, ChallengeStatus, ChallengeType } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
 
 @Component({

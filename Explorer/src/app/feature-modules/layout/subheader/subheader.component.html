@@ -62,4 +62,7 @@
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['diaries']">Diaries</button>
 
+  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
+    [routerLink]="['challenges/browse']">Browse Challenges</button>
+
 </mat-toolbar>

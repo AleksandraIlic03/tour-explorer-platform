@@ -2,7 +2,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/env/environment';
-import { Challenge } from './model/challenge.model';
+import { Challenge } from './challenge.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 
 @Injectable({
@@ -31,5 +31,10 @@ export class ChallengeService {
 
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
+  }
+
+  // Tourist endpoints
+  getAllForTourist(): Observable<Challenge[]> {
+    return this.http.get<Challenge[]>(environment.apiHost + 'tourist/challenges');
   }
 }

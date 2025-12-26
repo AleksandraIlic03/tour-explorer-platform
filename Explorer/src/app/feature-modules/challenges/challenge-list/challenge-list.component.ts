@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Challenge, ChallengeStatus, ChallengeType } from '../model/challenge.model';
+import { Challenge, ChallengeStatus, ChallengeType } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 
