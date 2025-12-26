@@ -58,6 +58,7 @@ export class ClubListComponent implements OnInit, OnChanges {
     this.clubService.getClubs().subscribe({
       next: (clubs) => {
         this.allClubs = clubs || [];
+        this.loadMembershipStatuses();
         this.filterClubsByTab();
         this.clubs.forEach((c: any, i: number) => {
           const key = c.id ?? i;
@@ -163,5 +164,52 @@ export class ClubListComponent implements OnInit, OnChanges {
       );
       this.clubs = this.myClubs;
     }
+  }
+
+  loadMembershipStatuses(): void {
+    if (this.currentUserRole !== 'tourist') return;
+    
+    this.allClubs.forEach(club => {
+      if (club.ownerId !== this.currentUserId) {
+        this.clubService.getMembershipStatus(club.id).subscribe({
+          next: (response) => {
+            club.membershipStatus = response.Status;
+          },
+          error: () => {
+            club.membershipStatus = 'None';
+          }
+        });
+      }
+    });
+  }
+
+  requestToJoin(club: any): void {
+    club.requestingJoin = true;
+    this.clubService.requestToJoin(club.id).subscribe({
+      next: (response) => {
+        club.membershipStatus = 'Pending';
+        club.requestingJoin = false;
+        alert(response.message || 'Join request sent successfully!');
+      },
+      error: (err) => {
+        club.requestingJoin = false;
+        alert(err?.error?.message || 'Failed to send join request');
+      }
+    });
+  }
+
+  cancelJoinRequest(club: any): void {
+    club.cancellingRequest = true;
+    this.clubService.cancelJoinRequest(club.id).subscribe({
+      next: (response) => {
+        club.membershipStatus = 'None';
+        club.cancellingRequest = false;
+        alert(response.message || 'Join request cancelled successfully!');
+      },
+      error: (err) => {
+        club.cancellingRequest = false;
+        alert(err?.error?.message || 'Failed to cancel join request');
+      }
+    });
   }
 }

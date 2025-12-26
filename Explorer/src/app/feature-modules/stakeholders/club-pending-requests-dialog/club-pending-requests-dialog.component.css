@@ -1,0 +1,31 @@
+.request-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.request-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+}
+.request-item .info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.request-item .name {
+  font-weight: 600;
+}
+.request-item .date {
+  font-size: 0.9rem;
+  color: #666;
+}
+.request-item .actions {
+  display: flex;
+  gap: 8px;
+}

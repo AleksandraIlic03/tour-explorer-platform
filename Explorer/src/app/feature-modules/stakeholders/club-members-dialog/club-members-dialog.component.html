@@ -14,12 +14,15 @@
   </div>
 
   <div *ngIf="!loading && !error && members.length > 0" class="members-list">
+    <div *ngIf="clubClosed" class="closed-info">
+      <p>The club is closed — members cannot be removed.</p>
+    </div>
     <div *ngFor="let member of members" class="member-item">
       <div class="member-info">
         <span class="member-name">{{ member.name }} {{ member.surname }}</span>
         <span class="member-username">@{{ member.username }}</span>
       </div>
-      <button class="remove-btn" (click)="removeMember(member)" title="Remove member">✕</button>
+      <button class="remove-btn" (click)="removeMember(member)" title="Remove member" [disabled]="clubClosed">✕</button>
     </div>
   </div>
 </mat-dialog-content>

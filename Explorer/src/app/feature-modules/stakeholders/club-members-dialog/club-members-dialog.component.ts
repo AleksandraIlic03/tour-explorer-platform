@@ -11,6 +11,7 @@ export class ClubMembersDialogComponent implements OnInit {
   members: any[] = [];
   loading: boolean = true;
   error: string | null = null;
+  clubClosed: boolean = false;
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: { clubId: number },
@@ -19,6 +20,7 @@ export class ClubMembersDialogComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.clubClosed = !!(this.data as any).clubClosed;
     this.loadMembers();
   }
 
@@ -39,6 +41,10 @@ export class ClubMembersDialogComponent implements OnInit {
   }
 
   removeMember(member: any): void {
+    if (this.clubClosed) {
+      alert('Cannot remove members while the club is closed.');
+      return;
+    }
     const confirmed = window.confirm(`Are you sure you want to remove ${member.name} ${member.surname} from the club?`);
     if (!confirmed) return;
 
