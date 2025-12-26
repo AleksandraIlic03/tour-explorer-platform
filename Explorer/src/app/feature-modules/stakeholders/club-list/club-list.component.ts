@@ -19,6 +19,9 @@ export class ClubListComponent implements OnInit, OnChanges {
   imageIndexes: Record<string | number, number> = {};
   currentUserId: number | null = null;
   currentUserRole: string | null = null;
+  activeTab: 'all' | 'my' = 'all';
+  allClubs: any[] = [];
+  myClubs: any[] = [];
 
   constructor(private clubService: ClubService, private router: Router, private auth: AuthService) { }
 
@@ -54,7 +57,9 @@ export class ClubListComponent implements OnInit, OnChanges {
     this.error = null;
     this.clubService.getClubs().subscribe({
       next: (clubs) => {
-        this.clubs = clubs || [];
+        this.allClubs = clubs || [];
+        this.loadMembershipStatuses();
+        this.filterClubsByTab();
         this.clubs.forEach((c: any, i: number) => {
           const key = c.id ?? i;
           this.imageIndexes[key] = 0;
@@ -112,6 +117,11 @@ export class ClubListComponent implements OnInit, OnChanges {
     return this.currentUserId !== null && c.creatorId === this.currentUserId;
   }
 
+  viewClubDetails(c: any): void {
+    if (!c?.id) return;
+    this.router.navigate(['/clubs/details', c.id]);
+  }
+
   editClub(c: any): void {
     if (!c?.id) return;
     if (this.editClubEvent.observers && this.editClubEvent.observers.length) {
@@ -135,6 +145,70 @@ export class ClubListComponent implements OnInit, OnChanges {
       },
       error: (err) => {
         this.error = 'Error deleting club';
+      }
+    });
+  }
+
+  switchTab(tab: 'all' | 'my'): void {
+    this.activeTab = tab;
+    this.filterClubsByTab();
+  }
+
+  private filterClubsByTab(): void {
+    if (this.activeTab === 'all') {
+      this.clubs = this.allClubs;
+    } else {
+      this.myClubs = this.allClubs.filter(club => 
+        club.creatorId === this.currentUserId || 
+        club.members?.some((m: any) => m.id === this.currentUserId)
+      );
+      this.clubs = this.myClubs;
+    }
+  }
+
+  loadMembershipStatuses(): void {
+    if (this.currentUserRole !== 'tourist') return;
+    
+    this.allClubs.forEach(club => {
+      if (club.ownerId !== this.currentUserId) {
+        this.clubService.getMembershipStatus(club.id).subscribe({
+          next: (response) => {
+            club.membershipStatus = response.Status;
+          },
+          error: () => {
+            club.membershipStatus = 'None';
+          }
+        });
+      }
+    });
+  }
+
+  requestToJoin(club: any): void {
+    club.requestingJoin = true;
+    this.clubService.requestToJoin(club.id).subscribe({
+      next: (response) => {
+        club.membershipStatus = 'Pending';
+        club.requestingJoin = false;
+        alert(response.message || 'Join request sent successfully!');
+      },
+      error: (err) => {
+        club.requestingJoin = false;
+        alert(err?.error?.message || 'Failed to send join request');
+      }
+    });
+  }
+
+  cancelJoinRequest(club: any): void {
+    club.cancellingRequest = true;
+    this.clubService.cancelJoinRequest(club.id).subscribe({
+      next: (response) => {
+        club.membershipStatus = 'None';
+        club.cancellingRequest = false;
+        alert(response.message || 'Join request cancelled successfully!');
+      },
+      error: (err) => {
+        club.cancellingRequest = false;
+        alert(err?.error?.message || 'Failed to cancel join request');
       }
     });
   }

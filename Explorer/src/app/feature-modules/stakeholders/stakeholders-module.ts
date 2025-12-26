@@ -7,6 +7,10 @@ import { MaterialModule } from 'src/app/infrastructure/material/material.module'
 // Club komponente
 import { ClubListComponent } from './club-list/club-list.component';
 import { ClubFormComponent } from './club-form/club-form.component';
+import { ClubDetailsComponent } from './club-details/club-details.component';
+import { ClubInviteDialogComponent } from './club-invite-dialog/club-invite-dialog.component';
+import { ClubMembersDialogComponent } from './club-members-dialog/club-members-dialog.component';
+import { ClubPendingRequestsDialogComponent } from './club-pending-requests-dialog/club-pending-requests-dialog.component';
 
 // Stranice profila
 import { ProfilePageComponent } from './user-profile/profile-page/profile-page.component';
@@ -27,6 +31,10 @@ import { DiaryDetailsComponent } from './diary-details/diary-details.component';
   declarations: [    
     ClubListComponent,
     ClubFormComponent,
+    ClubDetailsComponent,
+    ClubInviteDialogComponent,
+    ClubMembersDialogComponent,
+    ClubPendingRequestsDialogComponent,
     ProfilePageComponent,
     EditProfilePageComponent,
     RatingsComponent,
@@ -47,6 +55,7 @@ import { DiaryDetailsComponent } from './diary-details/diary-details.component';
     RouterModule.forChild([
       { path: '', component: ClubListComponent },
       { path: 'new', component: ClubFormComponent },
+      { path: 'details/:id', component: ClubDetailsComponent },
       { path: 'edit/:id', component: ClubFormComponent }
     ])
   ],
