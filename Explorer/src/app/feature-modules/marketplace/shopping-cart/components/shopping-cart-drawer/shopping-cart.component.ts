@@ -12,9 +12,9 @@ import { Router } from '@angular/router';
 export class ShoppingCartComponent implements OnInit {
   isOpen = false;
   cart: ShoppingCart | null = null;
-  touristId : number;
+  touristId: number;
 
-  constructor(private router: Router, private cartService: ShoppingCartService, private authService: AuthService) {}
+  constructor(private router: Router, private cartService: ShoppingCartService, private authService: AuthService) { }
 
   ngOnInit(): void {
     this.authService.user$.subscribe(user => {
@@ -26,7 +26,7 @@ export class ShoppingCartComponent implements OnInit {
 
     this.cartService.cartState.subscribe(state => {
       this.isOpen = state;
-      if(this.isOpen) this.loadCart();
+      if (this.isOpen) this.loadCart();
     });
   }
 
@@ -39,7 +39,7 @@ export class ShoppingCartComponent implements OnInit {
   }
 
   toggleDrawer(): void {
-    if(!this.isOpen) this.loadCart();
+    if (!this.isOpen) this.loadCart();
     this.cartService.toggleCart();
   }
 
@@ -49,7 +49,11 @@ export class ShoppingCartComponent implements OnInit {
   }
 
   checkout(): void {
-    this.cartService.checkout(this.touristId).subscribe();
-    this.toggleDrawer();
+    this.cartService.checkout(this.touristId).subscribe({
+      next: (cart) => {
+        this.toggleDrawer();
+      },
+      error: err => console.error('Checkout failed', err)
+    });
   }
 }

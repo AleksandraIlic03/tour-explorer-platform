@@ -13,8 +13,8 @@ import { RatingsOverviewComponent } from 'src/app/feature-modules/administration
 import { FacilitiesComponent } from 'src/app/feature-modules/administration/facilities/facilities.component';
 
 // Stakeholders
-import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/profile-page/profile-page.component';
-import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/edit-profile-page/edit-profile-page.component';
+import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/user-profile/profile-page/profile-page.component';
+import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/user-profile/edit-profile-page/edit-profile-page.component';
 import { RatingsComponent } from 'src/app/feature-modules/stakeholders/ratings/ratings.component';
 import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholders/tourist-preferences/tourist-preferences.component';
 import { DiaryListComponent } from 'src/app/feature-modules/stakeholders/diary-list/diary-list.component';
@@ -52,6 +52,10 @@ const routes: Routes = [
   { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
   { path: 'admin/ratings', component: RatingsOverviewComponent, canActivate: [AuthGuard] },
   { path: 'facilities', component: FacilitiesComponent, canActivate: [AuthGuard] },
+
+  // Challenges (admin and tourist)
+  { path: 'administration/challenges', loadChildren: () => import('src/app/feature-modules/challenges/challenges.module').then(m => m.ChallengesModule), canActivate: [AuthGuard] },
+  { path: 'challenges', loadChildren: () => import('src/app/feature-modules/challenges/challenges.module').then(m => m.ChallengesModule), canActivate: [AuthGuard] },
 
   // Ratings (turista/autor)
   { path: 'ratings', component: RatingsComponent },

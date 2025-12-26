@@ -20,19 +20,5 @@ div {
 }
 
 .cart-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.cart-icon {
-  height: 1.2em;
-  width: 1.2em;
-  aspect-ratio: 1;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vertical-align: middle;
+  margin-left: -8px;
 }

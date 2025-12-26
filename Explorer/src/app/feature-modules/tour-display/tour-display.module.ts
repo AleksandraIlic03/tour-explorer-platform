@@ -8,7 +8,6 @@ import { TextFieldModule } from '@angular/cdk/text-field';
 import { MatTabsModule } from '@angular/material/tabs';
 
 import { TourListComponent } from './components/tour-list/tour-list.component';
-import { TourCardComponent } from './components/tour-card/tour-card.component';
 import { TourDetailComponent } from './components/tour-detail/tour-detail.component';
 import { KeyPointDetailComponent } from './components/keypoint-detail/keypoint-detail.component';
 import { MarketplaceModule } from '../marketplace/marketplace.module';
@@ -20,11 +19,9 @@ const routes: Routes = [
   { path: ':tourId/keypoints/:keyPointId', component: KeyPointDetailComponent }
 ];
 
-
 @NgModule({
   declarations: [
     TourListComponent,
-    TourCardComponent,
     TourDetailComponent,
     KeyPointDetailComponent
   ],
