@@ -22,6 +22,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { AuthorAnalyticsComponent } from './author-analytics/author-analytics.component';
+import { NgChartsModule } from 'ng2-charts';
 
 @NgModule({
   declarations: [
@@ -50,7 +51,8 @@ import { AuthorAnalyticsComponent } from './author-analytics/author-analytics.co
     DragDropModule,
     MatProgressSpinnerModule,
     SharedModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    NgChartsModule
   ],
   exports: [
     ToursComponent,

@@ -6,6 +6,7 @@ import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Equipment } from 'src/app/feature-modules/administration/model/equipment.model';
+import { ToursByPrice } from './model/author-analytics.model';
 
 @Injectable({
   providedIn: 'root'
@@ -82,5 +83,9 @@ export class TourAuthoringService {
 
   removeEquipmentFromTour(tourId: number, equipmentId: number): Observable<Tour> {
     return this.http.delete<Tour>(environment.apiHost + `tours/${tourId}/equipment/${equipmentId}`);
+  }
+
+  getToursCountByPrice(userId: number): Observable<ToursByPrice[]> {
+    return this.http.get<ToursByPrice[]>(environment.apiHost + `tours/analytics/by-price?userId=${userId}`);
   }
 }

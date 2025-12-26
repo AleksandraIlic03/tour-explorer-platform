@@ -1,0 +1,36 @@
+.author-analytics-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.tab-content {
+  padding: 32px 24px;
+  background: white;
+  min-height: 300px;
+}
+
+.tab-content h3 {
+  margin: 0 0 8px 0;
+  color: var(--text-dark);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 0 0 16px 0;
+  color: var(--text-medium);
+  font-size: 0.875rem;
+}
+
+.chart-container {
+  position: relative;
+  height: 360px;
+}
+
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+}

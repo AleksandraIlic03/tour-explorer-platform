@@ -1,1 +1,40 @@
-<p>author-analytics works!</p>
+<div class="author-analytics-container">
+  <mat-tab-group>
+    <!-- Tab 1: Tours by Price -->
+    <mat-tab label="Tours by Price">
+      <div class="tab-content">
+        <h3>Tours by Price Range</h3>
+        <p class="subtitle">
+          Number of your tours in each price range.
+        </p>
+
+        <div class="chart-container" *ngIf="!isLoading; else loadingTpl">
+          <canvas
+            baseChart
+            [data]="barChartData"
+            [type]="barChartType"
+            [options]="barChartOptions">
+          </canvas>
+        </div>
+
+        <ng-template #loadingTpl>
+          <div class="loading-container">
+            <mat-progress-spinner
+              mode="indeterminate"
+              diameter="40">
+            </mat-progress-spinner>
+          </div>
+        </ng-template>
+      </div>
+    </mat-tab>
+
+    <!-- Ovdje kasnije možeš dodavati nove tabove za druge analitike -->
+    <!--
+    <mat-tab label="By Difficulty">
+      <div class="tab-content">
+        ... drugi grafici ...
+      </div>
+    </mat-tab>
+    -->
+  </mat-tab-group>
+</div>
