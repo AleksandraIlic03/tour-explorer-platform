@@ -1,5 +1,6 @@
 <div class="toast-container">
   <div *ngFor="let toast of toasts" class="toast" [ngClass]="toast.type">
-    {{ toast.message }}
+    <span class="toast-message">{{ toast.message }}</span>
+    <button class="toast-close" (click)="removeToast(toast)" aria-label="Zatvori">&times;</button>
   </div>
 </div>

@@ -77,7 +77,7 @@ export class TourDisplayService {
         { params: { userId } });
     }
 
-    isTourPurchased(tourId: number, touristId: number): Observable<TourPurchaseToken> {
-      return this.http.get<TourPurchaseToken>(`${this.tokenUrl}/${touristId}`, { params: { tourId } });
+    isTourPurchased(tourId: number, touristId: number): Observable<TourPurchaseToken | null> {
+        return this.http.get<TourPurchaseToken | null>(`${this.tokenUrl}/${touristId}`,{ params: { tourId } });
     }
 }

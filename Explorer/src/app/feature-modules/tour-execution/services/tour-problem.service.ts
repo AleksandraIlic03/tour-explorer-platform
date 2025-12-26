@@ -96,5 +96,10 @@ export class TourProblemService {
     );
   }
 
+  getUserCompletedTours(userId: number): Observable<{ tourId: number, name: string }[]> {
+    return this.http.get<{ tourId: number, name: string }[]>(
+      `${environment.apiHost}tourist/problemreporting/${userId}/completed-tours`
+    );
+  }
 
 }

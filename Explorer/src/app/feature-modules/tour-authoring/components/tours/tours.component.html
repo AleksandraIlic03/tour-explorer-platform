@@ -1,73 +1,24 @@
-<div id="tours">
-    <p>Tours</p>
-    <hr>
-    <div id="tour-details">
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Description</th>
-                    <th>Difficulty</th>
-                    <th>Tags</th>
-                    <th>Price</th>
-                    <th>Status</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let tour of tours">
-                    <td>{{tour.name}}</td>
-                    <td>{{tour.description}}</td>
-                    <td>{{tour.difficulty}}</td>
-                    <td>
-                        <span *ngFor="let tag of tour.tags" class="tag-pill">{{ tag }}</span>
-                    </td>
-                    <td>{{tour.price}}</td>
-                    <td>{{tour.status}}</td>
-                    <td class="action-buttons">
-                        <button color="primary" (click)="onEditClicked(tour)" mat-icon-button>
-                            <mat-icon>edit</mat-icon>
-                        </button>
-                        <!-- Delete samo za Draft -->
-                        <button *ngIf="tour.status === 'Draft'" color="accent" (click)="deleteTour(tour.id || 0)" mat-icon-button>
-                            <mat-icon>delete</mat-icon>
-                        </button>
-
-                        <!-- Publish samo za Draft -->
-                        <button *ngIf="tour.status === 'Draft'"
-                                color="primary"
-                                (click)="publishTour(tour)" 
-                                mat-icon-button>
-                            <mat-icon>cloud_upload</mat-icon>
-                        </button>
-
-                        <!-- Archive samo za Published -->
-                        <button *ngIf="tour.status === 'Published'"
-                                color="warn"
-                                (click)="archiveTour(tour)" 
-                                mat-icon-button>
-                            <mat-icon>archive</mat-icon>
-                        </button>
-
-                        <!-- Reactivate samo za Archived -->
-                        <button *ngIf="tour.status === 'Archived'"
-                                color="primary"
-                                (click)="reactivateTour(tour)" 
-                                mat-icon-button>
-                            <mat-icon>unarchive</mat-icon>
-                        </button>
-                    </td>
-                </tr>
-            </tbody>
-            <tfoot>
-                <tr>
-                    <td colspan="7" style="text-align: center; background-color: white; border: none;">
-                        <button color="primary" (click)="onAddClicked()" mat-icon-button>
-                            <mat-icon>add</mat-icon>
-                        </button>
-                    </td>
-                </tr>
-            </tfoot>
-        </table>
+<div class="tour-list-container">
+  <div class="tour-list-header">
+    <div>
+        <h1>Manage Tours</h1>
+        <p>Manage your tours with ease. Create new tours, refine the details, publish them for others to discover, or archive them when they're no longer active.</p>
     </div>
+
+    <button mat-raised-button color="primary" (click)="onAddClicked()">Create Tour</button>
+  </div>
+
+  <div class="tour-list">
+    <app-tour-card *ngFor="let tour of tours"
+        [tour]="tour" [authorTours]="true"
+        (editTour)="onEditClicked($event)" (deleteTour)="deleteTour($event)"
+        (publishTour)="publishTour($event)" (archiveTour)="archiveTour($event)" (reactivateTour)="reactivateTour($event)">
+    </app-tour-card>
+  </div>
+
+  <div class="tour-list-empty" *ngIf="tours.length === 0" (click)="onAddClicked()">
+    <mat-icon>add_circle_outline</mat-icon>
+    <h3>You haven't created any tours</h3>
+    <p>Create your first tour to start sharing new experiences</p>
+  </div>
 </div>

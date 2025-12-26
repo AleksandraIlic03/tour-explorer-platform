@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Tour, TourDifficulty, TourStatus, TransportType } from '../../models/tour.model';
+import { Tour, TourDifficulty, TourStatus } from '../../models/tour.model';
 import { TourAuthoringService } from '../../services/tour-authoring.service';
 import { CreateKeyPointDto, KeyPoint } from '../../models/key-point.model';
 import { MapComponent } from 'src/app/shared/map/map.component';

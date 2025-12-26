@@ -13,8 +13,8 @@ import { RatingsOverviewComponent } from 'src/app/feature-modules/administration
 import { FacilitiesComponent } from 'src/app/feature-modules/administration/components/facilities/facilities.component';
 
 // Stakeholders
-import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/profile-page/profile-page.component';
-import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/edit-profile-page/edit-profile-page.component';
+import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/user-profile/profile-page/profile-page.component';
+import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/user-profile/edit-profile-page/edit-profile-page.component';
 import { RatingsComponent } from 'src/app/feature-modules/stakeholders/components/ratings/ratings.component';
 import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholders/components/tourist-preferences/tourist-preferences.component';
 import { DiaryListComponent } from 'src/app/feature-modules/stakeholders/components/diary-list/diary-list.component';

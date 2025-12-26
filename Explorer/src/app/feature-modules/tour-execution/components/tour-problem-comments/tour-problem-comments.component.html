@@ -1,5 +1,44 @@
 <div class="comments-container">
 
+  <!-- Problem Details Section -->
+  <div class="problem-details-card" *ngIf="problem">
+    <h2 class="section-header">Problem Details</h2>
+    
+    <div class="details-grid">
+      <div class="detail-item">
+        <span class="detail-label">Tour:</span>
+        <span class="detail-value">{{ problem.tourName || 'Tour #' + problem.tourId }}</span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="detail-label">Category:</span>
+        <span class="detail-value">{{ getCategoryLabel(problem.category) }}</span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="detail-label">Priority:</span>
+        <span [class]="'priority-badge ' + getPriorityClass(problem.priority)">
+          {{ getPriorityLabel(problem.priority) }}
+        </span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="detail-label">Time of Occurrence:</span>
+        <span class="detail-value">{{ problem.occurredAt | date: 'dd/MM/yyyy HH:mm':'':'en-GB' }}</span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="detail-label">Created:</span>
+        <span class="detail-value">{{ problem.createdAt | date: 'dd/MM/yyyy HH:mm':'':'en-GB' }}</span>
+      </div>
+    </div>
+    
+    <div class="description-section">
+      <span class="detail-label">Description:</span>
+      <p class="description-text">{{ problem.description }}</p>
+    </div>
+  </div>
+
   <h2 class="mini-header">Problem Status</h2>
 
   <div class="problem-info" *ngIf="problem">

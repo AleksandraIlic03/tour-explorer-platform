@@ -4,7 +4,6 @@ import { TourAuthoringService } from '../../services/tour-authoring.service';
 import { Tour } from '../../models/tour.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { HttpErrorResponse } from '@angular/common/http';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
@@ -13,7 +12,6 @@ import { ToastService } from 'src/app/shared/toasts/toast.service';
   styleUrls: ['./tours.component.css']
 })
 export class ToursComponent implements OnInit {
-
   tours: Tour[] = [];
   authorId: number;
   
@@ -31,19 +29,13 @@ export class ToursComponent implements OnInit {
   
   deleteTour(id: number): void {
     this.service.deleteTour(id).subscribe({
-      next: () => {
-        this.getTours();
-      },
+      next: () => this.getTours()
     })
   }
 
   getTours(): void {
     this.service.getToursByAuthor(this.authorId).subscribe({
-      next: (result: PagedResults<Tour>) => {
-        this.tours = result.results;
-      },
-      error: () => {
-      }
+      next: (result: PagedResults<Tour>) => this.tours = result.results
     })
   }
 
@@ -58,18 +50,13 @@ export class ToursComponent implements OnInit {
   publishTour(tour: Tour): void {
     if (!tour.id) return;
 
-    // 1) Frontend validacija prije poziva backa
     const errors = this.validateTourForPublish(tour);
     if (errors.length > 0) {
-      const message =
-        'Tour cannot be published. Please fix the following:\n' +
-        errors.map(e => e).join('\n');
-
+      const message = 'Tour cannot be published. Please fix the following:\n' + errors.map(e => e).join('\n');
       this.toastService.error(message, 8000);
-      return; // NE zovemo backend → nema exception-a
+      return;
     }
 
-    // 2) Ako je sve ok, pozovi backend
     this.service.publishTour(tour.id).subscribe({
       next: () => {
         this.toastService.success('Tour was successfully published.');
@@ -77,7 +64,6 @@ export class ToursComponent implements OnInit {
       },
       error: (err) => {
         console.error('Publish failed', err);
-        // ovde možeš ostaviti fallback poruku ako ipak nešto krene po zlu na serveru
         this.toastService.error('Publishing failed on server. Please try again.');
       }
     });
@@ -88,9 +74,7 @@ export class ToursComponent implements OnInit {
 
     this.service.archiveTour(tour.id).subscribe({
       next: () => this.getTours(),
-      error: (err) => {
-        console.error('Archive failed', err);
-      }
+      error: (err) => console.error('Archive failed', err)
     });
   }
 
@@ -99,44 +83,27 @@ export class ToursComponent implements OnInit {
 
     this.service.reactivateTour(tour.id).subscribe({
       next: () => this.getTours(),
-      error: (err) => {
-        console.error('Reactivate failed', err);
-      }
+      error: (err) => console.error('Reactivate failed', err)
     });
   }
 
   private validateTourForPublish(tour: Tour): string[] {
     const errors: string[] = [];
 
-    // 1) Osnovni podaci
-    if (!tour.name || tour.name.trim().length === 0) {
-      errors.push('Name is required.');
-    }
-    if (!tour.description || tour.description.trim().length === 0) {
-      errors.push('Description is required.');
-    }
-    if (!tour.difficulty) {
-      errors.push('Difficulty is required.');
-    }
-    if (!tour.tags || tour.tags.length === 0) {
-      errors.push('At least one tag is required.');
-    }
+    if (!tour.name || tour.name.trim().length === 0) errors.push('Name is required.');
 
-    // 2) Bar dve ključne tačke
-    if (!tour.keyPoints || tour.keyPoints.length < 2) {
-      errors.push('At least 2 key points are required.');
-    }
+    if (!tour.description || tour.description.trim().length === 0) errors.push('Description is required.');
 
-    // 3) Bar jedno trajanje (walking / bicycle / car)
-    const hasDuration =
-      tour.durations &&
-      tour.durations.some(d => d.durationMinutes && d.durationMinutes > 0);
+    if (!tour.difficulty) errors.push('Difficulty is required.');
 
-    if (!hasDuration) {
-      errors.push('At least one duration (walking, bicycle or car) must be defined.');
-    }
+    if (!tour.tags || tour.tags.length === 0) errors.push('At least one tag is required.');
+
+    if (!tour.keyPoints || tour.keyPoints.length < 2) errors.push('At least 2 key points are required.');
+
+    const hasDuration = tour.durations && tour.durations.some(d => d.durationMinutes && d.durationMinutes > 0);
+
+    if (!hasDuration) errors.push('At least one duration (walking, bicycle or car) must be defined.');
 
     return errors;
   }
 }
-

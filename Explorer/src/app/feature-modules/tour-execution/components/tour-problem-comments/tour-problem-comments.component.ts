@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TourProblemService } from '../../services/tour-problem.service';
-import { TourProblem, Comment, CreateCommentDto } from '../../models/tour-problem.model';
+import { TourProblem, CreateCommentDto, ProblemCategory, ProblemPriority } from '../../models/tour-problem.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { ProblemPriority } from '../../models/tour-problem.model';
 
 @Component({
   selector: 'xp-tour-problem-comments',
@@ -212,15 +211,35 @@ export class TourProblemCommentsComponent implements OnInit {
     });
   }
 
-  getPriorityLabel(priority: ProblemPriority): string {
-  const labels: { [key in ProblemPriority]: string } = {
-    [ProblemPriority.Low]: 'Low',
-    [ProblemPriority.Medium]: 'Medium',
-    [ProblemPriority.High]: 'High',
-    [ProblemPriority.Critical]: 'Critical'
-  };
-  return labels[priority];
-}
+  getCategoryLabel(category: ProblemCategory): string {
+    const labels: { [key in ProblemCategory]: string } = {
+      [ProblemCategory.Safety]: 'Safety',
+      [ProblemCategory.Navigation]: 'Navigation',
+      [ProblemCategory.Content]: 'Content',
+      [ProblemCategory.Accessibility]: 'Accessibility',
+      [ProblemCategory.Other]: 'Other'
+    };
+    return labels[category];
+  }
 
+  getPriorityLabel(priority: ProblemPriority): string {
+    const labels: { [key in ProblemPriority]: string } = {
+      [ProblemPriority.Low]: 'Low',
+      [ProblemPriority.Medium]: 'Medium',
+      [ProblemPriority.High]: 'High',
+      [ProblemPriority.Critical]: 'Critical'
+    };
+    return labels[priority];
+  }
+
+  getPriorityClass(priority: ProblemPriority): string {
+    const classes: { [key in ProblemPriority]: string } = {
+      [ProblemPriority.Low]: 'priority-low',
+      [ProblemPriority.Medium]: 'priority-medium',
+      [ProblemPriority.High]: 'priority-high',
+      [ProblemPriority.Critical]: 'priority-critical'
+    };
+    return classes[priority];
+  }
 
 }
