@@ -10,6 +10,7 @@ import { PositionService } from 'src/app/feature-modules/tour-map/services/posit
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { KeypointInfo } from 'src/app/feature-modules/tour-execution/models/keypoint-info.model';
 import { KeyPoint } from 'src/app/feature-modules/tour-authoring/models/key-point.model';
+import { Challenge } from 'src/app/feature-modules/challenges/challenge.model';
 
 @Component({
   selector: 'app-map',
@@ -49,6 +50,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
   @Input() markers: Monument[] = [];
   @Input() facilities: Facility[] = [];
   @Input() keyPoints: KeyPoint[] = [];
+  @Input() challenges: Challenge[] = [];
   @Input() isLocationPicker: boolean = false;
   @Input() showKeyPointsRoute: boolean = false; // Da li prikazati rutu između key points
   @Input() initialLocation?: { latitude: number, longitude: number };
@@ -158,7 +160,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
 
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.map && (changes['markers'] || changes['facilities'] || changes['keyPoints'])) {
+    if (this.map && (changes['markers'] || changes['facilities'] || changes['keyPoints'] || changes['challenges'])) {
       this.addMarkers();
 
       // Update route if keyPoints changed and showKeyPointsRoute is enabled
@@ -229,6 +231,17 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
         const marker = L.marker([f.latitude, f.longitude], { icon: this.basicIcon })
           .addTo(this.map)
           .bindPopup(`<b>${f.name}</b><br>${typeName}`);
+        this.displayedMarkers.push(marker);
+        markerBounds.extend(marker.getLatLng());
+        hasMarkers = true;
+      });
+    }
+
+    if (this.challenges && this.challenges.length > 0) {
+      this.challenges.forEach(c => {
+        const marker = L.marker([c.latitude, c.longitude], { icon: this.keyPointIcon })
+          .addTo(this.map)
+          .bindPopup(`<b>${c.name}</b><br>XP: ${c.experiencePoints}`);
         this.displayedMarkers.push(marker);
         markerBounds.extend(marker.getLatLng());
         hasMarkers = true;

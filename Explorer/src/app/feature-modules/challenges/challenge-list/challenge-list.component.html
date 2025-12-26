@@ -1,0 +1,42 @@
+<div class="challenge-container">
+  <div class="header">
+    <h2>Challenges Management</h2>
+    <button mat-raised-button color="primary" (click)="onCreateNew()">
+      Create New Challenge
+    </button>
+  </div>
+
+  <div class="challenges-table" *ngIf="challenges.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>XP</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let challenge of challenges">
+          <td>{{ challenge.name }}</td>
+          <td>{{ getTypeLabel(challenge.type) }}</td>
+          <td>{{ challenge.experiencePoints }}</td>
+          <td>
+            <span [class]="'status-badge ' + getStatusClass(challenge.status)">
+              {{ getStatusLabel(challenge.status) }}
+            </span>
+          </td>
+          <td class="actions">
+            <button mat-raised-button color="primary" (click)="onEdit(challenge)">Edit</button>
+            <button mat-raised-button color="accent" (click)="onDelete(challenge.id!)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="no-data" *ngIf="challenges.length === 0">
+    <p>No challenges found.</p>
+  </div>
+</div>

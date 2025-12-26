@@ -45,3 +45,6 @@ Thumbs.db
 .vscode/
 ../.idea/
 package-lock.json
+
+# GitHub Copilot
+.github/copilot-instructions.md

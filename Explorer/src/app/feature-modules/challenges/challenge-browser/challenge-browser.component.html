@@ -1,0 +1,37 @@
+<div class="challenge-browser-container">
+  <div class="header">
+    <h2>Browse Challenges</h2>
+  </div>
+
+  <div class="map-wrapper">
+    <app-map 
+      [markers]="[]"
+      [facilities]="[]"
+      [keyPoints]="[]"
+      [challenges]="challenges"
+      [isLocationPicker]="false">
+    </app-map>
+
+    <div class="challenge-info-panel" *ngIf="selectedChallenge">
+      <div class="info-header">
+        <h3>{{ selectedChallenge.name }}</h3>
+        <button mat-icon-button (click)="closeInfo()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="info-content">
+        <div class="info-item">
+          <span class="label">Experience Points:</span>
+          <span class="value">{{ selectedChallenge.experiencePoints }} XP</span>
+        </div>
+        <div class="info-item" *ngIf="selectedChallenge.description">
+          <span class="label">Description:</span>
+          <p class="description">{{ selectedChallenge.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

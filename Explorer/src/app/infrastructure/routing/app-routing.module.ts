@@ -54,6 +54,10 @@ const routes: Routes = [
   { path: 'admin/ratings', component: RatingsOverviewComponent, canActivate: [AuthGuard] },
   { path: 'facilities', component: FacilitiesComponent, canActivate: [AuthGuard] },
 
+  // Challenges (admin and tourist)
+  { path: 'administration/challenges', loadChildren: () => import('src/app/feature-modules/challenges/challenges.module').then(m => m.ChallengesModule), canActivate: [AuthGuard] },
+  { path: 'challenges', loadChildren: () => import('src/app/feature-modules/challenges/challenges.module').then(m => m.ChallengesModule), canActivate: [AuthGuard] },
+
   // Ratings (turista/autor)
   { path: 'ratings', component: RatingsComponent },
 
