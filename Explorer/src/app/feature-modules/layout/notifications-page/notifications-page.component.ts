@@ -52,9 +52,13 @@ export class NotificationsPageComponent implements OnInit {
 
   private navigateToNotificationTarget(notification: Notification): void {
     if (notification.clubId) {
-      this.router.navigate(['/clubs/details', notification.clubId]);
+      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+        this.router.navigate(['/clubs/details', notification.clubId]);
+      });
     } else if (notification.actionUrl) {
-      this.router.navigate([notification.actionUrl]);
+      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+        this.router.navigate([notification.actionUrl]);
+      });
     }
   }
 
