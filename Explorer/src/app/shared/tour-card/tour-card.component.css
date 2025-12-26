@@ -1,0 +1,218 @@
+.tour-card {
+  background: var(--header-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-light);
+  padding: 20px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s ease;
+  font-family: var(--font);
+  height: 280px;
+  overflow: hidden;
+}
+
+.tour-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  border-color: var(--primary-color);
+}
+
+.tour-card-header {
+  margin-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.tour-card h3 {
+  margin: 0 0 8px 0;
+  color: var(--text-dark);
+  font-size: 1.3rem;
+  font-weight: 500;
+  line-height: 1.3;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tour-card .tour-description {
+  margin: 0 0 12px 0;
+  color: var(--text-medium);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+  min-height: 66px;
+}
+
+.tour-card .tour-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tour-card .tour-rating .star-rating {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 18px;
+}
+
+.tour-card .tour-rating .star-rating span {
+  color: #ddd;
+}
+
+.tour-card .tour-rating .star-rating span.filled {
+  color: #ffc400;
+  text-shadow: 0 0 2px rgba(255, 215, 0, 0.5);
+}
+
+.tour-card .tour-rating .rating-text {
+  font-size: 0.85rem;
+  color: var(--text-dark);
+  font-weight: 600;
+  transform: translateY(1px);
+}
+
+.tour-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  margin-bottom: 12px;
+  min-height: 32px;
+  max-height: 64px;
+  overflow: hidden;
+}
+
+.tour-card .tags .tag {
+  background: var(--subheader-bg);
+  color: var(--text-dark);
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  transition: all 0.2s ease;
+  height: 26px;
+  display: flex;
+  align-items: center;
+}
+
+.tour-card:hover .tags .tag {
+  border-color: var(--border-color);
+}
+
+.tour-card .tags .tag.tag-primary {
+  background: rgba(81, 171, 187, 0.1);
+  color: var(--primary-dark);
+  border-color: rgba(81, 171, 187, 0.2);
+}
+
+.tour-card .tags .tag.tag-accent {
+  background: rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
+  border-color: rgba(220, 38, 38, 0.2);
+}
+
+.tour-card .tour-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.tour-card .tour-price {
+  font-weight: 600;
+  color: var(--primary-dark);
+  font-size: 1.2rem;
+}
+
+.tour-card .tour-difficulty,
+.tour-card .tour-status {
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.tour-card .tour-difficulty.easy {
+  background: rgba(34, 197, 94, 0.1);
+  color: #16a34a;
+}
+
+.tour-card .tour-difficulty.medium {
+  background: rgba(234, 179, 8, 0.1);
+  color: #ca8a04;
+}
+
+.tour-card .tour-difficulty.hard {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+}
+
+.tour-authoring {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  align-items: center;
+}
+
+.tour-status-container {
+  display: flex;
+  flex-direction: row;
+  gap: 4px;
+  height: 28px;
+  align-items: center;
+}
+
+.tour-card .tour-status.draft {
+  background: rgba(13, 148, 136, 0.1);
+  color: #0d9488;
+}
+
+.tour-card .tour-status.published {
+  background: rgba(102, 51, 153, 0.1);
+  color: #661199;
+}
+
+.tour-card .tour-status.archived {
+  background: rgba(107, 114, 128, 0.1);
+  color: #6b7280;
+}
+
+.tour-modifications {
+  display: flex;
+  height: 28px;
+  align-items: center;
+}
+
+.tour-modifications button, .tour-status-container button {
+  color: var(--text-dark);
+  width: 32px !important;
+  height: 32px !important;
+  padding: 0px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+
+  &>*[role=img] {
+    width: 20px;
+    height: 20px;
+    font-size: 20px;
+
+    svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  .mat-mdc-button-touch-target {
+    width: 32px !important;
+    height: 32px !important;
+  }
+}

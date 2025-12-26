@@ -1,4 +1,6 @@
-<form [formGroup]="blogForm" (ngSubmit)="submitForm()">
+<div class="form-container">
+  <h2 class="form-title">{{ blog ? 'Edit Blog' : 'Create Blog' }}</h2>
+  <form [formGroup]="blogForm" (ngSubmit)="submitForm()">
   <mat-form-field>
     <mat-label>Title</mat-label>
     <input matInput formControlName="title" [readonly]="editMode === 'description-only' || editMode === 'read-only'" />
@@ -20,8 +22,17 @@
   </div>
 </div>
 
-  <div *ngIf="editMode === 'full'">
-    <input type="file" (change)="onFileSelected($event)" multiple [disabled]="isSubmitting" accept="image/*" />
+  <div *ngIf="editMode === 'full'" class="file-input-container">
+    <label class="file-input-label">
+      <input type="file" (change)="onFileSelected($event)" multiple [disabled]="isSubmitting" accept="image/*" id="fileInput" />
+      <span class="file-input-text">
+        <span class="file-button">Choose Files</span>
+        <span class="file-count" *ngIf="selectedFiles.length > 0">
+          {{ selectedFiles.length }} {{ selectedFiles.length === 1 ? 'file selected' : 'files selected' }}
+        </span>
+        <span class="file-count" *ngIf="selectedFiles.length === 0">No file chosen</span>
+      </span>
+    </label>
   </div>
 
   <div class="selected-images" *ngIf="selectedImagePreviews.length > 0">
@@ -72,7 +83,8 @@
     </ng-container>
 
     <ng-container *ngIf="editMode === 'read-only'">
-      <p style="color: #666; font-style: italic;">This blog is archived and cannot be edited.</p>
+      <p class="archived-message">This blog is archived and cannot be edited.</p>
     </ng-container>
   </div>
 </form>
+</div>

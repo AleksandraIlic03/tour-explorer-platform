@@ -1,0 +1,100 @@
+import { Component, OnInit } from '@angular/core';
+import { ProfileService } from '../profile.service';
+import { ProfileDto } from '../profile.dto';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { Router } from '@angular/router';
+import { FormBuilder, FormGroup } from '@angular/forms';
+
+@Component({
+  selector: 'app-edit-profile-page',
+  templateUrl: './edit-profile-page.component.html',
+  styleUrls: ['./edit-profile-page.component.css']
+})
+export class EditProfilePageComponent implements OnInit {
+  profileForm!: FormGroup;
+  userId!: number;
+  selectedFile?: File;
+  imagePreview?: string;
+  existingImagePath?: string;
+
+  constructor(
+    private fb: FormBuilder,
+    private profileService: ProfileService,
+    private authService: AuthService,
+    public router: Router
+  ) {}
+
+  onFileSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    
+    if (input.files && input.files[0]) {
+      this.selectedFile = input.files[0];
+      const reader = new FileReader();
+      
+      reader.onload = (e: ProgressEvent<FileReader>) => {
+        if (e.target && e.target.result) {
+          this.imagePreview = e.target.result as string;
+        }
+      };
+      
+      reader.readAsDataURL(this.selectedFile);
+    }
+  }
+
+  ngOnInit(): void {
+    const user = this.authService.user$.value;
+    if (!user || !user.id) return;
+
+    this.userId = user.id;
+
+    this.profileService.getProfile(this.userId).subscribe(profile => {
+      this.existingImagePath = profile.profileImagePath || profile.profileImageBase64 || undefined;
+      
+      if (this.existingImagePath) {
+        if (this.existingImagePath.startsWith('data:')) {
+          this.imagePreview = this.existingImagePath;
+        } else {
+          this.imagePreview = this.profileService.getFullImageUrl(this.existingImagePath);
+        }
+      }
+
+      this.profileForm = this.fb.group({
+        name: [profile.name],
+        surname: [profile.surname],
+        email: [profile.email],
+        biography: [profile.biography],
+        motto: [profile.motto]
+      });
+    });
+  }
+
+  save(): void {
+    if (!this.profileForm.valid) return;
+
+    const formData = new FormData();
+    formData.append('Name', this.profileForm.value.name || '');
+    formData.append('Surname', this.profileForm.value.surname || '');
+    formData.append('Email', this.profileForm.value.email || '');
+    formData.append('Biography', this.profileForm.value.biography || '');
+    formData.append('Motto', this.profileForm.value.motto || '');
+    
+    if (this.selectedFile) {
+      formData.append('ProfileImage', this.selectedFile, this.selectedFile.name);
+    }
+
+    this.profileService.updateProfile(this.userId, formData).subscribe({
+      next: () => this.router.navigate(['/profile']),
+      error: err => console.error('Error updating profile:', err)
+    });
+  }
+
+  public cancel(): void {
+    this.router.navigate(['/profile']);
+  }
+
+  removeProfileImage(): void {
+    this.imagePreview = undefined;
+    this.selectedFile = undefined;
+    this.existingImagePath = undefined;
+  }
+}

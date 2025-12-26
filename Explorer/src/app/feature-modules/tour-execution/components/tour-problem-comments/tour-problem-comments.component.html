@@ -1,0 +1,154 @@
+<div class="comments-container">
+
+  <!-- Problem Details Section -->
+  <div class="problem-details-card" *ngIf="problem">
+    <h2 class="section-header">Problem Details</h2>
+    
+    <div class="details-grid">
+      <div class="detail-item">
+        <span class="detail-label">Tour:</span>
+        <span class="detail-value">{{ problem.tourName || 'Tour #' + problem.tourId }}</span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="detail-label">Category:</span>
+        <span class="detail-value">{{ getCategoryLabel(problem.category) }}</span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="detail-label">Priority:</span>
+        <span [class]="'priority-badge ' + getPriorityClass(problem.priority)">
+          {{ getPriorityLabel(problem.priority) }}
+        </span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="detail-label">Time of Occurrence:</span>
+        <span class="detail-value">{{ problem.occurredAt | date: 'dd/MM/yyyy HH:mm':'':'en-GB' }}</span>
+      </div>
+      
+      <div class="detail-item">
+        <span class="detail-label">Created:</span>
+        <span class="detail-value">{{ problem.createdAt | date: 'dd/MM/yyyy HH:mm':'':'en-GB' }}</span>
+      </div>
+    </div>
+    
+    <div class="description-section">
+      <span class="detail-label">Description:</span>
+      <p class="description-text">{{ problem.description }}</p>
+    </div>
+  </div>
+
+  <h2 class="mini-header">Problem Status</h2>
+
+  <div class="problem-info" *ngIf="problem">
+
+    <h2 class="mini-header">Problem Details</h2>
+
+    <div class="info-row">
+      <strong>Tour:</strong>
+      <span>{{ problem.tourName }}</span>
+    </div>
+
+    <div class="info-row">
+      <strong>Reported by:</strong>
+      <span>{{ problem.reporterName }}</span>
+    </div>
+
+    <div class="info-row">
+      <strong>Description:</strong>
+      <span>{{ problem.description }}</span>
+    </div>
+
+    <div class="info-row">
+      <strong>Urgency:</strong>
+      <span class="priority-badge priority-{{ problem.priority }}">
+        {{ getPriorityLabel(problem.priority) }}
+      </span>
+    </div>
+
+  </div>
+
+
+  <div class="status-wrapper">
+    <div class="current-status-display" *ngIf="problem">
+      <span class="label">Current Status:</span> 
+      <span class="status-badge" [ngClass]="{'resolved': problem.isResolved, 'unresolved': !problem.isResolved}">
+        <i *ngIf="problem.isResolved" class="fas fa-check-circle"></i> 
+        <i *ngIf="!problem.isResolved" class="fas fa-exclamation-triangle"></i>  {{ problem.isResolved ? 'Resolved' : 'Unresolved' }}
+      </span>
+    </div>
+
+    <div class="status-change-control" 
+     *ngIf="problem && canChangeStatus()">
+      <label for="statusSelect">Change Status:</label>
+      <select id="statusSelect" [ngModel]="resolvedStatusModel" (ngModelChange)="updateResolvedStatus($event)">
+        <option value="true">Resolved</option>
+        <option value="false">Unresolved</option>
+      </select>
+    </div>
+  </div>
+
+
+  <div *ngIf="user?.role === 'administrator' && problem && !problem.isResolved && !problem.deadline" class="deadline-section">
+    <h3>Set Deadline</h3>
+
+    <div class="form-group">
+      <label>Deadline Date *</label>
+      <input type="date" class="form-control" [(ngModel)]="deadlineDate"/>
+    </div>
+
+    <div class="form-group">
+      <label>Deadline Time (24h format) *</label>
+      <div class="time-picker">
+        <select [(ngModel)]="deadlineHour" class="time-select">
+          <option value="" disabled>HH</option>
+          <option *ngFor="let h of hours" [value]="h">{{ h }}</option>
+        </select>
+        <span class="time-separator">:</span>
+        <select [(ngModel)]="deadlineMinute" class="time-select">
+          <option value="" disabled>MM</option>
+          <option *ngFor="let m of minutes" [value]="m">{{ m }}</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn-submit" (click)="setDeadline()">Set Deadline</button>
+    <div *ngIf="isDeadlineInvalid && (deadlineDate || deadlineHour !== undefined || deadlineMinute !== undefined)" class="deadline-error">
+      Deadline cannot be in the past.
+    </div>
+
+  </div>
+
+
+  <div *ngIf="problem?.deadline" 
+     class="deadline-display" 
+     [ngClass]="{'past-deadline': isDeadlinePast}">
+    <span class="deadline-label">Deadline:</span>
+    <span class="deadline-value">{{ problem.deadline | date:'dd/MM/yyyy HH:mm' }}</span>
+  </div>
+
+  <button *ngIf="user?.role === 'administrator'" 
+        class="btn-close-tour" 
+        [disabled]="isTourClosed || !canCloseTour()" 
+        (click)="closeTour()">
+    {{ closeTourButtonText }}
+  </button>
+
+  
+  <h2 class="mini-header">Comments</h2>
+
+  <div class="no-comments" *ngIf="comments.length === 0">No comments yet.</div>
+
+  <div class="comment-item" *ngFor="let c of comments" [ngClass]="c.authorRole">
+    <div class="comment-header">
+      <span class="author" [ngClass]="c.authorRole">{{ c.authorRole }}</span>
+      <span class="date">{{ c.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
+    </div>
+    {{ c.content }}
+  </div>
+  
+  <h3 class="add-comment-title">Add a comment</h3>
+  <textarea [(ngModel)]="newComment" placeholder="Write a comment..."></textarea>
+  <button class="btn-primary" (click)="addComment()">Submit</button>
+</div>

@@ -1,0 +1,133 @@
+.tour-problem-container {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.header h2 {
+  margin: 0;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 1.75rem;
+}
+
+.problems-table {
+  overflow-x: auto;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+thead {
+  background-color: var(--subheader-bg);
+}
+
+th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-dark);
+  border-bottom: 2px solid var(--border-color);
+  font-size: 14px;
+}
+
+th:nth-child(1) { /* Tour */
+  min-width: 300px;
+}
+
+th:nth-child(2) { /* Category */
+  min-width: 200px;
+}
+
+th:nth-child(3) { /* Priority */
+  min-width: 150px;
+}
+
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-dark);
+  font-size: 14px;
+}
+
+tbody tr:hover {
+  background-color: var(--subheader-bg);
+}
+
+.description {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.priority-badge {
+  padding: 4px 12px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.priority-low {
+  background-color: #e3f2fd;
+  color: #1976d2;
+}
+
+.priority-medium {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.priority-high {
+  background-color: #ffe0e0;
+  color: var(--error-color);
+}
+
+.priority-critical {
+  background-color: var(--error-color);
+  color: var(--text-light);
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  min-width: 140px;
+}
+
+.no-data {
+  text-align: center;
+  padding: 60px 40px;
+  color: var(--text-medium);
+  font-size: 16px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+}
+
+.overdue-problem {
+  background-color: #ffe0e0 !important;
+}
+
+.overdue-problem td {
+  font-weight: 600;
+  color: var(--error-color);
+}

@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { environment } from '../../../../env/environment';
-import { Diary } from '../model/diary.model';
+import { Diary } from '../models/diary.model';
 
 @Injectable({
   providedIn: 'root'

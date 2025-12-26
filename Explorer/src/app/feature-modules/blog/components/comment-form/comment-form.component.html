@@ -1,29 +1,29 @@
 <div class="comment-form">
-  <h4>{{ isEditing() ? 'Izmeni komentar' : 'Dodaj komentar' }}</h4>
+  <h4>{{ isEditing() ? 'Edit comment' : 'Add comment' }}</h4>
   
   <form (ngSubmit)="onSubmit()">
     <div class="form-group">
-      <label for="text">Tekst komentara:</label>
+      <label for="text">Comment text:</label>
       <textarea 
         id="text" 
         [(ngModel)]="formData.text" 
         name="text"
         rows="4"
-        placeholder="Unesite komentar..."
+        placeholder="Enter comment..."
         required>
       </textarea>
     </div>
 
     <div class="form-actions">
       <button type="submit" class="btn-submit">
-        {{ isEditing() ? 'Sačuvaj izmene' : 'Dodaj komentar' }}
+        {{ isEditing() ? 'Save changes' : 'Add comment' }}
       </button>
       <button 
+        mat-raised-button
         type="button" 
-        class="btn-cancel" 
-        *ngIf="isEditing()"
+        class="mat-mdc-raised-button" 
         (click)="onCancel()">
-        Otkaži
+        Cancel
       </button>
     </div>
   </form>

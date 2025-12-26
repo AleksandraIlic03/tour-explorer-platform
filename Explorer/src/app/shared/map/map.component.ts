@@ -1,15 +1,15 @@
 import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit, OnDestroy } from '@angular/core';
 import * as L from 'leaflet';
 import 'leaflet-routing-machine';
-import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
-import { Facility } from 'src/app/feature-modules/administration/model/facility.model';
-import { FacilityType } from 'src/app/feature-modules/administration/model/facility-type.enum';
+import { Monument } from 'src/app/feature-modules/administration/models/monument.model';
+import { Facility } from 'src/app/feature-modules/administration/models/facility.model';
+import { FacilityType } from 'src/app/feature-modules/administration/models/facility-type.enum';
 import { MapService } from './map.service';
 import { Position } from 'src/app/feature-modules/tour-map/model/position.model';
 import { PositionService } from 'src/app/feature-modules/tour-map/services/position.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { KeypointInfo } from 'src/app/feature-modules/tour-execution/model/keypoint-info.model';
-import { KeyPoint } from 'src/app/feature-modules/tour-authoring/model/key-point.model';
+import { KeypointInfo } from 'src/app/feature-modules/tour-execution/models/keypoint-info.model';
+import { KeyPoint } from 'src/app/feature-modules/tour-authoring/models/key-point.model';
 
 @Component({
   selector: 'app-map',
@@ -30,6 +30,21 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
 
   private displayedMarkers: L.Marker[] = []; // Svi prikazani markeri (monuments, keypoints, facilities)
   private keyPointsRouteControl: any = null; // Routing control za rutu između key points
+
+  basicIcon = L.icon({
+    iconUrl: 'https://cdn-icons-png.flaticon.com/512/14090/14090292.png',
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+    popupAnchor: [0, -30]
+  });
+
+  keyPointIcon = L.icon({
+    iconUrl: 'https://cdn-icons-png.flaticon.com/512/14090/14090313.png',
+    iconSize: [30, 30],
+    iconAnchor: [15, 30],
+    popupAnchor: [0, -30]
+  });
+
 
   @Input() markers: Monument[] = [];
   @Input() facilities: Facility[] = [];
@@ -77,7 +92,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
     tiles.addTo(this.map);
 
     if (this.isLocationPicker && this.initialLocation) {
-      this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude]).addTo(this.map);
+      this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude], { icon: this.basicIcon }).addTo(this.map);
     }
 
     this.addMarkers();
@@ -86,11 +101,8 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
   }
 
   ngAfterViewInit(): void {
-    let DefaultIcon = L.icon({
-      iconUrl: 'https://unpkg.com/leaflet@1.6.0/dist/images/marker-icon.png',
-    });
 
-    L.Marker.prototype.options.icon = DefaultIcon;
+    L.Marker.prototype.options.icon = this.basicIcon;
     this.initMap();
 
     // If showKeyPointsRoute is true on init, draw the route after map initialization
@@ -113,7 +125,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
         if (this.clickMarker) {
           this.map.removeLayer(this.clickMarker);
         }
-        this.clickMarker = L.marker([lat, lng]).addTo(this.map);
+        this.clickMarker = L.marker([lat, lng], { icon: this.basicIcon }).addTo(this.map);
         this.locationSelected.emit({ latitude: lat, longitude: lng });
         return;
       }
@@ -128,7 +140,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
         }
 
         this.resetUserRoute();
-        this.userLocationMarker = L.marker([lat, lng]).addTo(this.map);
+        this.userLocationMarker = L.marker([lat, lng], { icon: this.basicIcon }).addTo(this.map);
 
         const position: Position = {
           touristId: this.touristId,
@@ -172,7 +184,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
       }
 
       if (this.initialLocation) {
-        this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude]).addTo(this.map);
+        this.clickMarker = L.marker([this.initialLocation.latitude, this.initialLocation.longitude], { icon: this.basicIcon }).addTo(this.map);
         // Only center map on initial load, not on subsequent updates
         if (changes['initialLocation'].firstChange) {
           this.map.setView([this.initialLocation.latitude, this.initialLocation.longitude], 13);
@@ -191,7 +203,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
 
     if (this.markers && this.markers.length > 0) {
       this.markers.forEach(m => {
-        const marker = L.marker([m.location.latitude, m.location.longitude])
+        const marker = L.marker([m.location.latitude, m.location.longitude], { icon: this.basicIcon })
           .addTo(this.map)
           .bindPopup(`<b>${m.name}</b><br>${m.description}`);
         this.displayedMarkers.push(marker);
@@ -202,13 +214,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
 
     if (this.keyPoints && this.keyPoints.length > 0) {
       this.keyPoints.forEach(kp => {
-        const marker = L.marker([kp.location.latitude, kp.location.longitude], {
-          icon: L.icon({
-            iconUrl: 'https://unpkg.com/leaflet@1.6.0/dist/images/marker-icon.png',
-            iconSize: [25, 41],
-            iconAnchor: [12, 41]
-          })
-        })
+        const marker = L.marker([kp.location.latitude, kp.location.longitude], { icon: this.keyPointIcon })
           .addTo(this.map)
           .bindPopup(`<b>${kp.name}</b><br>${kp.description}`);
         this.displayedMarkers.push(marker);
@@ -220,9 +226,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
     if (this.facilities && this.facilities.length > 0) {
       this.facilities.forEach(f => {
         const typeName = FacilityType[f.type];
-        const marker = L.marker([f.latitude, f.longitude], {
-          icon: L.icon({ iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png', iconSize: [25, 41] })
-        })
+        const marker = L.marker([f.latitude, f.longitude], { icon: this.basicIcon })
           .addTo(this.map)
           .bindPopup(`<b>${f.name}</b><br>${typeName}`);
         this.displayedMarkers.push(marker);
@@ -244,7 +248,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
       this.map.removeLayer(this.clickMarker);
     }
 
-    this.clickMarker = L.marker([location.latitude, location.longitude]).addTo(this.map);
+    this.clickMarker = L.marker([location.latitude, location.longitude], { icon: this.basicIcon }).addTo(this.map);
     // Don't change zoom level, just update marker position without panning
   }
 
@@ -315,7 +319,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
   public getTourLength(newLocation?: { latitude: number, longitude: number }): Promise<number> {
     return new Promise((resolve, reject) => {
       let pointsToRoute = this.keyPoints ? [...this.keyPoints] : [];
-      
+
       // If new location is provided, add it to the route calculation
       if (newLocation) {
         pointsToRoute.push({
@@ -325,7 +329,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
           description: ''
         } as KeyPoint);
       }
-      
+
       if (!this.map || pointsToRoute.length < 2) {
         resolve(0);
         return;
@@ -359,7 +363,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
         const routes = e.routes;
         const summary = routes[0].summary;
         const totalDistanceInKm = summary.totalDistance / 1000;
-        
+
         // Remove temporary control safely
         try {
           tempRouteControl.setWaypoints([]);
@@ -369,7 +373,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
         } catch (error) {
           console.warn('Error removing temp route control:', error);
         }
-        
+
         resolve(totalDistanceInKm);
       });
 
@@ -425,12 +429,8 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
       this.nextKeypointMarker.setLatLng([keypoint.location.latitude, keypoint.location.longitude]);
       this.nextKeypointMarker.off('click');
     } else {
-      this.nextKeypointMarker = L.marker([keypoint.location.latitude, keypoint.location.longitude], {
-        icon: L.icon({
-          iconUrl: 'https://cdn-icons-png.flaticon.com/512/684/684908.png',
-          iconSize: [35, 50]
-        })
-      }).addTo(this.map);
+      this.nextKeypointMarker = L.marker([keypoint.location.latitude, keypoint.location.longitude], { icon: this.basicIcon })
+        .addTo(this.map);
     }
 
     this.nextKeypointMarker.on('click', () => { this.keypointClicked.emit(keypoint); });
@@ -442,7 +442,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
     if (this.userLocationMarker) {
       this.userLocationMarker.setLatLng([user.latitude, user.longitude]);
     } else {
-      this.userLocationMarker = L.marker([user.latitude, user.longitude]).addTo(this.map);
+      this.userLocationMarker = L.marker([user.latitude, user.longitude], { icon: this.basicIcon }).addTo(this.map);
     }
   }
 

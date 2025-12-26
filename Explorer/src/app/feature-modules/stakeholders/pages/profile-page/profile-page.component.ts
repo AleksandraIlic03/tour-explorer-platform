@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ProfileService } from '../../services/profile.service';
-import { ProfileDto } from '../../dtos/profile.dto';
+import { ProfileDto } from '../../models/dtos/profile.dto';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { TouristStatisticsDto } from '../../dtos/tourist-statistics.dto';
+import { TouristStatisticsDto } from '../../models/dtos/tourist-statistics.dto';
 
 @Component({
   selector: 'app-profile-page',
@@ -14,6 +14,7 @@ export class ProfilePageComponent implements OnInit {
   statistics?: TouristStatisticsDto;
   isLoading = true;
   errorMessage = '';
+  profileImageUrl?: string;
 
   constructor(
     private profileService: ProfileService,
@@ -27,6 +28,17 @@ export class ProfilePageComponent implements OnInit {
         next: (data) => {
           this.profile = data;
           this.statistics = data.statistics;
+          
+          if (data.profileImagePath) {
+            this.profileImageUrl = this.profileService.getFullImageUrl(data.profileImagePath);
+          } else if (data.profileImageBase64) {
+            if (data.profileImageBase64.startsWith('data:')) {
+              this.profileImageUrl = data.profileImageBase64;
+            } else {
+              this.profileImageUrl = 'data:image/png;base64,' + data.profileImageBase64;
+            }
+          }
+          
           this.isLoading = false;
         },
         error: (err) => {
@@ -34,7 +46,6 @@ export class ProfilePageComponent implements OnInit {
           this.isLoading = false;
         }
       });
-
     }
   }
 }
