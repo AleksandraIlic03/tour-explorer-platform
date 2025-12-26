@@ -31,6 +31,11 @@
         <span class="detail-label">Created:</span>
         <span class="detail-value">{{ problem.createdAt | date: 'dd/MM/yyyy HH:mm':'':'en-GB' }}</span>
       </div>
+
+      <div class="detail-item">
+        <span class="detail-label">Reported by:</span>
+        <span class="detail-value">{{ problem.reporterName || 'unknown reporter' }}</span>
+    </div>
     </div>
     
     <div class="description-section">
@@ -40,35 +45,6 @@
   </div>
 
   <h2 class="mini-header">Problem Status</h2>
-
-  <div class="problem-info" *ngIf="problem">
-
-    <h2 class="mini-header">Problem Details</h2>
-
-    <div class="info-row">
-      <strong>Tour:</strong>
-      <span>{{ problem.tourName }}</span>
-    </div>
-
-    <div class="info-row">
-      <strong>Reported by:</strong>
-      <span>{{ problem.reporterName }}</span>
-    </div>
-
-    <div class="info-row">
-      <strong>Description:</strong>
-      <span>{{ problem.description }}</span>
-    </div>
-
-    <div class="info-row">
-      <strong>Urgency:</strong>
-      <span class="priority-badge priority-{{ problem.priority }}">
-        {{ getPriorityLabel(problem.priority) }}
-      </span>
-    </div>
-
-  </div>
-
 
   <div class="status-wrapper">
     <div class="current-status-display" *ngIf="problem">
