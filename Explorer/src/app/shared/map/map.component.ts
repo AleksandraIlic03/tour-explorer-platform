@@ -1,15 +1,15 @@
 import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit, OnDestroy } from '@angular/core';
 import * as L from 'leaflet';
 import 'leaflet-routing-machine';
-import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
-import { Facility } from 'src/app/feature-modules/administration/model/facility.model';
-import { FacilityType } from 'src/app/feature-modules/administration/model/facility-type.enum';
+import { Monument } from 'src/app/feature-modules/administration/models/monument.model';
+import { Facility } from 'src/app/feature-modules/administration/models/facility.model';
+import { FacilityType } from 'src/app/feature-modules/administration/models/facility-type.enum';
 import { MapService } from './map.service';
 import { Position } from 'src/app/feature-modules/tour-map/model/position.model';
 import { PositionService } from 'src/app/feature-modules/tour-map/services/position.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { KeypointInfo } from 'src/app/feature-modules/tour-execution/model/keypoint-info.model';
-import { KeyPoint } from 'src/app/feature-modules/tour-authoring/model/key-point.model';
+import { KeypointInfo } from 'src/app/feature-modules/tour-execution/models/keypoint-info.model';
+import { KeyPoint } from 'src/app/feature-modules/tour-authoring/models/key-point.model';
 import { Challenge } from 'src/app/feature-modules/challenges/challenge.model';
 
 @Component({

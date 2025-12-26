@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ProfileService } from '../profile.service';
 import { ProfileDto } from '../profile.dto';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { TouristStatisticsDto } from '../../dtos/tourist-statistics.dto';
+import { TouristStatisticsDto } from '../../models/dtos/tourist-statistics.dto';
 
 @Component({
   selector: 'app-profile-page',

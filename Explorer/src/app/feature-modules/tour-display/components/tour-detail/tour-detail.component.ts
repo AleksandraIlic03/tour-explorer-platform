@@ -41,6 +41,15 @@ export class TourDetailComponent implements OnInit {
 
   ngOnInit(): void {
     this.touristId = this.authService.user$.value.id;
+    const from = this.route.snapshot.queryParamMap.get('from');
+
+    if (from === 'my-tours') {
+      this.backUrl = '/my-tours';
+      this.backLabel = 'Back to My Tours';
+    } else {
+      this.backUrl = '/public/tours';
+      this.backLabel = 'Back to Explore Tours';
+    }
 
     this.loadTour();
 
@@ -179,18 +188,15 @@ export class TourDetailComponent implements OnInit {
   private checkIfPurchased(tourId: number): void {
     this.tourService.isTourPurchased(tourId, this.touristId).subscribe({
       next: token => {
-        this.isPurchased = token != null;
+        this.isPurchased = !!token;
       },
       error: err => {
-        if (err.status === 404) {
-          this.isPurchased = false;
-        } else {
-          console.error('Error checking purchase', err);
-          this.isPurchased = false;
-        }
+        console.error('Error checking purchase', err);
+        this.isPurchased = false;
       }
     });
   }
+
 
   onActionButtonClick(): void {
     if (!this.tour?.id) return;

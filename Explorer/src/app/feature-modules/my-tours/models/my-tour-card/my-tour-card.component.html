@@ -1,0 +1,21 @@
+<div class="tour-card" (click)="goToCardClick()">
+  <div class="tour-card-header">
+    <h3>{{ tourName }}</h3>
+    <p class="tour-description">
+      {{ tourDescription || 'No description available' }}
+    </p>
+  </div>
+
+  <div class="tags">
+    <span class="tag" *ngFor="let tag of tags">{{ tag }}</span>
+  </div>
+
+  <div class="tour-footer">
+    <div *ngIf="showStartButton" class="start-tour-container">
+      <button mat-mdc-raised-button color="primary" class="start-tour-button"
+        (click)="startTour(); $event.stopPropagation()">
+        Start Tour
+      </button>
+    </div>
+  </div>
+</div>
