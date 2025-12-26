@@ -16,6 +16,7 @@ export enum ProblemPriority {
 export interface TourProblem {
   id?: number;
   tourId: number;
+  tourName?: string;
   reporterId: number;
   category: ProblemCategory;
   priority: ProblemPriority;
