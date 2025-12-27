@@ -128,6 +128,7 @@
         <xp-key-point-list
           [keyPoints]="keyPoints"
           [canEdit]="canEditKeyPoints"
+          [tourId]="tour.id"
           (editKeyPoint)="onEditKeyPoint($event)"
           (deleteKeyPoint)="onDeleteKeyPoint($event)"
           (reorderKeyPoints)="onReorderKeyPoints($event)">

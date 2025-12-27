@@ -113,52 +113,28 @@ export class KeyPointFormComponent implements OnChanges {
           };
           tourLength = await this.mapComponent.getTourLength(newLocation);
         } catch (error) {
-          console.error('Error calculating tour length:', error);
+          // Silently ignore routing errors - tour length will be null
           tourLength = null;
         }
       }
       
-      if (this.selectedImage) {
-        // Convert image to base64 string
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const base64String = (e.target?.result as string).split(',')[1]; // Remove data:image/...;base64, prefix
-          
-          const keyPointDto: CreateKeyPointDto = {
-            name: formValue.name!,
-            description: formValue.description!,
-            location: {
-              latitude: formValue.latitude!,
-              longitude: formValue.longitude!
-            },
-            image: base64String as any,
-            secret: formValue.secret || null,
-            tourLength: tourLength
-          };
-          this.keyPointSubmitted.emit(keyPointDto);
-          this.keyPointForm.reset();
-          this.selectedImage = null;
-          this.imagePreview = null;
-        };
-        reader.readAsDataURL(this.selectedImage);
-      } else {
-        // No image selected
-        const keyPointDto: CreateKeyPointDto = {
-          name: formValue.name!,
-          description: formValue.description!,
-          location: {
-            latitude: formValue.latitude!,
-            longitude: formValue.longitude!
-          },
-          image: null,
-          secret: formValue.secret || null,
-          tourLength: tourLength
-        };
-        this.keyPointSubmitted.emit(keyPointDto);
-        this.keyPointForm.reset();
-        this.selectedImage = null;
-        this.imagePreview = null;
-      }
+      // Create DTO with File object or null
+      const keyPointDto: CreateKeyPointDto = {
+        name: formValue.name!,
+        description: formValue.description!,
+        location: {
+          latitude: formValue.latitude!,
+          longitude: formValue.longitude!
+        },
+        image: this.selectedImage as any || null, // Send File object directly
+        secret: formValue.secret || null,
+        tourLength: tourLength
+      };
+      
+      this.keyPointSubmitted.emit(keyPointDto);
+      this.keyPointForm.reset();
+      this.selectedImage = null;
+      this.imagePreview = null;
     }
   }
 

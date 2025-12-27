@@ -33,17 +33,21 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
   private keyPointsRouteControl: any = null; // Routing control za rutu između key points
 
   basicIcon = L.icon({
-    iconUrl: 'https://cdn-icons-png.flaticon.com/512/14090/14090292.png',
-    iconSize: [30, 30],
-    iconAnchor: [15, 30],
-    popupAnchor: [0, -30]
+    iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    shadowSize: [41, 41]
   });
 
   keyPointIcon = L.icon({
-    iconUrl: 'https://cdn-icons-png.flaticon.com/512/14090/14090313.png',
-    iconSize: [30, 30],
-    iconAnchor: [15, 30],
-    popupAnchor: [0, -30]
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    shadowSize: [41, 41]
   });
 
 
