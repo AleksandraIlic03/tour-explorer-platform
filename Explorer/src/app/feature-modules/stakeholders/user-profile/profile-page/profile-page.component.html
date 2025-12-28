@@ -46,6 +46,28 @@
       </div>
     </div>
   </div>
+
+  <!-- XP Progress Section -->
+  <div class="xp-section" *ngIf="profile">
+    <h2>Level & Experience</h2>
+    <div class="xp-content">
+      <div class="level-badge">
+        <span class="level-number">{{ profile.level }}</span>
+        <span class="level-label">Level</span>
+      </div>
+      <div class="xp-progress">
+        <div class="xp-info">
+          <span>{{ profile.experiencePoints }} / {{ profile.experiencePoints + profile.xpForNextLevel }} XP</span>
+          <span class="xp-remaining">{{ profile.xpForNextLevel }} XP to Level {{ profile.level + 1 }}</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getXpPercentage()"></div>
+        </div>
+        <div class="xp-percentage">{{ getXpPercentage().toFixed(1) }}%</div>
+      </div>
+    </div>
+  </div>
+
   <div class="statistics-container">
     <div class="statistics-section" *ngIf="statistics">
       <h2>Tour Statistics</h2>
