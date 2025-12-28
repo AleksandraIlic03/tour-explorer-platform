@@ -52,6 +52,7 @@ export class ShoppingCartComponent implements OnInit {
     this.cartService.checkout(this.touristId).subscribe({
       next: (cart) => {
         this.toggleDrawer();
+        this.router.navigate(['/my-tours']);
       },
       error: err => console.error('Checkout failed', err)
     });

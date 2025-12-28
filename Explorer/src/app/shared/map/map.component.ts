@@ -1,15 +1,16 @@
 import { Component, AfterViewInit, Input, Output, EventEmitter, OnChanges, SimpleChanges, OnInit, OnDestroy } from '@angular/core';
 import * as L from 'leaflet';
 import 'leaflet-routing-machine';
-import { Monument } from 'src/app/feature-modules/administration/model/monument.model';
-import { Facility } from 'src/app/feature-modules/administration/model/facility.model';
-import { FacilityType } from 'src/app/feature-modules/administration/model/facility-type.enum';
+import { Monument } from 'src/app/feature-modules/administration/models/monument.model';
+import { Facility } from 'src/app/feature-modules/administration/models/facility.model';
+import { FacilityType } from 'src/app/feature-modules/administration/models/facility-type.enum';
 import { MapService } from './map.service';
 import { Position } from 'src/app/feature-modules/tour-map/model/position.model';
 import { PositionService } from 'src/app/feature-modules/tour-map/services/position.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { KeypointInfo } from 'src/app/feature-modules/tour-execution/model/keypoint-info.model';
-import { KeyPoint } from 'src/app/feature-modules/tour-authoring/model/key-point.model';
+import { KeypointInfo } from 'src/app/feature-modules/tour-execution/models/keypoint-info.model';
+import { KeyPoint } from 'src/app/feature-modules/tour-authoring/models/key-point.model';
+import { Challenge } from 'src/app/feature-modules/challenges/challenge.model';
 
 @Component({
   selector: 'app-map',
@@ -32,23 +33,28 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
   private keyPointsRouteControl: any = null; // Routing control za rutu između key points
 
   basicIcon = L.icon({
-    iconUrl: 'https://cdn-icons-png.flaticon.com/512/14090/14090292.png',
-    iconSize: [30, 30],
-    iconAnchor: [15, 30],
-    popupAnchor: [0, -30]
+    iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    shadowSize: [41, 41]
   });
 
   keyPointIcon = L.icon({
-    iconUrl: 'https://cdn-icons-png.flaticon.com/512/14090/14090313.png',
-    iconSize: [30, 30],
-    iconAnchor: [15, 30],
-    popupAnchor: [0, -30]
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    shadowSize: [41, 41]
   });
 
 
   @Input() markers: Monument[] = [];
   @Input() facilities: Facility[] = [];
   @Input() keyPoints: KeyPoint[] = [];
+  @Input() challenges: Challenge[] = [];
   @Input() isLocationPicker: boolean = false;
   @Input() showKeyPointsRoute: boolean = false; // Da li prikazati rutu između key points
   @Input() initialLocation?: { latitude: number, longitude: number };
@@ -158,7 +164,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
 
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (this.map && (changes['markers'] || changes['facilities'] || changes['keyPoints'])) {
+    if (this.map && (changes['markers'] || changes['facilities'] || changes['keyPoints'] || changes['challenges'])) {
       this.addMarkers();
 
       // Update route if keyPoints changed and showKeyPointsRoute is enabled
@@ -229,6 +235,17 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
         const marker = L.marker([f.latitude, f.longitude], { icon: this.basicIcon })
           .addTo(this.map)
           .bindPopup(`<b>${f.name}</b><br>${typeName}`);
+        this.displayedMarkers.push(marker);
+        markerBounds.extend(marker.getLatLng());
+        hasMarkers = true;
+      });
+    }
+
+    if (this.challenges && this.challenges.length > 0) {
+      this.challenges.forEach(c => {
+        const marker = L.marker([c.latitude, c.longitude], { icon: this.keyPointIcon })
+          .addTo(this.map)
+          .bindPopup(`<b>${c.name}</b><br>XP: ${c.experiencePoints}`);
         this.displayedMarkers.push(marker);
         markerBounds.extend(marker.getLatLng());
         hasMarkers = true;

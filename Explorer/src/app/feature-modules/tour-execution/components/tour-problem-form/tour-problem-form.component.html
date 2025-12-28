@@ -1,0 +1,111 @@
+<div class="form-container">
+  <div class="form-header">
+    <h2>{{ isEditMode ? 'Edit Problem' : 'Report New Problem' }}</h2>
+  </div>
+
+  <form [formGroup]="problemForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Select Tour *</mat-label>
+        <mat-select formControlName="tourId" *ngIf="!isEditMode">
+          <mat-option *ngFor="let tour of userTours" [value]="tour.tourId">
+            {{ tour.name }}
+          </mat-option>
+        </mat-select>
+        <input matInput [value]="problem?.tourName || 'Tour #' + problem?.tourId" readonly *ngIf="isEditMode">
+        <mat-error *ngIf="problemForm.get('tourId')?.invalid && problemForm.get('tourId')?.touched">
+          Tour selection is required
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Problem Category *</mat-label>
+        <mat-select formControlName="category">
+          <mat-option *ngFor="let cat of categories" [value]="cat.value">
+            {{ cat.label }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Priority *</mat-label>
+        <mat-select formControlName="priority">
+          <mat-option *ngFor="let prio of priorities" [value]="prio.value">
+            {{ prio.label }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Date of Occurrence *</mat-label>
+        <input 
+          matInput 
+          [matDatepicker]="picker"
+          formControlName="occurredDate"
+          placeholder="DD/MM/YYYY"
+        />
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="problemForm.get('occurredDate')?.invalid && problemForm.get('occurredDate')?.touched">
+          Date of occurrence is required
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <label class="time-label">Time of Occurrence (24h format) *</label>
+      <div class="time-picker">
+        <mat-form-field appearance="outline" class="time-field">
+          <mat-label>Hour</mat-label>
+          <mat-select formControlName="occurredHour">
+            <mat-option *ngFor="let hour of hours" [value]="hour">{{ hour }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="problemForm.get('occurredHour')?.invalid && problemForm.get('occurredHour')?.touched">
+            Required
+          </mat-error>
+        </mat-form-field>
+        <span class="time-separator">:</span>
+        <mat-form-field appearance="outline" class="time-field">
+          <mat-label>Minute</mat-label>
+          <mat-select formControlName="occurredMinute">
+            <mat-option *ngFor="let minute of minutes" [value]="minute">{{ minute }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="problemForm.get('occurredMinute')?.invalid && problemForm.get('occurredMinute')?.touched">
+            Required
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Problem Description *</mat-label>
+        <textarea 
+          matInput
+          formControlName="description"
+          rows="6"
+          placeholder="Describe the problem in detail..."
+          maxlength="2000"
+        ></textarea>
+        <mat-hint align="end">{{ problemForm.get('description')?.value?.length || 0 }} / 2000</mat-hint>
+        <mat-error *ngIf="problemForm.get('description')?.errors?.['required']">Description is required</mat-error>
+        <mat-error *ngIf="problemForm.get('description')?.errors?.['maxlength']">Description cannot be longer than 2000 characters</mat-error>
+      </mat-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" mat-raised-button (click)="onCancel()">
+        Cancel
+      </button>
+      <button type="submit" mat-raised-button color="primary" [disabled]="problemForm.invalid">
+        {{ isEditMode ? 'Save Changes' : 'Report Problem' }}
+      </button>
+    </div>
+  </form>
+</div>

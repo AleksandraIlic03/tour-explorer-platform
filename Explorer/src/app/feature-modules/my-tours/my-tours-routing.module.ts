@@ -1,5 +1,5 @@
 import { Routes, RouterModule } from "@angular/router";
-import { MyToursComponent } from "./my-tours.component";
+import { MyToursComponent } from "./models/my-tours/my-tours.component";
 import { NgModule } from "@angular/core";
 
 const routes: Routes = [

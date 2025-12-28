@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map } from 'rxjs';
-import { Monument } from '../../administration/model/monument.model';
-import { Facility } from '../../administration/model/facility.model';
+import { Monument } from '../../administration/models/monument.model';
+import { Facility } from '../../administration/models/facility.model';
 import { environment } from 'src/env/environment';
 
 @Injectable({

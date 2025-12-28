@@ -20,8 +20,8 @@ export class BlogListComponent implements OnInit {
   user: User;
   
   selectedTab: string = 'all'; // 'all', 'myBlogs', 'myDrafts', 'Published', 'Archived', 'Active', 'Famous'
-  scopeTabs: string[] = ['My Blogs', 'My Drafts'];
-  statusTabs: string[] = ['All','Published', 'Archived', 'Active', 'Famous'];
+  scopeTabs: string[] = ['All Blogs', 'My Blogs', 'My Drafts'];
+  statusTabs: string[] = ['Published', 'Archived', 'Active', 'Famous'];
 
   constructor(private blogService: BlogService, private authService: AuthService, private router: Router, private route: ActivatedRoute) { }
 
@@ -187,7 +187,6 @@ export class BlogListComponent implements OnInit {
               blog.images = imagesArray[index];
             });
             this.blogs = myBlogs;
-            // Apply status filter
             if (status === 'All') {
               this.filteredBlogs = [...this.blogs];
             } else {

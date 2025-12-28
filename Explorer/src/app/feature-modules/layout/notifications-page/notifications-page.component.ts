@@ -43,14 +43,22 @@ export class NotificationsPageComponent implements OnInit {
     if (!notification.isRead) {
       this.notificationService.markAsRead(notification.id).subscribe(() => {
         notification.isRead = true;
-        if (notification.actionUrl) {
-          this.router.navigate([notification.actionUrl]);
-        }
+        this.navigateToNotificationTarget(notification);
       });
     } else {
-      if (notification.actionUrl) {
+      this.navigateToNotificationTarget(notification);
+    }
+  }
+
+  private navigateToNotificationTarget(notification: Notification): void {
+    if (notification.clubId) {
+      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+        this.router.navigate(['/clubs/details', notification.clubId]);
+      });
+    } else if (notification.actionUrl) {
+      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
         this.router.navigate([notification.actionUrl]);
-      }
+      });
     }
   }
 
