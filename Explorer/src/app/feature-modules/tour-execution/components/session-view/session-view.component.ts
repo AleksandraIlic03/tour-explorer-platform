@@ -49,6 +49,7 @@ export class SessionViewComponent implements AfterViewInit {
   startSession() {
     this.tourService.start(this.tourId).subscribe(result => {
       this.executionId = result.executionId;
+      this.toastService.info('Tour is now active.');
 
       const kp = result.nextKeyPoint;
 
