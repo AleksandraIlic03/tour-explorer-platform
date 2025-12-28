@@ -22,3 +22,25 @@
   font-size: 16px;
   font-weight: 900;
 }
+
+:host ::ng-deep .user-marker-wrapper {
+  position: relative;
+}
+
+:host ::ng-deep .user-halo {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 0, 0, 0.3);
+  border-radius: 50%;
+  left: 50%;
+  top: 100%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
+}
+
+:host ::ng-deep .user-marker-img {
+  width: 25px;
+  height: 41px;
+}
+
