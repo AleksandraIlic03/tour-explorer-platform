@@ -4,7 +4,7 @@ export interface KeypointInfo {
   name: string;
   description: string;
   location: { latitude: number; longitude: number };
-  image?: string | null;  
+  imagePath?: string;   
   secret?: string | null;
   position: number;
   unlocked?: boolean;

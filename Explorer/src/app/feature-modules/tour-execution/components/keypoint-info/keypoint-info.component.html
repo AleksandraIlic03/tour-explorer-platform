@@ -1,5 +1,5 @@
 <div class="keypoint-info" *ngIf="keypoint">
-  <img *ngIf="keypoint.image" [src]="'data:image/jpeg;base64,' + keypoint.image" alt="{{ keypoint.name }}">
+  <img *ngIf="imageUrl" [src]="imageUrl" alt="{{ keypoint.name }}">
   <h3>{{ keypoint.name }}</h3>
   <p>{{ keypoint.description }}</p>
   <p>
