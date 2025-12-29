@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Challenge } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-challenge-browser',
@@ -31,9 +32,15 @@ export class ChallengeBrowserComponent implements OnInit {
   }
 
   loadChallenges(): void {
-    this.challengeService.getAllForTourist().subscribe({
-      next: (challenges) => {
-        this.challenges = challenges;
+    forkJoin({
+      allChallenges: this.challengeService.getAllForTourist(),
+      activeChallenges: this.challengeService.getTouristActiveChallenges()
+    }).subscribe({
+      next: (result) => {
+        const activeChallengeIds = result.activeChallenges.map(execution => execution.challengeId);
+        this.challenges = result.allChallenges.filter(challenge => 
+          !activeChallengeIds.includes(challenge.id!)
+        );
       },
       error: (err) => {
         console.error('Error loading challenges:', err);
