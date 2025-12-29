@@ -39,4 +39,9 @@ export class NotificationService {
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
+
+  
+  create(notification: Partial<Notification>): Observable<Notification> {
+    return this.http.post<Notification>(`${this.baseUrl}`, notification);
+  }
 }
