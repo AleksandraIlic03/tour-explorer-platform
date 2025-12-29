@@ -39,6 +39,10 @@
     Challenges
   </button>
 
+  <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['tourist-wallets']">
+    Tourist Wallets
+  </button>
+
   <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" mat-raised-button color="primary"
     [routerLink]="['/blog']">
     Blogs
