@@ -54,8 +54,4 @@ export class ChallengeService {
   abandonChallenge(executionId: number): Observable<any> {
     return this.http.put<any>(`${environment.apiHost}tourist/challenge-execution/abandon/${executionId}`, {});
   }
-
-  getTouristActiveChallenges(): Observable<ChallengeExecution[]> {
-    return this.http.get<ChallengeExecution[]>(`${environment.apiHost}tourist/challenge-execution/my-executions`);
-  }
 }
