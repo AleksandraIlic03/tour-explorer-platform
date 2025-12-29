@@ -19,6 +19,7 @@ div {
   font-weight: 400;
 }
 
+.wallet-button,
 .cart-button {
   margin-left: -8px;
 }

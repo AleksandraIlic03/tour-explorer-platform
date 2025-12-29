@@ -15,6 +15,8 @@ import { MonumentComponent } from './components/monument/monument.component';
 import { UserManagementComponent } from './components/user-management/user-management.component';
 import { RatingsOverviewComponent } from './components/ratings-overview/ratings-overview.component';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { TouristWalletsComponent } from './components/tourist-wallets/tourist-wallets.component';
+import { AddCreditDialogComponent } from './components/tourist-wallets/add-credit-dialog.component';
 
 
 
@@ -27,13 +29,15 @@ import { SharedModule } from 'src/app/shared/shared.module';
     MonumentFormComponent,
     MonumentComponent,
     UserManagementComponent,
-    RatingsOverviewComponent
+    RatingsOverviewComponent,
+    TouristWalletsComponent,
+    AddCreditDialogComponent
   ],
   imports: [
     CommonModule,
+    SharedModule,
     MaterialModule,
     ReactiveFormsModule,
-    SharedModule,
     MatSelectModule,
     MatInputModule,
     MatFormFieldModule,
@@ -47,7 +51,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
     MonumentFormComponent,
     MonumentComponent,
     UserManagementComponent,
-    RatingsOverviewComponent
+    RatingsOverviewComponent,
+    TouristWalletsComponent
   ]
 })
 export class AdministrationModule { }

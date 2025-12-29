@@ -11,6 +11,7 @@ import { MonumentComponent } from 'src/app/feature-modules/administration/compon
 import { UserManagementComponent } from 'src/app/feature-modules/administration/components/user-management/user-management.component';
 import { RatingsOverviewComponent } from 'src/app/feature-modules/administration/components/ratings-overview/ratings-overview.component';
 import { FacilitiesComponent } from 'src/app/feature-modules/administration/components/facilities/facilities.component';
+import { TouristWalletsComponent } from 'src/app/feature-modules/administration/components/tourist-wallets/tourist-wallets.component';
 
 // Stakeholders
 import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/user-profile/profile-page/profile-page.component';
@@ -53,6 +54,7 @@ const routes: Routes = [
   { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
   { path: 'admin/ratings', component: RatingsOverviewComponent, canActivate: [AuthGuard] },
   { path: 'facilities', component: FacilitiesComponent, canActivate: [AuthGuard] },
+  { path: 'tourist-wallets', component: TouristWalletsComponent, canActivate: [AuthGuard] },
 
   // Challenges (admin and tourist)
   { path: 'administration/challenges', loadChildren: () => import('src/app/feature-modules/challenges/challenges.module').then(m => m.ChallengesModule), canActivate: [AuthGuard] },
