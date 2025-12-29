@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/env/environment';
 import { Challenge } from './challenge.model';
+import { ChallengeExecution } from './challenge-execution.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 
 @Injectable({
@@ -36,5 +37,21 @@ export class ChallengeService {
   // Tourist endpoints
   getAllForTourist(): Observable<Challenge[]> {
     return this.http.get<Challenge[]>(environment.apiHost + 'tourist/challenges');
+  }
+
+  getChallengeById(challengeId: number): Observable<Challenge> {
+    return this.http.get<Challenge>(`${environment.apiHost}tourist/challenges/${challengeId}`);
+  }
+
+  startChallenge(challengeId: number): Observable<ChallengeExecution> {
+    return this.http.post<ChallengeExecution>(`${environment.apiHost}tourist/challenge-execution/start/${challengeId}`, {challengeId});
+  }
+
+  completeChallenge(executionId: number): Observable<any> {
+    return this.http.put<any>(`${environment.apiHost}tourist/challenge-execution/complete/${executionId}`, {});
+  }
+
+  abandonChallenge(executionId: number): Observable<any> {
+    return this.http.put<any>(`${environment.apiHost}tourist/challenge-execution/abandon/${executionId}`, {});
   }
 }

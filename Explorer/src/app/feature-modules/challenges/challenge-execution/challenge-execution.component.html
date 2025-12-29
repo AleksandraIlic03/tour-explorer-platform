@@ -1,0 +1,44 @@
+<div class="execution-container">
+  <div class="header">
+    <h2>Challenge In Progress</h2>
+  </div>
+
+  <div class="challenge-card" *ngIf="challenge">
+    <div class="card-header">
+      <h3>{{ challenge.name }}</h3>
+    </div>
+
+    <div class="card-body">
+      <div class="info-section">
+        <div class="info-row">
+          <div class="info-item">
+            <span class="label">Type</span>
+            <span class="value">{{ getChallengeTypeLabel(challenge.type) }}</span>
+          </div>
+          <div class="info-item">
+            <span class="label">Experience Points</span>
+            <span class="value xp">{{ challenge.experiencePoints }} XP</span>
+          </div>
+        </div>
+
+        <div class="info-item full-width" *ngIf="challenge.description">
+          <span class="label">Description</span>
+          <p class="description">{{ challenge.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-footer">
+      <button mat-raised-button color="warn" (click)="abandonChallenge()">
+        Abandon Challenge
+      </button>
+      <button mat-raised-button color="primary" (click)="completeChallenge()">
+        Complete Challenge
+      </button>
+    </div>
+  </div>
+
+  <div class="no-data" *ngIf="!challenge">
+    <p>Loading challenge...</p>
+  </div>
+</div>
