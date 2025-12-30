@@ -59,28 +59,47 @@ export class TourAuthoringService {
   // tour-authoring.service.ts
 
   publishTour(tourId: number): Observable<Tour> {
-    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/publish`,{});
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/publish`, {});
   }
 
   archiveTour(tourId: number): Observable<Tour> {
-    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/archive`,{});
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/archive`, {});
   }
 
   reactivateTour(tourId: number): Observable<Tour> {
-    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/reactivate`,{});
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/reactivate`, {});
   }
 
-    // Equipment operations
+  // Equipment operations
 
   getAllEquipment(): Observable<PagedResults<Equipment>> {
     return this.http.get<PagedResults<Equipment>>(environment.apiHost + 'administration/equipment?page=0&pageSize=0');
   }
 
   addEquipmentToTour(tourId: number, equipmentId: number): Observable<Tour> {
-    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/equipment/${equipmentId}`,{});
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/equipment/${equipmentId}`, {});
   }
 
   removeEquipmentFromTour(tourId: number, equipmentId: number): Observable<Tour> {
     return this.http.delete<Tour>(environment.apiHost + `tours/${tourId}/equipment/${equipmentId}`);
   }
+
+  uploadThumbnail(tourId: number, file: File): Observable<Tour> {
+    const formData = new FormData();
+    formData.append('thumbnail', file);
+
+    return this.http.post<Tour>(
+      environment.apiHost + `tours/${tourId}/thumbnail`,
+      formData
+    );
+  }
+
+  getThumbnailUrl(tourId: number, thumbnailPath: string): string {
+    if (!thumbnailPath) return '';
+
+    const fileName = thumbnailPath.split('/').pop(); 
+    return environment.apiHost + `tours/${tourId}/thumbnail/${fileName}`;
+  }
+
+
 }

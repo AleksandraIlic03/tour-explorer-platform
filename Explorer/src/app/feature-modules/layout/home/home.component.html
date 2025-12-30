@@ -1,4 +1,3 @@
-<!-- Hero sekcija -->
 <div class="hero-section">
   <div class="hero-image">
     <img src="assets/images/uno.png">
@@ -14,55 +13,33 @@
   </div>
 </div>
 
-<!-- Cities -->
-<section class="cities-section">
+<section class="tours-section" *ngIf="!loading">
   <div class="container">
-    <h2 class="section-title">Popular Destinations</h2>
-
-    <div class="cities-grid">
-      <!-- 1 -->
-      <div class="city-card">
-        <div class="city-image">
-          <img src="assets/images/cities/paris.png" alt="Paris">
-        </div>
-      </div>
-
-      <!-- 2 -->
-      <div class="city-card">
-        <div class="city-image">
-          <img src="assets/images/cities/rome.png" alt="Rome">
-        </div>
-      </div>
-
-      <!-- 3 -->
-      <div class="city-card">
-        <div class="city-image">
-          <img src="assets/images/cities/tokyo.png" alt="Tokyo">
-        </div>
-      </div>
-
-      <!-- 4 -->
-      <div class="city-card">
-        <div class="city-image">
-          <img src="assets/images/cities/new-york.png" alt="New York">
-        </div>
-      </div>
-
-      <!-- 5 -->
-      <div class="city-card">
-        <div class="city-image">
-          <img src="assets/images/cities/bali.png" alt="Bali">
+    <h2 class="section-title">Popular Tours</h2>
+    <div class="tours-grid">
+      <div class="tour-card" *ngFor="let tour of tours" (click)="goToTourDetail(tour.id)">
+        <div class="tour-image">
+          <img
+            *ngIf="tour.thumbnailPath"
+            [src]="getThumbnailUrl(tour)"
+            [alt]="tour.name"
+            (error)="onImageError($event)">
+          <div *ngIf="!tour.thumbnailPath" class="tour-placeholder">
+            <mat-icon class="placeholder-icon">image</mat-icon>
+          </div>
+          <div class="tour-name-overlay">
+            <span class="tour-first-word">{{ getFirstWord(tour.name) }}</span>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- features -->
+
 <section class="feature-section">
   <div class="container">
     <div class="feature-grid">
-      <!-- 1 -->
       <div class="feature-card" routerLink="/blog">
         <img src="assets/images/feature/blog.png" alt="blog">
         <h3 class="feature-title">Explore Our Blogs</h3>
@@ -70,7 +47,6 @@
           tips to inspiring journeys — our blog is your go-to place for learning, discovering, and staying inspired.
         </p>
       </div>
-      <!-- 2 -->
       <div class="feature-card" routerLink="/clubs">
         <img src="assets/images/feature/clubs.png" alt="club">
         <h3 class="feature-title">Explore Our Clubs</h3>
@@ -79,7 +55,6 @@
         </p>
 
       </div>
-      <!-- 3 -->
       <div class="feature-card" routerLink="/tourist/preferences">
         <img src="assets/images/feature/prefs.png" alt="pref">
 
@@ -89,7 +64,6 @@
           you visit.
         </p>
       </div>
-      <!-- 4 -->
       <div class="feature-card" routerLink="/equipment">
         <img src="assets/images/feature/equip.png" alt="equip">
 
