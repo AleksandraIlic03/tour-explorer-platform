@@ -40,11 +40,47 @@ export class TourAuthoringService {
 
   // Key Point operations
   addKeyPoint(tourId: number, keyPoint: CreateKeyPointDto): Observable<Tour> {
-    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/keypoints`, keyPoint);
+    const formData = new FormData();
+    formData.append('name', keyPoint.name);
+    formData.append('description', keyPoint.description);
+    formData.append('location.latitude', keyPoint.location.latitude.toString());
+    formData.append('location.longitude', keyPoint.location.longitude.toString());
+    
+    if (keyPoint.secret) {
+      formData.append('secret', keyPoint.secret);
+    }
+    
+    if (keyPoint.tourLength !== null && keyPoint.tourLength !== undefined) {
+      formData.append('tourLength', keyPoint.tourLength.toString());
+    }
+    
+    if (keyPoint.image) {
+      formData.append('ImagePath', keyPoint.image as any, 'keypoint-image.jpg');
+    }
+    
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/keypoints`, formData);
   }
 
   updateKeyPoint(tourId: number, keyPointId: number, keyPoint: CreateKeyPointDto): Observable<Tour> {
-    return this.http.put<Tour>(environment.apiHost + `tours/${tourId}/keypoints/${keyPointId}`, keyPoint);
+    const formData = new FormData();
+    formData.append('name', keyPoint.name);
+    formData.append('description', keyPoint.description);
+    formData.append('location.latitude', keyPoint.location.latitude.toString());
+    formData.append('location.longitude', keyPoint.location.longitude.toString());
+    
+    if (keyPoint.secret) {
+      formData.append('secret', keyPoint.secret);
+    }
+    
+    if (keyPoint.tourLength !== null && keyPoint.tourLength !== undefined) {
+      formData.append('tourLength', keyPoint.tourLength.toString());
+    }
+    
+    if (keyPoint.image) {
+      formData.append('ImagePath', keyPoint.image as any, 'keypoint-image.jpg');
+    }
+    
+    return this.http.put<Tour>(environment.apiHost + `tours/${tourId}/keypoints/${keyPointId}`, formData);
   }
 
   removeKeyPoint(tourId: number, keyPointId: number, tourLength?: number | null): Observable<Tour> {
@@ -102,4 +138,25 @@ export class TourAuthoringService {
   }
 
 
+  getKeyPointImageUrl(tourId: number, imagePath: string): string {
+    if (!imagePath) return '';
+    
+    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+      return imagePath;
+    }
+    
+    if (imagePath.startsWith('data:')) {
+      return imagePath;
+    }
+
+    // Backend endpoint: /api/tours/{tourId}/keypoints/images/{fileName}
+    // imagePath format: "keypoints/{tourId}/{fileName}"
+    const parts = imagePath.split('/');
+    if (parts.length >= 3 && parts[0] === 'keypoints') {
+      const fileName = parts.slice(2).join('/');
+      return `${environment.apiHost}tours/${tourId}/keypoints/images/${fileName}`;
+    }
+
+    return imagePath;
+  }
 }

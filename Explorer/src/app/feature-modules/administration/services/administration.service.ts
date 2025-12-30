@@ -7,6 +7,7 @@ import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { UserDto, CreateUserDto } from '../models/user.model';
+import { WalletUser } from '../models/wallet-user.model';
 
 @Injectable({
   providedIn: 'root'
@@ -79,5 +80,16 @@ export class AdministrationService {
 
   unblockUser(userId: number): Observable<void> {
     return this.http.post<void>(`${environment.apiHost}administration/users/${userId}/unblock`, {});
+  }
+
+  getAllTourists(): Observable<WalletUser[]> {
+    return this.http.get<WalletUser[]>(`${environment.apiHost}tourist/wallet/all-tourists`);
+  }
+
+  creditToTourist(touristId: number, amount: number): Observable<any> {
+    return this.http.post(`${environment.apiHost}tourist/wallet/credit`, {
+      touristId: touristId,
+      balance: amount
+    });
   }
 }

@@ -127,8 +127,13 @@
         </xp-key-point-form>
 
         <!-- Key Points List -->
-        <xp-key-point-list [keyPoints]="keyPoints" [canEdit]="canEditKeyPoints" (editKeyPoint)="onEditKeyPoint($event)"
-          (deleteKeyPoint)="onDeleteKeyPoint($event)" (reorderKeyPoints)="onReorderKeyPoints($event)">
+        <xp-key-point-list
+          [keyPoints]="keyPoints"
+          [canEdit]="canEditKeyPoints"
+          [tourId]="tour.id"
+          (editKeyPoint)="onEditKeyPoint($event)"
+          (deleteKeyPoint)="onDeleteKeyPoint($event)"
+          (reorderKeyPoints)="onReorderKeyPoints($event)">
         </xp-key-point-list>
       </div>
     </mat-tab>

@@ -8,7 +8,8 @@ export interface KeyPoint {
     name: string;
     description: string;
     location: Location;
-    image?: string | null;
+    imagePath?: string | null; // Backend uses imagePath
+    image?: string | null; // Frontend compatibility (deprecated)
     secret?: string | null;
     position: number;
 }
