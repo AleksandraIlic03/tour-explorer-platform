@@ -40,7 +40,9 @@ export class ChallengeFormComponent implements OnInit {
       longitude: [19.8335, [Validators.required, Validators.min(-180), Validators.max(180)]],
       experiencePoints: [0, [Validators.required, Validators.min(0)]],
       status: [ChallengeStatus.Draft, Validators.required],
-      type: [ChallengeType.Location, Validators.required]
+      type: [ChallengeType.Location, Validators.required],
+      requiredParticipants: [null],
+      radiusInMeters: [null]
     });
 
     // Subscribe to lat/lng changes to update map marker

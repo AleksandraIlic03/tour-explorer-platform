@@ -8,8 +8,26 @@
       <h3>{{ challenge.name }}</h3>
     </div>
 
+    <div class="map-simulation" 
+         *ngIf="challenge.type === 'Social'" 
+         style="height: 350px; margin: 20px 0; border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+      <app-map 
+        [isLocationPicker]="true"
+        [initialLocation]="{ latitude: challenge.latitude, longitude: challenge.longitude }" 
+        (locationSelected)="onLocationSelected($event)">
+      </app-map>
+    </div>
+
     <div class="card-body">
       <div class="info-section">
+        
+        <div class="social-status-box" 
+             *ngIf="challenge.type === 'Social'">
+          <p class="hint" style="margin: 0; font-size: 0.9em; text-align: center" >
+            This is your current location for the Social Encounter challenge. Wait for other participants to join you here.
+          </p>
+        </div>
+
         <div class="info-row">
           <div class="info-item">
             <span class="label">Type</span>
@@ -17,28 +35,36 @@
           </div>
           <div class="info-item">
             <span class="label">Experience Points</span>
-            <span class="value xp">{{ challenge.experiencePoints }} XP</span>
+            <span class="value xp" style="font-weight: bold; color: #4caf50;">
+              {{ challenge.experiencePoints }} XP
+            </span>
           </div>
         </div>
 
-        <div class="info-item full-width" *ngIf="challenge.description">
+        <div class="info-item full-width" *ngIf="challenge.description" style="margin-top: 15px;">
           <span class="label">Description</span>
-          <p class="description">{{ challenge.description }}</p>
+          <p class="description" style="line-height: 1.5; color: #333;">
+            {{ challenge.description }}
+          </p>
         </div>
       </div>
     </div>
 
-    <div class="card-footer">
+    <div class="card-footer" style="display: flex; justify-content: space-between; padding: 20px;">
       <button mat-raised-button color="warn" (click)="abandonChallenge()">
         Abandon Challenge
       </button>
-      <button mat-raised-button color="primary" (click)="completeChallenge()">
+      
+      <button mat-raised-button color="primary" 
+              *ngIf="challenge.type !== 'Social'"
+              (click)="completeChallenge()">
         Complete Challenge
       </button>
     </div>
   </div>
 
-  <div class="no-data" *ngIf="!challenge">
-    <p>Loading challenge...</p>
+  <div class="no-data" *ngIf="!challenge" style="text-align: center; padding: 50px;">
+    <mat-spinner style="margin: 0 auto;"></mat-spinner>
+    <p>Loading challenge details...</p>
   </div>
 </div>

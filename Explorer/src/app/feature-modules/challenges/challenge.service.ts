@@ -54,4 +54,21 @@ export class ChallengeService {
   abandonChallenge(executionId: number): Observable<any> {
     return this.http.put<any>(`${environment.apiHost}tourist/challenge-execution/abandon/${executionId}`, {});
   }
+
+  updateLocation(challengeId: number, latitude: number, longitude: number): Observable<void> {
+  // Putanja mora da odgovara backendu: api/tourist/challenge-execution/6/update-location
+  const url = `${environment.apiHost}tourist/challenge-execution/${challengeId}/update-location`;
+  
+  // Body šalje samo Latitude i Longitude (LocationDto na backendu)
+  const body = {
+    latitude: latitude,
+    longitude: longitude
+  };
+
+  return this.http.post<void>(url, body);
+}
+
+  getExecutionById(executionId: number): Observable<ChallengeExecution> {
+    return this.http.get<ChallengeExecution>(`${environment.apiHost}tourist/challenge-execution/${executionId}`);
+  }
 }
