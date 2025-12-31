@@ -12,7 +12,7 @@
     <app-tour-card *ngFor="let tour of tours"
         [tour]="tour" [authorTours]="true"
         (editTour)="onEditClicked($event)" (deleteTour)="deleteTour($event)"
-        (publishTour)="publishTour($event)" (archiveTour)="archiveTour($event)" (reactivateTour)="reactivateTour($event)">
+        (publishTour)="publishTour($event)" (archiveTour)="archiveTour($event)" (reactivateTour)="reactivateTour($event)">   
     </app-tour-card>
   </div>
 

@@ -6,15 +6,19 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatListModule } from '@angular/material/list';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { OrderItemCardComponent } from './shopping-cart/components/order-item-card/order-item-card.component';
+import { WalletComponent } from './wallet/wallet.component';
 
 @NgModule({
   declarations: [
     ShoppingCartComponent,
-    OrderItemCardComponent
+    OrderItemCardComponent,
+    WalletComponent
   ],
   exports: [
-    ShoppingCartComponent
+    ShoppingCartComponent,
+    WalletComponent
   ],
   imports: [
     CommonModule,
@@ -22,7 +26,8 @@ import { OrderItemCardComponent } from './shopping-cart/components/order-item-ca
     MatIconModule,
     MatButtonModule,
     MatDividerModule,
-    MatListModule
+    MatListModule,
+    MatProgressSpinnerModule
   ]
 })
 export class MarketplaceModule { }
