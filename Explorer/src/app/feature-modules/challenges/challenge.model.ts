@@ -7,6 +7,8 @@ export interface Challenge {
   experiencePoints: number;
   status: ChallengeStatus;
   type: ChallengeType;
+  requiredParticipants?: number;
+  radiusInMeters?: number;
 }
 
 export enum ChallengeStatus {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { Challenge } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
@@ -15,19 +15,23 @@ export class ChallengeBrowserComponent implements OnInit {
   showActivationModal = false;
   challengeToActivate?: Challenge;
   initialLocation?: { latitude: number; longitude: number };
-  readonly ACTIVATION_RADIUS = 20; // meters
+
 
   constructor(
     private challengeService: ChallengeService,
-    private router: Router
+    private router: Router,
+    private cdr: ChangeDetectorRef
   ) { }
 
   ngOnInit(): void {
-    this.initialLocation = {
-      latitude: 44.8178,
-      longitude: 20.4051
-    };
-    this.loadChallenges();
+    setTimeout(() => {
+      this.initialLocation = {
+        latitude: 44.8178,
+        longitude: 20.4051
+      };
+      this.loadChallenges();
+      this.cdr.detectChanges();
+    }, 50);
   }
 
   loadChallenges(): void {
@@ -65,7 +69,9 @@ export class ChallengeBrowserComponent implements OnInit {
         challenge.longitude
       );
 
-      if (distance <= this.ACTIVATION_RADIUS) {
+      const activationLimit = challenge.radiusInMeters || 20;
+
+      if (distance <= activationLimit) {
         this.challengeToActivate = challenge;
         this.showActivationModal = true;
         break;

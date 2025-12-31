@@ -123,6 +123,20 @@
       </mat-form-field>
     </div>
 
+    <div class="social-fields" *ngIf="challengeForm.get('type')?.value === 'Social'">
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Required Participants *</mat-label>
+          <input matInput type="number" formControlName="requiredParticipants">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Radius (meters) *</mat-label>
+          <input matInput type="number" formControlName="radiusInMeters">
+        </mat-form-field>
+      </div>
+    </div>
+
     <div class="form-actions">
       <button type="button" mat-raised-button (click)="onCancel()">
         Cancel
