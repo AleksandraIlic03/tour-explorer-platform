@@ -3,6 +3,10 @@ import { ShoppingCart } from '../../model/shopping-cart.model';
 import { ShoppingCartService } from '../../shopping-cart.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { Router } from '@angular/router';
+import { WalletService } from 'src/app/feature-modules/marketplace/wallet.service';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
+import { NotificationService } from 'src/app/shared/notification/notification.service';
+import { PaymentService } from 'src/app/feature-modules/marketplace/payment.service';
 
 @Component({
   selector: 'app-shopping-cart',
@@ -14,7 +18,16 @@ export class ShoppingCartComponent implements OnInit {
   cart: ShoppingCart | null = null;
   touristId: number;
 
-  constructor(private router: Router, private cartService: ShoppingCartService, private authService: AuthService) { }
+  constructor(
+    private router: Router,
+    private cartService: ShoppingCartService,
+    private authService: AuthService,
+    private walletService: WalletService,
+    private toastService: ToastService,
+    private notificationService: NotificationService
+    ,
+    private paymentService: PaymentService
+  ) { }
 
   ngOnInit(): void {
     this.authService.user$.subscribe(user => {
@@ -49,12 +62,60 @@ export class ShoppingCartComponent implements OnInit {
   }
 
   checkout(): void {
-    this.cartService.checkout(this.touristId).subscribe({
-      next: (cart) => {
-        this.toggleDrawer();
-        this.router.navigate(['/my-tours']);
+    if (!this.cart) return;
+
+    this.walletService.getWallet(this.touristId).subscribe({
+      next: wallet => {
+        if (wallet.balance < this.cart!.total) {
+          const need = (this.cart!.total - wallet.balance).toFixed(2);
+          this.toastService.error(`Nedovoljno AC. Nedostaje ${need} AC.`);
+          return;
+        }
+
+        this.cartService.checkout(this.touristId).subscribe({
+          next: (cart) => {
+            // update local purchased list
+            const purchasedIds = cart.items.map(i => i.tourId);
+            this.cartService.markPurchased(purchasedIds);
+
+            // notify wallet update subscribers
+            this.walletService.notifyWalletUpdate();
+
+            // create payment records and notifications for each purchased tour (fire-and-forget)
+            cart.items.forEach(item => {
+              // create payment record
+              this.paymentService.create({
+                touristId: this.touristId,
+                tourId: item.tourId,
+                price: item.itemPrice
+              }).subscribe({ error: () => {/* ignore */} });
+
+              // create notification
+              this.notificationService.create({
+                userId: this.touristId,
+                type: 'info',
+                title: 'Nova tura u kolekciji',
+                message: `Tura \"${item.tourName}\" je dodata u vašu kolekciju.`,
+                isRead: false,
+                tourId: item.tourId,
+                actionUrl: '/my-tours'
+              }).subscribe({ error: () => {/* ignore */} });
+            });
+
+            this.toastService.info('Kupovina uspešna — nove ture su dodate u vašu kolekciju.');
+            this.toggleDrawer();
+            this.router.navigate(['/my-tours']);
+          },
+          error: err => {
+            console.error('Checkout failed', err);
+            this.toastService.error('Greška pri kupovini. Pokušajte ponovo.');
+          }
+        });
       },
-      error: err => console.error('Checkout failed', err)
+      error: err => {
+        console.error('Failed to load wallet', err);
+        this.toastService.error('Ne mogu da proverim stanje novčanika.');
+      }
     });
   }
 }
