@@ -3,7 +3,7 @@
     <h2>Browse Challenges</h2>
   </div>
 
-  <div class="map-wrapper">
+  <div class="map-wrapper" *ngIf="initialLocation && challenges.length > 0">
     <app-map 
       [markers]="[]"
       [facilities]="[]"
