@@ -88,3 +88,53 @@ form {
   height: 400px;
   width: 100%;
 }
+
+.pending-banner {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #0d2347;
+  border-left: 5px solid #0d2347;
+  color: #f3f3f3fd;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+form.ng-untouched.ng-pristine[disabled] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.level-warning-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background-color: #fdecea; /* Svetlo crvena */
+  color: #d32f2f;
+  padding: 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  border: 1px solid #ef9a9a;
+}
+
+.level-warning-banner mat-icon {
+  font-size: 24px;
+  height: 24px;
+  width: 24px;
+}
+
+fieldset[disabled] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+fieldset[disabled] button {
+  pointer-events: none;
+}

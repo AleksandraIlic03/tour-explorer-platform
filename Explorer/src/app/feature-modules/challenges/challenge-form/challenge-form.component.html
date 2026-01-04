@@ -3,6 +3,10 @@
     <h2>{{ isEditMode ? 'Edit Challenge' : 'Create New Challenge' }}</h2>
   </div>
 
+  <div *ngIf="isLevelTooLow" class="level-warning-banner">
+    <p>You must be at least <strong>Level 10</strong> to create or edit challenges. Your current level: {{ userLevel }}</p>
+  </div>
+
   <form [formGroup]="challengeForm" (ngSubmit)="onSubmit()">
     <div class="form-group">
       <mat-form-field appearance="outline" class="full-width">
@@ -62,7 +66,7 @@
           </mat-form-field>
         </div>
 
-        <button type="button" mat-raised-button color="primary" (click)="toggleMap()" class="map-toggle-btn">
+        <button [disabled]="isLevelTooLow || isPending" *ngIf="!isPending" type="button" mat-raised-button color="primary" (click)="toggleMap()" class="map-toggle-btn">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
             <circle cx="12" cy="10" r="3"></circle>
@@ -109,7 +113,7 @@
       </div>
     </div>
 
-    <div class="form-group">
+    <div class="form-group" >
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Status *</mat-label>
         <mat-select formControlName="status">
@@ -138,12 +142,26 @@
     </div>
 
     <div class="form-actions">
-      <button type="button" mat-raised-button (click)="onCancel()">
+      <button *ngIf="!isPending && !isLevelTooLow" type="button" mat-raised-button (click)="onCancel()">
         Cancel
       </button>
-      <button type="submit" mat-raised-button color="primary" [disabled]="challengeForm.invalid">
+
+      <ng-container *ngIf="!isTourist && isPending">
+        <button type="button" mat-raised-button color="warn" (click)="onReject()">
+          Reject
+        </button>
+        <button type="button" mat-raised-button (click)="onApprove()" style="background-color: #4caf50; color: white;">
+          Approve
+        </button>
+      </ng-container>
+
+      <button *ngIf="!isPending && !isLevelTooLow"  type="submit" mat-raised-button color="primary" [disabled]="challengeForm.invalid">
         {{ isEditMode ? 'Update' : 'Create' }}
       </button>
+    </div>
+
+    <div *ngIf="isPending" class="pending-banner">
+      <p>This challenge is currently <strong>Pending</strong>. Editing is disabled until it is reviewed by an administrator.</p>
     </div>
   </form>
 </div>
