@@ -48,6 +48,16 @@ export class ShoppingCartService {
     );
   }
 
+  applyCoupon(touristId: number, couponCode: string): Observable<ShoppingCart> {
+    return this.http.put<ShoppingCart>(
+      `${environment.apiHost}shopping-cart/${touristId}/apply-coupon`,
+      {},
+      {
+        params: { couponCode }
+      }
+    );
+  }
+
   checkout(touristId: number): Observable<ShoppingCart> {
     return this.http.put<ShoppingCart>(environment.apiHost + `shopping-cart/${touristId}/checkout`, {});
   }

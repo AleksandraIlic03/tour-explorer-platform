@@ -32,6 +32,8 @@ import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/com
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
 
 
+import { CouponComponent } from 'src/app/feature-modules/marketplace/coupon/components/coupon.component';
+
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
@@ -110,7 +112,10 @@ const routes: Routes = [
     { path: 'public/tours', loadChildren: () => import('src/app/feature-modules/tour-display/tour-display.module').then(m => m.TourDisplayModule), canActivate: [AuthGuard] },
 
   // Tour review
-  { path: 'tours/:tourId/review', loadChildren: () => import('src/app/feature-modules/tour-display/review-form.module').then(m => m.ReviewFormModule), canActivate: [AuthGuard]}
+  { path: 'tours/:tourId/review', loadChildren: () => import('src/app/feature-modules/tour-display/review-form.module').then(m => m.ReviewFormModule), canActivate: [AuthGuard]},
+
+   // Coupons
+  { path: 'coupons', component: CouponComponent, canActivate: [AuthGuard] }
 
 ];
 
