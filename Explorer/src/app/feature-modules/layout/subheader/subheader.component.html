@@ -47,6 +47,12 @@
     [routerLink]="['/blog']">
     Blogs
   </button>
+
+  <button *ngIf="user && user.role === 'author'" mat-raised-button color="primary" 
+    [routerLink]="['/coupons']">
+    Coupons
+  </button>
+
   <button *ngIf="(user?.role | lowercase) === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['/tour-map/monuments-map']">Explore map</button>
 
