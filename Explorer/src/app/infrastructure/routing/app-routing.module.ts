@@ -26,6 +26,7 @@ import { ToursComponent } from 'src/app/feature-modules/tour-authoring/tours/tou
 import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/tour-edit/tour-edit.component';
 import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/tour-create/tour-create.component';
 import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/session-view/session-view.component';
+import { AuthorAnalyticsComponent } from 'src/app/feature-modules/tour-authoring/author-analytics/author-analytics.component';
 
 // Notifications
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
@@ -103,7 +104,10 @@ const routes: Routes = [
     { path: 'public/tours', loadChildren: () => import('src/app/feature-modules/tour-display/tour-display.module').then(m => m.TourDisplayModule), canActivate: [AuthGuard] },
 
   // Tour review
-  { path: 'tours/:tourId/review', loadChildren: () => import('src/app/feature-modules/tour-display/review-form.module').then(m => m.ReviewFormModule), canActivate: [AuthGuard]}
+  { path: 'tours/:tourId/review', loadChildren: () => import('src/app/feature-modules/tour-display/review-form.module').then(m => m.ReviewFormModule), canActivate: [AuthGuard]},
+
+  // Author Analytics
+  { path: 'author/analytics', component: AuthorAnalyticsComponent, canActivate: [AuthGuard] }
 
 ];
 
