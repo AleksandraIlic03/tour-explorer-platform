@@ -27,7 +27,7 @@ import { ToursComponent } from 'src/app/feature-modules/tour-authoring/component
 import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/components/tour-edit/tour-edit.component';
 import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-create/tour-create.component';
 import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/components/session-view/session-view.component';
-import { AuthorAnalyticsComponent } from 'src/app/feature-modules/tour-authoring/author-analytics/author-analytics.component';
+import { AuthorAnalyticsComponent } from 'src/app/feature-modules/tour-authoring/components/author-analytics/author-analytics.component';
 
 // Notifications
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
