@@ -2,7 +2,6 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { BlogPost } from '../../models/blog.model';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { environment } from 'src/env/environment';
 import { BlogService } from '../../services/blog.service';
 
 @Component({

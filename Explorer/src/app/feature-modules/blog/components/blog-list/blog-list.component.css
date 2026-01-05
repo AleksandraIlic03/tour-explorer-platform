@@ -18,12 +18,19 @@
 }
 
 .main-section-btn.active {
-  background-color: #3f51b5 !important;
-  color: white !important;
+  font-weight: 600;
+  background-color: rgba(33, 150, 243, 0.2) !important;
 }
 
 .create-btn {
-  margin-left: 5px;
+  background-color: #51abbb !important;
+  color: white !important;
+  transition: transform 0.3s ease !important;
+}
+
+.create-btn:hover {
+  background-color: #51abbb !important;
+  transform: translateY(-2px);
 }
 
 .status-tabs {
@@ -33,19 +40,13 @@
 }
 
 .status-tab {
-  border: 1px solid #3f51b5 !important;
-  color: #3f51b5;
-  background: white;
+  min-width: 100px;
   transition: all 0.3s ease;
 }
 
-.status-tab:hover {
-  background-color: #f0f0f0;
-}
-
 .status-tab.active {
-  background-color: #3f51b5 !important;
-  color: white !important;
+  font-weight: 600;
+  background-color: rgba(33, 150, 243, 0.2) !important;
 }
 
 .blog-list {

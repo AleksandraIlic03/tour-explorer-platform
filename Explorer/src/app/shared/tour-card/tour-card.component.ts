@@ -1,7 +1,8 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { TourDisplay } from 'src/app/feature-modules/tour-display/models/tour-display.model';
-import { Tour } from 'src/app/feature-modules/tour-authoring/model/tour.model';
+import { Tour } from 'src/app/feature-modules/tour-authoring/models/tour.model';
+import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
 
 @Component({
   selector: 'app-tour-card',
@@ -18,14 +19,17 @@ export class TourCardComponent {
   @Output() archiveTour = new EventEmitter<Tour>();
   @Output() reactivateTour = new EventEmitter<Tour>();
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    private tourService: TourAuthoringService
+  ) { }
 
   isTourDisplay(tour: Tour | TourDisplay): tour is TourDisplay {
     return 'averageRating' in tour;
   }
 
   goToDetail(): void {
-    if(this.authorTours) return;
+    if (this.authorTours) return;
 
     const from = this.router.url.startsWith('/my-tours') ? 'my-tours' : 'all-tours';
     this.router.navigate(['/public/tours', this.tour.id]);
@@ -40,4 +44,17 @@ export class TourCardComponent {
   onTourPublish(): void { this.publishTour.emit(this.tour as Tour); }
   onTourArchive(): void { this.archiveTour.emit(this.tour as Tour); }
   onTourReactivate(): void { this.reactivateTour.emit(this.tour as Tour); }
+
+  isTourWithThumbnail(tour: Tour | TourDisplay): tour is Tour & { thumbnailPath: string } {
+    return (tour as any).thumbnailPath !== undefined;
+  }
+
+  getThumbnailUrl(): string {
+    const id = (this.tour as any).id;
+    const path = (this.tour as any).thumbnailPath;
+
+    return this.tourService.getThumbnailUrl(id, path);
+  }
+
+
 }

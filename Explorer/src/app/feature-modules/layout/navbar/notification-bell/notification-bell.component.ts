@@ -71,9 +71,15 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     this.notificationService.markAsRead(notification.id).subscribe(() => {
       this.loadUnreadCount();
       
-      // Navigacija na actionUrl
-      if (notification.actionUrl) {
-        this.router.navigate([notification.actionUrl]);
+      // Navigacija - prvo proveri clubId, pa actionUrl
+      if (notification.clubId) {
+        this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+          this.router.navigate(['/clubs/details', notification.clubId]);
+        });
+      } else if (notification.actionUrl) {
+        this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+          this.router.navigate([notification.actionUrl]);
+        });
       }
     });
   }

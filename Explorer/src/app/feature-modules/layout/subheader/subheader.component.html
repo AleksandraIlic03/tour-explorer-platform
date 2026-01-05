@@ -18,7 +18,6 @@
     Ratings Overview
   </button>
 
-
   <button *ngIf="user && user.role === 'author'" mat-raised-button color="primary" [routerLink]="['tours']">
     Manage tours
   </button>
@@ -40,6 +39,14 @@
 
   <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['facilities']">
     Manage facilities
+  </button>
+
+  <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['administration/challenges']">
+    Challenges
+  </button>
+
+  <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['tourist-wallets']">
+    Tourist Wallets
   </button>
 
   <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" mat-raised-button color="primary"
@@ -67,5 +74,8 @@
 
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['diaries']">Diaries</button>
+
+  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
+    [routerLink]="['challenges/browse']">Browse Challenges</button>
 
 </mat-toolbar>
