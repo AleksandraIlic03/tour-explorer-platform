@@ -103,9 +103,12 @@ export class ChallengeBrowserComponent implements OnInit {
     this.challengeService.startChallenge(challengeId).subscribe({
       next: (execution) => {
         console.log('Challenge started successfully', execution);
-        // Navigate with executionId and pass challengeId in state
+        // Navigate with executionId and pass challengeId and userLocation in state
         this.router.navigate(['/challenges/execution', execution.id], {
-          state: { challengeId: execution.challengeId }
+          state: { 
+            challengeId: execution.challengeId,
+            userStartLocation: this.userLocation // Prosledi početnu lokaciju korisnika
+          }
         });
       },
       error: (err) => {
