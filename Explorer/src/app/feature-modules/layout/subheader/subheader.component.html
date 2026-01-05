@@ -9,7 +9,7 @@
 
   <!-- Administrator -->
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['equipment']">
-    Manage equipment
+    Manage Equipment
   </button>
 
 
@@ -19,20 +19,20 @@
   </button>
 
   <button *ngIf="user && user.role === 'author'" mat-raised-button color="primary" [routerLink]="['tours']">
-    Manage tours
+    Manage Tours
   </button>
 
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['monument']">
-    Manage monument
+    Manage Monuments
   </button>
 
 
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['users']">
-    Users management
+    Users Management
   </button>
 
   <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['facilities']">
-    Manage facilities
+    Manage Facilities
   </button>
 
   <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['administration/challenges']">
