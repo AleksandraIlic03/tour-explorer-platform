@@ -4,8 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Challenge, ChallengeStatus, ChallengeType } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { last } from 'rxjs';
-
+import { ProfileService } from 'src/app/feature-modules/stakeholders/user-profile/profile.service'
 @Component({
   selector: 'app-challenge-form',
   templateUrl: './challenge-form.component.html',
@@ -17,7 +16,7 @@ export class ChallengeFormComponent implements OnInit {
   challengeId?: number;
   showMap: boolean = false;
   isTourist: boolean = false;
-  userLevel: number = 0;
+  userLevel: number = 10;
   userLoaded: boolean = false;
   isLevelTooLow: boolean = false;
 
@@ -39,7 +38,8 @@ export class ChallengeFormComponent implements OnInit {
     private challengeService: ChallengeService,
     private router: Router,
     private route: ActivatedRoute,
-    private authService: AuthService
+    private authService: AuthService,
+    private profileService: ProfileService
   ) {
     this.challengeForm = this.fb.group({
       name: ['', [Validators.required, Validators.maxLength(200)]],
@@ -60,87 +60,109 @@ export class ChallengeFormComponent implements OnInit {
       this.updateMapFromForm();
     });
   }
+  
+    
 
   ngOnInit(): void {
     this.challengeId = this.route.snapshot.params['id'];
     this.isEditMode = !!this.challengeId;
 
     this.authService.user$.subscribe(user => {
-      if (!user) return;
-      
-      this.isTourist = user.role?.toLowerCase() === 'tourist';
-      this.userLevel = (user as any).level || 0;
-      this.isLevelTooLow = this.isTourist && this.userLevel < 10;
+    if (!user) return;
 
-      if (this.isLevelTooLow || this.isPending) {
-        this.challengeForm.disable();
-      } else if (this.isTourist) {
-        this.challengeForm.get('status')?.disable();
-      }
+    this.isTourist = user.role?.toLowerCase() === 'tourist';
+
+    if (this.isTourist) {
+      this.profileService.getProfile(user.id).subscribe({
+        next: profile => {
+          this.userLevel = profile.level;
+          this.isLevelTooLow = this.userLevel < 10;
+          this.userLoaded = true;
+
+          this.challengeForm.enable();
+
+          if (this.isLevelTooLow) {
+            this.challengeForm.disable();
+          } else if (this.isEditMode) {
+            this.loadChallenge();
+          } else {
+            this.challengeForm.get('status')?.disable();
+          }
+        },
+        error: err => {
+          console.error('Error loading profile:', err);
+          this.userLoaded = true;
+          this.challengeForm.disable();
+        }
+      });
+    } else {
+      this.isLevelTooLow = false;
       this.userLoaded = true;
+      this.challengeForm.enable();
 
       if (this.isEditMode) {
         this.loadChallenge();
       }
+      }
     });
-
   }
 
-
-
   loadChallenge(): void {
-    if (!this.challengeId) return;  
-    let dataSource$: import('rxjs').Observable<any>;
+    if (!this.challengeId) return;
 
-    if (this.isTourist) {
-      dataSource$ = this.challengeService.getMyChallenges();
-    } else {
-      dataSource$ = this.challengeService.getAll(0, 100);
-    }
+    let dataSource$ = this.isTourist 
+      ? this.challengeService.getMyChallenges() 
+      : this.challengeService.getAll(0, 100) as import('rxjs').Observable<any>;
 
     dataSource$.subscribe({
       next: (result: any) => {
         const challenges: Challenge[] = this.isTourist ? result : result.results;
         const challenge = challenges.find(c => c.id == this.challengeId);
-        
+
         if (challenge) {
           this.challengeForm.patchValue(challenge);
-          
-          if (this.isPending || this.isLevelTooLow) {
+
+          if (this.isLevelTooLow) {
             this.challengeForm.disable();
+          } else if (this.isTourist && challenge.status === ChallengeStatus.Pending) {
+            this.challengeForm.disable();
+          } else if (this.isTourist) {
+            this.challengeForm.get('status')?.disable();
           }
-          
+
           if (challenge.latitude && challenge.longitude) {
             this.showMap = true;
           }
-        } else {
-          console.warn('Challenge not found');
         }
-      },
-      error: (err: any) => {
-        console.error('Error loading challenge:', err);
       }
     });
   }
 
-  onApprove(): void {
-    if (this.challengeId) {
-      this.challengeService.approve(this.challengeId).subscribe({
-        next: () => this.router.navigate(['/administration/challenge']),
-        error: (err) => console.error('Error approving:', err)
-      });
-    }
-  }
 
-  onReject(): void {
-    if (this.challengeId) {
-      this.challengeService.reject(this.challengeId).subscribe({
-        next: () => this.router.navigate(['/administration/challenge']),
-        error: (err) => console.error('Error rejecting:', err)
-      });
-    }
-  }
 
+onApprove(): void {
+  if (!this.challengeId) return;
+
+  this.challengeService.approve(this.challengeId).subscribe({
+    next: () => {
+      // Uvek ide na administration/challenges
+      this.router.navigate(['/administration/challenges']);
+    },
+    error: (err) => console.error('Error approving:', err)
+  });
+}
+
+onReject(): void {
+  if (!this.challengeId) return;
+
+  this.challengeService.reject(this.challengeId).subscribe({
+    next: () => {
+      // Uvek ide na administration/challenges
+      this.router.navigate(['/administration/challenges']);
+    },
+    error: (err) => console.error('Error rejecting:', err)
+  });
+}
 
   onSubmit(): void {
     if (this.challengeForm.invalid) return;
