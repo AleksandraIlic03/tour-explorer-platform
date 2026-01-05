@@ -6,6 +6,9 @@ import { ShoppingCartService } from 'src/app/feature-modules/marketplace/shoppin
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ReviewEdit } from '../../models/review.model';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
+import { TourPrice } from 'src/app/feature-modules/tour-authoring/models/tour-price.model';
+import { switchMap } from 'rxjs';
+import { TourSaleService } from 'src/app/feature-modules/tour-authoring/services/tour-sales.service';
 
 @Component({
   selector: 'app-tour-detail',
@@ -14,6 +17,7 @@ import { ToastService } from 'src/app/shared/toasts/toast.service';
 })
 export class TourDetailComponent implements OnInit {
   tour: TourDisplay | null = null;
+  price?: TourPrice;
   loading = true;
   error: string | null = null;
   touristId: number;
@@ -36,7 +40,8 @@ export class TourDetailComponent implements OnInit {
     private router: Router,
     private cartService: ShoppingCartService,
     private authService: AuthService,
-    private toastService: ToastService
+    private toastService: ToastService,
+    private saleService: TourSaleService
   ) { }
 
   ngOnInit(): void {
@@ -83,18 +88,23 @@ export class TourDetailComponent implements OnInit {
       return;
     }
 
-    this.tourService.getTourById(id).subscribe({
-      next: (tour) => {
+    this.tourService.getTourById(id).pipe(
+      switchMap(tour => {
         this.tour = tour;
-        this.loading = false;
-        // Check if purchased and review button state
-        this.checkIfPurchased(tour.id);
-        this.checkReviewButtonState(tour.id);
-      },
-      error: err => {
-        this.error = 'Error loading tour';
-        this.loading = false;
-      }
+        return this.saleService.getFinalPrice(tour.id);
+      }))
+      .subscribe({
+        next: (price) => {
+          this.price = price;
+          this.loading = false;
+          // Check if purchased and review button state
+          this.checkIfPurchased(this.tour!.id);
+          this.checkReviewButtonState(this.tour!.id);
+        },
+        error: () => {
+          this.error = 'Error loading tour';
+          this.loading = false;
+        }
     });
   }
   
