@@ -1,0 +1,27 @@
+<mat-form-field appearance="fill" [class.mat-form-field-invalid]="parentControl.invalid && (parentControl.touched || parentControl.dirty)">
+  <mat-label>Tours (select at least one)*</mat-label>
+
+  <mat-chip-grid #chipGrid aria-label="Tour selection">
+    <mat-chip-row *ngFor="let tour of selectedTours" (removed)="removeTour(tour)" [removable]="true">
+      {{ tour.name }}
+      <button matChipRemove>
+        <mat-icon>cancel</mat-icon>
+      </button>
+    </mat-chip-row>
+
+    <input #tourInput placeholder="Add tours"
+      [matChipInputFor]="chipGrid"
+      [matChipInputSeparatorKeyCodes]="separatorKeys"
+      [matChipInputAddOnBlur]="false"
+      [matAutocomplete]="auto"
+      [formControl]="tourForm" />
+  </mat-chip-grid>
+
+  <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selectTour($event)">
+    <mat-option *ngFor="let tour of filteredTours | async" [value]="tour">{{ tour.name }}</mat-option>
+  </mat-autocomplete>
+</mat-form-field>
+
+<div class="tour-selector-error" *ngIf="parentControl.invalid && (parentControl.touched || parentControl.dirty)">
+  You must select at least one tour
+</div>

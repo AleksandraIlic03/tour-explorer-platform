@@ -47,6 +47,10 @@ export class ToursComponent implements OnInit {
     this.router.navigate(['/tours/new']);
   }
 
+  onSalesClicked(): void {
+    this.router.navigate(['/tours/sales']);
+  }
+
   publishTour(tour: Tour): void {
     if (!tour.id) return;
 

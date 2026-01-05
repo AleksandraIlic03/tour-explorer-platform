@@ -1,0 +1,49 @@
+<div class="tour-sales-container">
+    <div class="page-header">
+        <div class="header-title">
+            <button mat-button (click)="onBack()" class="back-button">
+                <mat-icon>arrow_back</mat-icon> Back to Tours
+            </button>
+            <h1>Tour Sales</h1>
+        </div>
+        <button mat-raised-button color="primary" (click)="onCreateClicked()"> Create Sale </button>
+    </div>
+
+  <div class="sales-table" *ngIf="sales.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Tours</th>
+          <th>Discount</th>
+          <th>Created</th>
+          <th>Expires</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let sale of sales">
+          <td [matTooltip]="getTooltip(sale)" matTooltipClass="multiline-tooltip">{{ sale.tourIds.length }} tour(s)</td>
+          <td>{{ sale.discountPercentage }}%</td>
+          <td>{{ sale.creationDate | date:'dd/MM/yyyy' }}</td>
+          <td>{{ sale.expirationDate | date:'dd/MM/yyyy' }}</td>
+          <td><span class="status-badge {{sale.isActive ? 'active' : 'expired'}}">{{ sale.isActive ? 'Active' : 'Expired' }}</span></td>
+          <td class="actions">
+            <button mat-icon-button (click)="onEditClicked(sale)" matTooltip="Edit sale">
+                <mat-icon [inline]="true">edit</mat-icon>
+            </button>
+            <button mat-icon-button (click)="onDeleteClicked(sale)" matTooltip="Delete sale">
+                <mat-icon [inline]="true">delete</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sales-list-empty" *ngIf="sales.length === 0" (click)="onCreateClicked()">
+    <mat-icon>sell</mat-icon>
+    <h3>You haven't created any tour sales</h3>
+    <p>Create a discount for one of your tours to start offering special prices to your customers</p>
+  </div>
+</div>

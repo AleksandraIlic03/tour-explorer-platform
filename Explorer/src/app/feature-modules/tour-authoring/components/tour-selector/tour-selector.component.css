@@ -1,0 +1,21 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+mat-chip-grid input {
+  flex-basis: 100%;
+  width: 100%;
+  display: block;
+}
+
+.tour-selector-error {
+  font-size: 0.75rem;
+  color: #f44336;
+  margin-top: -20px;
+  margin-left: 16px;
+}

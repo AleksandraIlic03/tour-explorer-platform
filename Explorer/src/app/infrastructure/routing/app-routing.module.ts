@@ -31,6 +31,11 @@ import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/com
 // Notifications
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
 
+// Tour Sales
+import { TourSaleComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sales/tour-sales.component';
+import { TourSaleCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sale-create/tour-sale-create.component';
+import { TourSaleEditComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sale-edit/tour-sale-edit.component';
+
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -67,6 +72,9 @@ const routes: Routes = [
   { path: 'tours', component: ToursComponent, canActivate: [AuthGuard] },
   { path: 'tours/new', component: TourCreateComponent, canActivate: [AuthGuard] },
   { path: 'tours/:id/edit', component: TourEditComponent, canActivate: [AuthGuard] },
+  { path: 'tours/sales', component: TourSaleComponent, canActivate: [AuthGuard] },
+  { path: 'tours/sales/new', component: TourSaleCreateComponent, canActivate: [AuthGuard] },
+  { path: 'tours/sales/:id/edit', component: TourSaleEditComponent, canActivate: [AuthGuard] },
 
   // Tour Map Module
   {
