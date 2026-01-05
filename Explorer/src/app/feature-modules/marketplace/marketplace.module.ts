@@ -9,16 +9,23 @@ import { MatListModule } from '@angular/material/list';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { OrderItemCardComponent } from './shopping-cart/components/order-item-card/order-item-card.component';
 import { WalletComponent } from './wallet/wallet.component';
+import { CouponComponent } from './coupon/components/coupon.component';
+import { FormsModule } from '@angular/forms';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatSelectModule } from '@angular/material/select';
+import { MatInputModule } from '@angular/material/input';
 
 @NgModule({
   declarations: [
     ShoppingCartComponent,
     OrderItemCardComponent,
-    WalletComponent
+    WalletComponent,
+    CouponComponent
   ],
   exports: [
     ShoppingCartComponent,
-    WalletComponent
+    WalletComponent,
+    CouponComponent
   ],
   imports: [
     CommonModule,
@@ -27,7 +34,11 @@ import { WalletComponent } from './wallet/wallet.component';
     MatButtonModule,
     MatDividerModule,
     MatListModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatInputModule, 
+    FormsModule,
+    MatFormFieldModule,
+    MatSelectModule
   ]
 })
 export class MarketplaceModule { }

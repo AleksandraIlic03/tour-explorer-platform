@@ -5,4 +5,5 @@ export interface ShoppingCart {
     touristId: number;
     items: OrderItem[];
     total: number;
+    appliedCouponId?: number | null;
 }
