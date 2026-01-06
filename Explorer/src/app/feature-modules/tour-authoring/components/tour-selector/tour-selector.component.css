@@ -13,6 +13,19 @@ mat-chip-grid input {
   display: block;
 }
 
+.tour-selector {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.tour-selector-empty {
+  margin-top: -22px;
+  margin-right: -420px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
 .tour-selector-error {
   font-size: 0.75rem;
   color: #f44336;

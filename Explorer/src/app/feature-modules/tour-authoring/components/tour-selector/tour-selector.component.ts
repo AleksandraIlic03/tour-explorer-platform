@@ -58,6 +58,10 @@ export class TourSelectorComponent implements OnInit, ControlValueAccessor {
     });
   }
 
+  get availableToursCount(): number {
+    return this.tours.filter(t => !this.selectedTours.some(s => s.id === t.id)).length;
+  }
+
   setupFilter() {
     this.filteredTours = this.tourForm.valueChanges.pipe(
       startWith(''),
