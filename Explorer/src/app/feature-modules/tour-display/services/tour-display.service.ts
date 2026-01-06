@@ -85,4 +85,13 @@ export class TourDisplayService {
   isTourPurchased(tourId: number, touristId: number): Observable<TourPurchaseToken | null> {
     return this.http.get<TourPurchaseToken | null>(`${this.tokenUrl}/${touristId}`, { params: { tourId } });
   }
+
+  markManualAsSeen(pageKey: string): Observable<any> {
+    return this.http.post(`${environment.apiHost}tour-manuals/${pageKey}/seen`, {});
+  }
+
+  getManualStatus(pageKey: string): Observable<{ seen: boolean }> {
+    return this.http.get<{ seen: boolean }>(`${environment.apiHost}tour-manuals/${pageKey}`);
+  }
+
 }

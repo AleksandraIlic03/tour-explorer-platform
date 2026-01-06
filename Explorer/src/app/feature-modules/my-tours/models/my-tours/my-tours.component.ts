@@ -3,6 +3,10 @@ import { MyTourItem } from '../../models/my-tour-item.model';
 import { Router } from '@angular/router';
 import { TourExecution } from '../../../tour-execution/models/execution.model';
 import { MyToursService } from '../../services/my-tours.service';
+import { TourDisplayService } from 'src/app/feature-modules/tour-display/services/tour-display.service';
+import { MatDialog } from '@angular/material/dialog';
+import { TourManualModalComponent } from 'src/app/feature-modules/tour-manual/tour-manual-modal/tour-manual-modal.component';
+import { TourManualSlide } from 'src/app/feature-modules/tour-display/models/tour-manual.model';
 
 export type MyToursTab = 'PURCHASED' | 'SESSIONS';
 
@@ -19,10 +23,20 @@ export class MyToursComponent implements OnInit {
   selectedTourItemForModal?: MyTourItem;
   showSessionsModal = false;
 
-  constructor(private service: MyToursService, private router: Router) {}
+  constructor(private service: MyToursService, private router: Router, private tourDisplayService: TourDisplayService, private dialog: MatDialog) {}
 
   ngOnInit(): void {
     this.loadPurchased();
+    this.tourDisplayService.getManualStatus('mytoursmanual').subscribe(res => {
+    if (!res.seen) {
+      this.dialog.open(TourManualModalComponent, {
+        data: { slides: this.myToursSlides },
+        width: '80%',
+        maxWidth: '900px'
+      });
+      this.tourDisplayService.markManualAsSeen('mytoursmanual').subscribe();
+    }
+  });
   }
 
   setTab(tab: MyToursTab) {
@@ -69,6 +83,25 @@ export class MyToursComponent implements OnInit {
   startTourAgain(item: MyTourItem) {
     this.router.navigate(['/tour-session', item.tour.id]);
     this.closeSessionsModal();
+  }
+
+  myToursSlides: TourManualSlide[] = [
+    { image: 'assets/images/manuals/mytours1.png', text: 'Here, you may view your purchased tours and see your tour session history. At first, upon buying a tour, it will be placed in the "Purchased" section of the page. Immediately upon starting the tour, though, the tour will be switched to "Tour sessions" section. In the "Purchased" part, clicking on the tour will lead you to the page with tour details. ' },
+    { image: 'assets/images/manuals/mytours2.png', text: 'Once tour is switched to "Tour sessions" section, click on it to view the sessions you have had for this tour.' },
+    { image: 'assets/images/manuals/mytours3.png', text: 'You will be able to continue your active sessions or view abandoned or completed ones. You may also filter your sessions to view only a certain status. ' },
+    { image: 'assets/images/manuals/mytours4.png', text: 'If there are no active sessions for a particular tour, you can start the tour again by clicking on "Start again" button that will appear in that scenario. ' }
+  ];
+
+  openMyToursManual(): void { 
+    this.tourDisplayService.getManualStatus('mytoursmanual').subscribe(res => { 
+      const seen = res.seen; 
+      this.dialog.open(TourManualModalComponent, { 
+        data: { slides: this.myToursSlides }, 
+        width: '80%', 
+        maxWidth: '900px' }); 
+      
+      if (!seen) { this.tourDisplayService.markManualAsSeen('mytoursmanual').subscribe(); } 
+    }); 
   }
 }
 
