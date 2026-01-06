@@ -1,0 +1,21 @@
+<div class="manual-modal">
+  <div class="manual-content">
+    <h2 class="manual-title">Tour purchase manual</h2>
+    <img [src]="slides[currentIndex].image" alt="Manual slide" class="manual-image">
+    <p class="manual-text">{{ slides[currentIndex].text }}</p>
+
+    <button class="manual-prev" *ngIf="currentIndex > 0" mat-icon-button (click)="prev()">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <button class="manual-next" *ngIf="currentIndex < slides.length - 1" mat-icon-button (click)="next()">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+
+    <div class="manual-dots">
+      <span *ngFor="let slide of slides; let i = index" 
+            [class.active]="i === currentIndex"
+            (click)="goTo(i)">
+      </span>
+    </div>
+  </div>
+</div>
