@@ -1,0 +1,30 @@
+<div class="tour-sale-form-container">
+  <form [formGroup]="saleForm">
+    <div class="form-fields">
+      <xp-tour-selector [parentControl]="saleForm.controls['tours']" formControlName="tours"></xp-tour-selector>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Discount (%)</mat-label>
+        <input matInput formControlName="discount" type="number" [min]="1" [max]="100" />
+        <mat-error *ngIf="saleForm.controls['discount'].invalid">
+            Discount must be a number between 1 and 100
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Expiration date</mat-label>
+        <input matInput formControlName="expiration" [min]="minExpirationDate" [max]="maxExpirationDate" [matDatepicker]="picker" />
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="saleForm.controls['expiration'].invalid">
+            Expiration date is required and must be tomorrow or within the next 2 weeks
+        </mat-error>
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button *ngIf="shouldEdit" color="primary" type="submit" (click)="onUpdateSale()" mat-raised-button> Save Changes </button>
+        <button *ngIf="!shouldEdit" color="primary" type="submit" mat-raised-button (click)="onCreateSale()"> Create Sale </button>
+      </div>
+    </div>
+  </form>
+</div>

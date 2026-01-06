@@ -56,7 +56,13 @@
                 <div class="info-grid">
                     <div class="info-card">
                         <strong class="info-label">Price</strong>
-                        <span class="info-value price">{{ tour.price | currency:'USD':'symbol':'1.0-0' }}</span>
+                        <div class="info-pricing" *ngIf="price?.discountPercentage != 0 && price?.basePrice != 0; else regularPrice">
+                            <span class="info-value old-price">{{ price?.basePrice | currency:'USD':'symbol':'1.0-2' }}</span>
+                            <span class="info-value new-price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</span>
+                        </div>
+                        <ng-template #regularPrice>
+                            <span class="info-value price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</span>
+                        </ng-template>
                     </div>
                     <div class="info-card">
                         <strong class="info-label">Difficulty</strong>

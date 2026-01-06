@@ -186,9 +186,22 @@
   color: var(--text-dark);
 }
 
-.info-value.price {
+.info-pricing {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+}
+
+.info-value.price, .info-value.new-price {
   color: var(--primary-dark);
   font-size: 22px;
+}
+
+.info-value.old-price {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  margin-top: -4px;
+  text-decoration: line-through;
 }
 
 .keypoints-section {

@@ -26,8 +26,7 @@ export class ShoppingCartComponent implements OnInit {
     private authService: AuthService,
     private walletService: WalletService,
     private toastService: ToastService,
-    private notificationService: NotificationService
-    ,
+    private notificationService: NotificationService,
     private paymentService: PaymentService
   ) { }
 
@@ -113,8 +112,8 @@ export class ShoppingCartComponent implements OnInit {
               this.paymentService.create({
                 touristId: this.touristId,
                 tourId: item.tourId,
-                price: item.itemPrice
-              }).subscribe({ error: () => {/* ignore */} });
+                price: item.itemPrice.finalPrice
+              }).subscribe();
 
               // create notification
               this.notificationService.create({
@@ -125,7 +124,7 @@ export class ShoppingCartComponent implements OnInit {
                 isRead: false,
                 tourId: item.tourId,
                 actionUrl: '/my-tours'
-              }).subscribe({ error: () => {/* ignore */} });
+              }).subscribe();
             });
 
             this.toastService.info('Kupovina uspešna — nove ture su dodate u vašu kolekciju.');

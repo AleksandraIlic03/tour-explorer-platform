@@ -1,14 +1,16 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { TourDisplay } from 'src/app/feature-modules/tour-display/models/tour-display.model';
 import { Tour } from 'src/app/feature-modules/tour-authoring/models/tour.model';
+import { TourSaleService } from 'src/app/feature-modules/tour-authoring/services/tour-sales.service';
+import { TourPrice } from 'src/app/feature-modules/tour-authoring/models/tour-price.model';
 
 @Component({
   selector: 'app-tour-card',
   templateUrl: './tour-card.component.html',
   styleUrls: ['./tour-card.component.css']
 })
-export class TourCardComponent {
+export class TourCardComponent implements OnChanges {
   @Input() tour!: TourDisplay | Tour;
   @Input() authorTours: boolean;
 
@@ -18,7 +20,16 @@ export class TourCardComponent {
   @Output() archiveTour = new EventEmitter<Tour>();
   @Output() reactivateTour = new EventEmitter<Tour>();
 
-  constructor(private router: Router) {}
+  price?: TourPrice;
+
+  constructor(private router: Router, private saleService: TourSaleService) {}
+
+  ngOnChanges(): void {
+    if(this.tour.id)
+      this.saleService.getFinalPrice(this.tour.id!).subscribe({
+        next: (price) => this.price = price
+      });
+  }
 
   isTourDisplay(tour: Tour | TourDisplay): tour is TourDisplay {
     return 'averageRating' in tour;
