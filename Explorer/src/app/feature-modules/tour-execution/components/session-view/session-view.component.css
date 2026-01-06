@@ -62,3 +62,26 @@ app-map {
   gap: 12px;
   z-index: 1000;
 }
+
+.tourexe-manual-button {
+  position: absolute;
+  top: 16px;
+  left: 60px; 
+  z-index: 1000;
+  background: var(--primary-color);
+  color: var(--text-light);
+  min-width: 160px;
+  font-weight: 500;
+  text-transform: none;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.tourexe-manual-button:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
