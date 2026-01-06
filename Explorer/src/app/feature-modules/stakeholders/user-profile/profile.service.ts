@@ -50,4 +50,10 @@ export class ProfileService {
     const cleanPath = relativeUrl.startsWith('/') ? relativeUrl.substring(1) : relativeUrl;
     return baseUrl + cleanPath;
   }
+
+  getPublicProfile(userId: number): Observable<ProfileDto> {
+    return this.http.get<ProfileDto>(`${this.baseUrl}/public/profile/${userId}`);
+  }
+
+
 }

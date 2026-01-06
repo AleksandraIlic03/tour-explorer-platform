@@ -33,9 +33,13 @@
       </div>
 
       <div class="detail-item">
-        <span class="detail-label">Reported by:</span>
-        <span class="detail-value">{{ problem.reporterName || 'unknown reporter' }}</span>
-    </div>
+        <span class="detail-label">Reported by:
+          <a [routerLink]="['/profile', problem.reporterName]" [queryParams]="{ publicView: true }">
+            {{ problem.reporterName }}
+          </a>
+        </span>
+  
+      </div>
     </div>
     
     <div class="description-section">
@@ -118,7 +122,12 @@
 
   <div class="comment-item" *ngFor="let c of comments" [ngClass]="c.authorRole">
     <div class="comment-header">
-      <span class="author" [ngClass]="c.authorRole">{{ c.authorRole }}</span>
+      <span class="author" [ngClass]="c.authorRole">
+        <a [routerLink]="['/profile', c.authorId]" [queryParams]="{ publicView: true }">
+          {{ c.authorUsername }}
+        </a>
+      </span>
+
       <span class="date">{{ c.createdAt | date:'dd/MM/yyyy HH:mm' }}</span>
     </div>
     {{ c.content }}

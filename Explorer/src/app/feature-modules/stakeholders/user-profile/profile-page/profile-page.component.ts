@@ -3,6 +3,7 @@ import { ProfileService } from '../profile.service';
 import { ProfileDto } from '../profile.dto';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { TouristStatisticsDto } from '../../models/dtos/tourist-statistics.dto';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-profile-page',
@@ -15,43 +16,68 @@ export class ProfilePageComponent implements OnInit {
   isLoading = true;
   errorMessage = '';
   profileImageUrl?: string;
+  publicView = false;
 
   constructor(
     private profileService: ProfileService,
-    private authService: AuthService
+    private authService: AuthService,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {
-    const user = this.authService.user$.value;
-    if (user && user.id) {
-      this.profileService.getProfile(user.id).subscribe({
-        next: (data) => {
-          console.log('Profile data received:', data);
-          this.profile = data;
-          this.statistics = data.statistics;
-          
-          console.log('profileImagePath:', data.profileImagePath);
-          console.log('profileImageBase64:', data.profileImageBase64);
-          
-          if (data.profileImagePath) {
-            this.profileImageUrl = this.profileService.getFullImageUrl(data.profileImagePath);
-            console.log('Constructed profileImageUrl:', this.profileImageUrl);
-          } else if (data.profileImageBase64) {
-            if (data.profileImageBase64.startsWith('data:')) {
-              this.profileImageUrl = data.profileImageBase64;
-            } else {
-              this.profileImageUrl = 'data:image/png;base64,' + data.profileImageBase64;
-            }
-            console.log('Using base64 profileImageUrl');
-          }
-          
-          this.isLoading = false;
-        },
-        error: (err) => {
-          this.errorMessage = 'Failed to load profile. Please try again.';
-          this.isLoading = false;
-        }
-      });
+    this.publicView = this.route.snapshot.data['publicView'] || false;
+
+    if (this.publicView) {
+      const userId = Number(this.route.snapshot.paramMap.get('id'));
+      if (userId) {
+        this.loadPublicProfile(userId);
+      } else {
+        this.errorMessage = 'This profile is not public for you.';
+        this.isLoading = false;
+      }
+    } else {
+      const user = this.authService.user$.value;
+      if (user && user.id) {
+        this.loadMyProfile(user.id);
+      } else {
+        this.errorMessage = 'User not logged in.';
+        this.isLoading = false;
+      }
     }
+  }
+
+  private loadMyProfile(userId: number) {
+    this.profileService.getProfile(userId).subscribe({
+      next: (data: ProfileDto) => this.handleProfileData(data),
+      error: () => {
+        this.errorMessage = 'Failed to load profile. Please try again.';
+        this.isLoading = false;
+      }
+    });
+  }
+
+  private loadPublicProfile(userId: number) {
+    this.profileService.getPublicProfile(userId).subscribe({
+      next: (data: ProfileDto) => this.handleProfileData(data),
+      error: () => {
+        this.errorMessage = 'Failed to load public profile.';
+        this.isLoading = false;
+      }
+    });
+  }
+
+  private handleProfileData(data: ProfileDto) {
+    this.profile = data;
+    this.statistics = data.statistics;
+
+    if (data.profileImagePath) {
+      this.profileImageUrl = this.profileService.getFullImageUrl(data.profileImagePath);
+    } else if (data.profileImageBase64) {
+      this.profileImageUrl = data.profileImageBase64.startsWith('data:')
+        ? data.profileImageBase64
+        : 'data:image/png;base64,' + data.profileImageBase64;
+    }
+
+    this.isLoading = false;
   }
 }

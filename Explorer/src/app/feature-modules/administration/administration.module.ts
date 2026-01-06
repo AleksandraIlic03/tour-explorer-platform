@@ -18,6 +18,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { TouristWalletsComponent } from './components/tourist-wallets/tourist-wallets.component';
 import { AddCreditDialogComponent } from './components/tourist-wallets/add-credit-dialog.component';
 
+import { RouterModule } from '@angular/router';
 
 
 @NgModule({
@@ -31,7 +32,8 @@ import { AddCreditDialogComponent } from './components/tourist-wallets/add-credi
     UserManagementComponent,
     RatingsOverviewComponent,
     TouristWalletsComponent,
-    AddCreditDialogComponent
+    AddCreditDialogComponent,
+    UserManagementComponent
   ],
   imports: [
     CommonModule,
@@ -41,7 +43,8 @@ import { AddCreditDialogComponent } from './components/tourist-wallets/add-credi
     MatSelectModule,
     MatInputModule,
     MatFormFieldModule,
-    MatButtonModule
+    MatButtonModule,
+    RouterModule
   ],
   exports: [
     EquipmentComponent,

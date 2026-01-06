@@ -2,6 +2,7 @@ import { TouristStatisticsDto } from "../models/dtos/tourist-statistics.dto";
 
 export interface ProfileDto {
   id: number;
+  username: string;
   name: string;
   surname: string;
   email: string;
