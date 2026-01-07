@@ -1,7 +1,28 @@
 <div class="hero-section">
-  <div class="hero-image">
-    <img src="assets/images/uno.png">
-    <div class="hero-overlay"></div>
+  <div class="carousel-container">
+    <div class="carousel-images">
+      <div class="hero-image"
+           *ngFor="let image of carouselImages; let i = index"
+           [class.active]="i === currentSlide">
+        <img [src]="image" [alt]="'Slide ' + (i + 1)">
+        <div class="hero-overlay"></div>
+      </div>
+    </div>
+
+    <button class="carousel-arrow carousel-arrow-left" (click)="prevSlide()">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <button class="carousel-arrow carousel-arrow-right" (click)="nextSlide()">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+
+    <div class="carousel-indicators">
+      <button *ngFor="let image of carouselImages; let i = index"
+              class="indicator"
+              [class.active]="i === currentSlide"
+              (click)="goToSlide(i)">
+      </button>
+    </div>
   </div>
 
   <div class="hero-content">
