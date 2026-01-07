@@ -31,8 +31,11 @@ export class ProfilePageComponent implements OnInit {
       const userId = Number(this.route.snapshot.paramMap.get('id'));
       if (userId) {
         this.loadPublicProfile(userId);
-      } else {
+      } else if(userId ===0){
         this.errorMessage = 'This profile is not public for you.';
+        this.isLoading = false;
+      } else {
+        this.errorMessage = 'Failed to load public profile.';
         this.isLoading = false;
       }
     } else {
@@ -60,7 +63,7 @@ export class ProfilePageComponent implements OnInit {
     this.profileService.getPublicProfile(userId).subscribe({
       next: (data: ProfileDto) => this.handleProfileData(data),
       error: () => {
-        this.errorMessage = 'Failed to load public profile.';
+        this.errorMessage = 'This profile is not public for you.';
         this.isLoading = false;
       }
     });

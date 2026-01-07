@@ -34,12 +34,12 @@
 
       <div class="detail-item">
         <span class="detail-label">Reported by:
-          <a [routerLink]="['/profile', problem.reporterName]" [queryParams]="{ publicView: true }">
+          <a [routerLink]="['/profile', problem.reporterId]" [queryParams]="{ publicView: true }">
             {{ problem.reporterName }}
           </a>
         </span>
-  
       </div>
+
     </div>
     
     <div class="description-section">
