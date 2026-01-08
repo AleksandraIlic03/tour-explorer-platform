@@ -245,6 +245,9 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
       if (exec.status === 'Completed') {
         this.stopTimer();
         
+        // Očisti sve resurse pre navigacije
+        this.cleanupResources();
+        
         this.router.navigate(['/challenges/browse']).then(() => {
           this.toastService.success('Challenge successfully completed with the group!');
         });
@@ -268,6 +271,8 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
     this.challengeService.completeChallenge(this.executionId).subscribe({
       next: () => {
         console.log('Challenge completed successfully');
+        // Očisti sve resurse pre navigacije
+        this.cleanupResources();
         this.router.navigate(['/challenges/browse']);
       },
       error: (err) => {
@@ -282,12 +287,27 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
     this.challengeService.abandonChallenge(this.executionId).subscribe({
       next: () => {
         console.log('Challenge abandoned');
+        // Očisti sve resurse pre navigacije
+        this.cleanupResources();
         this.router.navigate(['/challenges/browse']);
       },
       error: (err) => {
         console.error('Error abandoning challenge:', err);
       }
     });
+  }
+
+  private cleanupResources(): void {
+    this.stopTimer();
+    this.stopLocationTracking();
+    this.stopCompletionTimer();
+    
+    // Očisti challenge podatke
+    this.challenge = undefined;
+    this.challengeImageUrl = undefined;
+    this.targetMarker = [];
+    this.selectedLocation = undefined;
+    this.targetLocation = undefined;
   }
 
   getChallengeTypeLabel(type: ChallengeType): string {

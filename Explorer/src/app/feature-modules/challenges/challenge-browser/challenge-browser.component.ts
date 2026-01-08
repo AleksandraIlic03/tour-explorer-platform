@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Challenge } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
@@ -8,7 +8,7 @@ import { ChallengeService } from '../challenge.service';
   templateUrl: './challenge-browser.component.html',
   styleUrls: ['./challenge-browser.component.css']
 })
-export class ChallengeBrowserComponent implements OnInit {
+export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   challenges: Challenge[] = [];
   selectedChallenge?: Challenge;
   userLocation?: { latitude: number; longitude: number };
@@ -24,6 +24,13 @@ export class ChallengeBrowserComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
+    // Reset state when component initializes
+    this.challenges = [];
+    this.selectedChallenge = undefined;
+    this.userLocation = undefined;
+    this.showActivationModal = false;
+    this.challengeToActivate = undefined;
+    
     setTimeout(() => {
       this.initialLocation = {
         latitude: 44.8178,
@@ -32,6 +39,14 @@ export class ChallengeBrowserComponent implements OnInit {
       this.loadChallenges();
       this.cdr.detectChanges();
     }, 50);
+  }
+
+  ngOnDestroy(): void {
+    // Clean up component state
+    this.challenges = [];
+    this.selectedChallenge = undefined;
+    this.userLocation = undefined;
+    this.initialLocation = undefined;
   }
 
   loadChallenges(): void {
