@@ -3,7 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Challenge, ChallengeStatus, ChallengeType } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
-
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { ProfileService } from 'src/app/feature-modules/stakeholders/user-profile/profile.service'
 @Component({
   selector: 'app-challenge-form',
   templateUrl: './challenge-form.component.html',
@@ -17,11 +18,16 @@ export class ChallengeFormComponent implements OnInit {
   selectedFile?: File;
   imagePreview?: string;
   existingImageUrl?: string;
+  isTourist: boolean = false;
+  userLevel: number = 10;
+  userLoaded: boolean = false;
+  isLevelTooLow: boolean = false;
 
   statuses = [
     { value: ChallengeStatus.Draft, label: 'Draft' },
     { value: ChallengeStatus.Active, label: 'Active' },
-    { value: ChallengeStatus.Archived, label: 'Archived' }
+    { value: ChallengeStatus.Archived, label: 'Archived' },
+    { value: ChallengeStatus.Pending, label: 'Pending'}
   ];
 
   types = [
@@ -34,7 +40,9 @@ export class ChallengeFormComponent implements OnInit {
     private fb: FormBuilder,
     private challengeService: ChallengeService,
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private authService: AuthService,
+    private profileService: ProfileService
   ) {
     this.challengeForm = this.fb.group({
       name: ['', [Validators.required, Validators.maxLength(200)]],
@@ -48,7 +56,6 @@ export class ChallengeFormComponent implements OnInit {
       radiusInMeters: [null]
     });
 
-    // Subscribe to lat/lng changes to update map marker
     this.challengeForm.get('latitude')?.valueChanges.subscribe(() => {
       this.updateMapFromForm();
     });
@@ -61,13 +68,49 @@ export class ChallengeFormComponent implements OnInit {
       this.onTypeChange(type);
     });
   }
+  
+    
 
   ngOnInit(): void {
-    this.route.params.subscribe(params => {
-      if (params['id']) {
-        this.isEditMode = true;
-        this.challengeId = +params['id'];
+    this.challengeId = this.route.snapshot.params['id'];
+    this.isEditMode = !!this.challengeId;
+
+    this.authService.user$.subscribe(user => {
+    if (!user) return;
+
+    this.isTourist = user.role?.toLowerCase() === 'tourist';
+
+    if (this.isTourist) {
+      this.profileService.getProfile(user.id).subscribe({
+        next: profile => {
+          this.userLevel = profile.level;
+          this.isLevelTooLow = this.userLevel < 10;
+          this.userLoaded = true;
+
+          this.challengeForm.enable();
+
+          if (this.isLevelTooLow) {
+            this.challengeForm.disable();
+          } else if (this.isEditMode) {
+            this.loadChallenge();
+          } else {
+            this.challengeForm.get('status')?.disable();
+          }
+        },
+        error: err => {
+          console.error('Error loading profile:', err);
+          this.userLoaded = true;
+          this.challengeForm.disable();
+        }
+      });
+    } else {
+      this.isLevelTooLow = false;
+      this.userLoaded = true;
+      this.challengeForm.enable();
+
+      if (this.isEditMode) {
         this.loadChallenge();
+      }
       }
     });
   }
@@ -89,17 +132,17 @@ export class ChallengeFormComponent implements OnInit {
     }
   }
 
-  removeImage(): void {
-    this.imagePreview = undefined;
-    this.selectedFile = undefined;
-    this.existingImageUrl = undefined;
-  }
-
   onTypeChange(type: ChallengeType): void {
     // Reset image kada se promeni tip
     if (type !== ChallengeType.Location) {
       this.removeImage();
     }
+  }
+
+  removeImage(): void {
+    this.imagePreview = undefined;
+    this.selectedFile = undefined;
+    this.existingImageUrl = undefined;
   }
 
   isImageRequired(): boolean {
@@ -112,36 +155,61 @@ export class ChallengeFormComponent implements OnInit {
   }
 
   loadChallenge(): void {
-    if (this.challengeId) {
-      // Since backend doesn't have GetById, we'll need to get it from the list
-      // or you can add GetById to backend later
-      this.challengeService.getAll(0, 100).subscribe({
-        next: (result) => {
-          const challenge = result.results.find(c => c.id === this.challengeId);
-          if (challenge) {
-            this.challengeForm.patchValue({
-              name: challenge.name,
-              description: challenge.description,
-              latitude: challenge.latitude,
-              longitude: challenge.longitude,
-              experiencePoints: challenge.experiencePoints,
-              status: challenge.status,
-              type: challenge.type
-            });
+    if (!this.challengeId) return;
 
-            // Učitaj postojeću sliku ako postoji
-            if (challenge.imageUrl) {
-              this.existingImageUrl = challenge.imageUrl;
-              this.imagePreview = this.challengeService.getFullImageUrl(challenge.imageUrl);
-            }
+    let dataSource$ = this.isTourist 
+      ? this.challengeService.getMyChallenges() 
+      : this.challengeService.getAll(0, 100) as import('rxjs').Observable<any>;
+
+    dataSource$.subscribe({
+      next: (result: any) => {
+        const challenges: Challenge[] = this.isTourist ? result : result.results;
+        const challenge = challenges.find(c => c.id == this.challengeId);
+
+        if (challenge) {
+          this.challengeForm.patchValue(challenge);
+
+          if (this.isLevelTooLow) {
+            this.challengeForm.disable();
+          } else if (this.isTourist && challenge.status === ChallengeStatus.Pending) {
+            this.challengeForm.disable();
+          } else if (this.isTourist) {
+            this.challengeForm.get('status')?.disable();
           }
-        },
-        error: (err) => {
-          console.error('Error loading challenge:', err);
+
+          if (challenge.latitude && challenge.longitude) {
+            this.showMap = true;
+          }
         }
-      });
-    }
+      }
+    });
   }
+
+
+
+onApprove(): void {
+  if (!this.challengeId) return;
+
+  this.challengeService.approve(this.challengeId).subscribe({
+    next: () => {
+      // Uvek ide na administration/challenges
+      this.router.navigate(['/administration/challenges']);
+    },
+    error: (err) => console.error('Error approving:', err)
+  });
+}
+
+onReject(): void {
+  if (!this.challengeId) return;
+
+  this.challengeService.reject(this.challengeId).subscribe({
+    next: () => {
+      // Uvek ide na administration/challenges
+      this.router.navigate(['/administration/challenges']);
+    },
+    error: (err) => console.error('Error rejecting:', err)
+  });
+}
 
   onSubmit(): void {
     if (this.challengeForm.invalid) {
@@ -151,48 +219,19 @@ export class ChallengeFormComponent implements OnInit {
       return;
     }
 
-    // Validacija slike za Location challenge
-    const type = this.challengeForm.get('type')?.value;
-    if (type === ChallengeType.Location) {
-      if (!this.selectedFile && !this.existingImageUrl) {
-        alert('Image is required for Location challenges!');
-        return;
-      }
-    } else {
-      if (this.selectedFile || this.existingImageUrl) {
-        alert('Images are only allowed for Location challenges!');
-        return;
-      }
-    }
+    const challengeData: Challenge = {
+      ...this.challengeForm.value,
+      id: this.isEditMode ? this.challengeId : undefined
+    };
 
-    const formData = new FormData();
-    formData.append('Name', this.challengeForm.value.name || '');
-    formData.append('Description', this.challengeForm.value.description || '');
-    formData.append('Latitude', this.challengeForm.value.latitude?.toString() || '0');
-    formData.append('Longitude', this.challengeForm.value.longitude?.toString() || '0');
-    formData.append('ExperiencePoints', this.challengeForm.value.experiencePoints?.toString() || '0');
-    formData.append('Status', this.challengeForm.value.status || ChallengeStatus.Draft);
-    formData.append('Type', this.challengeForm.value.type || ChallengeType.Misc);
-
-    if (this.challengeForm.value.requiredParticipants) {
-      formData.append('RequiredParticipants', this.challengeForm.value.requiredParticipants.toString());
-    }
-    if (this.challengeForm.value.radiusInMeters) {
-      formData.append('RadiusInMeters', this.challengeForm.value.radiusInMeters.toString());
-    }
-
-    // Dodaj sliku ako je izabrana
-    if (this.selectedFile) {
-      formData.append('Image', this.selectedFile, this.selectedFile.name);
-    }
-
-    const request = this.isEditMode && this.challengeId
-      ? this.challengeService.updateWithFormData(this.challengeId, formData)
-      : this.challengeService.createWithFormData(formData);
+    const request = this.isEditMode
+      ? this.challengeService.update(challengeData)
+      : this.challengeService.create(challengeData);
 
     request.subscribe({
       next: () => {
-        this.router.navigate(['/administration/challenges']);
+        const path = this.isTourist ? '/tourist/challenges' : '/administration/challenge';
+        this.router.navigate([path]);
       },
       error: (err) => {
         console.error('Error saving challenge:', err);
@@ -200,9 +239,14 @@ export class ChallengeFormComponent implements OnInit {
       }
     });
   }
+  
+  get isPending(): boolean {
+    return this.challengeForm.get('status')?.value === ChallengeStatus.Pending;
+  }
 
   onCancel(): void {
-    this.router.navigate(['/administration/challenges']);
+    const path = this.isTourist ? '/tourist/challenges' : '/administration/challenge';
+    this.router.navigate([path]);
   }
 
   toggleMap(): void {

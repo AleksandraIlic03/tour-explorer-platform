@@ -10,12 +10,14 @@ export interface Challenge {
   requiredParticipants?: number;
   radiusInMeters?: number;
   imageUrl?: string;
+  createdByTouristId?: number;
 }
 
 export enum ChallengeStatus {
   Draft = 'Draft',
   Active = 'Active',
-  Archived = 'Archived'
+  Archived = 'Archived',
+  Pending = 'Pending'
 }
 
 export enum ChallengeType {
