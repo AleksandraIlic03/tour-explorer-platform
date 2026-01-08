@@ -10,7 +10,7 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
   providedIn: 'root'
 })
 export class ChallengeService {
-  private baseUrl = environment.apiHost + 'administration/challenge';
+  private baseUrl = environment.apiHost + 'administration/challenge'; 
 
   constructor(private http: HttpClient) { }
 
@@ -56,19 +56,40 @@ export class ChallengeService {
   }
 
   updateLocation(challengeId: number, latitude: number, longitude: number): Observable<void> {
-  // Putanja mora da odgovara backendu: api/tourist/challenge-execution/6/update-location
-  const url = `${environment.apiHost}tourist/challenge-execution/${challengeId}/update-location`;
-  
-  // Body šalje samo Latitude i Longitude (LocationDto na backendu)
-  const body = {
-    latitude: latitude,
-    longitude: longitude
-  };
+    const url = `${environment.apiHost}tourist/challenge-execution/${challengeId}/update-location`;
+    const body = {
+      latitude: latitude,
+      longitude: longitude
+    };
 
-  return this.http.post<void>(url, body);
-}
+    return this.http.post<void>(url, body);
+  }
 
   getExecutionById(executionId: number): Observable<ChallengeExecution> {
     return this.http.get<ChallengeExecution>(`${environment.apiHost}tourist/challenge-execution/${executionId}`);
   }
+
+  private touristBaseUrl = environment.apiHost + 'tourist/challenges';
+
+  createChallengeByTourist(challenge: any): Observable<Challenge> {
+    return this.http.post<Challenge>(this.touristBaseUrl, challenge);
+  }
+
+  updateChallengeByTourist(challenge: any): Observable<Challenge> {
+      return this.http.put<Challenge>(`${this.touristBaseUrl}/${challenge.id}`, challenge);
+  }
+
+
+  approve(challengeId: number): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/${challengeId}/approve`, {});
+  }
+
+  reject(challengeId: number): Observable<void> {
+    return this.http.post<void>(`${this.baseUrl}/${challengeId}/reject`, {});
+  }
+
+  getMyChallenges(): Observable<Challenge[]> {
+    return this.http.get<Challenge[]>(`${environment.apiHost}tourist/challenges/my`);
+  }
+
 }
