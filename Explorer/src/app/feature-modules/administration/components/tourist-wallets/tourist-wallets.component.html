@@ -23,8 +23,18 @@
               class="profile-image"
             >
           </td>
-          <td>{{ tourist.username }}</td>
-          <td>{{ tourist.fullName }}</td>
+          <td>
+            <a [routerLink]="['/profile', tourist.id]" [queryParams]="{ publicView: true }" class="username-link">
+              {{ tourist.username }}
+            </a>
+          </td>
+
+          <td>
+            <a [routerLink]="['/profile', tourist.id]" [queryParams]="{ publicView: true }" class="username-link">
+              {{ tourist.fullName }}
+            </a>
+          </td>
+
           <td class="balance-cell">
             <span class="balance-amount">{{ formatBalance(tourist.balance) }}</span>
           </td>
