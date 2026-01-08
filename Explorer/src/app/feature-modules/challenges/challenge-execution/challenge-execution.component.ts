@@ -245,11 +245,18 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
       if (exec.status === 'Completed') {
         this.stopTimer();
         
+        // Sačuvaj podatke pre čišćenja
+        const challengeName = this.challenge?.name || 'Challenge';
+        const experiencePoints = this.challenge?.experiencePoints || 0;
+        
         // Očisti sve resurse pre navigacije
         this.cleanupResources();
         
         this.router.navigate(['/challenges/browse']).then(() => {
-          this.toastService.success('Challenge successfully completed with the group!');
+          this.toastService.success(
+            `🎉 ${challengeName} completed with the group! You earned ${experiencePoints} XP!`,
+            5000
+          );
         });
       }
     });
@@ -268,15 +275,26 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
   completeChallenge(): void {
     if (!this.executionId) return;
 
+    // Sačuvaj podatke pre čišćenja
+    const challengeName = this.challenge?.name || 'Challenge';
+    const experiencePoints = this.challenge?.experiencePoints || 0;
+
     this.challengeService.completeChallenge(this.executionId).subscribe({
       next: () => {
         console.log('Challenge completed successfully');
         // Očisti sve resurse pre navigacije
         this.cleanupResources();
-        this.router.navigate(['/challenges/browse']);
+        
+        this.router.navigate(['/challenges/browse']).then(() => {
+          this.toastService.success(
+            `🎉 ${challengeName} completed! You earned ${experiencePoints} XP!`,
+            5000
+          );
+        });
       },
       error: (err) => {
         console.error('Error completing challenge:', err);
+        this.toastService.error('Failed to complete challenge. Please try again.');
       }
     });
   }
