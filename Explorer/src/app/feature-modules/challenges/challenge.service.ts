@@ -77,7 +77,6 @@ export class ChallengeService {
     return this.http.get<ChallengeExecution>(`${environment.apiHost}tourist/challenge-execution/${executionId}`);
   }
 
-<<<<<<< HEAD
   getFullImageUrl(relativeUrl: string): string {
     if (!relativeUrl) return '';
     
@@ -93,7 +92,6 @@ export class ChallengeService {
     const cleanPath = relativeUrl.startsWith('/') ? relativeUrl.substring(1) : relativeUrl;
     return baseUrl + cleanPath;
   }
-=======
   private touristBaseUrl = environment.apiHost + 'tourist/challenges';
 
   createChallengeByTourist(challenge: any): Observable<Challenge> {
@@ -117,5 +115,4 @@ export class ChallengeService {
     return this.http.get<Challenge[]>(`${environment.apiHost}tourist/challenges/my`);
   }
 
->>>>>>> feat/encounters-expansion
 }
