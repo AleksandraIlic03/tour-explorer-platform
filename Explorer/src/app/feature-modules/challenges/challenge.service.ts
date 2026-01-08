@@ -71,4 +71,20 @@ export class ChallengeService {
   getExecutionById(executionId: number): Observable<ChallengeExecution> {
     return this.http.get<ChallengeExecution>(`${environment.apiHost}tourist/challenge-execution/${executionId}`);
   }
+
+  getFullImageUrl(relativeUrl: string): string {
+    if (!relativeUrl) return '';
+    
+    if (relativeUrl.startsWith('http://') || relativeUrl.startsWith('https://')) {
+      return relativeUrl;
+    }
+    
+    if (relativeUrl.startsWith('data:')) {
+      return relativeUrl;
+    }
+
+    const baseUrl = environment.apiHost.replace('/api/', '/');
+    const cleanPath = relativeUrl.startsWith('/') ? relativeUrl.substring(1) : relativeUrl;
+    return baseUrl + cleanPath;
+  }
 }

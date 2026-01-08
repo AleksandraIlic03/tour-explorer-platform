@@ -26,6 +26,7 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
   isInTargetArea: boolean = false;
   secondsInArea: number = 0;
   distanceToTarget: number = 0;
+  challengeImageUrl?: string;
 
   constructor(
     private route: ActivatedRoute,
@@ -66,6 +67,11 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
     this.challengeService.getChallengeById(id).subscribe({
       next: (challenge) => {
         this.challenge = challenge;
+
+        // Postavi URL slike za challenge
+        if (challenge.imageUrl) {
+          this.challengeImageUrl = this.challengeService.getFullImageUrl(challenge.imageUrl);
+        }
 
         // Ciljna lokacija je lokacija challenge-a
         this.targetLocation = { 

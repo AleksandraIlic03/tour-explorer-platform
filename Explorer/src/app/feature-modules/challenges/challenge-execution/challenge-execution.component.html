@@ -8,9 +8,19 @@
       <h3>{{ challenge.name }}</h3>
     </div>
 
-    <div class="map-simulation" 
-         *ngIf="challenge.type === 'Social'" 
-         style="height: 350px; margin: 20px 0; border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+    <div *ngIf="challengeImageUrl && challenge.type === 'Location'" 
+         style="margin: 20px 0; text-align: center;">
+      <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; border: 2px solid #2196F3;">
+        <h4 style="margin: 0 0 10px 0; color: #2196F3;">
+          🎯 Challenge Image
+        </h4>
+        <img [src]="challengeImageUrl" 
+             alt="Challenge image" 
+             style="max-width: 100%; max-height: 300px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+      </div>
+    </div>
+
+    <div class="map-container" *ngIf="challenge.type === 'Social'">
       <app-map 
         [isLocationPicker]="true"
         [initialLocation]="selectedLocation || userStartLocation" 
@@ -19,25 +29,7 @@
       </app-map>
     </div>
 
-    <!-- Target Image for Location Challenge -->
-    <div *ngIf="challenge.type === 'Location' && challenge.imageUrl" 
-         style="margin: 20px 0; text-align: center;">
-      <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; border: 2px solid #2196F3;">
-        <h4 style="margin: 0 0 10px 0; color: #2196F3;">
-          🎯 Target Location Photo
-        </h4>
-        <img [src]="challenge.imageUrl" 
-             alt="Target location" 
-             style="max-width: 100%; max-height: 300px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
-        <p style="margin: 10px 0 0 0; font-size: 0.9em; color: #666;">
-          Find this location to complete the challenge!
-        </p>
-      </div>
-    </div>
-
-    <div class="map-simulation" 
-         *ngIf="challenge.type === 'Location'" 
-         style="height: 350px; margin: 20px 0; border: 1px solid #ccc; border-radius: 8px; overflow: hidden;">
+    <div class="map-container" *ngIf="challenge.type === 'Location'">
       <app-map 
         [isLocationPicker]="true"
         [initialLocation]="selectedLocation || userStartLocation" 
@@ -60,16 +52,8 @@
              *ngIf="challenge.type === 'Location'">
           <div style="text-align: center;">
             <p class="hint" style="margin: 5px 0; font-size: 0.9em;">
-              Move the marker on the map to simulate your location. Get within 5 meters of the target and stay there for 10 seconds.
+              Get within 5 meters of the target and stay there for 10 seconds.
             </p>
-            <div *ngIf="distanceToTarget > 0" style="margin-top: 10px;">
-              <p style="margin: 5px 0; font-weight: bold; color: #2196F3;">
-                Distance to target: {{ distanceToTarget.toFixed(2) }} meters
-              </p>
-              <p *ngIf="isInTargetArea" style="margin: 5px 0; font-weight: bold; color: #4caf50;">
-                ✓ In target area! Time remaining: {{ 10 - secondsInArea }} seconds
-              </p>
-            </div>
           </div>
         </div>
 
