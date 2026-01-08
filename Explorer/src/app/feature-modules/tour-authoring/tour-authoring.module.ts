@@ -21,8 +21,6 @@ import { TourCreateComponent } from './components/tour-create/tour-create.compon
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { MatCheckboxModule } from '@angular/material/checkbox';
-import { AuthorAnalyticsComponent } from './author-analytics/author-analytics.component';
-import { NgChartsModule } from 'ng2-charts';
 
 @NgModule({
   declarations: [
@@ -32,8 +30,7 @@ import { NgChartsModule } from 'ng2-charts';
     KeyPointFormComponent,
     KeyPointListComponent,
     TourEditComponent,
-    TourCreateComponent,
-    AuthorAnalyticsComponent
+    TourCreateComponent
   ],
   imports: [
     CommonModule,
@@ -51,8 +48,7 @@ import { NgChartsModule } from 'ng2-charts';
     DragDropModule,
     MatProgressSpinnerModule,
     SharedModule,
-    MatCheckboxModule,
-    NgChartsModule
+    MatCheckboxModule
   ],
   exports: [
     ToursComponent,
