@@ -26,8 +26,16 @@ export class ChallengeService {
     return this.http.post<Challenge>(this.baseUrl, challenge);
   }
 
+  createWithFormData(formData: FormData): Observable<Challenge> {
+    return this.http.post<Challenge>(this.baseUrl, formData);
+  }
+
   update(challenge: Challenge): Observable<Challenge> {
     return this.http.put<Challenge>(`${this.baseUrl}/${challenge.id}`, challenge);
+  }
+
+  updateWithFormData(id: number, formData: FormData): Observable<Challenge> {
+    return this.http.put<Challenge>(`${this.baseUrl}/${id}`, formData);
   }
 
   delete(id: number): Observable<void> {
