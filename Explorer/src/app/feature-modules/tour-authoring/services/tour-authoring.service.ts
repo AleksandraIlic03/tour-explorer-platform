@@ -22,6 +22,11 @@ export class TourAuthoringService {
     return this.http.get<Tour>(environment.apiHost + 'tours/' + id);
   }
 
+  getMultipleTours(ids: number[]): Observable<Tour[]> {
+    const params = ids.map(id => `ids=${id}`).join('&');
+    return this.http.get<Tour[]>(`${environment.apiHost}public/tours/batch?${params}`);
+  }
+
   getTourTags(): Observable<string[]> {
     return this.http.get<string[]>(environment.apiHost + 'tours/tags');
   }

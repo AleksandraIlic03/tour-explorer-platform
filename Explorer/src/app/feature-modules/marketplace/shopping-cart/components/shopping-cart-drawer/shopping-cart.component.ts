@@ -17,6 +17,8 @@ export class ShoppingCartComponent implements OnInit {
   isOpen = false;
   cart: ShoppingCart | null = null;
   touristId: number;
+  couponCode: string = '';
+  isApplyingCoupon = false;
 
   constructor(
     private router: Router,
@@ -24,8 +26,7 @@ export class ShoppingCartComponent implements OnInit {
     private authService: AuthService,
     private walletService: WalletService,
     private toastService: ToastService,
-    private notificationService: NotificationService
-    ,
+    private notificationService: NotificationService,
     private paymentService: PaymentService
   ) { }
 
@@ -61,6 +62,30 @@ export class ShoppingCartComponent implements OnInit {
     this.toggleDrawer();
   }
 
+  applyCoupon(): void {
+    if (!this.cart || !this.couponCode.trim()) return;
+    
+    this.isApplyingCoupon = true;
+    
+    this.cartService
+      .applyCoupon(this.touristId, this.couponCode.trim())
+      .subscribe({
+        next: cart => {
+          this.cart = cart;
+          this.toastService.success('Kupon je uspešno primenjen.');
+          this.couponCode = '';
+          this.isApplyingCoupon = false;
+        },
+        error: err => {
+          console.error(err);
+          this.toastService.error(
+            err?.error ?? 'Nevažeći ili neprimenljiv kupon.'
+          );
+          this.isApplyingCoupon = false;
+        }
+      });
+  }
+
   checkout(): void {
     if (!this.cart) return;
 
@@ -87,8 +112,8 @@ export class ShoppingCartComponent implements OnInit {
               this.paymentService.create({
                 touristId: this.touristId,
                 tourId: item.tourId,
-                price: item.itemPrice
-              }).subscribe({ error: () => {/* ignore */} });
+                price: item.itemPrice.finalPrice
+              }).subscribe();
 
               // create notification
               this.notificationService.create({
@@ -99,7 +124,7 @@ export class ShoppingCartComponent implements OnInit {
                 isRead: false,
                 tourId: item.tourId,
                 actionUrl: '/my-tours'
-              }).subscribe({ error: () => {/* ignore */} });
+              }).subscribe();
             });
 
             this.toastService.info('Kupovina uspešna — nove ture su dodate u vašu kolekciju.');

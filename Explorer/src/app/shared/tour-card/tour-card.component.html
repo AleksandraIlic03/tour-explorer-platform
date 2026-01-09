@@ -1,6 +1,5 @@
 <div class="tour-card" (click)="goToDetail()">
   <div class="tour-card-header">
-
     <div class="tour-authoring" *ngIf="authorTours">
       <div class="tour-status-container">
         <div class="tour-status {{tour.status.toLowerCase()}}">
@@ -45,7 +44,13 @@
   </div>
   
   <div class="tour-footer">
-    <div class="tour-price">{{ tour.price | currency:'USD':'symbol':'1.0-0' }}</div>
+    <div class="tour-pricing" *ngIf="price?.discountPercentage != 0 && price?.basePrice != 0; else regularPrice">
+      <div class="old-tour-price">{{ price?.basePrice | currency:'USD':'symbol':'1.0-2' }}</div>
+      <div class="new-tour-price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</div>
+    </div>
+    <ng-template #regularPrice>
+      <div class="tour-price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</div>
+    </ng-template>
     <div class="tour-difficulty {{tour.difficulty.toLowerCase()}}">
       {{ tour.difficulty }}
     </div>

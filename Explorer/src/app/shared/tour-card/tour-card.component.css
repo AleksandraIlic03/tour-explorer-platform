@@ -126,10 +126,26 @@
   flex-shrink: 0;
 }
 
-.tour-card .tour-price {
+.tour-card .tour-price, .tour-card .old-tour-price, .tour-card .new-tour-price {
   font-weight: 600;
   color: var(--primary-dark);
   font-size: 1.2rem;
+}
+
+.tour-card .old-tour-price {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-decoration: line-through;
+}
+
+.tour-card .new-tour-price {
+  color: var(--primary-dark);
+}
+
+.tour-pricing {
+  display: flex;
+  line-height: normal;
+  gap: 2px;
 }
 
 .tour-card .tour-difficulty,

@@ -31,6 +31,13 @@ import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/com
 // Notifications
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
 
+// Tour Sales
+import { TourSaleComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sales/tour-sales.component';
+import { TourSaleCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sale-create/tour-sale-create.component';
+import { TourSaleEditComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sale-edit/tour-sale-edit.component';
+
+
+import { CouponComponent } from 'src/app/feature-modules/marketplace/coupon/components/coupon.component';
 // Marketplace
 import { BundlesComponent } from 'src/app/feature-modules/marketplace/bundles/bundles.component'; // Prilagodi putanju ako treba
 
@@ -69,6 +76,9 @@ const routes: Routes = [
   { path: 'tours', component: ToursComponent, canActivate: [AuthGuard] },
   { path: 'tours/new', component: TourCreateComponent, canActivate: [AuthGuard] },
   { path: 'tours/:id/edit', component: TourEditComponent, canActivate: [AuthGuard] },
+  { path: 'tours/sales', component: TourSaleComponent, canActivate: [AuthGuard] },
+  { path: 'tours/sales/new', component: TourSaleCreateComponent, canActivate: [AuthGuard] },
+  { path: 'tours/sales/:id/edit', component: TourSaleEditComponent, canActivate: [AuthGuard] },
 
   // Tour Map Module
   {
@@ -113,6 +123,9 @@ const routes: Routes = [
 
   // Tour review
   { path: 'tours/:tourId/review', loadChildren: () => import('src/app/feature-modules/tour-display/review-form.module').then(m => m.ReviewFormModule), canActivate: [AuthGuard]},
+
+   // Coupons
+  { path: 'coupons', component: CouponComponent, canActivate: [AuthGuard] },
 
   // Marketplace
   { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { role: 'author' }}

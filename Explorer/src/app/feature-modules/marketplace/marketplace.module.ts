@@ -13,6 +13,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatDialogModule } from '@angular/material/dialog';
 import { OrderItemCardComponent } from './shopping-cart/components/order-item-card/order-item-card.component';
 import { WalletComponent } from './wallet/wallet.component';
+import { CouponComponent } from './coupon/components/coupon.component';
+import { FormsModule } from '@angular/forms';
+import { MatSelectModule } from '@angular/material/select';
 import { BundlesComponent } from './bundles/bundles.component';
 import { BundleCardComponent } from './bundles/bundle-card/bundle-card.component';
 import { BundleFormComponent } from './bundles/bundle-form/bundle-form.component';
@@ -22,13 +25,15 @@ import { BundleFormComponent } from './bundles/bundle-form/bundle-form.component
     ShoppingCartComponent,
     OrderItemCardComponent,
     WalletComponent,
+    CouponComponent,
     BundlesComponent,
     BundleCardComponent,
     BundleFormComponent
   ],
   exports: [
     ShoppingCartComponent,
-    WalletComponent
+    WalletComponent,
+    CouponComponent
   ],
   imports: [
     CommonModule,
@@ -38,8 +43,10 @@ import { BundleFormComponent } from './bundles/bundle-form/bundle-form.component
     MatDividerModule,
     MatListModule,
     MatProgressSpinnerModule,
+    MatInputModule, 
+    FormsModule,
     MatFormFieldModule,
-    MatInputModule,
+    MatSelectModule,
     MatDialogModule,
     ReactiveFormsModule
   ]
