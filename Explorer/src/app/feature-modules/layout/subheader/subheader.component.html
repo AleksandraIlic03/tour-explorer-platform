@@ -6,6 +6,11 @@
     Ratings
   </button>
 
+  <button *ngIf="user && (user.role === 'author' )" mat-raised-button color="primary"
+    [routerLink]="['bundles']">
+    Bundles
+  </button>
+
 
   <!-- Administrator -->
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['equipment']">
