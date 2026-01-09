@@ -3,6 +3,8 @@ import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router'; 
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
+import { MatTableModule } from '@angular/material/table';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 // Club komponente
 import { ClubListComponent } from './components/club-list/club-list.component';
@@ -14,6 +16,7 @@ import { ClubPendingRequestsDialogComponent } from './club-pending-requests-dial
 import { ClubMessagesComponent } from './components/club-messages/club-messages.component';
 
 // Stranice profila
+import { AllProfilesComponent } from './user-profile/all-profiles/all-profiles.component';
 import { ProfilePageComponent } from './user-profile/profile-page/profile-page.component';
 import { EditProfilePageComponent } from './user-profile/edit-profile-page/edit-profile-page.component';
 
@@ -39,6 +42,7 @@ import { DiaryDetailsComponent } from './components/diary-details/diary-details.
     ClubMessagesComponent,
     ProfilePageComponent,
     EditProfilePageComponent,
+    AllProfilesComponent,
     RatingsComponent,
     RatingFormComponent,
     TouristPreferencesComponent,
@@ -54,6 +58,8 @@ import { DiaryDetailsComponent } from './components/diary-details/diary-details.
     FormsModule,
     MaterialModule,
     TourAuthoringModule,
+    MatTableModule,
+    MatPaginatorModule,
     RouterModule.forChild([
       { path: '', component: ClubListComponent },
       { path: 'new', component: ClubFormComponent },
