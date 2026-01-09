@@ -5,6 +5,7 @@ import { Challenge, ChallengeStatus, ChallengeType } from '../challenge.model';
 import { interval, Subscription } from 'rxjs';
 import { ChallengeExecution } from '../challenge-execution.model';
 import { ToastService } from '../../../shared/toasts/toast.service';
+import { Monument } from '../../administration/models/monument.model';
 
 @Component({
   selector: 'app-challenge-execution',
@@ -15,8 +16,17 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
   challenge?: Challenge;
   executionId?: number;
   challengeId?: number;
-  selectedLocation?: { latitude: number; longitude: number };
+  selectedLocation?: { latitude: number; longitude: number }; // Trenutna pozicija korisnika
+  userStartLocation?: { latitude: number; longitude: number }; // Početna pozicija korisnika
+  targetLocation?: { latitude: number; longitude: number }; // Ciljna lokacija (challenge location)
+  targetMarker: Monument[] = []; // Marker za prikaz ciljne lokacije
   private timerSubscription?: Subscription;
+  private locationCheckSubscription?: Subscription;
+  private completionTimerSubscription?: Subscription;
+  isInTargetArea: boolean = false;
+  secondsInArea: number = 0;
+  distanceToTarget: number = 0;
+  challengeImageUrl?: string;
 
   constructor(
     private route: ActivatedRoute,
@@ -35,6 +45,19 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
     const state = history.state;
     this.challengeId = state?.challengeId;
     
+    // Primi početnu lokaciju korisnika iz state-a
+    if (state?.userStartLocation) {
+      this.userStartLocation = {
+        latitude: state.userStartLocation.latitude,
+        longitude: state.userStartLocation.longitude
+      };
+      this.selectedLocation = {
+        latitude: state.userStartLocation.latitude,
+        longitude: state.userStartLocation.longitude
+      };
+      console.log('Početna lokacija korisnika:', this.userStartLocation);
+    }
+    
     if (this.challengeId) {
       this.loadChallenge(this.challengeId);
     }
@@ -45,15 +68,52 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
       next: (challenge) => {
         this.challenge = challenge;
 
-        this.selectedLocation = { 
+        // Postavi URL slike za challenge
+        if (challenge.imageUrl) {
+          this.challengeImageUrl = this.challengeService.getFullImageUrl(challenge.imageUrl);
+        }
+
+        // Ciljna lokacija je lokacija challenge-a
+        this.targetLocation = { 
           latitude: challenge.latitude, 
           longitude: challenge.longitude 
         };
 
+        // Kreiraj marker za ciljnu lokaciju
+        this.targetMarker = [{
+          name: '🎯 Target',
+          description: challenge.description || 'Reach this location to complete the challenge',
+          location: {
+            latitude: challenge.latitude,
+            longitude: challenge.longitude
+          },
+          year: 0,
+          status: 'Active'
+        }];
+
+        // Za Social challenge, postavi korisnika na challenge lokaciju
         if (this.challenge.type === ChallengeType.Social || this.challenge.type.toString() === 'Social') {
-          console.log('Automatsko slanje inicijalne lokacije...');
-          
+          this.selectedLocation = { 
+            latitude: challenge.latitude, 
+            longitude: challenge.longitude 
+          };
+          console.log('Automatsko slanje inicijalne lokacije za Social challenge...');
           this.startLocationTimer();
+        }
+        
+        // Za Location challenge, pokreći tracking
+        if (this.challenge.type === ChallengeType.Location || this.challenge.type.toString() === 'Location') {
+          console.log('Pokretanje Location challenge praćenja...');
+          // Proveri da li imamo početnu lokaciju
+          if (!this.userStartLocation) {
+            console.warn('Početna lokacija nije prosleđena! Koristim podrazumevanu.');
+            this.userStartLocation = {
+              latitude: 45.2396,
+              longitude: 19.8227
+            };
+            this.selectedLocation = { ...this.userStartLocation };
+          }
+          this.startLocationTracking();
         }
       }
     });
@@ -62,7 +122,10 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
   onLocationSelected(location: { latitude: number, longitude: number }): void {
     this.selectedLocation = location;
     console.log('Simulirana pozicija postavljena na:', location);
-    this.sendLocation();
+    // Ne šalji lokaciju za Location challenge, samo prati udaljenost
+    if (this.challenge?.type === ChallengeType.Social || this.challenge?.type.toString() === 'Social') {
+      this.sendLocation();
+    }
   }
 
   sendLocation(): void {
@@ -92,6 +155,89 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
     });
   }
 
+  startLocationTracking(): void {
+    // Provera svakih 1 sekundu
+    this.locationCheckSubscription = interval(1000).subscribe(() => {
+      this.checkLocationProximity();
+    });
+  }
+
+  checkLocationProximity(): void {
+    if (!this.targetLocation || !this.selectedLocation) return;
+
+    const targetLat = this.targetLocation.latitude;
+    const targetLon = this.targetLocation.longitude;
+    const currentLat = this.selectedLocation.latitude;
+    const currentLon = this.selectedLocation.longitude;
+
+    // Haversine formula za računanje udaljenosti
+    const distance = this.calculateDistance(currentLat, currentLon, targetLat, targetLon);
+    this.distanceToTarget = distance;
+
+    console.log(`Udaljenost od cilja: ${distance.toFixed(2)} metara`);
+
+    if (distance <= 5) {
+      // Korisnik je u krugu od 5 metara
+      if (!this.isInTargetArea) {
+        console.log('Korisnik je ušao u ciljnu oblast!');
+        this.isInTargetArea = true;
+        this.secondsInArea = 0;
+        this.startCompletionTimer();
+      }
+    } else {
+      // Korisnik je napustio krug
+      if (this.isInTargetArea) {
+        console.log('Korisnik je napustio ciljnu oblast!');
+        this.isInTargetArea = false;
+        this.secondsInArea = 0;
+        this.stopCompletionTimer();
+      }
+    }
+  }
+
+  calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+    const R = 6371000; // Radijus Zemlje u metrima
+    const dLat = this.toRadians(lat2 - lat1);
+    const dLon = this.toRadians(lon2 - lon1);
+    
+    const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+              Math.cos(this.toRadians(lat1)) * Math.cos(this.toRadians(lat2)) *
+              Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    const distance = R * c;
+    
+    return distance;
+  }
+
+  toRadians(degrees: number): number {
+    return degrees * (Math.PI / 180);
+  }
+
+  startCompletionTimer(): void {
+    this.completionTimerSubscription = interval(1000).subscribe(() => {
+      this.secondsInArea++;
+      console.log(`Vreme u ciljnoj oblasti: ${this.secondsInArea} sekundi`);
+      
+      if (this.secondsInArea >= 10) {
+        console.log('10 sekundi u ciljnoj oblasti! Automatsko završavanje izazova...');
+        this.stopCompletionTimer();
+        this.stopLocationTracking();
+        this.completeChallenge();
+      }
+    });
+  }
+
+  stopCompletionTimer(): void {
+    this.completionTimerSubscription?.unsubscribe();
+    this.completionTimerSubscription = undefined;
+  }
+
+  stopLocationTracking(): void {
+    this.locationCheckSubscription?.unsubscribe();
+    this.locationCheckSubscription = undefined;
+  }
+
   checkStatus(): void {
     if (!this.executionId) return;
 
@@ -99,8 +245,18 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
       if (exec.status === 'Completed') {
         this.stopTimer();
         
+        // Sačuvaj podatke pre čišćenja
+        const challengeName = this.challenge?.name || 'Challenge';
+        const experiencePoints = this.challenge?.experiencePoints || 0;
+        
+        // Očisti sve resurse pre navigacije
+        this.cleanupResources();
+        
         this.router.navigate(['/challenges/browse']).then(() => {
-          this.toastService.success('Challenge successfully completed with the group!');
+          this.toastService.success(
+            `🎉 ${challengeName} completed with the group! You earned ${experiencePoints} XP!`,
+            5000
+          );
         });
       }
     });
@@ -112,18 +268,33 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.stopTimer();
+    this.stopLocationTracking();
+    this.stopCompletionTimer();
   }
 
   completeChallenge(): void {
     if (!this.executionId) return;
 
+    // Sačuvaj podatke pre čišćenja
+    const challengeName = this.challenge?.name || 'Challenge';
+    const experiencePoints = this.challenge?.experiencePoints || 0;
+
     this.challengeService.completeChallenge(this.executionId).subscribe({
       next: () => {
         console.log('Challenge completed successfully');
-        this.router.navigate(['/challenges/browse']);
+        // Očisti sve resurse pre navigacije
+        this.cleanupResources();
+        
+        this.router.navigate(['/challenges/browse']).then(() => {
+          this.toastService.success(
+            `🎉 ${challengeName} completed! You earned ${experiencePoints} XP!`,
+            5000
+          );
+        });
       },
       error: (err) => {
         console.error('Error completing challenge:', err);
+        this.toastService.error('Failed to complete challenge. Please try again.');
       }
     });
   }
@@ -134,12 +305,27 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
     this.challengeService.abandonChallenge(this.executionId).subscribe({
       next: () => {
         console.log('Challenge abandoned');
+        // Očisti sve resurse pre navigacije
+        this.cleanupResources();
         this.router.navigate(['/challenges/browse']);
       },
       error: (err) => {
         console.error('Error abandoning challenge:', err);
       }
     });
+  }
+
+  private cleanupResources(): void {
+    this.stopTimer();
+    this.stopLocationTracking();
+    this.stopCompletionTimer();
+    
+    // Očisti challenge podatke
+    this.challenge = undefined;
+    this.challengeImageUrl = undefined;
+    this.targetMarker = [];
+    this.selectedLocation = undefined;
+    this.targetLocation = undefined;
   }
 
   getChallengeTypeLabel(type: ChallengeType): string {

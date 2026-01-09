@@ -9,6 +9,7 @@ export interface Challenge {
   type: ChallengeType;
   requiredParticipants?: number;
   radiusInMeters?: number;
+  imageUrl?: string;
   createdByTouristId?: number;
 }
 

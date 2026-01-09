@@ -26,8 +26,16 @@ export class ChallengeService {
     return this.http.post<Challenge>(this.baseUrl, challenge);
   }
 
+  createWithFormData(formData: FormData): Observable<Challenge> {
+    return this.http.post<Challenge>(this.baseUrl, formData);
+  }
+
   update(challenge: Challenge): Observable<Challenge> {
     return this.http.put<Challenge>(`${this.baseUrl}/${challenge.id}`, challenge);
+  }
+
+  updateWithFormData(id: number, formData: FormData): Observable<Challenge> {
+    return this.http.put<Challenge>(`${this.baseUrl}/${id}`, formData);
   }
 
   delete(id: number): Observable<void> {
@@ -69,20 +77,52 @@ export class ChallengeService {
     return this.http.get<ChallengeExecution>(`${environment.apiHost}tourist/challenge-execution/${executionId}`);
   }
 
+  getFullImageUrl(relativeUrl: string): string {
+    if (!relativeUrl) return '';
+    
+    if (relativeUrl.startsWith('http://') || relativeUrl.startsWith('https://')) {
+      return relativeUrl;
+    }
+    
+    if (relativeUrl.startsWith('data:')) {
+      return relativeUrl;
+    }
+
+    // Parse pattern: challenges/{challengeId}/{fileName}
+    const parts = relativeUrl.split('/');
+    if (parts.length >= 3 && parts[0] === 'challenges') {
+      const challengeId = parts[1];
+      const fileName = parts.slice(2).join('/');
+      return `${this.baseUrl}/${challengeId}/images/${fileName}`;
+    }
+
+    const baseUrl = environment.apiHost.replace('/api/', '/');
+    const cleanPath = relativeUrl.startsWith('/') ? relativeUrl.substring(1) : relativeUrl;
+    return baseUrl + cleanPath;
+  }
   private touristBaseUrl = environment.apiHost + 'tourist/challenges';
 
   createChallengeByTourist(challenge: any): Observable<Challenge> {
     return this.http.post<Challenge>(this.touristBaseUrl, challenge);
   }
 
+  createChallengeByTouristWithFormData(formData: FormData): Observable<Challenge> {
+    return this.http.post<Challenge>(this.touristBaseUrl, formData);
+  }
+
   updateChallengeByTourist(challenge: any): Observable<Challenge> {
       return this.http.put<Challenge>(`${this.touristBaseUrl}/${challenge.id}`, challenge);
+  }
+
+  updateChallengeByTouristWithFormData(id: number, formData: FormData): Observable<Challenge> {
+    return this.http.put<Challenge>(`${this.touristBaseUrl}/${id}`, formData);
   }
 
 
   approve(challengeId: number): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/${challengeId}/approve`, {});
   }
+
 
   reject(challengeId: number): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/${challengeId}/reject`, {});

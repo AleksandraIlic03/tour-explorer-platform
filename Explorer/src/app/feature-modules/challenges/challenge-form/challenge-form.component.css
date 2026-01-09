@@ -89,6 +89,56 @@ form {
   width: 100%;
 }
 
+.image-upload-section {
+  padding: 20px;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--radius);
+  background-color: var(--subheader-bg);
+}
+
+.image-label {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--text-dark);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.image-preview-container {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.image-preview {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: block;
+}
+
+.remove-image-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.upload-button-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.image-hint {
+  font-size: 0.75rem;
+  color: var(--text-light);
+  font-style: italic;
+}
+
+
 .pending-banner {
   margin-top: 20px;
   padding: 15px;
@@ -137,4 +187,19 @@ fieldset[disabled] {
 
 fieldset[disabled] button {
   pointer-events: none;
+}
+
+.field-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.field-disabled .mat-mdc-form-field-focus-overlay {
+  opacity: 0;
+}
+
+.field-disabled input,
+.field-disabled .mat-mdc-select {
+  color: rgba(0, 0, 0, 0.6) !important;
+  cursor: not-allowed;
 }

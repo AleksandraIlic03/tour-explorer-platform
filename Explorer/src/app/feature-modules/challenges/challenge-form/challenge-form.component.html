@@ -66,7 +66,7 @@
           </mat-form-field>
         </div>
 
-        <button [disabled]="isLevelTooLow || isPending" *ngIf="isPending" type="button" mat-raised-button color="primary" (click)="toggleMap()" class="map-toggle-btn">
+        <button [disabled]="isLevelTooLow || isPending" type="button" mat-raised-button color="primary" (click)="toggleMap()" class="map-toggle-btn">
           <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
             <circle cx="12" cy="10" r="3"></circle>
@@ -75,7 +75,7 @@
         </button>
       </div>
 
-      <div class="map-container" *ngIf="showMap && !isPending">
+      <div class="map-container" *ngIf="showMap">
         <app-map 
           [isLocationPicker]="true"
           [initialLocation]="currentLocation"
@@ -86,20 +86,7 @@
 
     <div class="form-row">
       <div class="form-group">
-        <mat-form-field appearance="outline" class="full-width">
-          <mat-label>Experience Points (XP) *</mat-label>
-          <input matInput type="number" formControlName="experiencePoints" min="0">
-          <mat-error *ngIf="challengeForm.get('experiencePoints')?.hasError('required')">
-            XP is required
-          </mat-error>
-          <mat-error *ngIf="challengeForm.get('experiencePoints')?.hasError('min')">
-            XP must be a positive number
-          </mat-error>
-        </mat-form-field>
-      </div>
-
-      <div class="form-group">
-        <mat-form-field appearance="outline" class="full-width">
+        <mat-form-field appearance="outline" class="full-width" [ngClass]="{'field-disabled': isTourist && isEditMode}">
           <mat-label>Type *</mat-label>
           <mat-select formControlName="type">
             <mat-option *ngFor="let type of types" [value]="type.value">
@@ -110,6 +97,54 @@
             Type is required
           </mat-error>
         </mat-form-field>
+      </div>
+
+      <div class="form-group">
+        <mat-form-field appearance="outline" class="full-width" [ngClass]="{'field-disabled': isTourist && isEditMode}">
+          <mat-label>Experience Points (XP) *</mat-label>
+          <input matInput type="number" formControlName="experiencePoints" min="0">
+          <mat-error *ngIf="challengeForm.get('experiencePoints')?.hasError('required')">
+            XP is required
+          </mat-error>
+          <mat-error *ngIf="challengeForm.get('experiencePoints')?.hasError('min')">
+            XP must be a positive number
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Image Upload Section (Only for Location Challenge) -->
+    <div class="form-group" *ngIf="challengeForm.get('type')?.value === 'Location'">
+      <div class="image-upload-section">
+        <label class="image-label">Challenge Image * (Required for Location challenges)</label>
+        
+        <div class="image-preview-container" *ngIf="imagePreview">
+          <img [src]="imagePreview" alt="Challenge preview" class="image-preview">
+          <button type="button" mat-icon-button color="warn" class="remove-image-btn" (click)="removeImage()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="upload-button-container">
+          <input 
+            type="file" 
+            #fileInput 
+            accept="image/*" 
+            (change)="onFileSelected($event)"
+            style="display: none;">
+          <button type="button" mat-raised-button color="accent" (click)="fileInput.click()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 8px;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            {{ imagePreview ? 'Change Image' : 'Upload Image' }}
+          </button>
+          <span class="image-hint">This image will be shown to tourists as the target location</span>
+        </div>
       </div>
     </div>
 
@@ -151,7 +186,7 @@
         </button>
       </ng-container>
       
-      <ng-container *ngIf="!isTourist">
+      <ng-container *ngIf="!isTourist && isPending">
         <button type="button" mat-raised-button color="warn" (click)="onReject()">
           Reject
         </button>
