@@ -19,7 +19,12 @@
         </thead>
         <tbody>
           <tr *ngFor="let user of users" style="cursor: default;">
-            <td>{{ user.username }}</td>
+            <td>
+              <a [routerLink]="['/profile', user.id]" [queryParams]="{ publicView: true }" class="username-link">
+                {{ user.username }}
+              </a>
+            </td>
+
             <td>{{ user.email }}</td>
             <td>{{ user.role | titlecase }}</td>
             <td>

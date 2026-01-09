@@ -1,8 +1,9 @@
 <div class="profile-container" *ngIf="!isLoading">
   <div class="profile-card" *ngIf="profile">
     <div class="profile-header">
-      <h1>My Profile</h1>
-      <button class="edit-button" routerLink="/profile/edit">
+      <h1 *ngIf="!publicView">My Profile</h1>
+      <h1 *ngIf="publicView">{{ profile.name }}'s Profile</h1>
+      <button *ngIf="!publicView" class="edit-button" routerLink="/profile/edit">
         Edit Profile
       </button>
     </div>

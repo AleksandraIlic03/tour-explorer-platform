@@ -30,6 +30,7 @@ import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/com
 
 // Notifications
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
+import { AllProfilesComponent } from 'src/app/feature-modules/stakeholders/user-profile/all-profiles/all-profiles.component';
 
 
 const routes: Routes = [
@@ -44,7 +45,9 @@ const routes: Routes = [
   { path: 'profile', component: ProfilePageComponent, canActivate: [AuthGuard] },
   { path: 'profile/edit', component: EditProfilePageComponent, canActivate: [AuthGuard] },
   { path: 'clubs', loadChildren: () => import('src/app/feature-modules/stakeholders/stakeholders-module').then(m => m.StakeholdersModule) },
-
+  { path: 'profile/:id', component: ProfilePageComponent, data: { publicView: true}},
+  { path: 'send-message', component: AllProfilesComponent, canActivate: [AuthGuard] },
+  
   // Notifications
   { path: 'notifications', component: NotificationsPageComponent, canActivate: [AuthGuard] },
 
