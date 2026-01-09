@@ -23,7 +23,11 @@
            [class.own-message]="message.authorId === currentUserId">
         <div class="message-bubble">
           <div class="message-header">
-            <span class="author-name">{{ getUsernameForMessage(message) }}</span>
+            <span class="author-name">
+              <a [routerLink]="['/profile', message.authorId]" [queryParams]="{ publicView: true }">
+                {{ message.authorName || 'User #' + message.authorId }}
+              </a>
+            </span>
             <span class="message-time">{{ formatTime(message.createdAt) }}</span>
           </div>
           

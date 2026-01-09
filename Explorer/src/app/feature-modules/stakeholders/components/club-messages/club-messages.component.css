@@ -139,8 +139,18 @@
   color: var(--text-dark);
 }
 
+.author-name a {
+  color: var(--text-dark);
+  text-decoration: none;
+}
+
 .own-message .author-name {
-  color: rgba(255, 255, 255, 0.9);
+  color: white;
+}
+
+.own-message .author-name a {
+  color: white;
+  text-decoration: none;
 }
 
 .message-time {

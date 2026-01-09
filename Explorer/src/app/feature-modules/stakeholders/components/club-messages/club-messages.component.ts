@@ -1,3 +1,4 @@
+import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { Component, Input, OnInit, AfterViewChecked, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -9,13 +10,14 @@ import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/env/environment';
 import { Observable, of } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap, map } from 'rxjs/operators';
-import { ProfileService } from '../../services/profile.service';
 
 @Component({
   selector: 'app-club-messages',
   templateUrl: './club-messages.component.html',
   styleUrls: ['./club-messages.component.css']
 })
+
+
 export class ClubMessagesComponent implements OnInit, AfterViewChecked {
   @Input() clubId?: number;
   @Input() isOwner: boolean = false;
@@ -27,10 +29,10 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
   messageForm: FormGroup;
   editingMessage: ClubMessageModel | null = null;
   currentUserId: number = 0;
+  currentUsername: string = '';
   isLoading: boolean = false;
   showMessageForm: boolean = false;
   showResourceSelector: boolean = false;
-  usernames: Map<number, string> = new Map();
   
   // Resource selection
   tours: any[] = [];
@@ -55,7 +57,6 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
     private fb: FormBuilder,
     private snackBar: MatSnackBar,
     private http: HttpClient,
-    private profileService: ProfileService,
     private route: ActivatedRoute,
     private router: Router,
     private cdr: ChangeDetectorRef
@@ -70,6 +71,7 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
   ngOnInit(): void {
     const user = this.authService.user$.getValue();
     this.currentUserId = user?.id || 0;
+    this.currentUsername = user?.username || '';
 
     // If clubId not provided via Input, read from route
     if (!this.clubId) {
@@ -270,7 +272,7 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
         this.messages = messages.sort((a, b) => 
           new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
         );
-        this.loadUsernames();
+        this.loadMissingUsernames();
         this.loadResourceInfo();
         this.isLoading = false;
         this.needsScroll = true; // Trigger scroll to bottom
@@ -278,6 +280,24 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
       error: (err) => {
         this.snackBar.open('Failed to load messages', 'Close', { duration: 3000 });
         this.isLoading = false;
+      }
+    });
+  }
+
+  loadMissingUsernames(): void {
+    // Load username from backend for all messages that don't have authorName
+    this.messages.forEach(message => {
+      if (!message.authorName) {
+        this.http.get<{ id: number, username: string }>(`${environment.apiHost}users/${message.authorId}`).subscribe({
+          next: (user) => {
+            message.authorName = user.username;
+            this.cdr.detectChanges();
+          },
+          error: (err) => {
+            message.authorName = `User #${message.authorId}`;
+            this.cdr.detectChanges();
+          }
+        });
       }
     });
   }
@@ -319,34 +339,7 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
     return this.resourceInfoCache.get(key) || { name: 'Loading...', type: message.getResourceTypeName() };
   }
 
-  loadUsernames(): void {
-    const authorIds = [...new Set(this.messages.map(m => m.authorId))];
-    authorIds.forEach(authorId => {
-      if (!this.usernames.has(authorId)) {
-        this.profileService.getProfile(authorId).subscribe({
-          next: (profile) => {
-            if (profile && profile.name && profile.surname) {
-              const username = `${profile.name} ${profile.surname}`.trim();
-              this.usernames.set(authorId, username);
-            } else if (profile && profile.name) {
-              this.usernames.set(authorId, profile.name);
-            } else {
-              this.usernames.set(authorId, `User #${authorId}`);
-            }
-            this.cdr.detectChanges();
-          },
-          error: (err) => {
-            this.usernames.set(authorId, `User #${authorId}`);
-            this.cdr.detectChanges();
-          }
-        });
-      }
-    });
-  }
 
-  getUsernameForMessage(message: ClubMessageModel): string {
-    return this.usernames.get(message.authorId) || 'Loading...';
-  }
 
   submitMessage(): void {
     if (!this.messageForm.valid || !this.isMember) return;
@@ -376,15 +369,16 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
         this.resourceSearchTerm = '';
         this.showResourceSelector = false;
         
-        // Load username for the new message author
-        if (!this.usernames.has(message.authorId)) {
-          this.profileService.getProfile(message.authorId).subscribe({
-            next: (profile) => {
-              const username = `${profile.name} ${profile.surname}`.trim() || `User #${message.authorId}`;
-              this.usernames.set(message.authorId, username);
+        // Load username if not provided by backend
+        if (!message.authorName) {
+          this.http.get<{ id: number, username: string }>(`${environment.apiHost}users/${message.authorId}`).subscribe({
+            next: (user) => {
+              message.authorName = user.username;
+              this.cdr.detectChanges();
             },
             error: (err) => {
-              this.usernames.set(message.authorId, `User #${message.authorId}`);
+              message.authorName = `User #${message.authorId}`;
+              this.cdr.detectChanges();
             }
           });
         }
