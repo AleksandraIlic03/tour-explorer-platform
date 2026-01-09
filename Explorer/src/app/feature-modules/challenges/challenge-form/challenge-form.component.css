@@ -188,3 +188,18 @@ fieldset[disabled] {
 fieldset[disabled] button {
   pointer-events: none;
 }
+
+.field-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.field-disabled .mat-mdc-form-field-focus-overlay {
+  opacity: 0;
+}
+
+.field-disabled input,
+.field-disabled .mat-mdc-select {
+  color: rgba(0, 0, 0, 0.6) !important;
+  cursor: not-allowed;
+}

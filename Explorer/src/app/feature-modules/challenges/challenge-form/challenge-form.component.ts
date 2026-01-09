@@ -4,7 +4,9 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Challenge, ChallengeStatus, ChallengeType } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { ProfileService } from 'src/app/feature-modules/stakeholders/user-profile/profile.service'
+import { ProfileService } from 'src/app/feature-modules/stakeholders/user-profile/profile.service';
+import { Observable } from 'rxjs';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 @Component({
   selector: 'app-challenge-form',
   templateUrl: './challenge-form.component.html',
@@ -42,7 +44,8 @@ export class ChallengeFormComponent implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private authService: AuthService,
-    private profileService: ProfileService
+    private profileService: ProfileService,
+    private toastService: ToastService
   ) {
     this.challengeForm = this.fb.group({
       name: ['', [Validators.required, Validators.maxLength(200)]],
@@ -169,12 +172,29 @@ export class ChallengeFormComponent implements OnInit {
         if (challenge) {
           this.challengeForm.patchValue(challenge);
 
+          // Load existing image
+          if (challenge.imageUrl) {
+            if (challenge.imageUrl.startsWith('data:')) {
+              // Already Base64
+              this.imagePreview = challenge.imageUrl;
+            } else {
+              // Relative URL - convert to full URL for preview
+              this.existingImageUrl = this.challengeService.getFullImageUrl(challenge.imageUrl);
+              this.imagePreview = this.existingImageUrl;
+            }
+          }
+
           if (this.isLevelTooLow) {
             this.challengeForm.disable();
           } else if (this.isTourist && challenge.status === ChallengeStatus.Pending) {
             this.challengeForm.disable();
           } else if (this.isTourist) {
             this.challengeForm.get('status')?.disable();
+            // Disable Type and ExperiencePoints for tourists in edit mode
+            if (this.isEditMode) {
+              this.challengeForm.get('type')?.disable();
+              this.challengeForm.get('experiencePoints')?.disable();
+            }
           }
 
           if (challenge.latitude && challenge.longitude) {
@@ -195,7 +215,7 @@ onApprove(): void {
       // Uvek ide na administration/challenges
       this.router.navigate(['/administration/challenges']);
     },
-    error: (err) => console.error('Error approving:', err)
+    error: (err: any) => console.error('Error approving:', err)
   });
 }
 
@@ -219,23 +239,99 @@ onReject(): void {
       return;
     }
 
-    const challengeData: Challenge = {
-      ...this.challengeForm.value,
-      id: this.isEditMode ? this.challengeId : undefined
+    const currentType = this.challengeForm.get('type')?.value;
+
+    // Clean up fields based on challenge type
+    if (currentType === ChallengeType.Location) {
+      // Location: keep image, remove radius and requiredParticipants
+      this.challengeForm.patchValue({
+        requiredParticipants: null,
+        radiusInMeters: null
+      });
+    } else if (currentType === ChallengeType.Social) {
+      // Social: keep radius and requiredParticipants, remove image
+      this.removeImage();
+    } else if (currentType === ChallengeType.Misc) {
+      // Miscellaneous: remove all three (image, radius, requiredParticipants)
+      this.removeImage();
+      this.challengeForm.patchValue({
+        requiredParticipants: null,
+        radiusInMeters: null
+      });
+    }
+
+    // Check if image is required but missing
+    if (this.isImageRequired() && !this.selectedFile && !this.existingImageUrl) {
+      alert('Image is required for Location type challenges');
+      return;
+    }
+
+    const formData = new FormData();
+    
+    // Add all form fields with PascalCase for backend DTO
+    const formValue = this.challengeForm.value;
+    
+    // Map frontend camelCase to backend PascalCase
+    const fieldMapping: { [key: string]: string } = {
+      'name': 'Name',
+      'description': 'Description',
+      'latitude': 'Latitude',
+      'longitude': 'Longitude',
+      'experiencePoints': 'ExperiencePoints',
+      'status': 'Status',
+      'type': 'Type',
+      'requiredParticipants': 'RequiredParticipants',
+      'radiusInMeters': 'RadiusInMeters'
     };
 
-    const request = this.isEditMode
-      ? this.challengeService.update(challengeData)
-      : this.challengeService.create(challengeData);
+    Object.keys(formValue).forEach(key => {
+      const value = formValue[key];
+      const backendKey = fieldMapping[key] || key;
+      if (value !== null && value !== undefined) {
+        let stringValue = value.toString();
+        // Replace dot with comma for decimal numbers (European format)
+        if (key === 'latitude' || key === 'longitude') {
+          stringValue = stringValue.replace('.', ',');
+        }
+        formData.append(backendKey, stringValue);
+      }
+    });
+
+    // Add image file if selected (only for Location type)
+    if (currentType === ChallengeType.Location && this.selectedFile) {
+      formData.append('Image', this.selectedFile, this.selectedFile.name);
+    }
+
+    // Add ID for edit mode
+    if (this.isEditMode && this.challengeId) {
+      formData.append('Id', this.challengeId.toString());
+    }
+
+    let request: Observable<Challenge>;
+
+    if (this.isTourist) {
+      request = this.isEditMode
+        ? this.challengeService.updateChallengeByTouristWithFormData(this.challengeId!, formData)
+        : this.challengeService.createChallengeByTouristWithFormData(formData);
+    } else {
+      request = this.isEditMode
+        ? this.challengeService.updateWithFormData(this.challengeId!, formData)
+        : this.challengeService.createWithFormData(formData);
+    }
 
     request.subscribe({
       next: () => {
+        const successMessage = this.isEditMode 
+          ? 'Challenge successfully updated!' 
+          : 'Challenge successfully created!';
+        this.toastService.success(successMessage);
+        
         const path = this.isTourist ? '/tourist/challenges' : '/administration/challenge';
         this.router.navigate([path]);
       },
       error: (err) => {
         console.error('Error saving challenge:', err);
-        alert('Error saving challenge. Please try again.');
+        this.toastService.error('Error saving challenge. Please try again.');
       }
     });
   }

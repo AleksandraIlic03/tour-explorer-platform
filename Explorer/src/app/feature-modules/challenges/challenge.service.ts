@@ -88,6 +88,14 @@ export class ChallengeService {
       return relativeUrl;
     }
 
+    // Parse pattern: challenges/{challengeId}/{fileName}
+    const parts = relativeUrl.split('/');
+    if (parts.length >= 3 && parts[0] === 'challenges') {
+      const challengeId = parts[1];
+      const fileName = parts.slice(2).join('/');
+      return `${this.baseUrl}/${challengeId}/images/${fileName}`;
+    }
+
     const baseUrl = environment.apiHost.replace('/api/', '/');
     const cleanPath = relativeUrl.startsWith('/') ? relativeUrl.substring(1) : relativeUrl;
     return baseUrl + cleanPath;
@@ -98,14 +106,23 @@ export class ChallengeService {
     return this.http.post<Challenge>(this.touristBaseUrl, challenge);
   }
 
+  createChallengeByTouristWithFormData(formData: FormData): Observable<Challenge> {
+    return this.http.post<Challenge>(this.touristBaseUrl, formData);
+  }
+
   updateChallengeByTourist(challenge: any): Observable<Challenge> {
       return this.http.put<Challenge>(`${this.touristBaseUrl}/${challenge.id}`, challenge);
+  }
+
+  updateChallengeByTouristWithFormData(id: number, formData: FormData): Observable<Challenge> {
+    return this.http.put<Challenge>(`${this.touristBaseUrl}/${id}`, formData);
   }
 
 
   approve(challengeId: number): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/${challengeId}/approve`, {});
   }
+
 
   reject(challengeId: number): Observable<void> {
     return this.http.post<void>(`${this.baseUrl}/${challengeId}/reject`, {});
