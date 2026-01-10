@@ -13,6 +13,7 @@ import { ClubDetailsComponent } from './club-details/club-details.component';
 import { ClubInviteDialogComponent } from './club-invite-dialog/club-invite-dialog.component';
 import { ClubMembersDialogComponent } from './club-members-dialog/club-members-dialog.component';
 import { ClubPendingRequestsDialogComponent } from './club-pending-requests-dialog/club-pending-requests-dialog.component';
+import { ClubMessagesComponent } from './components/club-messages/club-messages.component';
 
 // Stranice profila
 import { AllProfilesComponent } from './user-profile/all-profiles/all-profiles.component';
@@ -38,6 +39,7 @@ import { DiaryDetailsComponent } from './components/diary-details/diary-details.
     ClubInviteDialogComponent,
     ClubMembersDialogComponent,
     ClubPendingRequestsDialogComponent,
+    ClubMessagesComponent,
     ProfilePageComponent,
     EditProfilePageComponent,
     AllProfilesComponent,
@@ -62,6 +64,7 @@ import { DiaryDetailsComponent } from './components/diary-details/diary-details.
       { path: '', component: ClubListComponent },
       { path: 'new', component: ClubFormComponent },
       { path: 'details/:id', component: ClubDetailsComponent },
+      { path: 'details/:id/messages', component: ClubMessagesComponent },
       { path: 'edit/:id', component: ClubFormComponent }
     ])
   ],
