@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { Router } from '@angular/router';
@@ -10,10 +10,21 @@ import { TourDisplay } from 'src/app/feature-modules/tour-display/models/tour-di
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.css']
 })
-export class HomeComponent implements OnInit {
+export class HomeComponent implements OnInit, OnDestroy {
   user?: User;
   tours: TourDisplay[] = [];
   loading = true;
+
+  // Carousel properties
+  carouselImages = [
+    'assets/images/uno.png',
+    'assets/images/due.png',
+    'assets/images/tre.png',
+    'assets/images/quattro.png',
+    'assets/images/cinque.png'
+  ];
+  currentSlide = 0;
+  private autoPlayInterval: any;
 
   constructor(
     private authService: AuthService,
@@ -26,6 +37,39 @@ export class HomeComponent implements OnInit {
       this.user = user;
     });
     this.loadTours();
+    this.startAutoPlay();
+  }
+
+  ngOnDestroy(): void {
+    this.stopAutoPlay();
+  }
+
+  startAutoPlay(): void {
+    this.autoPlayInterval = setInterval(() => {
+      this.nextSlide();
+    }, 5000);
+  }
+
+  stopAutoPlay(): void {
+    if (this.autoPlayInterval) {
+      clearInterval(this.autoPlayInterval);
+    }
+  }
+
+  nextSlide(): void {
+    this.currentSlide = (this.currentSlide + 1) % this.carouselImages.length;
+  }
+
+  prevSlide(): void {
+    this.currentSlide = this.currentSlide === 0
+      ? this.carouselImages.length - 1
+      : this.currentSlide - 1;
+  }
+
+  goToSlide(index: number): void {
+    this.currentSlide = index;
+    this.stopAutoPlay();
+    this.startAutoPlay();
   }
 
   loadTours(): void {

@@ -45,6 +45,7 @@ const routes: Routes = [
   { path: 'profile', component: ProfilePageComponent, canActivate: [AuthGuard] },
   { path: 'profile/edit', component: EditProfilePageComponent, canActivate: [AuthGuard] },
   { path: 'clubs', loadChildren: () => import('src/app/feature-modules/stakeholders/stakeholders-module').then(m => m.StakeholdersModule) },
+  { path: 'stakeholders', loadChildren: () => import('src/app/feature-modules/stakeholders/stakeholders-module').then(m => m.StakeholdersModule), canActivate: [AuthGuard] },
   { path: 'profile/:id', component: ProfilePageComponent, data: { publicView: true}},
   { path: 'send-message', component: AllProfilesComponent, canActivate: [AuthGuard] },
   

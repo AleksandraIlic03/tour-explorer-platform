@@ -3,9 +3,14 @@
     <div class="profile-header">
       <h1 *ngIf="!publicView">My Profile</h1>
       <h1 *ngIf="publicView">{{ profile.name }}'s Profile</h1>
-      <button *ngIf="!publicView" class="edit-button" routerLink="/profile/edit">
-        Edit Profile
-      </button>
+      <div class="header-buttons">
+        <button *ngIf="!publicView" class="edit-button" routerLink="/profile/edit">
+          Edit Profile
+        </button>
+        <button *ngIf="publicView && profile.id !== currentUserId" class="message-button" [routerLink]="['/stakeholders/messages', profile.id]">
+          Send Message
+        </button>
+      </div>
     </div>
 
     <div class="profile-content">

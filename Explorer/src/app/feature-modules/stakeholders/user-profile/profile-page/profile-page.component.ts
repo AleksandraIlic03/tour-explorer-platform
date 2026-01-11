@@ -17,6 +17,7 @@ export class ProfilePageComponent implements OnInit {
   errorMessage = '';
   profileImageUrl?: string;
   publicView = false;
+  currentUserId?: number;
 
   constructor(
     private profileService: ProfileService,
@@ -26,6 +27,7 @@ export class ProfilePageComponent implements OnInit {
 
   ngOnInit(): void {
     this.publicView = this.route.snapshot.data['publicView'] || false;
+    this.currentUserId = this.authService.user$.value?.id;
 
     if (this.publicView) {
       const userId = Number(this.route.snapshot.paramMap.get('id'));
