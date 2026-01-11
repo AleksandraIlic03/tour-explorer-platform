@@ -20,6 +20,9 @@ import { AllProfilesComponent } from './user-profile/all-profiles/all-profiles.c
 import { ProfilePageComponent } from './user-profile/profile-page/profile-page.component';
 import { EditProfilePageComponent } from './user-profile/edit-profile-page/edit-profile-page.component';
 
+// Messages komponente
+import { MessagesViewComponent } from './components/messages-view/messages-view.component';
+
 // Rating funkcionalnosti
 import { RatingsComponent } from './components/ratings/ratings.component';
 import { RatingFormComponent } from './components/rating-form/rating-form.component';
@@ -43,6 +46,7 @@ import { DiaryDetailsComponent } from './components/diary-details/diary-details.
     ProfilePageComponent,
     EditProfilePageComponent,
     AllProfilesComponent,
+    MessagesViewComponent,
     RatingsComponent,
     RatingFormComponent,
     TouristPreferencesComponent,
@@ -65,7 +69,8 @@ import { DiaryDetailsComponent } from './components/diary-details/diary-details.
       { path: 'new', component: ClubFormComponent },
       { path: 'details/:id', component: ClubDetailsComponent },
       { path: 'details/:id/messages', component: ClubMessagesComponent },
-      { path: 'edit/:id', component: ClubFormComponent }
+      { path: 'edit/:id', component: ClubFormComponent },
+      { path: 'messages/:userId', component: MessagesViewComponent }
     ])
   ],
   exports: [
