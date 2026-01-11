@@ -75,10 +75,15 @@
 
 .bundle-modifications { display: flex; align-items: center; }
 
-.bundle-modifications button, .bundle-status-container button {
-  color: var(--text-dark);
+.bundle-modifications button, 
+.bundle-status-container button {
   width: 32px !important;
   height: 32px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative;
 }
 
 .tags { display: flex; gap: 6px; margin-top: auto; margin-bottom: 12px; }
@@ -101,3 +106,15 @@
 }
 
 .bundle-price { font-weight: 600; color: var(--primary-dark); font-size: 1.2rem; }
+
+.bundle-modifications button mat-icon, 
+.bundle-status-container button mat-icon {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 20px !important;
+  width: 20px !important;
+  height: 20px !important;
+}
