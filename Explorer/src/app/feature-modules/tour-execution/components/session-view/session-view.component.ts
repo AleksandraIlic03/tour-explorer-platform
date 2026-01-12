@@ -26,6 +26,7 @@ export class SessionViewComponent implements AfterViewInit {
   nextKeypoint?: KeypointInfo;
   selectedKeypoint?: KeypointInfo;
   showReviewPrompt = false;
+  isChatOpen = false;
 
 
   constructor(
@@ -178,14 +179,18 @@ export class SessionViewComponent implements AfterViewInit {
     { image: 'assets/images/manuals/exemanual6.png', text: 'You may also abandon the tour at any time before it expires, though be careful - once abandoned, the tour cannot be continued again. If you merely leave the page during the tour, its status will be considered active and you may continue it through My tours page until it expires - 7 days after the moment it was started. ' }
   ];
 
-  openTourExeManual(): void { 
-    this.tourDisplayService.getManualStatus('tourexemanual').subscribe(res => { 
-      const seen = res.seen; 
-      this.dialog.open(TourManualModalComponent, { 
-        data: { slides: this.tourExecutionSlides }, 
-        width: '80%', 
-        maxWidth: '900px' }); 
-      if (!seen) { this.tourDisplayService.markManualAsSeen('tourexemanual').subscribe(); } 
-    }); 
+  openTourExeManual(): void {
+    this.tourDisplayService.getManualStatus('tourexemanual').subscribe(res => {
+      const seen = res.seen;
+      this.dialog.open(TourManualModalComponent, {
+        data: { slides: this.tourExecutionSlides },
+        width: '80%',
+        maxWidth: '900px' });
+      if (!seen) { this.tourDisplayService.markManualAsSeen('tourexemanual').subscribe(); }
+    });
+  }
+
+  onChatToggled(isOpen: boolean): void {
+    this.isChatOpen = isOpen;
   }
 }

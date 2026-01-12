@@ -1,12 +1,16 @@
-<div class="session-container">
-  <app-map [nextKeypoint]="nextKeypoint?.location" [isTourExecution]="true" (userMoved)="onUserMoved($event)"
-    (keypointClicked)="onKeypointClicked($event)">
-  </app-map>
+<div class="session-container" [class.chat-open]="isChatOpen">
+  <div class="map-container" [class.chat-open]="isChatOpen">
+    <app-map [nextKeypoint]="nextKeypoint?.location" [isTourExecution]="true" (userMoved)="onUserMoved($event)"
+      (keypointClicked)="onKeypointClicked($event)">
+    </app-map>
 
-  <button mat-mdc-raised-button color="primary" class="tourexe-manual-button" (click)="openTourExeManual()">Tour execution manual</button>
+    <button mat-mdc-raised-button color="primary" class="tourexe-manual-button" (click)="openTourExeManual()">Tour execution manual</button>
 
-  <app-keypoint-info *ngIf="selectedKeypoint" [keypoint]="selectedKeypoint" (closed)="selectedKeypoint = undefined">
-  </app-keypoint-info>
+    <app-keypoint-info *ngIf="selectedKeypoint" [keypoint]="selectedKeypoint" (closed)="selectedKeypoint = undefined">
+    </app-keypoint-info>
+  </div>
+
+  <app-ai-chatbot [tourId]="tourId" [currentKeypoint]="nextKeypoint" (chatToggled)="onChatToggled($event)"></app-ai-chatbot>
 
   <div class="session-buttons" *ngIf="executionId">
     <button *ngIf="nextKeypoint" (click)="abandonSession()" class="mat-mdc-raised-button mat-accent">

@@ -21,6 +21,7 @@ import { TourCreateComponent } from './components/tour-create/tour-create.compon
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { AiChatbotComponent } from './ai-chatbot/ai-chatbot.component';
 
 @NgModule({
   declarations: [
@@ -30,7 +31,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     KeyPointFormComponent,
     KeyPointListComponent,
     TourEditComponent,
-    TourCreateComponent
+    TourCreateComponent,
+    AiChatbotComponent
   ],
   imports: [
     CommonModule,
