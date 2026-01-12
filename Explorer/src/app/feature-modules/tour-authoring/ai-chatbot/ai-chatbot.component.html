@@ -11,7 +11,7 @@
     </div>
 
     <div class="chat-messages" #messagesContainer>
-      <div *ngFor="let message of messages" class="message-wrapper">
+      <div *ngFor="let message of messages" class="message-wrapper" [class.user]="message.role === 'user'" [class.assistant]="message.role === 'assistant'">
         <div class="message-sender">
           {{ message.role === 'user' ? username : 'Explorer Assistant' }}
         </div>

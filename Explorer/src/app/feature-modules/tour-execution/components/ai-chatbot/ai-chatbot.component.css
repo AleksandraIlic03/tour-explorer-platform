@@ -294,3 +294,15 @@
     height: 60px;
   }
 }
+
+.message-wrapper.user {
+  align-items: flex-end;
+}
+
+.message-wrapper.assistant {
+  align-items: flex-start;
+}
+
+.message-sender {
+  padding: 0 12px;
+}
