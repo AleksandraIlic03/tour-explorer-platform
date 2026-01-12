@@ -7,8 +7,14 @@
         <button *ngIf="!publicView" class="edit-button" routerLink="/profile/edit">
           Edit Profile
         </button>
-        <button *ngIf="publicView && profile.id !== currentUserId" class="message-button" [routerLink]="['/stakeholders/messages', profile.id]">
+        <button *ngIf="publicView && profile.id !== currentUserId && isFollowing" class="edit-button" (click)="onUnfollowClick()">
+          Unfollow
+        </button>
+        <button *ngIf="publicView && profile.id !== currentUserId && isFollowing" class="message-button" [routerLink]="['/stakeholders/messages', profile.id]">
           Send Message
+        </button>
+        <button *ngIf="publicView && profile.id !== currentUserId && !isFollowing" class="edit-button" (click)="onFollowClick()">
+          Follow
         </button>
       </div>
     </div>
@@ -21,6 +27,11 @@
           <div *ngIf="!profileImageUrl" class="no-image">
             <span class="no-image-icon">👤</span>
           </div>
+        </div>
+
+        <div class="profile-following">
+          <div (click)="onFollowListClick(true)"> {{ formatFollowers(followers.length) }} followers</div>
+          <div (click)="onFollowListClick(false)"> {{ formatFollowers(following.length) }} following</div>
         </div>
       </div>
 

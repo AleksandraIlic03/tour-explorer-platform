@@ -92,7 +92,23 @@
 
 .profile-image-section {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-image-section .profile-following {
+  display: flex;
+  align-items: center;
   justify-content: center;
+  gap: 24px;
+  margin-top: 16px;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.profile-image-section .profile-following > :hover {
+  cursor: pointer;
+  color: var(--primary-dark);
 }
 
 .image-wrapper {

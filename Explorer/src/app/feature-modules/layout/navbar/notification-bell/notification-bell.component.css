@@ -103,6 +103,33 @@
   -webkit-box-orient: vertical;
 }
 
+.attachment-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--primary-color);
+  font-size: 0.75rem;
+  transition: background 0.2s;
+}
+
+.attachment-link:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.attachment-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.attachment-name {
+  font-weight: 500;
+}
+
 .notification-time {
   font-size: 0.75rem;
   color: var(--text-medium);

@@ -33,6 +33,7 @@ import { TourAuthoringModule } from '../tour-authoring/tour-authoring.module';
 import { DiaryListComponent } from './components/diary-list/diary-list.component';
 import { DiaryFormComponent } from './components/diary-form/diary-form.component';
 import { DiaryDetailsComponent } from './components/diary-details/diary-details.component';
+import { FollowModalComponent } from './user-profile/follow-modal/follow-modal.component';
 
 @NgModule({
   declarations: [    
@@ -53,7 +54,8 @@ import { DiaryDetailsComponent } from './components/diary-details/diary-details.
     TouristPreferencesFormComponent,
     DiaryListComponent,
     DiaryFormComponent,
-    DiaryDetailsComponent
+    DiaryDetailsComponent,
+    FollowModalComponent
   ],
   imports: [
     CommonModule,
