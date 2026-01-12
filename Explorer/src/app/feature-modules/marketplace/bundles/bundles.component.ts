@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { BundleService } from './bundle.service';
 import { Bundle } from './bundle.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-bundles',
@@ -17,7 +18,8 @@ export class BundlesComponent implements OnInit {
 
   constructor(
     private service: BundleService, 
-    private auth: AuthService
+    private auth: AuthService,
+    private toastService: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -63,8 +65,14 @@ export class BundlesComponent implements OnInit {
 
   onPublish(id: number): void {
     this.service.publish(id).subscribe({
-        next: () => this.loadBundles(),
-        error: () => alert("Cannot publish! You need at least 2 published tours.")
+        next: () => {
+            this.toastService.success('Bundle published successfully.');
+            this.loadBundles();
+        },
+        error: (err) => {
+            const errorMsg = err.error?.message || "Cannot publish! You need at least 2 published tours.";
+            this.toastService.error(errorMsg, 8000);
+        }
     });
   }
 
