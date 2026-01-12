@@ -1,0 +1,38 @@
+.followers-container {
+  display: flex;
+  flex-direction: column;
+  height: 400px;
+  max-height: 400px;
+  overflow-y: auto;
+  width: 360px;
+  border-radius: var(--radius);
+  align-items: center;
+  padding: 0 40px 20px;
+}
+
+.follow-modal-title {
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.follower {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+
+a:focus-visible {
+  outline: none !important;
+}
+
+.followers-container .name-link {
+  display: flex;
+}
+
+.followers-container .name-link:hover {
+  cursor: pointer;
+  color: var(--primary-dark);
+}
