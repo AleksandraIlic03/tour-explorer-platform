@@ -24,6 +24,12 @@
         <div class="notification-content">
           <div class="notification-title">{{ notification.title }}</div>
           <div class="notification-message">{{ notification.message }}</div>
+          <div class="notification-attachment" *ngIf="notification.type == 'NewMessage' && (notification.tourId || notification.blogId)">
+            <a [routerLink]="getResourceLink(notification.tourId, notification.blogId)" class="attachment-link" (click)="$event.stopPropagation()">
+              <mat-icon class="attachment-icon">{{ notification.tourId ? 'tour' : 'article' }}</mat-icon>
+              <span class="attachment-name">{{ getResourceInfo(notification.tourId, notification.blogId).name }}</span>
+            </a>
+          </div>
           <div class="notification-time">{{ getTimeAgo(notification.createdAt) }}</div>
         </div>
       </div>
