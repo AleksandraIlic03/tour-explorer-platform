@@ -13,6 +13,7 @@ import { TourPrice } from 'src/app/feature-modules/tour-authoring/models/tour-pr
 export class TourCardComponent implements OnChanges {
   @Input() tour!: TourDisplay | Tour;
   @Input() authorTours: boolean;
+  @Output() saleChecked = new EventEmitter<{ tourId: number; discount: number }>();
 
   @Output() editTour = new EventEmitter<Tour>();
   @Output() deleteTour = new EventEmitter<number>();
@@ -27,7 +28,10 @@ export class TourCardComponent implements OnChanges {
   ngOnChanges(): void {
     if(this.tour.id)
       this.saleService.getFinalPrice(this.tour.id!).subscribe({
-        next: (price) => this.price = price
+        next: (price) => {
+          this.price = price;
+          this.saleChecked.emit({ tourId: this.tour.id!, discount: price.discountPercentage });
+        }
       });
   }
 
