@@ -1,4 +1,9 @@
 <div class="tour-card" (click)="goToDetail()">
+  <ng-container *ngIf="price as p">
+    <div class="sale-flag" *ngIf="p.discountPercentage > 0 && p.basePrice > 0 && !authorTours">
+      -{{ p.discountPercentage }}%
+    </div>
+  </ng-container>
   <div class="tour-card-header">
     <div class="tour-authoring" *ngIf="authorTours">
       <div class="tour-status-container">
