@@ -2,6 +2,7 @@ import { Component, Input, OnInit, ViewChild, ElementRef, AfterViewChecked, Outp
 import { AiChatbotService, ChatMessage } from '../../tour-execution/services/ai-chatbot.service';
 import { Tour } from '../models/tour.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { KeyPoint } from '../models/key-point.model';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 
 @Component({
@@ -13,6 +14,7 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
   @Input() tourId?: number;
   @Input() currentTour?: Tour;
   @Input() tourNames: string[] = [];
+  @Input() keyPoints: KeyPoint[] = [];
   @Output() chatToggled = new EventEmitter<boolean>();
   @ViewChild('messagesContainer') private messagesContainer?: ElementRef;
 
@@ -109,22 +111,45 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
   }
 
   private buildContextualMessage(userMessage: string): string {
-    let context = '';
+     let context = '';
 
-    if (this.tourNames && this.tourNames.length > 0) {
-      const toursList = this.tourNames.join(', ');
-      context = `You are an assistant for tour authors. Here is a list of tours the author has created: ${toursList}.
-      Provide suggestions on how to improve any of these tours, recommend popular destinations to add, and give detailed info about these destinations such as why they are popular, attractions, best times to visit, and special tips.
+     const tourList = this.tourNames?.length
+       ? this.tourNames.join(', ')
+       : 'No tours yet';
 
-      User question: ${userMessage}
+     let keyPointsContext = 'No key points yet.';
 
-      Answer in a helpful and concise way for a tour author.`;
-    } else {
-      context = userMessage;
-    }
+     if (this.keyPoints && this.keyPoints.length > 0) {
+       keyPointsContext = this.keyPoints
+         .map((kp, index) =>
+           `${index + 1}. ${kp.name} – ${kp.description ?? 'No description'}`
+         )
+         .join('\n');
+     }
 
-    return context;
-   }
+     context = `
+   You are an AI assistant helping a TOUR AUTHOR improve their tours.
+
+   Tours created by the author:
+   ${tourList}
+
+   CURRENT TOUR KEY POINTS (do NOT suggest these again):
+   ${keyPointsContext}
+
+   Your task:
+   - Suggest improvements WITHOUT duplicating existing key points
+   - Suggest missing but relevant key points only if they are NOT listed
+   - Suggest better ordering, descriptions, storytelling, or pacing
+   - Explain WHY a suggestion is useful
+
+   User question:
+   ${userMessage}
+
+   Answer concisely and clearly.
+   `;
+
+     return context;
+  }
 
 
   private scrollToBottom(): void {
