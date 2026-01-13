@@ -38,6 +38,8 @@ import { TourSaleEditComponent } from 'src/app/feature-modules/tour-authoring/co
 
 
 import { CouponComponent } from 'src/app/feature-modules/marketplace/coupon/components/coupon.component';
+// Marketplace
+import { BundlesComponent } from 'src/app/feature-modules/marketplace/bundles/bundles.component'; // Prilagodi putanju ako treba
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -123,7 +125,10 @@ const routes: Routes = [
   { path: 'tours/:tourId/review', loadChildren: () => import('src/app/feature-modules/tour-display/review-form.module').then(m => m.ReviewFormModule), canActivate: [AuthGuard]},
 
    // Coupons
-  { path: 'coupons', component: CouponComponent, canActivate: [AuthGuard] }
+  { path: 'coupons', component: CouponComponent, canActivate: [AuthGuard] },
+
+  // Marketplace
+  { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { role: 'author' }}
 
 ];
 
