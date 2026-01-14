@@ -9,7 +9,41 @@
   flex-direction: column;
   transition: all 0.2s ease;
   font-family: var(--font);
+
+  height: 280px;
+  overflow: hidden;
+  position: relative;
+}
+
+.tour-card:hover {
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  border-color: var(--primary-color);
+
   height: 380px; 
+
+}
+
+.sale-flag {
+  position: absolute;
+  top: 0;
+  right: 10px;
+  background: #d32f2f;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 12px 4px;
+  border-radius: 4px 4px 0 0;
+  z-index: 5;
+  pointer-events: none;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    100% 100%,
+    50% 85%,
+    0% 100%,
+    0 100%
+  );
 }
 
 .tour-card-header {
@@ -148,10 +182,26 @@
   flex-shrink: 0;
 }
 
-.tour-card .tour-price {
+.tour-card .tour-price, .tour-card .old-tour-price, .tour-card .new-tour-price {
   font-weight: 600;
   color: var(--primary-dark);
   font-size: 1.2rem;
+}
+
+.tour-card .old-tour-price {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-decoration: line-through;
+}
+
+.tour-card .new-tour-price {
+  color: var(--primary-dark);
+}
+
+.tour-pricing {
+  display: flex;
+  line-height: normal;
+  gap: 2px;
 }
 
 .tour-card .tour-difficulty,

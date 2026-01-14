@@ -23,7 +23,7 @@ export class WalletComponent implements OnInit {
     this.authService.user$.subscribe(user => {
       if (user && user.id) {
         this.touristId = user.id;
-        console.log('Wallet: Loading for tourist ID:', this.touristId);
+        
         this.loadWallet();
       }
     });
@@ -46,7 +46,6 @@ export class WalletComponent implements OnInit {
       next: (wallet: Wallet) => {
         this.balance = wallet.balance;
         this.loading = false;
-        console.log('Wallet loaded:', wallet);
       },
       error: (err: any) => {
         // If wallet doesn't exist yet, set balance to 0 instead of showing error
@@ -57,7 +56,6 @@ export class WalletComponent implements OnInit {
           this.error = 'Failed to load wallet';
         }
         this.loading = false;
-        console.log('Wallet error:', err);
       }
     });
   }

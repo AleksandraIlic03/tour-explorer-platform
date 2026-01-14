@@ -420,7 +420,6 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
       try {
         tempRouteControl.addTo(this.map);
       } catch (error) {
-        console.error('Error adding temp route control:', error);
         reject(error);
       }
     });

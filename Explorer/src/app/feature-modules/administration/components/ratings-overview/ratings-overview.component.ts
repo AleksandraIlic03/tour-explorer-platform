@@ -22,7 +22,6 @@ export class RatingsOverviewComponent implements OnInit {
         this.ratings = r || [];
       },
       error: (err) => {
-        console.error("Admin - couldn't load ratings:", err);
         this.ratings = [];
       }
     });

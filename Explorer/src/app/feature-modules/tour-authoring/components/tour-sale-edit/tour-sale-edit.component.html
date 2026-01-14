@@ -1,0 +1,11 @@
+<div class="tour-sale-edit-page">
+  <div class="page-header">
+    <button mat-button (click)="onBack()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Sales
+    </button>
+    <h1>Edit Sale</h1>
+  </div>
+
+  <xp-tour-sale-form [sale]="sale" [tours]="tours" [authorId]="authorId" [shouldEdit]="true" (formClosed)="onBack()"></xp-tour-sale-form>
+</div>

@@ -88,7 +88,6 @@ export class TourProblemFormComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error loading user tours:', err);
         this.toastService.error('Failed to load your tours');
       }
     });
@@ -119,7 +118,6 @@ export class TourProblemFormComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Error loading problem:', err);
       }
     });
   }
@@ -154,7 +152,6 @@ export class TourProblemFormComponent implements OnInit {
           this.router.navigate(['/tour-problem']);
         },
         error: (err) => {
-          console.error('Error updating problem:', err);
           this.toastService.error('Error updating problem');
         }
       });
@@ -165,7 +162,6 @@ export class TourProblemFormComponent implements OnInit {
           this.router.navigate(['/tour-problem']);
         },
         error: (err) => {
-          console.error('Error creating problem:', err);
           this.toastService.error('Error creating problem');
         }
       });

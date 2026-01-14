@@ -54,7 +54,7 @@ export class TourProblemCommentsComponent implements OnInit {
         this.loadTourStatus();
       }
     },
-    error: (err) => console.error('Failed to load problem', err)
+    error: () => {}
     });
   }
 
@@ -63,7 +63,7 @@ export class TourProblemCommentsComponent implements OnInit {
       next: (result) => {
         this.allProblems = result.results.filter(p => p.tourId === this.problem.tourId);
       },
-      error: (err) => console.error('Failed to load all tour problems', err)
+      error: () => {}
     });
   }
 
@@ -84,7 +84,7 @@ export class TourProblemCommentsComponent implements OnInit {
         this.comments.push(comment);
         this.newComment = '';
       },
-      error: (err) => console.error(err)
+      error: () => {}
     });
   }
 
@@ -103,7 +103,6 @@ export class TourProblemCommentsComponent implements OnInit {
         this.loadAllProblems();
       },
       error: (err) => {
-      console.error('Failed to update problem status', err);
         this.resolvedStatusModel = originalStatusString; 
         this.problem.isResolved = originalStatusBoolean; 
       }
@@ -140,7 +139,7 @@ export class TourProblemCommentsComponent implements OnInit {
       this.deadlineHour = undefined;
       this.deadlineMinute = undefined;
     },
-    error: (err) => console.error('Failed to set deadline', err)
+    error: () => {}
   });
 }
 
@@ -195,7 +194,7 @@ export class TourProblemCommentsComponent implements OnInit {
           this.loadTourStatus();
         }
       },
-      error: (err: any) => console.error(err)
+      error: () => {}
     });
   }
   get closeTourButtonText(): string {
@@ -207,7 +206,7 @@ export class TourProblemCommentsComponent implements OnInit {
 
     this.service.getTourStatus(this.problem.tourId).subscribe({
       next: (res) => this.tourStatus = res.status,
-      error: (err) => console.error('Failed to get tour status', err)
+      error: () => {}
     });
   }
 

@@ -26,7 +26,7 @@ export class TouristEquipmentComponent implements OnInit {
         this.allEquipment = result.results;
         this.getMyEquipment();
       },
-      error: (err: any) => console.log(err)
+      error: (err: any) => {}
     });
   }
 
@@ -35,7 +35,7 @@ export class TouristEquipmentComponent implements OnInit {
       next: (result: PagedResults<TouristEquipment>) => {
         this.myEquipment = result.results;
       },
-      error: (err: any) => console.log(err)
+      error: (err: any) => {}
     });
   }
 
@@ -49,7 +49,7 @@ export class TouristEquipmentComponent implements OnInit {
       next: () => {
         this.getMyEquipment();
       },
-      error: (err: any) => alert("Greška pri dodavanju: " + err.error)
+      error: (err: any) => alert("Error adding equipment: " + err.error)
     });
   }
 
@@ -58,7 +58,7 @@ export class TouristEquipmentComponent implements OnInit {
       next: () => {
         this.getMyEquipment();
       },
-      error: (err: any) => alert("Greška pri brisanju: " + err.error)
+      error: (err: any) => alert("Error deleting equipment: " + err.error)
     });
   }
 }

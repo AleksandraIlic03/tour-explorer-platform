@@ -33,7 +33,6 @@ export class ClubMembersDialogComponent implements OnInit {
         this.loading = false;
       },
       error: (err) => {
-        console.error('Failed to load members', err);
         this.error = 'Failed to load members';
         this.loading = false;
       }
@@ -54,7 +53,6 @@ export class ClubMembersDialogComponent implements OnInit {
         alert('Member removed successfully');
       },
       error: (err) => {
-        console.error('Failed to remove member', err);
         alert('Failed to remove member');
       }
     });

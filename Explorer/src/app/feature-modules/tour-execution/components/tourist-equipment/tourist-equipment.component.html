@@ -1,42 +1,56 @@
-<div id="tourist-equipment">
-  <p class="title">Equipment Management</p>
-  <hr>
-  
-  <div class="table-container">
+<div class="equipment-container">
+  <div class="header">
+    <h2>Equipment Management</h2>
+  </div>
+
+  <div class="equipment-table" *ngIf="allEquipment.length > 0">
     <table>
       <thead>
         <tr>
           <th>Name</th>
           <th>Description</th>
           <th>Status</th>
-          <th>Action</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let eq of allEquipment">
-          <td>{{ eq.name }}</td>
-          <td>{{ eq.description }}</td>
-          
+          <td style="font-weight: 600;">{{ eq.name }}</td>
           <td>
-            <span *ngIf="getOwnedId(eq.id || 0)" >Owned</span>
-            <span *ngIf="!getOwnedId(eq.id || 0)" >Not Owned</span>
+            <div class="description">
+              {{ eq.description }}
+            </div>
           </td>
-
           <td>
-            <button *ngIf="getOwnedId(eq.id || 0) as linkId" 
-                    (click)="onRemoveClicked(linkId)" 
-                    class="btn-remove">
+            <span class="status-badge" 
+                  [ngClass]="getOwnedId(eq.id || 0) ? 'status-owned' : 'status-available'">
+              {{ getOwnedId(eq.id || 0) ? 'Owned' : 'Available' }}
+            </span>
+          </td>
+          
+          <td class="actions-cell">
+            <div class="actions">
+              <button *ngIf="getOwnedId(eq.id || 0) as linkId" 
+                      mat-raised-button 
+                      class="btn-remove"
+                      (click)="onRemoveClicked(linkId)">
                 Remove
-            </button>
+              </button>
 
-            <button *ngIf="!getOwnedId(eq.id || 0)" 
-                    (click)="onAddClicked(eq.id || 0)" 
-                    class="btn-add">
+              <button *ngIf="!getOwnedId(eq.id || 0)" 
+                      mat-raised-button 
+                      class="btn-add"
+                      (click)="onAddClicked(eq.id || 0)">
                 Add
-            </button>
+              </button>
+            </div>
           </td>
         </tr>
       </tbody>
     </table>
+  </div>
+
+  <div class="no-data" *ngIf="allEquipment.length === 0">
+    <p>No equipment found.</p>
   </div>
 </div>

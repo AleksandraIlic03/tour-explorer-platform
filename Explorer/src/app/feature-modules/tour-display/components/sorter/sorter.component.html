@@ -1,0 +1,10 @@
+<button mat-button [matMenuTriggerFor]="sortMenu">
+  <mat-icon>sort</mat-icon>
+  Sort
+</button>
+
+<mat-menu #sortMenu="matMenu">
+  <button mat-menu-item *ngFor="let option of options" (click)="onSortChange(option.value)">
+    {{ option.label }}
+  </button>
+</mat-menu>

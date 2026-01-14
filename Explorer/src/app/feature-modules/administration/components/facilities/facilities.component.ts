@@ -32,14 +32,14 @@ export class FacilitiesComponent implements OnInit {
   getFacilities(): void {
     this.service.getFacilities().subscribe({
       next: (result: PagedResults<Facility>) => this.facilities = result.results,
-      error: (err) => console.log(err)
+      error: () => {}
     });
   }
 
   deleteFacility(id: number): void {
     this.service.deleteFacility(id).subscribe({
       next: () => this.getFacilities(),
-      error: (err) => console.log(err)
+      error: () => {}
     });
   }
 

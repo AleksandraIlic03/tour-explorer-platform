@@ -34,32 +34,30 @@ export class ProfilePageComponent implements OnInit {
     private dialog: MatDialog,
     private followService: ProfileFollowingService
   ) { }
+ngOnInit(): void {
+  this.publicView = this.route.snapshot.data['publicView'] || false;
+  this.currentUserId = this.authService.user$.value?.id;
 
-  ngOnInit(): void {
-    this.publicView = this.route.snapshot.data['publicView'] || false;
-    this.currentUserId = this.authService.user$.value?.id;
+  const user = this.authService.user$.value;
 
-    if (this.publicView) {
-      const userId = Number(this.route.snapshot.paramMap.get('id'));
-      if (userId) {
-        this.loadPublicProfile(userId);
-      } else if(userId ===0){
-        this.errorMessage = 'This profile is not public for you.';
-        this.isLoading = false;
-      } else {
-        this.errorMessage = 'Failed to load public profile.';
-        this.isLoading = false;
-      }
+  if (this.publicView) {
+    const userId = Number(this.route.snapshot.paramMap.get('id'));
+    if (userId) {
+      this.loadPublicProfile(userId);
+    } else if (userId === 0) {
+      this.errorMessage = 'This profile is not public for you.';
+      this.isLoading = false;
     } else {
-      const user = this.authService.user$.value;
-      if (user && user.id) {
-        this.loadMyProfile(user.id);
-      } else {
-        this.errorMessage = 'User not logged in.';
-        this.isLoading = false;
-      }
+      this.errorMessage = 'Failed to load public profile.';
+      this.isLoading = false;
     }
+  } else if (user && user.id) {
+    this.loadMyProfile(user.id);
+  } else {
+    this.errorMessage = 'User not logged in.';
+    this.isLoading = false;
   }
+}
 
   private loadMyProfile(userId: number) {
     this.profileService.getProfile(userId).subscribe({

@@ -1,0 +1,50 @@
+<div class="form-wrapper">
+    <div class="form-header">
+        <h2>{{ bundle ? 'Edit Bundle' : 'Create New Bundle' }}</h2>
+        <p class="form-subtitle">Select tours and define the price for your new package.</p>
+    </div>
+
+    <form [formGroup]="bundleForm" class="form-container">
+        
+        <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Bundle Name</mat-label>
+            <input matInput formControlName="name" placeholder="e.g., Summer Adventure">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Bundle Price</mat-label>
+            <input matInput type="number" formControlName="price">
+            <span matTextPrefix style="margin-right: 5px;">$&nbsp;</span>
+            <mat-hint style="color: #0ea5e9; font-weight: 500;">
+                Sum of selected tours: {{ calculateTotalPrice() }} $
+            </mat-hint>
+        </mat-form-field>
+
+        <h3 class="selection-title">Select Tours</h3>
+        <div class="tours-selection-list">
+            <mat-selection-list formControlName="tours">
+                <mat-list-option *ngFor="let tour of tours" [value]="tour">
+                    <div class="tour-item">
+                        <span class="tour-name">{{ tour.name }}</span>
+                        <span class="tour-info">
+                            <span class="tour-status" [class.published]="tour.status === 'Published'">{{ tour.status }}</span>
+                            <span class="tour-price">{{ tour.price }} $</span>
+                        </span>
+                    </div>
+                </mat-list-option>
+            </mat-selection-list>
+            <div *ngIf="tours.length === 0" style="padding: 20px; text-align: center; color: gray;">
+                You don't have any tours created yet.
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button mat-button (click)="cancel()">Cancel</button>
+            <button mat-raised-button color="primary" (click)="submit()" 
+                    [disabled]="bundleForm.invalid || calculateTotalPrice() === 0">
+                Save Bundle
+            </button>
+        </div>
+
+    </form>
+</div>

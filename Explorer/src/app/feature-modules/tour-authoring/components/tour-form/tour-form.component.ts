@@ -90,7 +90,6 @@ export class TourFormComponent implements OnChanges {
         this.allEquipment = res.results;
       },
       error: (err) => {
-        console.error('Error loading equipment', err);
         this.toastService.error('Failed to load equipment list.');
       }
     });
@@ -185,7 +184,6 @@ export class TourFormComponent implements OnChanges {
         this.tourUpdated.emit(updatedTour);
       },
       error: (err) => {
-        console.error('Error updating tour:', err);
         this.toastService.error('Failed to update tour. Please try again.');
       }
     });
@@ -239,7 +237,6 @@ export class TourFormComponent implements OnChanges {
           // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
         },
         error: (err) => {
-          console.error('Error updating key point:', err);
           alert('Error updating key point.');
         }
       });
@@ -253,7 +250,6 @@ export class TourFormComponent implements OnChanges {
           // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
         },
         error: (err) => {
-          console.error('Error adding key point:', err);
           alert('Error adding key point.');
         }
       });
@@ -277,7 +273,6 @@ export class TourFormComponent implements OnChanges {
         try {
           tourLength = await this.calculateRouteLength(remainingKeyPoints);
         } catch (error) {
-          console.error('Error calculating tour length:', error);
           tourLength = null;
         }
       }
@@ -289,7 +284,6 @@ export class TourFormComponent implements OnChanges {
           // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
         },
         error: (err) => {
-          console.error('Error deleting key point:', err);
           alert('Error deleting key point.');
         }
       });
@@ -309,7 +303,6 @@ export class TourFormComponent implements OnChanges {
         // Calculate route length using Leaflet directly
         tourLength = await this.calculateRouteLength(reorderedKeyPoints);
       } catch (error) {
-        console.error('Error calculating tour length:', error);
         tourLength = null;
       }
     }
@@ -321,7 +314,6 @@ export class TourFormComponent implements OnChanges {
         // Ne emitujemo tourUpdated da ne bismo osvježili parent komponentu i vratili se na listu
       },
       error: (err) => {
-        console.error('Error reordering key points:', err);
         alert('Error reordering key points.');
       }
     });
@@ -401,7 +393,6 @@ export class TourFormComponent implements OnChanges {
           this.selectedEquipmentIds = updatedTour.requiredEquipmentIds ?? [];
         },
         error: (err) => {
-          console.error('Error adding equipment', err);
           this.toastService.error('Failed to add equipment.');
         }
       });
@@ -412,7 +403,6 @@ export class TourFormComponent implements OnChanges {
           this.selectedEquipmentIds = updatedTour.requiredEquipmentIds ?? [];
         },
         error: (err) => {
-          console.error('Error removing equipment', err);
           this.toastService.error('Failed to remove equipment.');
         }
       });
