@@ -56,8 +56,8 @@ export class AuthorAnalyticsComponent implements OnInit {
       {
         data: [],
         label: 'Number of tours',
-        backgroundColor: '#3f51b5',
-        hoverBackgroundColor: '#303f9f'
+        backgroundColor: '#48d4d1ff',
+        hoverBackgroundColor: '#48d4d1ff'
       }
     ]
   };
@@ -143,8 +143,7 @@ export class AuthorAnalyticsComponent implements OnInit {
             {
               data: values,
               label: 'Number of tours',
-              backgroundColor: '#3f51b5',
-              hoverBackgroundColor: '#303f9f'
+              backgroundColor: '#48d4d1ff'
             }
           ]
         };
