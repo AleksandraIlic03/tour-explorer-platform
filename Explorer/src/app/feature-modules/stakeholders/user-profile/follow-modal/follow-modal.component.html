@@ -1,0 +1,25 @@
+<h2 class="follow-modal-title" mat-dialog-title> {{ isFollowers ? 'Followers' : 'Following' }} </h2>
+
+<mat-dialog-content class="followers-container">
+  <ng-container *ngIf="isFollowers">
+    <div *ngFor="let follower of followers" class="follower">
+      <a [routerLink]="['/profile', follower.followerId]" [queryParams]="{ publicView: true }" class="name-link">
+        {{ follower.followerName }}
+        <div *ngIf="follower.followerId == userId">&nbsp;(you)</div>
+      </a>
+      <button mat-raised-button *ngIf="!(followExists(follower.followerId) | async) && follower.followerId != userId" (click)="onFollowClick(follower.followerId)"> Follow </button>
+      <button mat-raised-button *ngIf="(followExists(follower.followerId) | async) && follower.followerId !== userId" [routerLink]="['/stakeholders/messages', follower.followerId]"> Message </button>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="!isFollowers">
+    <div *ngFor="let followed of following" class="follower">
+      <a [routerLink]="['/profile', followed.followingId]" [queryParams]="{ publicView: true }" class="name-link">
+        {{ followed.followingName }}
+        <div *ngIf="followed.followingId == userId">&nbsp;(you)</div>
+      </a>
+      <button mat-raised-button *ngIf="!(followExists(followed.followingId) | async) && followed.followingId != userId" (click)="onFollowClick(followed.followingId)"> Follow </button>
+      <button mat-raised-button *ngIf="(followExists(followed.followingId) | async) && followed.followingId !== userId" [routerLink]="['/stakeholders/messages', followed.followingId]"> Message </button>
+    </div>
+  </ng-container>
+</mat-dialog-content>

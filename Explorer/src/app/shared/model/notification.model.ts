@@ -9,5 +9,6 @@ export interface Notification {
   tourProblemId?: number;
   tourId?: number;
   clubId?: number;
+  blogId?: number;
   actionUrl: string;
 }

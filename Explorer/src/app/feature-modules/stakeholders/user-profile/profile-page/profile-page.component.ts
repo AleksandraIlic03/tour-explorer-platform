@@ -3,6 +3,11 @@ import { ProfileService } from '../profile.service';
 import { ProfileDto } from '../profile.dto';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { TouristStatisticsDto } from '../../models/dtos/tourist-statistics.dto';
+import { ActivatedRoute } from '@angular/router';
+import { FollowModalComponent } from '../follow-modal/follow-modal.component';
+import { MatDialog } from '@angular/material/dialog';
+import { Follower, Following } from '../../models/follower.model';
+import { ProfileFollowingService } from '../../services/profile-following.service';
 
 @Component({
   selector: 'app-profile-page',
@@ -15,43 +20,151 @@ export class ProfilePageComponent implements OnInit {
   isLoading = true;
   errorMessage = '';
   profileImageUrl?: string;
+  publicView = false;
+  currentUserId?: number;
+  isFollowing: boolean;
+
+  followers: Follower[] = [];
+  following: Following[] = [];
 
   constructor(
     private profileService: ProfileService,
-    private authService: AuthService
+    private authService: AuthService,
+    private route: ActivatedRoute,
+    private dialog: MatDialog,
+    private followService: ProfileFollowingService
   ) { }
 
   ngOnInit(): void {
-    const user = this.authService.user$.value;
-    if (user && user.id) {
-      this.profileService.getProfile(user.id).subscribe({
-        next: (data) => {
-          console.log('Profile data received:', data);
-          this.profile = data;
-          this.statistics = data.statistics;
-          
-          console.log('profileImagePath:', data.profileImagePath);
-          console.log('profileImageBase64:', data.profileImageBase64);
-          
-          if (data.profileImagePath) {
-            this.profileImageUrl = this.profileService.getFullImageUrl(data.profileImagePath);
-            console.log('Constructed profileImageUrl:', this.profileImageUrl);
-          } else if (data.profileImageBase64) {
-            if (data.profileImageBase64.startsWith('data:')) {
-              this.profileImageUrl = data.profileImageBase64;
-            } else {
-              this.profileImageUrl = 'data:image/png;base64,' + data.profileImageBase64;
-            }
-            console.log('Using base64 profileImageUrl');
-          }
-          
-          this.isLoading = false;
-        },
-        error: (err) => {
-          this.errorMessage = 'Failed to load profile. Please try again.';
-          this.isLoading = false;
-        }
-      });
+    this.publicView = this.route.snapshot.data['publicView'] || false;
+    this.currentUserId = this.authService.user$.value?.id;
+
+    if (this.publicView) {
+      const userId = Number(this.route.snapshot.paramMap.get('id'));
+      if (userId) {
+        this.loadPublicProfile(userId);
+      } else if(userId ===0){
+        this.errorMessage = 'This profile is not public for you.';
+        this.isLoading = false;
+      } else {
+        this.errorMessage = 'Failed to load public profile.';
+        this.isLoading = false;
+      }
+    } else {
+      const user = this.authService.user$.value;
+      if (user && user.id) {
+        this.loadMyProfile(user.id);
+      } else {
+        this.errorMessage = 'User not logged in.';
+        this.isLoading = false;
+      }
     }
+  }
+
+  private loadMyProfile(userId: number) {
+    this.profileService.getProfile(userId).subscribe({
+      next: (data: ProfileDto) => this.handleProfileData(data),
+      error: () => {
+        this.errorMessage = 'Failed to load profile. Please try again.';
+        this.isLoading = false;
+      }
+    });
+  }
+
+  private loadPublicProfile(userId: number) {
+    this.profileService.getPublicProfile(userId).subscribe({
+      next: (data: ProfileDto) => {
+        this.handleProfileData(data);
+        if(this.currentUserId)
+          this.followService.isFollowing(this.currentUserId, data.id).subscribe({
+            next: (res) => this.isFollowing = res
+          });
+      },
+      error: () => {
+        this.errorMessage = 'This profile is not public for you.';
+        this.isLoading = false;
+      }
+    });
+  }
+
+  private handleProfileData(data: ProfileDto) {
+    this.profile = data;
+    this.statistics = data.statistics;
+
+    this.loadFollowers(this.profile.id);
+    this.loadFollowing(this.profile.id);
+
+    if (data.profileImagePath) {
+      this.profileImageUrl = this.profileService.getFullImageUrl(data.profileImagePath);
+    } else if (data.profileImageBase64) {
+      this.profileImageUrl = data.profileImageBase64.startsWith('data:')
+        ? data.profileImageBase64
+        : 'data:image/png;base64,' + data.profileImageBase64;
+    }
+
+    this.isLoading = false;
+  }
+
+  public onFollowListClick(isFollowers: boolean) {
+    this.dialog.open(FollowModalComponent, { 
+      data: { 
+        profileId: this.profile!.id,
+        isFollowers: isFollowers,
+        followers: this.followers,
+        following: this.following
+    }}).afterClosed().subscribe(() => {
+      this.loadFollowers(this.profile!.id);
+      this.loadFollowers(this.profile!.id);
+    });
+  }
+
+  loadFollowers(profileId: number): void {
+    this.followService.getFollowers(profileId).subscribe({
+      next: (data) => { this.followers = data; },
+      error: (err) => { console.error(err); },
+    });
+  }
+
+  loadFollowing(profileId: number): void {
+  this.followService.getFollowing(profileId).subscribe({
+      next: (data) => { this.following = data; },
+      error: (err) => { console.error(err); },
+    });
+  }
+
+  formatFollowers(count: number): string {
+    if (count < 1_000) return count.toString();
+
+    if (count < 10_000) return `${(count / 1_000).toFixed(1).replace(".0", "")}K`;
+
+    if (count < 1_000_000) return `${Math.floor(count / 1_000)}K`;
+
+    if (count < 10_000_000) return `${(count / 1_000_000).toFixed(1).replace(".0", "")}M`;
+
+    if (count < 1_000_000_000) return `${Math.floor(count / 1_000_000)}M`;
+
+    return `${(count / 1_000_000_000).toFixed(1).replace(".0", "")}B`;
+  }
+
+  onFollowClick(): void {
+    if(this.profile && this.currentUserId)
+      this.followService.follow(this.currentUserId, this.profile.id).subscribe({
+        next: () => {
+          this.loadFollowers(this.profile!.id);
+          this.isFollowing = true;
+        },
+        error: (err) => console.log(err)
+      })
+  }
+
+  onUnfollowClick(): void {
+    if(this.currentUserId && this.profile)
+    this.followService.unfollow(this.currentUserId, this.profile.id).subscribe({
+      next: () => {
+        this.loadFollowers(this.profile!.id);
+        this.isFollowing = false;
+      },
+      error: (err) => console.log(err)
+    })
   }
 }
