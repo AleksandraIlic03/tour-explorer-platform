@@ -71,6 +71,7 @@ const routes: Routes = [
   { path: 'tours', component: ToursComponent, canActivate: [AuthGuard] },
   { path: 'tours/new', component: TourCreateComponent, canActivate: [AuthGuard] },
   { path: 'tours/:id/edit', component: TourEditComponent, canActivate: [AuthGuard] },
+  { path: 'tours/search', loadChildren: () => import('src/app/feature-modules/tour-search/tour-search.module').then(m => m.TourSearchModule) },
 
   // Tour Map Module
   {

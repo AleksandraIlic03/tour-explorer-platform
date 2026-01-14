@@ -14,6 +14,9 @@ import { ToastService } from 'src/app/shared/toasts/toast.service';
 export class ToursComponent implements OnInit {
   tours: Tour[] = [];
   authorId: number;
+  selectedTour?: Tour;
+  isChatOpen = false;
+  tourNames: string[] = [];
   
   constructor(
     private service: TourAuthoringService, 
@@ -35,7 +38,10 @@ export class ToursComponent implements OnInit {
 
   getTours(): void {
     this.service.getToursByAuthor(this.authorId).subscribe({
-      next: (result: PagedResults<Tour>) => this.tours = result.results
+      next: (result: PagedResults<Tour>) => {
+        this.tours = result.results 
+        this.tourNames = this.tours.map(t => t.name);
+      }
     })
   }
 
@@ -85,6 +91,14 @@ export class ToursComponent implements OnInit {
       next: () => this.getTours(),
       error: (err) => console.error('Reactivate failed', err)
     });
+  }
+
+  onTourSelected(tour: Tour) {
+    this.selectedTour = tour;
+  }
+
+  onChatToggled(isOpen: boolean): void {
+    this.isChatOpen = isOpen;
   }
 
   private validateTourForPublish(tour: Tour): string[] {
