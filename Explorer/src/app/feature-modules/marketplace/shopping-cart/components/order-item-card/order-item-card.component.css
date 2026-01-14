@@ -27,7 +27,7 @@
 .discounted-pricing {
     display: flex;
     gap: 2px;
-    justify-content: end;
+    justify-content: flex-end;
 }
 
 .old-price {
