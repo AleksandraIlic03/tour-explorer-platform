@@ -50,6 +50,16 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
     shadowSize: [41, 41]
   });
 
+  userIconWithHalo = L.divIcon({
+    className: 'user-marker-wrapper',
+    html: `
+      <div class="user-halo"></div>
+      <img src="https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png" class="user-marker-img"/>`,
+    iconSize: [25, 41],
+    iconAnchor: [12, 41]
+  });
+
+
 
   @Input() markers: Monument[] = [];
   @Input() facilities: Facility[] = [];
@@ -146,7 +156,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
         }
 
         this.resetUserRoute();
-        this.userLocationMarker = L.marker([lat, lng], { icon: this.basicIcon }).addTo(this.map);
+        this.userLocationMarker = L.marker([lat, lng], { icon: this.userIconWithHalo }).addTo(this.map);
 
         const position: Position = {
           touristId: this.touristId,
@@ -458,7 +468,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
     if (this.userLocationMarker) {
       this.userLocationMarker.setLatLng([user.latitude, user.longitude]);
     } else {
-      this.userLocationMarker = L.marker([user.latitude, user.longitude], { icon: this.basicIcon }).addTo(this.map);
+      this.userLocationMarker = L.marker([user.latitude, user.longitude], { icon: this.userIconWithHalo }).addTo(this.map);
     }
   }
 

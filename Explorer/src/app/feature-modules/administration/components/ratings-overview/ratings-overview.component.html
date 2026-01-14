@@ -8,7 +8,13 @@
   <div *ngIf="ratings.length > 0" class="ratings-list">
     <div *ngFor="let rating of ratings" class="rating-row">
       <div class="rating-cell">
-        <strong>User:</strong> {{ rating.username || 'User ' + rating.userId }}
+        <strong>User:</strong>
+          <a *ngIf="rating.username" 
+            [routerLink]="['/profile', rating.userId]" 
+            [queryParams]="{ publicView: true }" 
+            class="username-link">
+            {{ rating.username }}
+          </a>
       </div>
       <div class="rating-cell">
         <strong>Rating:</strong> {{ rating.score }} / 5

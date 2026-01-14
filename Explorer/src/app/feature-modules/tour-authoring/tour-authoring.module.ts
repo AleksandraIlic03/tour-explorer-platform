@@ -21,6 +21,7 @@ import { TourCreateComponent } from './components/tour-create/tour-create.compon
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+
 import { TourSaleComponent } from './components/tour-sales/tour-sales.component';
 import { TourSaleFormComponent } from './components/tour-sale-form/tour-sale-form.component';
 import { TourSaleCreateComponent } from './components/tour-sale-create/tour-sale-create.component';
@@ -28,6 +29,8 @@ import { TourSelectorComponent } from './components/tour-selector/tour-selector.
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
 import { TourSaleEditComponent } from './components/tour-sale-edit/tour-sale-edit.component';
+import { AiChatbotComponent } from './ai-chatbot/ai-chatbot.component';
+
 
 @NgModule({
   declarations: [
@@ -38,11 +41,14 @@ import { TourSaleEditComponent } from './components/tour-sale-edit/tour-sale-edi
     KeyPointListComponent,
     TourEditComponent,
     TourCreateComponent,
+
     TourSaleComponent,
     TourSaleFormComponent,
     TourSaleCreateComponent,
     TourSelectorComponent,
-    TourSaleEditComponent
+    TourSaleEditComponent,
+    AiChatbotComponent
+
   ],
   imports: [
     CommonModule,

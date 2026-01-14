@@ -89,9 +89,6 @@ export class MyToursService {
     })
   );
 }
-
-
-
   getPurchasedTourItems(): Observable<MyTourItem[]> {
     return this.getPurchasedTours().pipe(
       map(tours =>
@@ -102,5 +99,6 @@ export class MyToursService {
       )
     );
   }
+
 }
 

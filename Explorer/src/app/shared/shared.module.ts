@@ -14,7 +14,7 @@ import { MaterialModule } from 'src/app/infrastructure/material/material.module'
     CommonModule,
     FormsModule,
     MaterialModule
-  ], 
-  exports: [MapComponent, FormsModule, TourCardComponent, CommonModule]
+  ],
+  exports: [MapComponent, FormsModule, TourCardComponent, CommonModule, MaterialModule]
 })
 export class SharedModule { }

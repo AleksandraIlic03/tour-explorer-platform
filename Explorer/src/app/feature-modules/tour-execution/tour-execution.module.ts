@@ -6,6 +6,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { SessionViewComponent } from './components/session-view/session-view.component';
 import { KeypointInfoComponent } from './components/keypoint-info/keypoint-info.component';
 import { TourProblemCommentsComponent } from './components/tour-problem-comments/tour-problem-comments.component';
+import { AiChatbotComponent } from './components/ai-chatbot/ai-chatbot.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 const routes: Routes = [
@@ -14,10 +15,16 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  declarations: [ TouristEquipmentComponent, SessionViewComponent, KeypointInfoComponent, TourProblemCommentsComponent ],
+  declarations: [
+    TouristEquipmentComponent,
+    SessionViewComponent,
+    KeypointInfoComponent,
+    TourProblemCommentsComponent,
+    AiChatbotComponent
+  ],
   imports: [
-    CommonModule, 
-    RouterModule.forChild(routes), 
+    CommonModule,
+    RouterModule.forChild(routes),
     FormsModule,
     ReactiveFormsModule,
     SharedModule
@@ -26,7 +33,8 @@ const routes: Routes = [
     TouristEquipmentComponent,
     SessionViewComponent,
     KeypointInfoComponent,
-    TourProblemCommentsComponent
+    TourProblemCommentsComponent,
+    AiChatbotComponent
   ]
 })
 

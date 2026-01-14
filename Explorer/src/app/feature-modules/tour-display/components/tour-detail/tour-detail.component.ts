@@ -6,9 +6,13 @@ import { ShoppingCartService } from 'src/app/feature-modules/marketplace/shoppin
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ReviewEdit } from '../../models/review.model';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
+
 import { TourPrice } from 'src/app/feature-modules/tour-authoring/models/tour-price.model';
 import { switchMap } from 'rxjs';
 import { TourSaleService } from 'src/app/feature-modules/tour-authoring/services/tour-sales.service';
+
+import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
+
 
 @Component({
   selector: 'app-tour-detail',
@@ -41,7 +45,11 @@ export class TourDetailComponent implements OnInit {
     private cartService: ShoppingCartService,
     private authService: AuthService,
     private toastService: ToastService,
-    private saleService: TourSaleService
+
+    private saleService: TourSaleService,
+
+    private tourAuthoringService: TourAuthoringService
+
   ) { }
 
   ngOnInit(): void {
@@ -107,7 +115,7 @@ export class TourDetailComponent implements OnInit {
         }
     });
   }
-  
+
   get visibleKeyPoints() {
     return this.isPurchased ? this.tour?.keyPoints : this.tour?.keyPoints?.slice(0, 1);
   }
@@ -259,4 +267,18 @@ export class TourDetailComponent implements OnInit {
 
     });
   }
+
+  isTourWithThumbnail(tour: TourDisplay): tour is TourDisplay & { thumbnailPath: string } {
+    return (tour as any).thumbnailPath !== undefined && !!(tour as any).thumbnailPath;
+  }
+  getThumbnailUrl(): string {
+    if (!this.tour) return '';
+
+    const id = (this.tour as any).id;
+    const path = (this.tour as any).thumbnailPath;
+
+    return this.tourAuthoringService.getThumbnailUrl(id, path);
+  }
+
+
 }

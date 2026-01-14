@@ -5,6 +5,15 @@
     </div>
   </ng-container>
   <div class="tour-card-header">
+
+
+    <img *ngIf="isTourWithThumbnail(tour)" [src]="getThumbnailUrl()" alt="{{ tour.name }}" class="tour-thumbnail">
+
+    <div *ngIf="!isTourWithThumbnail(tour)" class="tour-thumbnail-placeholder">
+      <span>🏞️</span>
+    </div>
+    
+
     <div class="tour-authoring" *ngIf="authorTours">
       <div class="tour-status-container">
         <div class="tour-status {{tour.status.toLowerCase()}}">
@@ -16,7 +25,8 @@
         <button mat-icon-button *ngIf="tour.status === 'Published'" (click)="onTourArchive()" matTooltip="Archive tour">
           <mat-icon [inline]="true">archive</mat-icon>
         </button>
-        <button mat-icon-button *ngIf="tour.status === 'Archived'" (click)="onTourReactivate()" matTooltip="Reactivate tour">
+        <button mat-icon-button *ngIf="tour.status === 'Archived'" (click)="onTourReactivate()"
+          matTooltip="Reactivate tour">
           <mat-icon [inline]="true">restore</mat-icon>
         </button>
       </div>
@@ -43,11 +53,11 @@
       </div>
     </ng-container>
   </div>
-  
+
   <div class="tags">
     <span class="tag" *ngFor="let tag of tour.tags">{{ tag }}</span>
   </div>
-  
+
   <div class="tour-footer">
     <div class="tour-pricing" *ngIf="price?.discountPercentage != 0 && price?.basePrice != 0; else regularPrice">
       <div class="old-tour-price">{{ price?.basePrice | currency:'USD':'symbol':'1.0-2' }}</div>

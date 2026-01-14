@@ -88,3 +88,23 @@
   margin: 0;
   font-size: 1rem;
 }
+
+.mytours-manual-button {
+  background: var(--primary-color);
+  color: var(--text-light);
+  min-width: 120px;
+  font-weight: 500;
+  text-transform: none;
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 30px;
+}
+
+.mytours-manual-button:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
