@@ -39,7 +39,6 @@ export class TourSaleEditComponent implements OnInit {
         this.isLoading = false;
       },
       error: (err) => {
-        console.error('Error loading sale:', err);
         alert('Error loading sale');
         this.router.navigate(['/tours/sales']);
       }
@@ -49,7 +48,7 @@ export class TourSaleEditComponent implements OnInit {
   loadTours(ids: number[]): void {
     this.tourService.getMultipleTours(ids).subscribe({
       next: (tours) => this.tours = tours,
-      error: (err) => console.error('Error loading sale tours:', err)
+      error: () => {}
     });
   }
 }

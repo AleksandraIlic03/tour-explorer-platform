@@ -37,7 +37,6 @@ export class TouristWalletsComponent implements OnInit {
         this.isLoading = false;
       },
       error: (err) => {
-        console.error('Error loading tourists:', err);
         this.isLoading = false;
       }
     });
@@ -59,7 +58,6 @@ export class TouristWalletsComponent implements OnInit {
           this.loadTourists();
         },
         error: (err) => {
-          console.error('Error crediting wallet:', err);
           alert('Failed to add credit. Please try again.');
         }
       });

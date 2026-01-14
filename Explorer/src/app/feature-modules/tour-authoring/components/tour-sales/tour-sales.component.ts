@@ -42,7 +42,7 @@ export class TourSaleComponent implements OnInit {
           if (a.isActive !== b.isActive) return a.isActive ? -1 : 1;
           return new Date(b.creationDate).getTime() - new Date(a.creationDate).getTime()
         }),
-      error: err => console.error(err)
+      error: () => {}
     });
   }
 

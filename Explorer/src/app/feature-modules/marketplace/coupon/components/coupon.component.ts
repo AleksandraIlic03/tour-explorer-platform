@@ -51,18 +51,18 @@ export class CouponComponent implements OnInit {
               };
             });
           },
-          error: (err) => console.error('Failed to load coupons', err)
+          error: () => {}
         });
       
       },
-      error: (err) => console.error('Failed to load tours', err)
+      error: () => {}
     });
   }
 
   getCoupons(): void {
     this.couponService.getByAuthor(this.authorId).subscribe({
       next: (result) => this.coupons = result,
-      error: (err) => console.error('Failed to load coupons', err)
+      error: () => {}
     });
   }
 
@@ -98,12 +98,12 @@ export class CouponComponent implements OnInit {
     if (this.shouldEdit) {
       this.couponService.update(this.selectedCoupon).subscribe({
         next: () => { this.getCoupons(); this.cancelForm(); },
-        error: (err) => console.error('Failed to update coupon', err)
+        error: () => {}
       });
     } else {
       this.couponService.create(this.selectedCoupon).subscribe({
         next: () => { this.getCoupons(); this.cancelForm(); },
-        error: (err) => console.error('Failed to create coupon', err)
+        error: () => {}
       });
     }
   }
@@ -116,7 +116,7 @@ export class CouponComponent implements OnInit {
         this.getCoupons();
         this.cancelForm();
       },
-      error: (err) => console.error('Failed to delete coupon', err)
+      error: () => {}
     });
   }
 

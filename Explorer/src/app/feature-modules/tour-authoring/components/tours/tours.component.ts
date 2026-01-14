@@ -67,7 +67,6 @@ export class ToursComponent implements OnInit {
         this.getTours();
       },
       error: (err) => {
-        console.error('Publish failed', err);
         this.toastService.error('Publishing failed on server. Please try again.');
       }
     });
@@ -78,7 +77,7 @@ export class ToursComponent implements OnInit {
 
     this.service.archiveTour(tour.id).subscribe({
       next: () => this.getTours(),
-      error: (err) => console.error('Archive failed', err)
+      error: (err) => {}
     });
   }
 
@@ -87,7 +86,7 @@ export class ToursComponent implements OnInit {
 
     this.service.reactivateTour(tour.id).subscribe({
       next: () => this.getTours(),
-      error: (err) => console.error('Reactivate failed', err)
+      error: (err) => {}
     });
   }
 

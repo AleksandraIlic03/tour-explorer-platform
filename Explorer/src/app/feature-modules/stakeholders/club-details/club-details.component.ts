@@ -66,7 +66,6 @@ export class ClubDetailsComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Failed to load club', err);
         this.router.navigate(['/clubs']);
       }
     });
@@ -85,16 +84,15 @@ export class ClubDetailsComponent implements OnInit {
         this.myInvite = invite;
       },
       error: (err) => {
-        console.error('Failed to check invite', err);
       }
     });
   }
 
   loadPendingRequests(clubId: number): void {
-    console.log('Loading pending requests for club:', clubId);
+    
     this.clubService.getPendingRequests(clubId).subscribe({
       next: (requests) => {
-        console.log('Pending requests received:', requests);
+        
         // Normalize backend DTOs (PascalCase) to frontend-friendly fields
         this.pendingRequests = (requests || []).map((r: any) => {
           const touristName = (
@@ -118,8 +116,6 @@ export class ClubDetailsComponent implements OnInit {
         this.pendingRequestsCount = this.pendingRequests.length;
       },
       error: (err) => {
-        console.error('Failed to load pending requests', err);
-        console.error('Error details:', err.error);
         this.pendingRequests = [];
         this.pendingRequestsCount = 0;
       }
@@ -140,7 +136,6 @@ export class ClubDetailsComponent implements OnInit {
         this.loadPendingRequests(this.club!.id);
       },
       error: (err) => {
-        console.error('Failed to accept request', err);
         alert('Failed to accept the request.');
         request.processing = false;
       }
@@ -160,7 +155,6 @@ export class ClubDetailsComponent implements OnInit {
         this.loadPendingRequests(this.club!.id);
       },
       error: (err) => {
-        console.error('Failed to reject request', err);
         alert('Failed to reject the request.');
         request.processing = false;
       }
@@ -217,7 +211,6 @@ export class ClubDetailsComponent implements OnInit {
         this.router.navigate(['/clubs']);
       },
       error: (err) => {
-        console.error('Failed to delete club', err);
         alert('Failed to delete the club.');
       }
     });
@@ -273,7 +266,6 @@ export class ClubDetailsComponent implements OnInit {
         }
       },
       error: (err) => {
-        console.error('Failed to accept invite', err);
         alert('Failed to accept the invitation.');
       }
     });
@@ -291,26 +283,24 @@ export class ClubDetailsComponent implements OnInit {
         this.myInvite = null;
       },
       error: (err) => {
-        console.error('Failed to reject invite', err);
         alert('Failed to reject the invitation.');
       }
     });
   }
 
   loadMembershipStatus(clubId: number): void {
-    console.log('Requesting membership status for club', clubId, 'currentUserId=', this.currentUserId);
+    
     this.clubService.getMembershipStatus(clubId).subscribe({
       next: (response) => {
-        console.log('Membership status response raw:', response);
+        
         const raw = (response && (response.Status || (response as any).status)) || 'None';
         const normalized = ('' + raw).toString();
         // Normalize to 'Member' | 'Pending' | 'None'
         const norm = normalized.charAt(0).toUpperCase() + normalized.slice(1).toLowerCase();
         this.membershipStatus = norm;
-        console.log('Membership status set to:', this.membershipStatus);
+        
       },
       error: (err) => {
-        console.error('Failed to load membership status', err);
         this.membershipStatus = 'None';
       }
     });
@@ -325,20 +315,17 @@ export class ClubDetailsComponent implements OnInit {
       return;
     }
     
-    console.log('Sending join request for club:', this.club.id);
     // optimistic UI flag
     this.optimisticPending = true;
     this.clubService.requestToJoin(this.club.id).subscribe({
       next: (response) => {
-        console.log('Join request response:', response);
+        
         // Set status immediately to Pending for immediate UI feedback
         this.membershipStatus = 'Pending';
         // Poll server a few times to ensure backend persisted the request
         this.pollMembershipStatus(this.club!.id, 4, 800);
       },
       error: (err) => {
-        console.error('Failed to send join request', err);
-        console.error('Error details:', err.error);
         // rollback optimistic
         this.optimisticPending = false;
         alert('Failed to send join request.');
@@ -373,14 +360,13 @@ export class ClubDetailsComponent implements OnInit {
 
   cancelJoinRequest(): void {
     if (!this.club?.id) return;
-    console.log('Cancelling join request for club:', this.club.id);
     if (this.clubClosed) {
       alert('Club is closed.');
       return;
     }
     this.clubService.cancelJoinRequest(this.club.id).subscribe({
       next: (response) => {
-        console.log('Cancel request response:', response);
+        
         // Set status immediately to None for immediate UI feedback
         this.membershipStatus = 'None';
         this.optimisticPending = false;
@@ -388,8 +374,6 @@ export class ClubDetailsComponent implements OnInit {
         this.loadMembershipStatus(this.club!.id);
       },
       error: (err) => {
-        console.error('Failed to cancel join request', err);
-        console.error('Error details:', err.error);
         alert('Failed to cancel join request.');
       }
     });
@@ -409,7 +393,6 @@ export class ClubDetailsComponent implements OnInit {
         this.updateClubStatusFlags();
       },
       error: (err) => {
-        console.error('Failed to close club', err);
         alert('Failed to close club.');
       }
     });

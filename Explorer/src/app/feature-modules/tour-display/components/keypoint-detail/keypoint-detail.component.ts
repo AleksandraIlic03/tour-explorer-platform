@@ -40,7 +40,6 @@ export class KeyPointDetailComponent implements OnInit {
         this.loading = false;
       },
       error: (err) => {
-        console.error('Error loading keypoint:', err);
         this.errorMessage = err.message;
         this.loading = false;
       }
@@ -53,7 +52,6 @@ export class KeyPointDetailComponent implements OnInit {
   }
 
   onImageError(event: any): void {
-    console.error('Image failed to load');
     event.target.style.display = 'none';
   }
 

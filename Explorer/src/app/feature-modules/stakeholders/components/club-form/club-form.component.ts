@@ -96,12 +96,10 @@ export class ClubFormComponent implements OnInit {
     if (this.editMode && this.editingId && imagePath) {
       this.clubService.removeImage(this.editingId, imagePath).subscribe({
         next: () => {
-          console.log('Image removed from backend:', imagePath);
-          this.existingImages.splice(index, 1);
-          this.previewUrls.splice(index, 1);
+            this.existingImages.splice(index, 1);
+            this.previewUrls.splice(index, 1);
         },
         error: (err) => {
-          console.error('Failed to remove image:', err);
           this.error = 'Failed to remove image';
         }
       });

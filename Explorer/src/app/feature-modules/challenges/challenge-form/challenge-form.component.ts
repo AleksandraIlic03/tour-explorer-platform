@@ -82,7 +82,6 @@ export class ChallengeFormComponent implements OnInit {
           }
         },
         error: (err) => {
-          console.error('Error loading challenge:', err);
         }
       });
     }
@@ -110,7 +109,6 @@ export class ChallengeFormComponent implements OnInit {
         this.router.navigate(['/administration/challenges']);
       },
       error: (err) => {
-        console.error('Error saving challenge:', err);
       }
     });
   }

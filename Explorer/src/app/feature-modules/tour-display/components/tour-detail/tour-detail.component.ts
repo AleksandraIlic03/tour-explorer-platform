@@ -118,7 +118,7 @@ export class TourDetailComponent implements OnInit {
   }
 
   onImageError(event: any): void {
-    console.error('Image failed to load');
+    
     event.target.style.display = 'none';
   }
 
@@ -200,8 +200,7 @@ export class TourDetailComponent implements OnInit {
       next: token => {
         this.isPurchased = !!token;
       },
-      error: err => {
-        console.error('Error checking purchase', err);
+      error: () => {
         this.isPurchased = false;
       }
     });
@@ -219,7 +218,6 @@ export class TourDetailComponent implements OnInit {
         error: err => {
           if (err.status === 409) this.toastService.info('Tour is already in your cart');
           else {
-            console.error(err);
             this.toastService.error('Failed to add tour to cart');
           }
         }
@@ -256,8 +254,7 @@ export class TourDetailComponent implements OnInit {
           }
         }
       },
-      error: err => {
-        console.error('Error checking review button state', err);
+      error: () => {
       }
 
     });

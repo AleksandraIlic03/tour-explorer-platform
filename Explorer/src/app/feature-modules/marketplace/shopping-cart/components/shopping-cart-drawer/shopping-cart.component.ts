@@ -47,7 +47,7 @@ export class ShoppingCartComponent implements OnInit {
   loadCart(): void {
     this.cartService.getOrCreateCart(this.touristId).subscribe({
       next: (cart) => { this.cart = cart; },
-      error: (err) => { console.error(err); }
+      error: () => {}
     });
     this.cart = { ...this.cart! };
   }
@@ -77,7 +77,6 @@ export class ShoppingCartComponent implements OnInit {
           this.isApplyingCoupon = false;
         },
         error: err => {
-          console.error(err);
           this.toastService.error(
             err?.error ?? 'Invalid or inapplicable coupon.'
           );
@@ -132,13 +131,11 @@ export class ShoppingCartComponent implements OnInit {
             this.router.navigate(['/my-tours']);
           },
           error: err => {
-            console.error('Checkout failed', err);
             this.toastService.error('Error during purchase. Please try again.');
           }
         });
       },
       error: err => {
-        console.error('Failed to load wallet', err);
         this.toastService.error('Unable to check wallet balance.');
       }
     });

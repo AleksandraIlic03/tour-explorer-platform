@@ -33,7 +33,6 @@ export class NotificationsPageComponent implements OnInit {
         this.loading = false;
       },
       error => {
-        console.error('Error loading notifications:', error);
         this.loading = false;
       }
     );

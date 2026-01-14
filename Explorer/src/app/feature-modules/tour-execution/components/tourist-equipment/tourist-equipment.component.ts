@@ -26,7 +26,7 @@ export class TouristEquipmentComponent implements OnInit {
         this.allEquipment = result.results;
         this.getMyEquipment();
       },
-      error: (err: any) => console.log(err)
+      error: (err: any) => {}
     });
   }
 
@@ -35,7 +35,7 @@ export class TouristEquipmentComponent implements OnInit {
       next: (result: PagedResults<TouristEquipment>) => {
         this.myEquipment = result.results;
       },
-      error: (err: any) => console.log(err)
+      error: (err: any) => {}
     });
   }
 
