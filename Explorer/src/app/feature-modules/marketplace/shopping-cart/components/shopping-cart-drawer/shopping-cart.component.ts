@@ -72,14 +72,14 @@ export class ShoppingCartComponent implements OnInit {
       .subscribe({
         next: cart => {
           this.cart = cart;
-          this.toastService.success('Kupon je uspešno primenjen.');
+          this.toastService.success('Coupon applied successfully.');
           this.couponCode = '';
           this.isApplyingCoupon = false;
         },
         error: err => {
           console.error(err);
           this.toastService.error(
-            err?.error ?? 'Nevažeći ili neprimenljiv kupon.'
+            err?.error ?? 'Invalid or inapplicable coupon.'
           );
           this.isApplyingCoupon = false;
         }
@@ -93,7 +93,7 @@ export class ShoppingCartComponent implements OnInit {
       next: wallet => {
         if (wallet.balance < this.cart!.total) {
           const need = (this.cart!.total - wallet.balance).toFixed(2);
-          this.toastService.error(`Nedovoljno AC. Nedostaje ${need} AC.`);
+          this.toastService.error(`Insufficient AC. You need ${need} AC.`);
           return;
         }
 
@@ -119,27 +119,27 @@ export class ShoppingCartComponent implements OnInit {
               this.notificationService.create({
                 userId: this.touristId,
                 type: 'info',
-                title: 'Nova tura u kolekciji',
-                message: `Tura \"${item.tourName}\" je dodata u vašu kolekciju.`,
+                title: 'New tour in collection',
+                message: `Tour "${item.tourName}" has been added to your collection.`,
                 isRead: false,
                 tourId: item.tourId,
                 actionUrl: '/my-tours'
               }).subscribe();
             });
 
-            this.toastService.info('Kupovina uspešna — nove ture su dodate u vašu kolekciju.');
+            this.toastService.info('Purchase successful — new tours added to your collection.');
             this.toggleDrawer();
             this.router.navigate(['/my-tours']);
           },
           error: err => {
             console.error('Checkout failed', err);
-            this.toastService.error('Greška pri kupovini. Pokušajte ponovo.');
+            this.toastService.error('Error during purchase. Please try again.');
           }
         });
       },
       error: err => {
         console.error('Failed to load wallet', err);
-        this.toastService.error('Ne mogu da proverim stanje novčanika.');
+        this.toastService.error('Unable to check wallet balance.');
       }
     });
   }

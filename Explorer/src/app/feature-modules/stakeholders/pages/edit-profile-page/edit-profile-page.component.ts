@@ -69,15 +69,21 @@ export class EditProfilePageComponent implements OnInit {
   save(): void {
     if (!this.profileForm.valid) return;
 
-    const updatedProfile: ProfileDto = {
-      ...this.profileForm.value,
-      id: this.userId,
-      // Konvertuj null u prazan string za biography i motto
-      biography: this.profileForm.value.biography || '',
-      motto: this.profileForm.value.motto || ''
-    };
+    const formData = new FormData();
+    formData.append('Name', this.profileForm.value.name || '');
+    formData.append('Surname', this.profileForm.value.surname || '');
+    formData.append('Email', this.profileForm.value.email || '');
+    formData.append('Biography', this.profileForm.value.biography || '');
+    formData.append('Motto', this.profileForm.value.motto || '');
 
-    this.profileService.updateProfile(updatedProfile).subscribe({
+    
+    if (this.selectedFile) {
+      formData.append('ProfileImage', this.selectedFile, this.selectedFile.name);
+    } else if (this.profileForm.value.profileImageBase64) {
+      formData.append('ProfileImageBase64', this.profileForm.value.profileImageBase64);
+    }
+
+    this.profileService.updateProfile(this.userId, formData).subscribe({
       next: () => this.router.navigate(['/profile']),
       error: err => console.error('Error updating profile:', err)
     });

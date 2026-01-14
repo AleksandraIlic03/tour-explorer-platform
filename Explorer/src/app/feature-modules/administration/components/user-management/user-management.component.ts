@@ -53,7 +53,7 @@ export class UserManagementComponent {
         this.getUsers();
         this.createForm.reset({ role: 'Administrator' });
       },
-      error: (err) => alert('Greška: ' + err.error)
+      error: (err) => alert('Error: ' + err.error)
     });
   }
 

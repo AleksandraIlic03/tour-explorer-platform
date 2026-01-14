@@ -170,7 +170,7 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
       return '🔒 Blog is closed';
     }
     
-    return 'Isteklo vreme za izmenu komentara';
+    return 'Time to edit comment has expired';
   }
 
   showMessage(msg: string, error: boolean): void {
