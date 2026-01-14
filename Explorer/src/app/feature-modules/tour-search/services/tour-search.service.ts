@@ -17,14 +17,41 @@ export class TourSearchService {
     longitude: number,
     distance: number,
     page: number = 1,
-    pageSize: number = 10
+    pageSize: number = 10,
+    difficulty?: string,
+    priceMin?: number,
+    priceMax?: number,
+    tags?: string[],
+    sortBy?: string
   ): Observable<PagedResults<Tour>> {
-    const params = new HttpParams()
+    let params = new HttpParams()
       .set('latitude', latitude.toString())
       .set('longitude', longitude.toString())
       .set('distance', distance.toString())
       .set('page', page.toString())
       .set('pageSize', pageSize.toString());
+
+    if (difficulty) {
+      params = params.set('difficulty', difficulty);
+    }
+
+    if (priceMin !== undefined && priceMin !== null) {
+      params = params.set('priceMin', priceMin.toString());
+    }
+
+    if (priceMax !== undefined && priceMax !== null) {
+      params = params.set('priceMax', priceMax.toString());
+    }
+
+    if (tags && tags.length > 0) {
+      tags.forEach(tag => {
+        params = params.append('tags', tag);
+      });
+    }
+
+    if (sortBy) {
+      params = params.set('sortBy', sortBy);
+    }
 
     return this.http.get<PagedResults<Tour>>(
       environment.apiHost + 'tours/search',

@@ -45,7 +45,8 @@
   font-size: 0.9rem;
 }
 
-.form-field input {
+.form-field input,
+.form-field select {
   padding: 10px 12px;
   border: 1px solid var(--border-color);
   border-radius: var(--radius);
@@ -54,9 +55,61 @@
   font-size: 0.95rem;
 }
 
-.form-field input:focus {
+.form-field input:focus,
+.form-field select:focus {
   outline: none;
   border-color: var(--primary-color);
+}
+
+.form-field select {
+  cursor: pointer;
+}
+
+.price-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.price-range input {
+  flex: 1;
+}
+
+.price-separator {
+  color: var(--text-medium);
+  font-weight: 500;
+}
+
+.tags-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  max-height: 150px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+}
+
+.tag-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tag-checkbox input[type="checkbox"] {
+  cursor: pointer;
+  width: 18px;
+  height: 18px;
+}
+
+.tag-checkbox label {
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  margin: 0;
+  font-weight: normal;
 }
 
 .form-field .error {
@@ -64,35 +117,13 @@
   font-size: 0.85rem;
 }
 
-.search-button {
-  padding: 12px 24px;
-  background: var(--primary-color);
-  color: var(--text-light);
-  border: none;
-  border-radius: var(--radius);
-  font-weight: 500;
-  font-size: 1rem;
-  cursor: pointer;
-  box-shadow: var(--shadow);
-  transition: background 0.2s;
-}
-
-.search-button:hover:not(:disabled) {
-  background: var(--primary-dark);
-}
-
-.search-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
 .error-message {
   padding: 12px 16px;
-  background: #ffebee;
+  background: var(--card-bg);
   color: var(--error-color);
   border-radius: var(--radius);
   margin-bottom: 24px;
-  border: 1px solid #ffcdd2;
+  border: 1px solid var(--error-color);
 }
 
 .results-section {
@@ -118,10 +149,90 @@
   font-size: 0.9rem;
 }
 
-.loading-message {
-  padding: 24px;
-  text-align: center;
-  color: var(--text-medium);
+.skeleton-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-light);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  height: 380px;
+}
+
+.skeleton-thumbnail {
+  width: 100%;
+  height: 120px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--subheader-bg) 25%, rgba(255, 255, 255, 0.1) 50%, var(--subheader-bg) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+  margin-bottom: 12px;
+}
+
+.skeleton-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.skeleton-title {
+  height: 24px;
+  width: 70%;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--subheader-bg) 25%, rgba(255, 255, 255, 0.1) 50%, var(--subheader-bg) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.skeleton-text {
+  height: 16px;
+  width: 100%;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--subheader-bg) 25%, rgba(255, 255, 255, 0.1) 50%, var(--subheader-bg) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.skeleton-text.short {
+  width: 60%;
+}
+
+.skeleton-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-light);
+}
+
+.skeleton-price {
+  height: 20px;
+  width: 80px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--subheader-bg) 25%, rgba(255, 255, 255, 0.1) 50%, var(--subheader-bg) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+.skeleton-badge {
+  height: 24px;
+  width: 60px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--subheader-bg) 25%, rgba(255, 255, 255, 0.1) 50%, var(--subheader-bg) 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
 }
 
 .no-results {
@@ -133,60 +244,43 @@
   border: 1px solid var(--border-light);
 }
 
-.tours-list {
+.tours-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.tour-card-wrapper {
   display: flex;
   flex-direction: column;
-  gap: 16px;
 }
 
-.tour-item {
+.tour-location-info {
+  margin-top: 12px;
+  padding: 12px;
   background: var(--card-bg);
-  padding: 20px;
   border-radius: var(--radius);
   border: 1px solid var(--border-light);
-  box-shadow: var(--shadow);
-}
-
-.tour-name {
-  color: var(--text-dark);
-  font-size: 1.25rem;
-  font-weight: 600;
-  margin-bottom: 8px;
-}
-
-.tour-description {
-  color: var(--text-medium);
-  font-size: 0.95rem;
-  margin-bottom: 12px;
-  line-height: 1.5;
-}
-
-.tour-details {
   display: flex;
-  gap: 16px;
-  margin-bottom: 12px;
-}
-
-.tour-difficulty,
-.tour-price {
-  color: var(--text-dark);
-  font-size: 0.9rem;
-  font-weight: 500;
-}
-
-.tour-tags {
-  display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
 }
 
-.tag {
-  padding: 4px 12px;
-  background: var(--background-color);
+.location-info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+}
+
+.info-label {
+  color: var(--text-medium);
+  font-weight: 500;
+}
+
+.info-value {
   color: var(--text-dark);
-  border-radius: var(--radius);
-  font-size: 0.85rem;
-  border: 1px solid var(--border-light);
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {
@@ -200,6 +294,10 @@
 
   .controls-section {
     min-width: 100%;
+  }
+
+  .tours-grid {
+    grid-template-columns: 1fr;
   }
 }
 
