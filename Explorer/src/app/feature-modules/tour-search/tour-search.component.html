@@ -1,0 +1,76 @@
+<div class="tour-search-container">
+  <div class="header">
+    <h2>Tour Search</h2>
+  </div>
+
+  <div class="search-section">
+    <div class="map-section">
+      <app-map 
+        [isLocationPicker]="true"
+        (locationSelected)="onLocationSelected($event)">
+      </app-map>
+    </div>
+
+    <div class="controls-section">
+      <form [formGroup]="searchForm">
+        <div class="form-field">
+          <label for="distance">Distance (km)</label>
+          <input 
+            id="distance" 
+            type="number" 
+            formControlName="distance"
+            step="0.1"
+            min="0.1"
+            placeholder="Enter distance in kilometers">
+          <div class="error" *ngIf="searchForm.get('distance')?.invalid && searchForm.get('distance')?.touched">
+            <span *ngIf="searchForm.get('distance')?.hasError('required')">Distance is required.</span>
+            <span *ngIf="searchForm.get('distance')?.hasError('min')">Distance must be at least 0.1 km.</span>
+          </div>
+        </div>
+      </form>
+
+      <button 
+        type="button" 
+        class="search-button"
+        (click)="onSearch()"
+        [disabled]="isLoading">
+        <span *ngIf="!isLoading">Search</span>
+        <span *ngIf="isLoading">Searching...</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    {{ errorMessage }}
+  </div>
+
+  <div class="results-section" *ngIf="hasSearched">
+    <div class="results-header">
+      <h3>Results</h3>
+      <span class="results-count" *ngIf="!isLoading">{{ totalCount }} tour(s) found</span>
+    </div>
+
+    <div class="loading-message" *ngIf="isLoading">
+      Loading tours...
+    </div>
+
+    <div class="no-results" *ngIf="!isLoading && tours.length === 0">
+      No tours found in the specified area.
+    </div>
+
+    <div class="tours-list" *ngIf="!isLoading && tours.length > 0">
+      <div class="tour-item" *ngFor="let tour of tours">
+        <div class="tour-name">{{ tour.name }}</div>
+        <div class="tour-description">{{ tour.description }}</div>
+        <div class="tour-details">
+          <span class="tour-difficulty">Difficulty: {{ tour.difficulty }}</span>
+          <span class="tour-price">Price: ${{ tour.price }}</span>
+        </div>
+        <div class="tour-tags" *ngIf="tour.tags && tour.tags.length > 0">
+          <span class="tag" *ngFor="let tag of tour.tags">{{ tag }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
