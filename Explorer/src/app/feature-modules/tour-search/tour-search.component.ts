@@ -4,8 +4,10 @@ import { Tour } from 'src/app/feature-modules/tour-authoring/models/tour.model';
 import { KeyPoint } from 'src/app/feature-modules/tour-authoring/models/key-point.model';
 import { TourSearchService } from './services/tour-search.service';
 import { TourSearchStateService } from './services/tour-search-state.service';
+import { TourSearchHistory } from './models/tour-search-history.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 
 @Component({
   selector: 'xp-tour-search',
@@ -23,13 +25,21 @@ export class TourSearchComponent implements OnInit {
   availableTags: string[] = [];
   tourDistanceMap: Map<number, number> = new Map();
   tourNearestKeyPointMap: Map<number, KeyPoint> = new Map();
+  searchHistory: TourSearchHistory[] = [];
+  groupedHistory: { [key: string]: TourSearchHistory[] } = {};
+  showHistory: boolean = false;
+  touristId: number | null = null;
+  showSaveDialog: boolean = false;
+  searchName: string = '';
+  historyLimit: number = 20;
 
   searchForm: FormGroup;
 
   constructor(
     private tourSearchService: TourSearchService,
     private tourAuthoringService: TourAuthoringService,
-    private stateService: TourSearchStateService
+    private stateService: TourSearchStateService,
+    private authService: AuthService
   ) {
     this.searchForm = new FormGroup({
       distance: new FormControl('', [
@@ -47,6 +57,15 @@ export class TourSearchComponent implements OnInit {
   ngOnInit(): void {
     this.loadAvailableTags();
     this.restoreState();
+    this.loadTouristId();
+    this.loadSearchHistory();
+  }
+
+  private loadTouristId(): void {
+    const user = this.authService.user$.value;
+    if (user && user.id) {
+      this.touristId = user.id;
+    }
   }
 
   private restoreState(): void {
@@ -152,6 +171,7 @@ export class TourSearchComponent implements OnInit {
         this.calculateDistancesAndNearestKeyPoints();
         this.isLoading = false;
         this.saveState();
+        this.saveSearchToHistory(false);
       },
       error: (err) => {
         if (err.status === 400) {
@@ -311,6 +331,216 @@ export class TourSearchComponent implements OnInit {
       tourDistanceMap: distanceMapObj,
       tourNearestKeyPointMap: keyPointMapObj
     });
+  }
+
+  loadSearchHistory(): void {
+    if (!this.touristId) return;
+
+    this.tourSearchService.getSearchHistory(this.touristId).subscribe({
+      next: (history) => {
+        this.searchHistory = history.slice(0, this.historyLimit);
+        this.groupHistoryByDate();
+      },
+      error: (err) => {
+        console.error('Error loading search history:', err);
+      }
+    });
+  }
+
+  groupHistoryByDate(): void {
+    this.groupedHistory = {};
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    const weekAgo = new Date(today);
+    weekAgo.setDate(weekAgo.getDate() - 7);
+
+    this.searchHistory.forEach(item => {
+      if (!item.searchDate) return;
+      const itemDate = new Date(item.searchDate);
+      itemDate.setHours(0, 0, 0, 0);
+
+      let groupKey: string;
+      if (itemDate.getTime() === today.getTime()) {
+        groupKey = 'Today';
+      } else if (itemDate.getTime() === yesterday.getTime()) {
+        groupKey = 'Yesterday';
+      } else if (itemDate.getTime() >= weekAgo.getTime()) {
+        groupKey = 'This week';
+      } else {
+        groupKey = 'Older';
+      }
+
+      if (!this.groupedHistory[groupKey]) {
+        this.groupedHistory[groupKey] = [];
+      }
+      this.groupedHistory[groupKey].push(item);
+    });
+  }
+
+  getGroupedHistoryKeys(): string[] {
+    const order = ['Today', 'Yesterday', 'This week', 'Older'];
+    return order.filter(key => this.groupedHistory[key] && this.groupedHistory[key].length > 0);
+  }
+
+  saveSearchToHistory(showDialog: boolean = false): void {
+    if (!this.touristId || !this.selectedLocation) return;
+
+    if (showDialog) {
+      this.showSaveDialog = true;
+      return;
+    }
+
+    this.saveSearchHistoryItem();
+  }
+
+  saveSearchHistoryItem(): void {
+    if (!this.touristId || !this.selectedLocation) return;
+
+    const historyItem: TourSearchHistory = {
+      touristId: this.touristId,
+      latitude: this.selectedLocation.latitude,
+      longitude: this.selectedLocation.longitude,
+      distance: this.searchForm.get('distance')?.value,
+      difficulty: this.searchForm.get('difficulty')?.value || null,
+      priceMin: this.searchForm.get('priceMin')?.value || null,
+      priceMax: this.searchForm.get('priceMax')?.value || null,
+      tags: this.searchForm.get('tags')?.value || [],
+      sortBy: this.searchForm.get('sortBy')?.value || null,
+      name: this.searchName.trim() || undefined
+    };
+
+    this.tourSearchService.saveSearchHistory(historyItem).subscribe({
+      next: () => {
+        this.loadSearchHistory();
+        this.searchName = '';
+        this.showSaveDialog = false;
+      },
+      error: (err) => {
+        console.error('Error saving search history:', err);
+      }
+    });
+  }
+
+  cancelSaveDialog(): void {
+    this.showSaveDialog = false;
+    this.searchName = '';
+  }
+
+  deleteSearchHistory(id: number): void {
+    this.tourSearchService.deleteSearchHistory(id).subscribe({
+      next: () => {
+        this.loadSearchHistory();
+      },
+      error: (err) => {
+        console.error('Error deleting search history:', err);
+      }
+    });
+  }
+
+  deleteAllSearchHistory(): void {
+    if (!this.touristId) return;
+    if (!confirm('Are you sure you want to delete all search history?')) return;
+
+    this.tourSearchService.deleteAllSearchHistory(this.touristId).subscribe({
+      next: () => {
+        this.loadSearchHistory();
+      },
+      error: (err) => {
+        console.error('Error deleting all search history:', err);
+      }
+    });
+  }
+
+  exportSearchHistory(): void {
+    if (this.searchHistory.length === 0) return;
+
+    const csvContent = this.convertHistoryToCSV(this.searchHistory);
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    const url = URL.createObjectURL(blob);
+    link.setAttribute('href', url);
+    link.setAttribute('download', `tour-search-history-${new Date().toISOString().split('T')[0]}.csv`);
+    link.style.visibility = 'hidden';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  }
+
+  private convertHistoryToCSV(history: TourSearchHistory[]): string {
+    const headers = ['Name', 'Date', 'Distance (km)', 'Difficulty', 'Price Min', 'Price Max', 'Tags', 'Sort By', 'Latitude', 'Longitude'];
+    const rows = history.map(item => [
+      item.name || '',
+      item.searchDate || '',
+      item.distance?.toString() || '',
+      item.difficulty || '',
+      item.priceMin?.toString() || '',
+      item.priceMax?.toString() || '',
+      item.tags?.join('; ') || '',
+      item.sortBy || '',
+      item.latitude?.toString() || '',
+      item.longitude?.toString() || ''
+    ]);
+
+    return [
+      headers.join(','),
+      ...rows.map(row => row.map(cell => `"${cell}"`).join(','))
+    ].join('\n');
+  }
+
+  loadSearchFromHistory(history: TourSearchHistory): void {
+    this.selectedLocation = {
+      latitude: history.latitude,
+      longitude: history.longitude
+    };
+
+    this.searchForm.get('distance')?.setValue(history.distance);
+    this.searchForm.get('difficulty')?.setValue(history.difficulty || '');
+    this.searchForm.get('priceMin')?.setValue(history.priceMin || '');
+    this.searchForm.get('priceMax')?.setValue(history.priceMax || '');
+    this.searchForm.get('tags')?.setValue(history.tags || []);
+    this.searchForm.get('sortBy')?.setValue(history.sortBy || '');
+
+    this.onSearch();
+    this.showHistory = false;
+  }
+
+  toggleHistory(): void {
+    this.showHistory = !this.showHistory;
+    if (this.showHistory) {
+      this.loadSearchHistory();
+    }
+  }
+
+  formatSearchHistoryDate(dateString: string | undefined): string {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    const now = new Date();
+    
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const searchDate = new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const diffTime = today.getTime() - searchDate.getTime();
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    if (diffDays === 0) return 'Today';
+    if (diffDays === 1) return 'Yesterday';
+    if (diffDays <= 7) return `${diffDays} days ago`;
+    return date.toLocaleDateString();
+  }
+
+  getSearchHistorySummary(history: TourSearchHistory): string {
+    const parts: string[] = [];
+    if (history.distance) parts.push(`${history.distance}km`);
+    if (history.difficulty) parts.push(history.difficulty);
+    if (history.priceMin || history.priceMax) {
+      const priceRange = `${history.priceMin || 0}-${history.priceMax || '∞'}`;
+      parts.push(`$${priceRange}`);
+    }
+    if (history.tags && history.tags.length > 0) {
+      parts.push(`${history.tags.length} tag(s)`);
+    }
+    return parts.join(' • ') || 'Basic search';
   }
 }
 

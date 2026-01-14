@@ -1,6 +1,13 @@
 <div class="tour-search-container">
   <div class="header">
     <h2>Tour Search</h2>
+    <button 
+      mat-mdc-button
+      (click)="toggleHistory()"
+      *ngIf="touristId">
+      <mat-icon>{{ showHistory ? 'close' : 'history' }}</mat-icon>
+      {{ showHistory ? 'Hide History' : 'Show History' }}
+    </button>
   </div>
 
   <div class="search-section">
@@ -84,15 +91,101 @@
         </div>
       </form>
 
-      <button 
-        mat-mdc-raised-button
-        color="primary"
-        type="button" 
-        (click)="onSearch()"
-        [disabled]="isLoading">
-        <span *ngIf="!isLoading">Search</span>
-        <span *ngIf="isLoading">Searching...</span>
-      </button>
+      <div class="search-actions">
+        <button 
+          mat-mdc-raised-button
+          color="primary"
+          type="button" 
+          (click)="onSearch()"
+          [disabled]="isLoading">
+          <span *ngIf="!isLoading">Search</span>
+          <span *ngIf="isLoading">Searching...</span>
+        </button>
+        <button 
+          mat-mdc-button
+          type="button"
+          (click)="saveSearchToHistory(true)"
+          *ngIf="touristId && hasSearched && !isLoading && tours.length > 0">
+          <mat-icon>bookmark</mat-icon>
+          Save Search
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-history-section" *ngIf="showHistory && touristId">
+    <div class="history-header">
+      <h3>Search History</h3>
+      <div class="history-actions">
+        <button 
+          mat-mdc-button
+          (click)="exportSearchHistory()"
+          [disabled]="searchHistory.length === 0">
+          <mat-icon>download</mat-icon>
+          Export
+        </button>
+        <button 
+          mat-mdc-button
+          (click)="deleteAllSearchHistory()"
+          [disabled]="searchHistory.length === 0"
+          class="delete-all-button">
+          <mat-icon>delete_sweep</mat-icon>
+          Clear All
+        </button>
+      </div>
+    </div>
+    <div class="history-list" *ngIf="searchHistory.length > 0">
+      <div *ngFor="let groupKey of getGroupedHistoryKeys()">
+        <div class="history-group-header">{{ groupKey }}</div>
+        <div class="history-item" *ngFor="let history of groupedHistory[groupKey]">
+          <div class="history-content" (click)="loadSearchFromHistory(history)">
+            <div class="history-name" *ngIf="history.name">{{ history.name }}</div>
+            <div class="history-summary">{{ getSearchHistorySummary(history) }}</div>
+            <div class="history-date">{{ formatSearchHistoryDate(history.searchDate) }}</div>
+          </div>
+          <button 
+            mat-icon-button
+            (click)="deleteSearchHistory(history.id!); $event.stopPropagation()"
+            class="delete-button">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="no-history" *ngIf="searchHistory.length === 0">
+      No search history yet. Your searches will be saved here.
+    </div>
+  </div>
+
+  <div class="save-dialog-overlay" *ngIf="showSaveDialog" (click)="cancelSaveDialog()">
+    <div class="save-dialog" (click)="$event.stopPropagation()">
+      <div class="dialog-header">
+        <h3>Save Search</h3>
+        <button mat-icon-button (click)="cancelSaveDialog()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <div class="dialog-content">
+        <div class="form-field">
+          <label for="searchName">Search Name (optional)</label>
+          <input 
+            id="searchName"
+            type="text"
+            [(ngModel)]="searchName"
+            placeholder="e.g., Weekend trips near Belgrade"
+            (keyup.enter)="saveSearchHistoryItem()"
+            (keyup.escape)="cancelSaveDialog()">
+        </div>
+      </div>
+      <div class="dialog-actions">
+        <button mat-mdc-button (click)="cancelSaveDialog()">Cancel</button>
+        <button 
+          mat-mdc-raised-button 
+          color="primary"
+          (click)="saveSearchHistoryItem()">
+          Save
+        </button>
+      </div>
     </div>
   </div>
 
