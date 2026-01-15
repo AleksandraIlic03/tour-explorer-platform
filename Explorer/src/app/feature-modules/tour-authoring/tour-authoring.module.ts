@@ -30,6 +30,8 @@ import { MatNativeDateModule } from '@angular/material/core';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
 import { TourSaleEditComponent } from './components/tour-sale-edit/tour-sale-edit.component';
 import { AiChatbotComponent } from './ai-chatbot/ai-chatbot.component';
+import { AuthorAnalyticsComponent } from './components/author-analytics/author-analytics.component';
+import { NgChartsModule } from 'ng2-charts';
 
 
 @NgModule({
@@ -47,8 +49,8 @@ import { AiChatbotComponent } from './ai-chatbot/ai-chatbot.component';
     TourSaleCreateComponent,
     TourSelectorComponent,
     TourSaleEditComponent,
-    AiChatbotComponent
-
+    AiChatbotComponent,
+    AuthorAnalyticsComponent
   ],
   imports: [
     CommonModule,
@@ -68,7 +70,8 @@ import { AiChatbotComponent } from './ai-chatbot/ai-chatbot.component';
     SharedModule,
     MatCheckboxModule,
     MatNativeDateModule,
-    MatMomentDateModule
+    MatMomentDateModule,
+    NgChartsModule
   ],
   exports: [
     ToursComponent,

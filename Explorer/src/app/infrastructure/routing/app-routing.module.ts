@@ -27,6 +27,7 @@ import { ToursComponent } from 'src/app/feature-modules/tour-authoring/component
 import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/components/tour-edit/tour-edit.component';
 import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-create/tour-create.component';
 import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/components/session-view/session-view.component';
+import { AuthorAnalyticsComponent } from 'src/app/feature-modules/tour-authoring/components/author-analytics/author-analytics.component';
 
 // Notifications
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
@@ -40,7 +41,7 @@ import { TourSaleEditComponent } from 'src/app/feature-modules/tour-authoring/co
 
 import { CouponComponent } from 'src/app/feature-modules/marketplace/coupon/components/coupon.component';
 // Marketplace
-import { BundlesComponent } from 'src/app/feature-modules/marketplace/bundles/bundles.component'; // Prilagodi putanju ako treba
+import { BundlesComponent } from 'src/app/feature-modules/marketplace/bundles/bundles.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -131,6 +132,9 @@ const routes: Routes = [
 
   // Tour review
   { path: 'tours/:tourId/review', loadChildren: () => import('src/app/feature-modules/tour-display/review-form.module').then(m => m.ReviewFormModule), canActivate: [AuthGuard]},
+
+  // Author Analytics
+  { path: 'author/analytics', component: AuthorAnalyticsComponent, canActivate: [AuthGuard] },
 
    // Coupons
   { path: 'coupons', component: CouponComponent, canActivate: [AuthGuard] },
