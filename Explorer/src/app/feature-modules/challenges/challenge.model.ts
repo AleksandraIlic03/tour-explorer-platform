@@ -7,12 +7,17 @@ export interface Challenge {
   experiencePoints: number;
   status: ChallengeStatus;
   type: ChallengeType;
+  requiredParticipants?: number;
+  radiusInMeters?: number;
+  imageUrl?: string;
+  createdByTouristId?: number;
 }
 
 export enum ChallengeStatus {
   Draft = 'Draft',
   Active = 'Active',
-  Archived = 'Archived'
+  Archived = 'Archived',
+  Pending = 'Pending'
 }
 
 export enum ChallengeType {

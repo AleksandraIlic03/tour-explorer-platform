@@ -3,13 +3,15 @@
     <h2>Browse Challenges</h2>
   </div>
 
-  <div class="map-wrapper">
+  <div class="map-wrapper" *ngIf="initialLocation && challenges.length > 0">
     <app-map 
       [markers]="[]"
       [facilities]="[]"
       [keyPoints]="[]"
       [challenges]="challenges"
-      [isLocationPicker]="false">
+      [isLocationPicker]="true"
+      [initialLocation]="initialLocation"
+      (locationSelected)="onLocationSelected($event)">
     </app-map>
 
     <div class="challenge-info-panel" *ngIf="selectedChallenge">
@@ -30,6 +32,37 @@
         <div class="info-item" *ngIf="selectedChallenge.description">
           <span class="label">Description:</span>
           <p class="description">{{ selectedChallenge.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Challenge Activation Modal -->
+    <div class="modal-overlay" *ngIf="showActivationModal" (click)="closeActivationModal()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>Challenge Available!</h3>
+          <button mat-icon-button (click)="closeActivationModal()">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body" *ngIf="challengeToActivate">
+          <div class="challenge-info">
+            <div class="info-row">
+              <span class="label">Challenge:</span>
+              <span class="value">{{ challengeToActivate.name }}</span>
+            </div>
+            <div class="info-row">
+              <span class="label">Experience Points:</span>
+              <span class="value xp">{{ challengeToActivate.experiencePoints }} XP</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button mat-raised-button (click)="closeActivationModal()">Cancel</button>
+          <button mat-raised-button color="primary" (click)="startChallenge()">Start Challenge</button>
         </div>
       </div>
     </div>

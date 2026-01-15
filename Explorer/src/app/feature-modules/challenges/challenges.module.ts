@@ -8,19 +8,22 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { ChallengeListComponent } from './challenge-list/challenge-list.component';
 import { ChallengeFormComponent } from './challenge-form/challenge-form.component';
 import { ChallengeBrowserComponent } from './challenge-browser/challenge-browser.component';
+import { ChallengeExecutionComponent } from './challenge-execution/challenge-execution.component';
 
 const routes: Routes = [
   { path: '', component: ChallengeListComponent },
   { path: 'form', component: ChallengeFormComponent },
   { path: 'form/:id', component: ChallengeFormComponent },
-  { path: 'browse', component: ChallengeBrowserComponent }
+  { path: 'browse', component: ChallengeBrowserComponent },
+  { path: 'execution/:id', component: ChallengeExecutionComponent }
 ];
 
 @NgModule({
   declarations: [
     ChallengeListComponent,
     ChallengeFormComponent,
-    ChallengeBrowserComponent
+    ChallengeBrowserComponent,
+    ChallengeExecutionComponent
   ],
   imports: [
     CommonModule,

@@ -95,6 +95,11 @@ tbody tr:hover {
   color: var(--error-color);
 }
 
+.status-pending {
+  background-color: #e2cd58;
+  color: var(--text-medium);
+}
+
 .actions {
   display: flex;
   gap: 12px;

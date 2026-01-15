@@ -188,6 +188,100 @@
   font-family: var(--font);
 }
 
+/* XP Progress Section */
+.xp-section {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-top: 24px;
+  border: 1px solid var(--border-light);
+}
+
+.xp-section h2 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.xp-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.level-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+
+.level-number {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--text-light);
+  line-height: 1;
+}
+
+.level-label {
+  font-size: 12px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+.xp-progress {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.xp-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.xp-remaining {
+  color: var(--text-medium);
+  font-weight: 400;
+}
+
+.progress-bar {
+  height: 24px;
+  background: var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  transition: width 0.3s ease;
+  border-radius: 12px;
+}
+
+.xp-percentage {
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-medium);
+  font-weight: 600;
+}
+
 .error-message {
   background: #fee;
   border: 1px solid #fcc;
@@ -241,17 +335,17 @@
 }
 
 .statistics-container {
-    display: flex;
+  display: flex;
+  flex-direction: column;
   justify-content: center;
+  margin-top: 24px;
 }
 
 .statistics-section {
-  min-width: 1500px;
   background: var(--background-light); 
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   padding: 32px;
-  margin-top: 200px;
   border: 1px solid var(--border-light);
 }
 
@@ -266,9 +360,9 @@
   font-family: var(--font);
 }
 
-.statistics-section > div:not(.stat-item) {
+.stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
 

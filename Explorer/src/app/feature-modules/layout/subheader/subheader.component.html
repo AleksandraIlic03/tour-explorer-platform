@@ -44,9 +44,18 @@
     Manage Facilities
   </button>
 
-  <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['administration/challenges']">
+  <button *ngIf="user && user.role === 'tourist'" 
+          color="primary" mat-raised-button 
+          [routerLink]="['/tourist/challenges']">
     Challenges
   </button>
+
+  <button *ngIf="user && user.role === 'administrator'" 
+          color="primary" mat-raised-button 
+          [routerLink]="['/administration/challenges']">
+    Challenges
+  </button>
+
 
   <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['tourist-wallets']">
     Tourist Wallets
@@ -86,6 +95,9 @@
 
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['challenges/browse']">Browse Challenges</button>
+
+    <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
+    [routerLink]="['tours/search']">Tour Search</button>
 
   <!-- All users-->
   <button *ngIf="user && (user.role === 'author' || user.role === 'tourist' || user.role === 'administrator')" mat-raised-button color="primary" [routerLink]="['/send-message']">

@@ -11,4 +11,8 @@ export interface ProfileDto {
   profileImagePath?: string | null; // Now stores file path instead of base64
   profileImageBase64?: string | null; // Kept for backward compatibility
   statistics?: TouristStatisticsDto;
+  level: number;
+  experiencePoints: number;
+  xpForNextLevel: number;
+  canCreateChallenges: boolean;
 }

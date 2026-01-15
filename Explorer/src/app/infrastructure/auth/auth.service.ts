@@ -14,7 +14,7 @@ import { Registration } from './model/registration.model';
   providedIn: 'root'
 })
 export class AuthService {
-  user$ = new BehaviorSubject<User>({username: "", id: 0, role: "" });
+  user$ = new BehaviorSubject<User>({username: "", id: 0, role: "", level: 0 });
 
   constructor(private http: HttpClient,
     private tokenStorage: TokenStorage,
@@ -45,7 +45,7 @@ export class AuthService {
   logout(): void {
     this.router.navigate(['/home']).then(_ => {
       this.tokenStorage.clear();
-      this.user$.next({username: "", id: 0, role: "" });
+      this.user$.next({username: "", id: 0, role: "", level: 0 });
       }
     );
   }
@@ -67,6 +67,7 @@ export class AuthService {
       role: jwtHelperService.decodeToken(accessToken)[
         'http://schemas.microsoft.com/ws/2008/06/identity/claims/role'
       ],
+      level: jwtHelperService.decodeToken(accessToken).level
     };
     this.user$.next(user);
   }

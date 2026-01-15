@@ -165,4 +165,10 @@ ngOnInit(): void {
       error: (err) => console.log(err)
     })
   }
+
+  getXpPercentage(): number {
+    if (!this.profile) return 0;
+    const totalXpForLevel = this.profile.experiencePoints + this.profile.xpForNextLevel;
+    return (this.profile.experiencePoints / totalXpForLevel) * 100;
+  }
 }
