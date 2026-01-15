@@ -110,7 +110,6 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 8px;
 }
 
 .notification-title {
@@ -118,6 +117,33 @@
   font-weight: 600;
   color: var(--text-dark);
   margin: 0;
+}
+
+.attachment-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 12px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--primary-color);
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.attachment-link:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.attachment-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.attachment-name {
+  font-weight: 500;
 }
 
 .notification-actions {

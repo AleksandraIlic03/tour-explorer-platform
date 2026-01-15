@@ -30,7 +30,6 @@ export class ClubInviteDialogComponent {
       error: (err) => {
         this.error = 'Failed to load available tourists';
         this.loading = false;
-        console.error('Error loading tourists:', err);
       }
     });
   }
@@ -44,7 +43,6 @@ export class ClubInviteDialogComponent {
       },
       error: (err) => {
         alert('Failed to send invitation');
-        console.error('Error inviting tourist:', err);
       }
     });
   }

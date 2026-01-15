@@ -55,7 +55,6 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
         this.challenges = challenges;
       },
       error: (err) => {
-        console.error('Error loading challenges:', err);
       }
     });
   }

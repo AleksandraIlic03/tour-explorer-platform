@@ -22,6 +22,18 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 
+import { TourSaleComponent } from './components/tour-sales/tour-sales.component';
+import { TourSaleFormComponent } from './components/tour-sale-form/tour-sale-form.component';
+import { TourSaleCreateComponent } from './components/tour-sale-create/tour-sale-create.component';
+import { TourSelectorComponent } from './components/tour-selector/tour-selector.component';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatMomentDateModule } from '@angular/material-moment-adapter';
+import { TourSaleEditComponent } from './components/tour-sale-edit/tour-sale-edit.component';
+import { AiChatbotComponent } from './ai-chatbot/ai-chatbot.component';
+import { AuthorAnalyticsComponent } from './components/author-analytics/author-analytics.component';
+import { NgChartsModule } from 'ng2-charts';
+
+
 @NgModule({
   declarations: [
     TourFormComponent,
@@ -30,7 +42,15 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     KeyPointFormComponent,
     KeyPointListComponent,
     TourEditComponent,
-    TourCreateComponent
+    TourCreateComponent,
+
+    TourSaleComponent,
+    TourSaleFormComponent,
+    TourSaleCreateComponent,
+    TourSelectorComponent,
+    TourSaleEditComponent,
+    AiChatbotComponent,
+    AuthorAnalyticsComponent
   ],
   imports: [
     CommonModule,
@@ -48,12 +68,17 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     DragDropModule,
     MatProgressSpinnerModule,
     SharedModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    MatNativeDateModule,
+    MatMomentDateModule,
+    NgChartsModule
   ],
   exports: [
     ToursComponent,
     TourFormComponent,
-    TagSelectorComponent
+    TourSaleFormComponent,
+    TagSelectorComponent,
+    TourSelectorComponent
   ]
 })
 export class TourAuthoringModule { }

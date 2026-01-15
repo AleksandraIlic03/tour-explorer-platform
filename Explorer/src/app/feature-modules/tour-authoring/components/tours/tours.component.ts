@@ -14,6 +14,9 @@ import { ToastService } from 'src/app/shared/toasts/toast.service';
 export class ToursComponent implements OnInit {
   tours: Tour[] = [];
   authorId: number;
+  selectedTour?: Tour;
+  isChatOpen = false;
+  tourNames: string[] = [];
   
   constructor(
     private service: TourAuthoringService, 
@@ -35,7 +38,10 @@ export class ToursComponent implements OnInit {
 
   getTours(): void {
     this.service.getToursByAuthor(this.authorId).subscribe({
-      next: (result: PagedResults<Tour>) => this.tours = result.results
+      next: (result: PagedResults<Tour>) => {
+        this.tours = result.results 
+        this.tourNames = this.tours.map(t => t.name);
+      }
     })
   }
 
@@ -45,6 +51,10 @@ export class ToursComponent implements OnInit {
 
   onAddClicked(): void {
     this.router.navigate(['/tours/new']);
+  }
+
+  onSalesClicked(): void {
+    this.router.navigate(['/tours/sales']);
   }
 
   publishTour(tour: Tour): void {
@@ -63,7 +73,6 @@ export class ToursComponent implements OnInit {
         this.getTours();
       },
       error: (err) => {
-        console.error('Publish failed', err);
         this.toastService.error('Publishing failed on server. Please try again.');
       }
     });
@@ -74,7 +83,7 @@ export class ToursComponent implements OnInit {
 
     this.service.archiveTour(tour.id).subscribe({
       next: () => this.getTours(),
-      error: (err) => console.error('Archive failed', err)
+      error: (err) => {}
     });
   }
 
@@ -83,8 +92,16 @@ export class ToursComponent implements OnInit {
 
     this.service.reactivateTour(tour.id).subscribe({
       next: () => this.getTours(),
-      error: (err) => console.error('Reactivate failed', err)
+      error: (err) => {}
     });
+  }
+
+  onTourSelected(tour: Tour) {
+    this.selectedTour = tour;
+  }
+
+  onChatToggled(isOpen: boolean): void {
+    this.isChatOpen = isOpen;
   }
 
   private validateTourForPublish(tour: Tour): string[] {

@@ -5,12 +5,26 @@
     overflow: hidden;
 }
 
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-images {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
 .hero-image {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
 
     img {
         width: 100%;
@@ -18,6 +32,10 @@
         object-fit: cover;
         object-position: center;
     }
+}
+
+.hero-image.active {
+    opacity: 1;
 }
 
 .hero-overlay {
@@ -29,6 +47,74 @@
     background: linear-gradient(135deg,
             rgba(0, 0, 0, 0.3) 0%,
             rgba(0, 0, 0, 0.1) 100%);
+}
+
+.carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.3);
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s ease;
+
+    mat-icon {
+        color: white;
+        font-size: 32px;
+        width: 32px;
+        height: 32px;
+    }
+
+    &:hover {
+        background: rgba(255, 255, 255, 0.5);
+        transform: translateY(-50%) scale(1.1);
+    }
+}
+
+.carousel-arrow-left {
+    left: 20px;
+}
+
+.carousel-arrow-right {
+    right: 20px;
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 10;
+
+    .indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        border: 2px solid white;
+        background: transparent;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        padding: 0;
+
+        &:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.2);
+        }
+
+        &.active {
+            background: white;
+            transform: scale(1.2);
+        }
+    }
 }
 
 .hero-content {
@@ -159,24 +245,6 @@
     justify-content: center;
 }
 
-@media (max-width: 1400px) {
-    .feature-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
-}
-
-@media (max-width: 1100px) {
-    .feature-grid {
-        grid-template-columns: repeat(3, 1fr);
-    }
-}
-
-@media (max-width: 800px) {
-    .feature-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
 .feature-card {
     aspect-ratio: 3/4;
     background: linear-gradient(35deg, #d9e3ea, #eff4f7);
@@ -217,4 +285,86 @@
     margin: 0 16px 16px 16px;
     opacity: 0.8;
     text-align: center;
+}
+
+/* tours */
+.tours-section {
+    padding: 60px 24px;
+    background-color: var(--background-color);
+}
+
+.tours-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 70px;
+    justify-content: center;
+}
+
+.tour-card {
+    aspect-ratio: 5/3;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.tour-card:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.tour-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+}
+
+.tour-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.tour-name-overlay {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tour-first-word {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    justify-content: center;
+}
+
+.tour-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    border-radius: 16px;
+}
+
+.placeholder-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    color: white;
+    opacity: 0.7;
 }

@@ -16,7 +16,7 @@ export class FooterComponent implements OnInit {
   constructor(private authService: AuthService, private router: Router) { }
 
   ngOnInit(): void {
-    
+
   }
 
   onLogout(): void {

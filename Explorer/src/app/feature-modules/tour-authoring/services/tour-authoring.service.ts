@@ -6,6 +6,8 @@ import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Equipment } from 'src/app/feature-modules/administration/models/equipment.model';
+import { ToursByPrice } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
+import { TourReviewStatistics } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
 
 @Injectable({
   providedIn: 'root'
@@ -20,6 +22,11 @@ export class TourAuthoringService {
 
   getTour(id: number): Observable<Tour> {
     return this.http.get<Tour>(environment.apiHost + 'tours/' + id);
+  }
+
+  getMultipleTours(ids: number[]): Observable<Tour[]> {
+    const params = ids.map(id => `ids=${id}`).join('&');
+    return this.http.get<Tour[]>(`${environment.apiHost}public/tours/batch?${params}`);
   }
 
   getTourTags(): Observable<string[]> {
@@ -95,30 +102,48 @@ export class TourAuthoringService {
   // tour-authoring.service.ts
 
   publishTour(tourId: number): Observable<Tour> {
-    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/publish`,{});
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/publish`, {});
   }
 
   archiveTour(tourId: number): Observable<Tour> {
-    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/archive`,{});
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/archive`, {});
   }
 
   reactivateTour(tourId: number): Observable<Tour> {
-    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/reactivate`,{});
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/reactivate`, {});
   }
 
-    // Equipment operations
+  // Equipment operations
 
   getAllEquipment(): Observable<PagedResults<Equipment>> {
     return this.http.get<PagedResults<Equipment>>(environment.apiHost + 'administration/equipment?page=0&pageSize=0');
   }
 
   addEquipmentToTour(tourId: number, equipmentId: number): Observable<Tour> {
-    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/equipment/${equipmentId}`,{});
+    return this.http.post<Tour>(environment.apiHost + `tours/${tourId}/equipment/${equipmentId}`, {});
   }
 
   removeEquipmentFromTour(tourId: number, equipmentId: number): Observable<Tour> {
     return this.http.delete<Tour>(environment.apiHost + `tours/${tourId}/equipment/${equipmentId}`);
   }
+
+  uploadThumbnail(tourId: number, file: File): Observable<Tour> {
+    const formData = new FormData();
+    formData.append('thumbnail', file);
+
+    return this.http.post<Tour>(
+      environment.apiHost + `tours/${tourId}/thumbnail`,
+      formData
+    );
+  }
+
+  getThumbnailUrl(tourId: number, thumbnailPath: string): string {
+    if (!thumbnailPath) return '';
+
+    const fileName = thumbnailPath.split('/').pop(); 
+    return environment.apiHost + `tours/${tourId}/thumbnail/${fileName}`;
+  }
+
 
   getKeyPointImageUrl(tourId: number, imagePath: string): string {
     if (!imagePath) return '';
@@ -140,5 +165,13 @@ export class TourAuthoringService {
     }
 
     return imagePath;
+  }
+
+  getToursCountByPrice(userId: number): Observable<ToursByPrice[]> {
+    return this.http.get<ToursByPrice[]>(environment.apiHost + `tours/analytics/by-price?userId=${userId}`);
+  }
+
+  getReviewStatistics(authorId: number, period: string): Observable<TourReviewStatistics> {
+  return this.http.get<TourReviewStatistics>(environment.apiHost + `tours/analytics/reviews?userId=${authorId}&period=${period}`);
   }
 }

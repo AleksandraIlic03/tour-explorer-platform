@@ -79,6 +79,24 @@
     </span>
   </div>
 
+  <!-- Club Messages Section -->
+  <mat-tab-group class="club-tabs" *ngIf="membershipStatus === 'Member' || isOwner">
+    <mat-tab label="Club Info">
+      <div class="tab-content">
+        <p class="description">{{ club.description }}</p>
+      </div>
+    </mat-tab>
+    <mat-tab label="Messages">
+      <div class="tab-content messages-tab">
+        <p>Connect with club members through messages.</p>
+        <button mat-raised-button color="primary" [routerLink]="['/clubs/details', club.id, 'messages']">
+          <mat-icon>chat</mat-icon>
+          Open Club Chat
+        </button>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+
 </div>
 
 <div *ngIf="!club" class="not-found">

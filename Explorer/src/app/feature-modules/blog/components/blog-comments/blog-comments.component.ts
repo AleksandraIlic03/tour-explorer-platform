@@ -51,7 +51,6 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
         this.checkForExpirationWarnings();
       },
       error: (err) => {
-        console.error('Load comments error:', err);
         this.showMessage('Error loading comments.', true);
       }
     });
@@ -67,7 +66,6 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
           this.loadComments();
         },
         error: (err) => {
-          console.error('Update error:', err);
           this.showMessage(`Error updating comment: ${err.error?.message || err.message || 'Unknown error'}`, true);
         }
       });
@@ -80,7 +78,6 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
           this.commentAdded.emit();
         },
         error: (err) => {
-          console.error('Create error:', err);
           this.showMessage(`Error adding comment: ${err.error?.message || err.message || 'Unknown error'}`, true);
         }
       });
@@ -114,7 +111,6 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
         this.commentAdded.emit();
       },
       error: (err) => {
-        console.error('Delete error:', err);
         this.showMessage(`Error deleting comment: ${err.error?.message || err.message || 'Unknown error'}`, true);
       }
     });
@@ -170,7 +166,7 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
       return '🔒 Blog is closed';
     }
     
-    return 'Isteklo vreme za izmenu komentara';
+    return 'Time to edit comment has expired';
   }
 
   showMessage(msg: string, error: boolean): void {

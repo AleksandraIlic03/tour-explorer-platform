@@ -45,7 +45,6 @@ export class TourProblemListComponent implements OnInit {
         this.totalCount = result.totalCount;
       },
       error: (err) => {
-        console.error('Error loading problems:', err);
       }
     });
   }
@@ -65,7 +64,6 @@ export class TourProblemListComponent implements OnInit {
           this.loadProblems();
         },
         error: (err) => {
-          console.error('Error deleting problem:', err);
         }
       });
     }

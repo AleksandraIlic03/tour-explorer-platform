@@ -1,8 +1,8 @@
-import { Component, forwardRef, OnInit } from '@angular/core';
+import { Component, ElementRef, forwardRef, OnInit, ViewChild } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { FormControl } from '@angular/forms';
 import { Observable, map, startWith } from 'rxjs';
-import { MatAutocompleteSelectedEvent } from '@angular/material/autocomplete';
+import { MatAutocompleteSelectedEvent, MatAutocompleteTrigger } from '@angular/material/autocomplete';
 import { TourAuthoringService } from '../../services/tour-authoring.service';
 
 @Component({
@@ -18,6 +18,8 @@ import { TourAuthoringService } from '../../services/tour-authoring.service';
   ]
 })
 export class TagSelectorComponent implements OnInit, ControlValueAccessor {
+  @ViewChild('tagInput') tagInput!: ElementRef<HTMLInputElement>;
+  @ViewChild(MatAutocompleteTrigger) autocompleteTrigger!: MatAutocompleteTrigger;
 
   tags: string[] = [];
   selectedTags: string[] = [];
@@ -55,7 +57,7 @@ export class TagSelectorComponent implements OnInit, ControlValueAccessor {
 
   filterTags(value: string): string[] {
     const filter = value.toLowerCase();
-    return this.tags.filter(tag => tag.toLowerCase().includes(filter));
+    return this.tags.filter(tag => tag.toLowerCase().includes(filter)).filter(tag => !this.selectedTags.includes(tag));
   }
 
   writeValue(value: string[]): void {
@@ -85,9 +87,16 @@ export class TagSelectorComponent implements OnInit, ControlValueAccessor {
     }
 
     this.tagForm.setValue('');
+    this.tagInput.nativeElement.value = '';
   }
 
   addFromInput(event: any) {
+    if (this.autocompleteTrigger?.activeOption) {  // Prevent new tag creation when autocomplete option is selected via keyboard
+      event.chipInput!.clear();
+      this.tagForm.setValue('');
+      return;
+    }
+
     const raw = event.value?.trim();
     if (!raw) return;
 
@@ -107,6 +116,7 @@ export class TagSelectorComponent implements OnInit, ControlValueAccessor {
     if (i >= 0) {
       this.selectedTags.splice(i, 1);
       this.propagateChanges();
+      this.tagForm.setValue(this.tagForm.value);
     }
   }
 

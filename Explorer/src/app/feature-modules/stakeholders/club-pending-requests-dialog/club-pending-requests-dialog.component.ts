@@ -35,7 +35,6 @@ export class ClubPendingRequestsDialogComponent implements OnInit {
         this.loading = false;
       },
       error: (err) => {
-        console.error('Failed to load pending requests in dialog', err);
         this.pendingRequests = [];
         this.loading = false;
       }
@@ -55,7 +54,6 @@ export class ClubPendingRequestsDialogComponent implements OnInit {
         this.load();
       },
       error: (err) => {
-        console.error('Failed to accept request', err);
         request.processing = false;
         alert('Failed to accept request.');
       }
@@ -77,7 +75,6 @@ export class ClubPendingRequestsDialogComponent implements OnInit {
         this.load();
       },
       error: (err) => {
-        console.error('Failed to reject request', err);
         request.processing = false;
         alert('Failed to reject request.');
       }

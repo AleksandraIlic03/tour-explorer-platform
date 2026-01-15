@@ -97,10 +97,8 @@ export class BlogFormComponent implements OnChanges, OnInit {
   onFileSelected(event: any) {
     const newFiles = Array.from(event.target.files) as File[];
     
-    // Dodaj nove fajlove uz postojeće
     this.selectedFiles = [...this.selectedFiles, ...newFiles];
     
-    // Kreiraj preview-e samo za nove fajlove
     newFiles.forEach(file => {
       const reader = new FileReader();
       reader.onload = (e: any) => {
@@ -109,23 +107,19 @@ export class BlogFormComponent implements OnChanges, OnInit {
       reader.readAsDataURL(file);
     });
     
-    // Resetuj input da bi mogao ponovo da bira iste fajlove ako treba
     event.target.value = '';
   }
 
   submitForm(action: 'draft' | 'publish' | 'update' | 'createAndPublish' = 'update'): void {
     if (this.isSubmitting) {
-      console.log('Form already submitting, ignoring duplicate click');
       return;
     }
 
     if (this.editMode === 'read-only') {
-      console.log('Cannot edit archived blog');
       return;
     }
 
     if (this.blogForm.invalid) {
-      console.log('Form is invalid');
       return;
     }
 
@@ -137,11 +131,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
     } else {
       this.pendingAction = this.blog ? 'updating' : 'creating';
     }
-    console.log('Submitting form...', {
-      blog: this.blog,
-      selectedFiles: this.selectedFiles.length,
-      action: action
-    });
+    
 
     const blogData: any = {
       id: this.blog?.id,
@@ -247,7 +237,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
   }
 
   private handleSaveError(err: any) {
-    console.error('Error saving blog:', err);
+    
     this.isSubmitting = false;
     this.pendingAction = null;
     this.snackBar.open('Failed to save blog', 'Close', { duration: 3000 });
@@ -262,14 +252,13 @@ export class BlogFormComponent implements OnChanges, OnInit {
       next: () => {
       },
       error: err => {
-        console.error('Upload failed:', err);
         this.snackBar.open('Failed to upload images', 'Close', { duration: 3000 });
       }
     });
   }
 
   private uploadImagesAndPublish(blogId: number) {
-    console.log('Starting image upload for blog:', blogId, 'Files:', this.selectedFiles.length);
+    
     const uploads = this.selectedFiles.map((file, index) => {
       return this.uploadImage(blogId, file, index);
     });
@@ -281,7 +270,6 @@ export class BlogFormComponent implements OnChanges, OnInit {
             this.afterSaveWithoutImageUpload(published, 'Blog published successfully!', 'publish');
           },
           error: err => {
-            console.error('Publish failed:', err);
             this.snackBar.open('Images uploaded but failed to publish', 'Close', { duration: 3000 });
             this.isSubmitting = false;
             this.pendingAction = null;
@@ -289,7 +277,6 @@ export class BlogFormComponent implements OnChanges, OnInit {
         });
       },
       error: err => {
-        console.error('Upload failed:', err);
         this.snackBar.open('Failed to upload images', 'Close', { duration: 3000 });
         this.isSubmitting = false;
         this.pendingAction = null;
@@ -317,13 +304,10 @@ export class BlogFormComponent implements OnChanges, OnInit {
 
       this.blogService.addBlogImageMultipart(blogId, formData).subscribe({
         next: () => {
-          console.log(`Image ${file.name} uploaded successfully`);
           observer.next();
           observer.complete();
         },
         error: err => {
-          console.error(`Image ${file.name} upload failed:`, err);
-          console.error('Full error details:', JSON.stringify(err.error, null, 2));
           observer.error(err);
         }
       });
@@ -337,7 +321,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
       next: () => {
         this.existingImages = this.existingImages.filter(i => i.id !== img.id);
       },
-      error: err => console.error('Failed to delete image', err)
+      error: err => this.snackBar.open('Failed to delete image', 'Close', { duration: 3000 })
     });
   }
 

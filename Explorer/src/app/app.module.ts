@@ -6,7 +6,7 @@ import { AppComponent } from './app.component';
 import { LayoutModule } from './feature-modules/layout/layout.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MaterialModule } from './infrastructure/material/material.module';
-import { AdministrationModule } from './feature-modules/administration/services/administration.module';
+import { AdministrationModule } from './feature-modules/administration/administration.module';
 import { BlogModule } from './feature-modules/blog/blog.module';
 import { MarketplaceModule } from './feature-modules/marketplace/marketplace.module';
 import { TourAuthoringModule } from './feature-modules/tour-authoring/tour-authoring.module';
@@ -18,7 +18,7 @@ import { JwtInterceptor } from './infrastructure/auth/jwt/jwt.interceptor';
 import { SharedModule } from './shared/shared.module';
 import { ConfirmComponent } from './shared/toasts/confirm-toast/confirm.component';
 import { ToastComponent } from './shared/toasts/notification-toast/toast.component';
-
+import { TourManualModule } from './feature-modules/tour-manual/tour-manual.module';
 @NgModule({
   declarations: [
     AppComponent,
@@ -40,6 +40,7 @@ import { ToastComponent } from './shared/toasts/notification-toast/toast.compone
     AuthModule,
     HttpClientModule,
     SharedModule,
+    TourManualModule
   ],
   providers: [
     {

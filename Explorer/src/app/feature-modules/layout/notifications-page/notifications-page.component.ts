@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NotificationService } from 'src/app/shared/notification/notification.service';
 import { Notification } from 'src/app/shared/model/notification.model';
 import { Router } from '@angular/router';
+import { NotificationAttachmentsService } from 'src/app/shared/notification/notification-attachments.service';
 
 @Component({
   selector: 'xp-notifications-page',
@@ -14,9 +15,11 @@ export class NotificationsPageComponent implements OnInit {
   pageSize: number = 10;
   totalCount: number = 0;
   loading: boolean = false;
+  resourceInfoCache: Map<string, any> = new Map();
 
   constructor(
     private notificationService: NotificationService,
+    private attachmentService: NotificationAttachmentsService,
     private router: Router
   ) { }
 
@@ -33,7 +36,6 @@ export class NotificationsPageComponent implements OnInit {
         this.loading = false;
       },
       error => {
-        console.error('Error loading notifications:', error);
         this.loading = false;
       }
     );
@@ -92,6 +94,7 @@ export class NotificationsPageComponent implements OnInit {
     switch(type) {
       case 'ProblemReported': return 'warning';
       case 'CommentAdded': return 'comment';
+      case 'NewMessage': return 'email';
       case 'DeadlineSet': return 'schedule';
       case 'TourClosed': return 'cancel';
       case 'ProblemStatusChanged': return 'sync';
@@ -103,11 +106,28 @@ export class NotificationsPageComponent implements OnInit {
     switch(type) {
       case 'ProblemReported': return '#ff9800';
       case 'CommentAdded': return '#2196f3';
+      case 'NewMessage': return '#7E57C2';
       case 'DeadlineSet': return '#f44336';
       case 'TourClosed': return '#9e9e9e';
       case 'ProblemStatusChanged': return '#4caf50';
       default: return '#51abbb';
     }
+  }
+
+  getResourceLink(tourId?: number, blogId?: number): string {
+    return this.attachmentService.getResourceLink(tourId, blogId);
+  }
+
+  getResourceInfo(tourId?: number, blogId?: number): any {
+    if (!tourId && !blogId) return null;
+      
+    const key = tourId ? `Tour-${tourId}` : `BlogPost-${blogId}`;
+    if(!this.resourceInfoCache.get(key))
+      this.attachmentService.getResourceInfo(tourId, blogId).subscribe(info =>
+        this.resourceInfoCache.set(key, info)
+      );
+
+    return this.resourceInfoCache.get(key) || { name: 'Loading...', type: tourId ? 'Tour' : 'Blog Post' };
   }
 
   formatDate(date: Date): string {

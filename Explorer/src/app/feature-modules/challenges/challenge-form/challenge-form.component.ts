@@ -118,22 +118,42 @@ export class ChallengeFormComponent implements OnInit {
     });
   }
 
+
+
+
+
+
+
+
+
+
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
-    
+
     if (input.files && input.files[0]) {
       this.selectedFile = input.files[0];
       const reader = new FileReader();
-      
+
       reader.onload = (e: ProgressEvent<FileReader>) => {
         if (e.target && e.target.result) {
           this.imagePreview = e.target.result as string;
         }
       };
-      
+
       reader.readAsDataURL(this.selectedFile);
     }
   }
+
+
+
+
+
+
+
+
+
+
+  
 
   onTypeChange(type: ChallengeType): void {
     // Reset image kada se promeni tip
@@ -291,7 +311,7 @@ onReject(): void {
         let stringValue = value.toString();
         // Replace dot with comma for decimal numbers (European format)
         if (key === 'latitude' || key === 'longitude') {
-          stringValue = stringValue.replace('.', ',');
+          //stringValue = stringValue.replace('.', ',');
         }
         formData.append(backendKey, stringValue);
       }

@@ -1,10 +1,22 @@
 <div class="profile-container" *ngIf="!isLoading">
   <div class="profile-card" *ngIf="profile">
     <div class="profile-header">
-      <h1>My Profile</h1>
-      <button class="edit-button" routerLink="/profile/edit">
-        Edit Profile
-      </button>
+      <h1 *ngIf="!publicView">My Profile</h1>
+      <h1 *ngIf="publicView">{{ profile.name }}'s Profile</h1>
+      <div class="header-buttons">
+        <button *ngIf="!publicView" class="edit-button" routerLink="/profile/edit">
+          Edit Profile
+        </button>
+        <button *ngIf="publicView && profile.id !== currentUserId && isFollowing" class="edit-button" (click)="onUnfollowClick()">
+          Unfollow
+        </button>
+        <button *ngIf="publicView && profile.id !== currentUserId && isFollowing" class="message-button" [routerLink]="['/stakeholders/messages', profile.id]">
+          Send Message
+        </button>
+        <button *ngIf="publicView && profile.id !== currentUserId && !isFollowing" class="edit-button" (click)="onFollowClick()">
+          Follow
+        </button>
+      </div>
     </div>
 
     <div class="profile-content">
@@ -15,6 +27,11 @@
           <div *ngIf="!profileImageUrl" class="no-image">
             <span class="no-image-icon">👤</span>
           </div>
+        </div>
+
+        <div class="profile-following">
+          <div (click)="onFollowListClick(true)"> {{ formatFollowers(followers.length) }} followers</div>
+          <div (click)="onFollowListClick(false)"> {{ formatFollowers(following.length) }} following</div>
         </div>
       </div>
 

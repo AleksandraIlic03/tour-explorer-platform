@@ -58,7 +58,8 @@ export class ChallengeListComponent implements OnInit {
         this.challenges = result.results;
         this.totalCount = result.totalCount;
       },
-      error: (err) => console.error('Error loading all challenges:', err)
+      error: (err) => {
+      }
     });
   }
 }
@@ -90,7 +91,6 @@ export class ChallengeListComponent implements OnInit {
           this.loadChallenges();
         },
         error: (err) => {
-          console.error('Error deleting challenge:', err);
         }
       });
     }
