@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { TourAuthoringService } from '../tour-authoring.service';
+import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
-import { ToursByPrice, TourReviewStatistics } from '../model/author-analytics.model';
+//import { ToursByPrice, TourReviewStatistics } from '../model/author-analytics.model';
+import { ToursByPrice, TourReviewStatistics } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
 
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
@@ -56,8 +57,8 @@ export class AuthorAnalyticsComponent implements OnInit {
       {
         data: [],
         label: 'Number of tours',
-        backgroundColor: '#48d4d1ff',
-        hoverBackgroundColor: '#48d4d1ff'
+        backgroundColor: '#3f51b5',
+        hoverBackgroundColor: '#303f9f'
       }
     ]
   };
@@ -143,7 +144,8 @@ export class AuthorAnalyticsComponent implements OnInit {
             {
               data: values,
               label: 'Number of tours',
-              backgroundColor: '#48d4d1ff'
+              backgroundColor: '#48d4d1ff',
+              hoverBackgroundColor: '#48d4d1ff'
             }
           ]
         };

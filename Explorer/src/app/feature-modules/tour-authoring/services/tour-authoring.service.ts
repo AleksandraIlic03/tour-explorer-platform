@@ -6,6 +6,8 @@ import { environment } from 'src/env/environment';
 import { Observable } from 'rxjs';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Equipment } from 'src/app/feature-modules/administration/models/equipment.model';
+import { ToursByPrice } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
+import { TourReviewStatistics } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
 
 @Injectable({
   providedIn: 'root'
@@ -163,5 +165,13 @@ export class TourAuthoringService {
     }
 
     return imagePath;
+  }
+
+  getToursCountByPrice(userId: number): Observable<ToursByPrice[]> {
+    return this.http.get<ToursByPrice[]>(environment.apiHost + `tours/analytics/by-price?userId=${userId}`);
+  }
+
+  getReviewStatistics(authorId: number, period: string): Observable<TourReviewStatistics> {
+  return this.http.get<TourReviewStatistics>(environment.apiHost + `tours/analytics/reviews?userId=${authorId}&period=${period}`);
   }
 }

@@ -27,6 +27,10 @@
     Manage Tours
   </button>
 
+  <button *ngIf="user && user.role === 'author'" mat-raised-button color="primary" [routerLink]="['author/analytics']">
+    Analytics
+  </button>
+
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['monument']">
     Manage Monuments
   </button>
