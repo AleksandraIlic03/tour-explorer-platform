@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>Pending Join Requests</h2>
+<mat-dialog-content>
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="clubClosed" class="closed-info">Club is closed — pending requests cannot be processed.</div>
+  <div *ngIf="!loading && pendingRequests.length === 0">No pending join requests.</div>
+
+  <div class="request-list" *ngIf="!loading && pendingRequests.length > 0">
+    <div class="request-item" *ngFor="let request of pendingRequests">
+      <div class="info">
+        <div class="name">{{ request.touristName || request.TouristUsername || request.touristUsername || request.TouristEmail || request.touristEmail }}</div>
+        <div class="date" *ngIf="request.requestedAt">{{ request.requestedAt | date:'short' }}</div>
+      </div>
+      <div class="actions">
+        <button mat-raised-button color="primary" (click)="accept(request)" [disabled]="request.processing || clubClosed">{{ request.processing ? 'Processing...' : '✓ Accept' }}</button>
+        <button mat-raised-button color="warn" (click)="reject(request)" [disabled]="request.processing || clubClosed">{{ request.processing ? 'Processing...' : '✕ Reject' }}</button>
+      </div>
+    </div>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="close()">Close</button>
+</mat-dialog-actions>

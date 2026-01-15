@@ -9,6 +9,7 @@ import { NotificationsPageComponent } from './notifications-page/notifications-p
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { RouterModule } from '@angular/router';
 import { MarketplaceModule } from '../marketplace/marketplace.module';
+import { SharedModule } from 'src/app/shared/shared.module';
 
 @NgModule({
   declarations: [
@@ -23,7 +24,8 @@ import { MarketplaceModule } from '../marketplace/marketplace.module';
     CommonModule,
     MaterialModule,
     RouterModule,
-    MarketplaceModule
+    MarketplaceModule,
+    SharedModule
   ],
   exports: [
     NavbarComponent,

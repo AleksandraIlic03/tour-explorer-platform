@@ -12,6 +12,11 @@ import { MatNativeDateModule, MAT_DATE_LOCALE } from '@angular/material/core';
 import { MatBadgeModule } from '@angular/material/badge';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatDialogModule } from '@angular/material/dialog';
+import { MatTabsModule } from '@angular/material/tabs';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 export const DD_MM_YYYY_FORMAT = {
   parse: {
@@ -41,7 +46,12 @@ export const DD_MM_YYYY_FORMAT = {
     MatNativeDateModule,
     MatBadgeModule,
     MatTooltipModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatDialogModule,
+    MatTabsModule,
+    MatChipsModule,
+    MatMenuModule,
+    MatAutocompleteModule
   ],
   exports: [
     MatToolbarModule,
@@ -55,7 +65,12 @@ export const DD_MM_YYYY_FORMAT = {
     MatNativeDateModule,
     MatBadgeModule,
     MatTooltipModule,
-    MatProgressSpinnerModule
+    MatProgressSpinnerModule,
+    MatDialogModule,
+    MatTabsModule,
+    MatChipsModule,
+    MatMenuModule,
+    MatAutocompleteModule
   ],
   providers: [
     { provide: MAT_DATE_LOCALE, useValue: 'en-GB' }

@@ -1,0 +1,36 @@
+<div class="bundle-card">
+  <div class="bundle-card-header">
+    <div class="bundle-authoring">
+      <div class="bundle-status-container">
+        <div class="bundle-status {{bundle.status.toLowerCase()}}">
+          {{ bundle.status }}
+        </div>
+        <button mat-icon-button *ngIf="bundle.status === 'Draft'" (click)="onPublish($event)" matTooltip="Publish bundle">
+          <mat-icon [inline]="true">rocket_launch</mat-icon>
+        </button>
+        <button mat-icon-button *ngIf="bundle.status === 'Published'" (click)="onArchive($event)" matTooltip="Archive bundle">
+          <mat-icon [inline]="true">archive</mat-icon>
+        </button>
+      </div>
+
+      <div class="bundle-modifications">
+        <button mat-icon-button (click)="onEdit($event)" matTooltip="Edit bundle">
+          <mat-icon [inline]="true">edit</mat-icon>
+        </button>
+        <button mat-icon-button *ngIf="bundle.status === 'Draft'" (click)="onDelete($event)" matTooltip="Delete bundle">
+          <mat-icon [inline]="true">delete</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <h3>{{ bundle.name }}</h3>
+  </div>
+  
+  <div class="tags">
+    <span class="tag">{{ bundle.tourIds.length }} Tours</span>
+  </div>
+  
+  <div class="bundle-footer">
+    <div class="bundle-price">${{ bundle.price }}</div>
+  </div>
+</div>

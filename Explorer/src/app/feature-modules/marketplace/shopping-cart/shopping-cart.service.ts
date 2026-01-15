@@ -48,7 +48,24 @@ export class ShoppingCartService {
     );
   }
 
+  applyCoupon(touristId: number, couponCode: string): Observable<ShoppingCart> {
+    return this.http.put<ShoppingCart>(
+      `${environment.apiHost}shopping-cart/${touristId}/apply-coupon`,
+      {},
+      {
+        params: { couponCode }
+      }
+    );
+  }
+
   checkout(touristId: number): Observable<ShoppingCart> {
     return this.http.put<ShoppingCart>(environment.apiHost + `shopping-cart/${touristId}/checkout`, {});
+  }
+
+  
+  markPurchased(tourIds: number[]) {
+    const current = this.purchasedToursSubject.value || [];
+    const merged = Array.from(new Set([...current, ...tourIds]));
+    this.purchasedToursSubject.next(merged);
   }
 }

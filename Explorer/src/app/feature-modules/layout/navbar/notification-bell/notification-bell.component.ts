@@ -4,6 +4,7 @@ import { Notification } from 'src/app/shared/model/notification.model';
 import { Router } from '@angular/router';
 import { interval, Subscription } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
+import { NotificationAttachmentsService } from 'src/app/shared/notification/notification-attachments.service';
 
 @Component({
   selector: 'xp-notification-bell',
@@ -16,9 +17,11 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
   notifications: Notification[] = [];
   showDropdown: boolean = false;
   private refreshSubscription?: Subscription;
+  resourceInfoCache: Map<string, any> = new Map();
 
   constructor(
     private notificationService: NotificationService,
+    private attachmentService: NotificationAttachmentsService,
     private router: Router,
     private cdr: ChangeDetectorRef
   ) { }
@@ -71,9 +74,15 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     this.notificationService.markAsRead(notification.id).subscribe(() => {
       this.loadUnreadCount();
       
-      // Navigacija na actionUrl
-      if (notification.actionUrl) {
-        this.router.navigate([notification.actionUrl]);
+      // Navigacija - prvo proveri clubId, pa actionUrl
+      if (notification.clubId) {
+        this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+          this.router.navigate(['/clubs/details', notification.clubId]);
+        });
+      } else if (notification.actionUrl) {
+        this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
+          this.router.navigate([notification.actionUrl]);
+        });
       }
     });
   }
@@ -140,6 +149,7 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     switch(type) {
       case 'ProblemReported': return 'warning';
       case 'CommentAdded': return 'comment';
+      case 'NewMessage': return 'email';
       case 'DeadlineSet': return 'schedule';
       case 'TourClosed': return 'cancel';
       case 'ProblemStatusChanged': return 'sync';
@@ -163,6 +173,22 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     if (diffDays < 7) return `${diffDays}d ago`;
     
     return created.toLocaleDateString();
+  }
+
+  getResourceLink(tourId?: number, blogId?: number): string {
+    return this.attachmentService.getResourceLink(tourId, blogId);
+  }
+
+  getResourceInfo(tourId?: number, blogId?: number): any {
+    if (!tourId && !blogId) return null;
+      
+    const key = tourId ? `Tour-${tourId}` : `BlogPost-${blogId}`;
+    if(!this.resourceInfoCache.get(key))
+      this.attachmentService.getResourceInfo(tourId, blogId).subscribe(info =>
+        this.resourceInfoCache.set(key, info)
+      );
+
+    return this.resourceInfoCache.get(key) || { name: 'Loading...', type: tourId ? 'Tour' : 'Blog Post' };
   }
 
   @HostListener('document:click', ['$event'])

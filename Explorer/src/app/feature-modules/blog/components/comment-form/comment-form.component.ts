@@ -25,7 +25,7 @@ export class CommentFormComponent implements OnChanges {
 
   onSubmit(): void {
     if (!this.formData.text.trim()) {
-      alert('Komentar ne može biti prazan.');
+      alert('Comment cannot be empty.');
       return;
     }
 

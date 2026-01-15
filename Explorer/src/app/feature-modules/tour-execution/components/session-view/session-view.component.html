@@ -1,0 +1,33 @@
+<div class="session-container" [class.chat-open]="isChatOpen">
+  <div class="map-container" [class.chat-open]="isChatOpen">
+    <app-map [nextKeypoint]="nextKeypoint?.location" [isTourExecution]="true" (userMoved)="onUserMoved($event)"
+      (keypointClicked)="onKeypointClicked($event)">
+    </app-map>
+
+    <button mat-mdc-raised-button color="primary" class="tourexe-manual-button" (click)="openTourExeManual()">Tour execution manual</button>
+
+    <app-keypoint-info *ngIf="selectedKeypoint" [keypoint]="selectedKeypoint" (closed)="selectedKeypoint = undefined">
+    </app-keypoint-info>
+  </div>
+
+  <app-ai-chatbot [tourId]="tourId" [currentKeypoint]="nextKeypoint" (chatToggled)="onChatToggled($event)"></app-ai-chatbot>
+
+  <div class="session-buttons" *ngIf="executionId">
+    <button *ngIf="nextKeypoint" (click)="abandonSession()" class="mat-mdc-raised-button mat-accent">
+      Abandon
+    </button>
+    <button *ngIf="!nextKeypoint" (click)="completeSession()" class="mat-mdc-raised-button mat-primary">
+      Finish
+    </button>
+  </div>
+  <div *ngIf="showReviewPrompt" class="review-modal-backdrop">
+    <div class="review-modal">
+      <p>You completed this tour. Do you wish to leave a review?</p>
+      <div class="modal-buttons">
+        <button (click)="goToReview()">Yes</button>
+        <button (click)="cancelReview()">No</button>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,34 @@
+<div class="bundle-list-container" *ngIf="!showForm">
+  <div class="bundle-list-header">
+    <div>
+        <h1>Manage Bundles</h1>
+        <p>Manage your bundles with ease. Create new bundles by grouping existing tours, refine the details, publish them or archive them when they're no longer active.</p>
+    </div>
+
+    <button mat-raised-button color="primary" (click)="onCreate()">Create Bundle</button>
+  </div>
+
+  <div class="bundle-list">
+    <xp-bundle-card *ngFor="let b of bundles" 
+        [bundle]="b" 
+        [user]="user"
+        (delete)="onDelete($event)"
+        (edit)="onEdit($event)"
+        (publish)="onPublish($event)"
+        (archive)="onArchive($event)">
+    </xp-bundle-card>
+  </div>
+
+  <div class="bundle-list-empty" *ngIf="bundles.length === 0" (click)="onCreate()">
+    <mat-icon>add_circle_outline</mat-icon>
+    <h3>You haven't created any bundles</h3>
+    <p>Create your first bundle to start sharing new grouped experiences</p>
+  </div>
+</div>
+
+<div class="bundle-list-container" *ngIf="showForm">
+    <xp-bundle-form 
+        [bundle]="selectedBundle" 
+        (closeForm)="onFormClose($event)">
+    </xp-bundle-form>
+</div>

@@ -1,0 +1,135 @@
+.coupon-container {
+    margin-top: 20px;
+    margin-left: 20px;
+}
+
+.coupon-details {
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+.coupon-container p {
+    font-size: 20px;
+    font-family: var(--font);
+}
+
+/* Tabela kupona */
+.coupon-table {
+    border-collapse: collapse;
+    font-size: 0.9em;
+    min-width: 300px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background-color: var(--surface-color);
+}
+
+.coupon-table thead tr {
+    background-color: var(--primary-color);
+    color: var(--on-primary-color);
+    text-align: left;
+}
+
+.coupon-table th,
+.coupon-table td {
+    padding: 12px 15px;
+}
+
+.coupon-table tbody tr {
+    border-bottom: 1px solid var(--divider-color);
+    transition: background-color 0.2s ease;
+}
+
+.coupon-table tbody tr:hover {
+    background-color: var(--hover-surface-color);
+}
+
+.coupon-table tbody tr:nth-of-type(even) {
+    background-color: var(--surface-alt-color);
+}
+
+.coupon-table tbody tr:last-of-type {
+    border-bottom: 2px solid var(--primary-color);
+}
+
+.coupon-table tbody tr.active-row {
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.clickable-row {
+    cursor: pointer;
+}
+
+/* Forma kupona */
+.coupon-form {
+    min-width: 300px;
+    max-width: 400px;
+    padding: 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background-color: var(--surface-alt-color);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.coupon-form .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.coupon-form label {
+    font-weight: 500;
+    font-size: 0.9em;
+    font-family: var(--font);
+}
+
+.coupon-form input,
+.coupon-form select,
+.coupon-form mat-form-field {
+    padding: 8px 10px;
+    border-radius: var(--radius);
+    border: 1px solid var(--divider-color);
+    background-color: var(--surface-color);
+    font-family: var(--font);
+    font-size: 0.9em;
+}
+
+.coupon-form .hint {
+    font-size: 0.75em;
+    color: var(--text-secondary-color);
+}
+
+.coupon-form .form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.coupon-form .mat-mdc-button.mat-primary,
+.coupon-form .mat-mdc-raised-button.mat-primary {
+    border: 1px solid #e8e2d2 !important;
+    color: var(--text-dark) !important;
+}
+
+.coupon-form .mat-mdc-button.mat-primary:hover,
+.coupon-form .mat-mdc-raised-button.mat-primary:hover {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+}
+
+.coupon-form .mat-mdc-button:not(.mat-primary):not(.mat-accent),
+.coupon-form .mat-mdc-raised-button:not(.mat-primary):not(.mat-accent) {
+    border: 1px solid rgba(100, 116, 139, 0.4) !important;
+    color: var(--text-medium) !important;
+}
+
+.coupon-form .mat-mdc-button:not(.mat-primary):not(.mat-accent):hover,
+.coupon-form .mat-mdc-raised-button:not(.mat-primary):not(.mat-accent):hover {
+    border-color: var(--primary-color) !important;
+    color: var(--primary-color) !important;
+}

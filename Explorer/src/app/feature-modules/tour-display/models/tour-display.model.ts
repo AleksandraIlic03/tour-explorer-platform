@@ -41,4 +41,5 @@ export interface TourDisplay {
   keyPoints: KeyPointDisplay[];
   averageRating?: number;
   reviews?: (TourReview | ReviewEdit)[];
+  thumbnailPath?: string;
 }

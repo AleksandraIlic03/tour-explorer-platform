@@ -1,0 +1,152 @@
+<div class="messages-container">
+  <div class="messages-header">
+    <button mat-icon-button routerLink="/profile/{{ otherUserId }}" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h3 *ngIf="otherUserProfile">Messages with {{ otherUserProfile.name }} {{ otherUserProfile.surname }}</h3>
+    <h3 *ngIf="!otherUserProfile">Messages</h3>
+  </div>
+
+  <!-- Chat Messages Area -->
+  <div class="chat-messages-area" #messagesContainer>
+    <div class="loading-container" *ngIf="isLoading">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+
+    <div class="no-messages" *ngIf="!isLoading && filteredMessages.length === 0">
+      <mat-icon>chat_bubble_outline</mat-icon>
+      <p>No messages yet. Start the conversation!</p>
+    </div>
+
+    <div class="chat-messages-list">
+      <div *ngFor="let message of filteredMessages" 
+           class="message-wrapper"
+           [class.own-message]="isMyMessage(message)">
+        <div class="message-bubble">
+          <div class="message-header">
+            <span class="author-name">{{ message.authorName }}</span>
+            <span class="message-time">{{ formatTime(message.createdAt) }}</span>
+          </div>
+          
+          <div class="message-text">{{ message.content }}</div>
+          
+          <div class="message-attachment" *ngIf="message.attachedResourceType !== 0 && getResourceInfo(message)">
+            <a [routerLink]="getResourceLink(message)" class="attachment-link">
+              <mat-icon class="attachment-icon">{{ message.attachedResourceType === 1 ? 'tour' : 'article' }}</mat-icon>
+              <span class="attachment-name">{{ getResourceInfo(message).name }}</span>
+            </a>
+          </div>
+          
+          <div class="message-footer">
+            <span class="edited-label" *ngIf="message.updatedAt">edited</span>
+            <div class="message-actions">
+              <button mat-icon-button class="action-btn" *ngIf="isMyMessage(message)" (click)="startEdit(message)" title="Edit">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button class="action-btn delete" *ngIf="isMyMessage(message)" (click)="deleteMessage(message.id)" title="Delete">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Input Box -->
+  <div class="chat-input-container">
+    <div class="edit-mode-banner" *ngIf="editingMessage">
+      <span>Editing message</span>
+      <button mat-icon-button (click)="cancelEdit()" class="cancel-edit">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <!-- Attachment Preview -->
+    <div class="attachment-preview" *ngIf="selectedAttachment">
+      <div class="attachment-chip">
+        <mat-icon>{{ messageForm.get('attachedResourceType')?.value === 1 ? 'tour' : 'article' }}</mat-icon>
+        <span>{{ selectedAttachment.name || selectedAttachment.title }}</span>
+        <button mat-icon-button (click)="removeAttachment()" class="remove-attachment">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <form [formGroup]="messageForm" (ngSubmit)="sendMessage()" class="chat-input-form">
+      <div class="input-row">
+        <!-- Attachment Button -->
+        <button type="button" mat-icon-button [matMenuTriggerFor]="attachMenu" class="attach-btn" title="Attach resource">
+          <mat-icon>attach_file</mat-icon>
+        </button>
+        <mat-menu #attachMenu="matMenu" class="attachment-menu">
+          <button mat-menu-item (click)="selectResourceType(ResourceType.Tour)">
+            <mat-icon>tour</mat-icon>
+            <span>Attach Tour</span>
+          </button>
+          <button mat-menu-item (click)="selectResourceType(ResourceType.BlogPost)">
+            <mat-icon>article</mat-icon>
+            <span>Attach Blog Post</span>
+          </button>
+          <button mat-menu-item (click)="selectResourceType(ResourceType.None)" *ngIf="messageForm.get('attachedResourceType')?.value !== 0">
+            <mat-icon>close</mat-icon>
+            <span>Remove Attachment</span>
+          </button>
+        </mat-menu>
+
+        <!-- Message Input -->
+        <mat-form-field appearance="outline" class="message-input">
+          <input 
+            matInput 
+            formControlName="content" 
+            placeholder="Type a message..."
+            maxlength="280">
+        </mat-form-field>
+
+        <!-- Send Button -->
+        <button type="submit" mat-icon-button color="primary" class="send-btn" [disabled]="!messageForm.valid">
+          <mat-icon>send</mat-icon>
+        </button>
+      </div>
+      <div class="char-counter" *ngIf="messageForm.get('content')?.value">
+        {{ getCharacterCount() }}/280
+      </div>
+    </form>
+
+    <!-- Resource Selector Autocomplete -->
+    <div class="resource-selector-popup" *ngIf="showResourceSelector">
+      <div class="selector-header">
+        <h4>Select {{ messageForm.get('attachedResourceType')?.value === 1 ? 'Tour' : 'Blog Post' }}</h4>
+        <button mat-icon-button (click)="closeResourceSelector()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search</mat-label>
+        <input 
+          matInput 
+          [(ngModel)]="resourceSearchTerm"
+          [ngModelOptions]="{standalone: true}"
+          (ngModelChange)="filterResources()"
+          placeholder="Type to search...">
+        <mat-icon matPrefix>search</mat-icon>
+      </mat-form-field>
+      <div class="resource-list">
+        <div 
+          *ngFor="let resource of filteredResources.slice(0, 10)" 
+          class="resource-item"
+          (click)="selectAttachmentAndClose(resource)">
+          <mat-icon>{{ messageForm.get('attachedResourceType')?.value === 1 ? 'tour' : 'article' }}</mat-icon>
+          <span>{{ resource.name || resource.title }}</span>
+        </div>
+        <div *ngIf="filteredResources.length === 0" class="no-results">
+          No results found
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="error-message" *ngIf="errorMessage">
+    <p>{{ errorMessage }}</p>
+  </div>
+</div>

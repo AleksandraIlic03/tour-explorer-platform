@@ -1,0 +1,225 @@
+.tour-form-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 600px;
+}
+
+.form-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 12px;
+}
+
+/* Tabs styling */
+.tour-tabs {
+    background: var(--background-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tour-tabs ::ng-deep .mat-mdc-tab-labels {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tour-tabs ::ng-deep .mat-mdc-tab-label {
+    font-weight: 500;
+    color: var(--text-medium);
+    opacity: 1;
+}
+
+.tour-tabs ::ng-deep .mat-mdc-tab-label-active {
+    color: var(--primary-color);
+}
+
+.tour-tabs ::ng-deep .mat-mdc-tab-label:hover {
+    background: rgba(81, 171, 187, 0.05);
+}
+
+.tour-tabs ::ng-deep .mdc-tab-indicator__content--underline {
+    border-color: var(--primary-color);
+    border-width: 3px;
+}
+
+.tab-content {
+    padding: 32px 24px;
+    background: white;
+    min-height: 400px;
+}
+
+/* Key Points Header */
+.key-points-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.header-info h3 {
+    margin: 0 0 4px 0;
+    color: var(--text-dark);
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.header-info .subtitle {
+    margin: 0;
+    color: var(--text-medium);
+    font-size: 0.875rem;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.header-actions button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Route Map Container */
+.route-map-container {
+    margin-bottom: 32px;
+    padding: 16px;
+    background: var(--background-color);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+}
+
+/* Duration Section */
+.duration-section {
+    margin: 24px 0;
+    padding: 20px;
+    background: var(--background-color);
+    border-radius: var(--radius);
+    border: 1px solid var(--border-light);
+}
+
+.duration-section h3 {
+    margin: 0 0 8px 0;
+    color: var(--text-dark);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.duration-hint {
+    margin: 0 0 16px 0;
+    color: var(--text-medium);
+    font-size: 0.875rem;
+}
+
+.duration-section mat-form-field {
+    width: 100%;
+}
+
+.duration-section mat-icon {
+    color: var(--text-medium);
+    margin-right: 8px;
+}
+
+.equipment-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+}
+
+.equipment-item {
+    min-width: 180px;
+}
+
+.selected-equipment {
+    margin-top: 24px;
+}
+
+.selected-equipment h3 {
+    margin: 0 0 12px 0;
+    color: var(--text-dark);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.selected-equipment-table {
+    border-collapse: collapse;
+    font-size: 0.9em;
+    font-family: sans-serif;
+    width: 100%;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
+}
+
+.selected-equipment-table thead tr {
+    background-color: #3f51b5;
+    color: #ffffff;
+    text-align: left;
+}
+
+.selected-equipment-table th,
+.selected-equipment-table td {
+    padding: 12px 15px;
+}
+
+.selected-equipment-table tbody tr {
+    border-bottom: 1px solid #dddddd;
+}
+
+.selected-equipment-table tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3;
+}
+
+.selected-equipment-table tbody tr:last-of-type {
+    border-bottom: 2px solid #3f51b5;
+}
+
+.selected-equipment {
+    margin-top: 8px;
+}
+
+.selected-equipment h3 {
+    margin: 0 0 8px 0;
+    color: var(--text-dark);
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.thumbnail-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.upload-label {
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    color: var(--primary-color);
+}
+
+.thumbnail-preview img {
+    max-width:  600px;
+    max-height: 600px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 3px solid var(--border-light);
+}
+
+.thumbnail-error {
+    color: red;
+    font-size: 0.875rem;
+}
