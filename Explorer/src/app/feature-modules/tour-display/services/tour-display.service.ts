@@ -9,75 +9,89 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 export interface TourPurchaseToken {
   tourId: number;
   touristId: number;
-  token: string; 
+  token: string;
 }
 
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 export class TourDisplayService {
-    private apiUrl = environment.apiHost + 'public/tours';
-    private apiUrl1 = environment.apiHost + 'tours';
-    private tokenUrl = environment.apiHost + 'tour-purchase-token';
+  private apiUrl = environment.apiHost + 'public/tours';
+  private apiUrl1 = environment.apiHost + 'tours';
+  private tokenUrl = environment.apiHost + 'tour-purchase-token';
 
-    constructor(private http: HttpClient, private authService: AuthService) { }
+  constructor(private http: HttpClient, private authService: AuthService) { }
 
-    getAllTours(page = 1, pageSize = 20): Observable<{ results: TourDisplay[], totalCount: number }> {
-        return this.http.get<{ results: TourDisplay[], totalCount: number }>(
-            `${this.apiUrl}?page=${page}&pageSize=${pageSize}`
-        );
-    }
+  getAllTours(page = 1, pageSize = 20): Observable<{ results: TourDisplay[], totalCount: number }> {
+    return this.http.get<{ results: TourDisplay[], totalCount: number }>(
+      `${this.apiUrl}?page=${page}&pageSize=${pageSize}`
+    );
+  }
 
-    getTourById(id: number): Observable<TourDisplay> {
-        return this.http.get<TourDisplay>(`${this.apiUrl}/${id}`);
-    }
+  getThumbnailUrl(tourId: number, thumbnailPath: string): string {
+    if (!thumbnailPath) return '';
 
-    getKeyPoint(tourId: number, keyPointId: number): Observable<KeyPointDisplay> {
-        return this.http.get<KeyPointDisplay>(
-            `${this.apiUrl}/${tourId}/keypoints/${keyPointId}`
-        );
-    }
+    const fileName = thumbnailPath.split('/').pop();
+    return `${environment.apiHost}tours/${tourId}/thumbnail/${fileName}`;
+  }
 
-    getTourReviews(tourId: number, page = 0, pageSize = 20): Observable<{ results: TourReview[], totalCount: number }> {
-        // Reviews endpoint is under /api/tours, not /public/tours
-        const reviewsUrl = environment.apiHost + `tours/${tourId}/reviews?page=${page}&pageSize=${pageSize}`;
-        return this.http.get<{ results: TourReview[], totalCount: number }>(reviewsUrl);
-    }
+  getTourById(id: number): Observable<TourDisplay> {
+    return this.http.get<TourDisplay>(`${this.apiUrl}/${id}`);
+  }
 
-    getTourAverageRating(tourId: number): Observable<{ averageRating: number }> {
-        // Average rating endpoint is under /api/tours, not /public/tours
-        const ratingUrl = environment.apiHost + `tours/${tourId}/average-rating`;
-        return this.http.get<{ averageRating: number }>(ratingUrl);
-    }
+  getKeyPoint(tourId: number, keyPointId: number): Observable<KeyPointDisplay> {
+    return this.http.get<KeyPointDisplay>(
+      `${this.apiUrl}/${tourId}/keypoints/${keyPointId}`
+    );
+  }
 
-    getUserById(userId: number): Observable<{ id: number, username: string }> {
-        return this.http.get<{ id: number, username: string }>(`${environment.apiHost}users/${userId}`);
-    }
+  getTourReviews(tourId: number, page = 0, pageSize = 20): Observable<{ results: TourReview[], totalCount: number }> {
+    const reviewsUrl = environment.apiHost + `tours/${tourId}/reviews?page=${page}&pageSize=${pageSize}`;
+    return this.http.get<{ results: TourReview[], totalCount: number }>(reviewsUrl);
+  }
 
-    addReview(review: ReviewEdit): Observable<any> {
-      return this.http.post(
-        `${this.apiUrl1}/${review.tourID}/reviews`,
-        review,
-        { params: { userId: review.touristID.toString(), username: review.touristUsername } }
-      );
-    }
+  getTourAverageRating(tourId: number): Observable<{ averageRating: number }> {
+    const ratingUrl = environment.apiHost + `tours/${tourId}/average-rating`;
+    return this.http.get<{ averageRating: number }>(ratingUrl);
+  }
 
-    updateReview(reviewId: number, review: ReviewEdit): Observable<any> {
-      return this.http.put(
-        `${this.apiUrl1}/${review.tourID}/reviews/${reviewId}`,
-        review,
-        { params: { userId: review.touristID.toString() } } 
-      );
-    }
+  getUserById(userId: number): Observable<{ id: number, username: string }> {
+    return this.http.get<{ id: number, username: string }>(`${environment.apiHost}users/${userId}`);
+  }
 
-    canReview(tourId: number, userId: number): Observable<number> {
-      return this.http.get<number>(
-        `${environment.apiHost}tours/${tourId}/reviews/can-review`,
-        { params: { userId } });
-    }
+  addReview(review: ReviewEdit): Observable<any> {
+    return this.http.post(
+      `${this.apiUrl1}/${review.tourID}/reviews`,
+      review,
+      { params: { userId: review.touristID.toString(), username: review.touristUsername } }
+    );
+  }
 
-    isTourPurchased(tourId: number, touristId: number): Observable<TourPurchaseToken> {
-      return this.http.get<TourPurchaseToken>(`${this.tokenUrl}/${touristId}`, { params: { tourId } });
-    }
+  updateReview(reviewId: number, review: ReviewEdit): Observable<any> {
+    return this.http.put(
+      `${this.apiUrl1}/${review.tourID}/reviews/${reviewId}`,
+      review,
+      { params: { userId: review.touristID.toString() } }
+    );
+  }
+
+  canReview(tourId: number, userId: number): Observable<number> {
+    return this.http.get<number>(
+      `${environment.apiHost}tours/${tourId}/reviews/can-review`,
+      { params: { userId } });
+  }
+
+  isTourPurchased(tourId: number, touristId: number): Observable<TourPurchaseToken | null> {
+    return this.http.get<TourPurchaseToken | null>(`${this.tokenUrl}/${touristId}`, { params: { tourId } });
+  }
+
+  markManualAsSeen(pageKey: string): Observable<any> {
+    return this.http.post(`${environment.apiHost}tour-manuals/${pageKey}/seen`, {});
+  }
+
+  getManualStatus(pageKey: string): Observable<{ seen: boolean }> {
+    return this.http.get<{ seen: boolean }>(`${environment.apiHost}tour-manuals/${pageKey}`);
+  }
+
 }

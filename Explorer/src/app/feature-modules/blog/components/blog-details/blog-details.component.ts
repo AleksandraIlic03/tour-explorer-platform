@@ -47,14 +47,9 @@ export class BlogDetailsComponent implements OnInit {
       this.isMyBlog = this.blog.authorId === this.user?.id;
 
       if (this.blog.images?.length) {
-        this.blog.images.forEach(img => {
-          if (img.id != null) {
-            this.blogService.getImageBlob(img.id).subscribe(blob => {
-              const url = URL.createObjectURL(blob);
-              this.imageUrls.push(url);
-            });
-          }
-        });
+        this.imageUrls = this.blog.images
+          .filter(img => img.url)
+          .map(img => this.blogService.getFullImageUrl(img.url!));
       }
     }
   });
@@ -79,7 +74,6 @@ export class BlogDetailsComponent implements OnInit {
         this.snackBar.open('Blog archived', 'Close', { duration: 3000 });
       },
       error: (err) => {
-        console.error('Failed to archive blog', err);
         this.isArchiving = false;
         alert('Failed to archive the blog.');
       }
@@ -98,7 +92,6 @@ export class BlogDetailsComponent implements OnInit {
         this.router.navigate(['/blog']);
       },
       error: (err) => {
-        console.error('Failed to publish blog', err);
         this.isPublishing = false;
         alert('Failed to publish the blog.');
       }
@@ -150,7 +143,7 @@ export class BlogDetailsComponent implements OnInit {
           this.blog.status = updatedBlog.status;
         }
       },
-      error: (err) => console.error('Vote failed', err)
+      error: (err) => {}
     });
   }
 
@@ -163,7 +156,7 @@ export class BlogDetailsComponent implements OnInit {
             this.blog = updatedBlog;
           }
         },
-        error: (err) => console.error('Error refreshing blog:', err)
+        error: (err) => {}
       });
     }
   }

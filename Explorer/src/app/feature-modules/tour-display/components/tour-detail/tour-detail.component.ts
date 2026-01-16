@@ -5,6 +5,14 @@ import { TourDisplay } from '../../models/tour-display.model';
 import { ShoppingCartService } from 'src/app/feature-modules/marketplace/shopping-cart/shopping-cart.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ReviewEdit } from '../../models/review.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
+
+import { TourPrice } from 'src/app/feature-modules/tour-authoring/models/tour-price.model';
+import { switchMap } from 'rxjs';
+import { TourSaleService } from 'src/app/feature-modules/tour-authoring/services/tour-sales.service';
+
+import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
+
 
 @Component({
   selector: 'app-tour-detail',
@@ -13,6 +21,7 @@ import { ReviewEdit } from '../../models/review.model';
 })
 export class TourDetailComponent implements OnInit {
   tour: TourDisplay | null = null;
+  price?: TourPrice;
   loading = true;
   error: string | null = null;
   touristId: number;
@@ -22,7 +31,7 @@ export class TourDetailComponent implements OnInit {
 
   reviewButtonState: number = 0; // 0 - hidden, 1 - add, 2 - edit
   existingReview?: ReviewEdit;
-  
+
   // Lightbox properties
   lightboxOpen = false;
   lightboxImages: string[] = [];
@@ -34,17 +43,40 @@ export class TourDetailComponent implements OnInit {
     private tourService: TourDisplayService,
     private router: Router,
     private cartService: ShoppingCartService,
-    private authService: AuthService
-  ) {}
+    private authService: AuthService,
+    private toastService: ToastService,
+
+    private saleService: TourSaleService,
+
+    private tourAuthoringService: TourAuthoringService
+
+  ) { }
 
   ngOnInit(): void {
+    this.touristId = this.authService.user$.value.id;
     const from = this.route.snapshot.queryParamMap.get('from');
+
     if (from === 'my-tours') {
       this.backUrl = '/my-tours';
       this.backLabel = 'Back to My Tours';
+    } else {
+      this.backUrl = '/public/tours';
+      this.backLabel = 'Back to Explore Tours';
     }
-    this.touristId = this.authService.user$.value.id;
+
     this.loadTour();
+
+    this.cartService.purchasedTours$.subscribe(purchasedIds => {
+      if (this.tour && purchasedIds.includes(this.tour.id)) {
+        this.isPurchased = true;
+      }
+    });
+
+    this.cartService.cartState.subscribe(() => {
+      if (this.tour) {
+        this.checkIfPurchased(this.tour.id);
+      }
+    });
   }
 
   goBack(): void {
@@ -56,7 +88,7 @@ export class TourDetailComponent implements OnInit {
     this.router.navigate(['/public/tours', this.tour.id, 'keypoints', keyPointId]);
   }
 
- loadTour(): void {
+  loadTour(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
     if (!id) {
       this.error = 'Tour not found';
@@ -64,22 +96,29 @@ export class TourDetailComponent implements OnInit {
       return;
     }
 
-    this.tourService.getTourById(id).subscribe({
-      next: (tour) => {
+    this.tourService.getTourById(id).pipe(
+      switchMap(tour => {
         this.tour = tour;
-        this.loading = false;
-        
-        // Check if purchased and review button state
-        this.checkIfPurchased(tour.id);
-        this.checkReviewButtonState(tour.id);
-      },
-      error: err => {
-        this.error = 'Error loading tour';
-        this.loading = false;
-      }
+        return this.saleService.getFinalPrice(tour.id);
+      }))
+      .subscribe({
+        next: (price) => {
+          this.price = price;
+          this.loading = false;
+          // Check if purchased and review button state
+          this.checkIfPurchased(this.tour!.id);
+          this.checkReviewButtonState(this.tour!.id);
+        },
+        error: () => {
+          this.error = 'Error loading tour';
+          this.loading = false;
+        }
     });
   }
-  
+
+  get visibleKeyPoints() {
+    return this.isPurchased ? this.tour?.keyPoints : this.tour?.keyPoints?.slice(0, 1);
+  }
 
   getImageWithPrefix(imageData: string | undefined): string {
     if (!imageData) return '';
@@ -87,19 +126,13 @@ export class TourDetailComponent implements OnInit {
   }
 
   onImageError(event: any): void {
-    console.error('Image failed to load');
+    
     event.target.style.display = 'none';
   }
 
   startTour(): void {
     if (!this.tour?.id) return;
     this.router.navigate(['/tour-session', this.tour.id]);
-  }
-
-  addToCart(): void {
-    if (!this.tour?.id) return;
-    this.cartService.addToCart(this.touristId, this.tour.id).subscribe();
-    this.goBack();
   }
 
   getStarArray(rating: number): boolean[] {
@@ -172,31 +205,30 @@ export class TourDetailComponent implements OnInit {
 
   private checkIfPurchased(tourId: number): void {
     this.tourService.isTourPurchased(tourId, this.touristId).subscribe({
-      next: _ => {
-        this.isPurchased = true;
+      next: token => {
+        this.isPurchased = !!token;
       },
-      error: err => {
-        if (err.status === 404) {
-          this.isPurchased = false;
-        } else {
-          console.error('Error checking purchase', err);
-          this.isPurchased = false;
-        }
+      error: () => {
+        this.isPurchased = false;
       }
     });
   }
 
+
   onActionButtonClick(): void {
     if (!this.tour?.id) return;
 
-    if (this.isPurchased) {
-      this.router.navigate(['/tour-session', this.tour.id]);
-    } else {
+    if (this.isPurchased) this.router.navigate(['/tour-session', this.tour.id]);
+
+    else {
       this.cartService.addToCart(this.touristId, this.tour.id).subscribe({
-        next: () => {
-          alert('Tour added to cart. You can now start it after checkout.');
-        },
-        error: err => console.error('Error adding to cart', err)
+        next: () => this.toastService.info("Tour added to cart. Please proceed to checkout so you may start the tour."),
+        error: err => {
+          if (err.status === 409) this.toastService.info('Tour is already in your cart');
+          else {
+            this.toastService.error('Failed to add tour to cart');
+          }
+        }
       });
     }
   }
@@ -217,7 +249,7 @@ export class TourDetailComponent implements OnInit {
                 id: review.id,
                 grade: review.grade,
                 comment: review.comment || '',
-                images: review.images?.map(img => 
+                images: review.images?.map(img =>
                   typeof img === 'string' ? { data: img, contentType: 'image/jpeg' } : img
                 ),
                 reviewTime: review.reviewTime,
@@ -230,10 +262,23 @@ export class TourDetailComponent implements OnInit {
           }
         }
       },
-      error: err => {
-        console.error('Error checking review button state', err);
+      error: () => {
       }
-      
+
     });
   }
+
+  isTourWithThumbnail(tour: TourDisplay): tour is TourDisplay & { thumbnailPath: string } {
+    return (tour as any).thumbnailPath !== undefined && !!(tour as any).thumbnailPath;
+  }
+  getThumbnailUrl(): string {
+    if (!this.tour) return '';
+
+    const id = (this.tour as any).id;
+    const path = (this.tour as any).thumbnailPath;
+
+    return this.tourAuthoringService.getThumbnailUrl(id, path);
+  }
+
+
 }

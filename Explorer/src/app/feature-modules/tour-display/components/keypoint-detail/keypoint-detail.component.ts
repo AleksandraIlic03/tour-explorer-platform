@@ -12,6 +12,7 @@ export class KeyPointDetailComponent implements OnInit {
   keyPoint: KeyPointDisplay | null = null;
   loading = true;
   errorMessage: string | null = null;
+  lightboxOpen = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -39,7 +40,6 @@ export class KeyPointDetailComponent implements OnInit {
         this.loading = false;
       },
       error: (err) => {
-        console.error('Error loading keypoint:', err);
         this.errorMessage = err.message;
         this.loading = false;
       }
@@ -52,12 +52,19 @@ export class KeyPointDetailComponent implements OnInit {
   }
 
   onImageError(event: any): void {
-    console.error('Image failed to load');
     event.target.style.display = 'none';
   }
 
   goBack(): void {
     const tourId = this.route.snapshot.paramMap.get('tourId');
     this.router.navigate(['/public/tours', tourId]);
+  }
+
+  openLightbox(): void {
+    this.lightboxOpen = true;
+  }
+
+  closeLightbox(): void {
+    this.lightboxOpen = false;
   }
 }

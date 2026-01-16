@@ -1,0 +1,27 @@
+<div class="tour-list-container">
+  <div class="tour-list-header">
+    <div>
+        <h1>Manage Tours</h1>
+        <p>Manage your tours with ease. Create new tours, refine the details, publish them for others to discover, or archive them when they're no longer active.</p>
+    </div>
+
+    <button mat-raised-button color="primary" (click)="onSalesClicked()">Manage Sales</button>
+    <button mat-raised-button color="primary" (click)="onAddClicked()">Create Tour</button>
+  </div>
+
+  <app-ai-chatbot [tourNames]="tourNames" [keyPoints]="selectedTour?.keyPoints ?? []" (chatToggled)="onChatToggled($event)"></app-ai-chatbot>
+
+  <div class="tour-list">
+    <app-tour-card *ngFor="let tour of tours"
+        [tour]="tour" [authorTours]="true"
+        (editTour)="onEditClicked($event)" (deleteTour)="deleteTour($event)"
+        (publishTour)="publishTour($event)" (archiveTour)="archiveTour($event)" (reactivateTour)="reactivateTour($event)">   
+    </app-tour-card>
+  </div>
+
+  <div class="tour-list-empty" *ngIf="tours.length === 0" (click)="onAddClicked()">
+    <mat-icon>add_circle_outline</mat-icon>
+    <h3>You haven't created any tours</h3>
+    <p>Create your first tour to start sharing new experiences</p>
+  </div>
+</div>

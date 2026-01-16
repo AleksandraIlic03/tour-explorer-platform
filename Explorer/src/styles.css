@@ -231,7 +231,7 @@ mat-toolbar.subheader .mat-mdc-raised-button.mat-primary:hover {
 
 .mat-mdc-raised-button:not(.mat-primary):not(.mat-accent),
 .mat-mdc-button:not(.mat-primary):not(.mat-accent) {
-  border: 1px solid rgba(100, 116, 139, 0.4) !important;
+  border: 1px solid #64748b66 !important;
   color: var(--text-medium) !important;
 }
 
@@ -240,3 +240,17 @@ mat-toolbar.subheader .mat-mdc-raised-button.mat-primary:hover {
   border-color: var(--primary-color) !important;
   color: var(--primary-color) !important;
 }
+
+a {
+  text-decoration: none;
+  color: var(--primary-color);
+  font-weight: 500;
+  font-family: var(--font);
+  transition: all 0.2s ease-in-out;
+}
+
+a:hover {
+  border-color: var(--text-dark);
+  color: var(--primary-color);
+}
+

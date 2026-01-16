@@ -2,7 +2,6 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { BlogPost } from '../../models/blog.model';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { environment } from 'src/env/environment';
 import { BlogService } from '../../services/blog.service';
 
 @Component({
@@ -26,14 +25,9 @@ export class BlogCardComponent {
     this.user = this.authService.user$.getValue();
 
     if (this.blog.images?.length) {
-      this.blog.images.forEach(img => {
-        if (img.id != null) {
-          this.blogService.getImageBlob(img.id).subscribe(blob => {
-            const url = URL.createObjectURL(blob);
-            this.imageUrls.push(url);
-          });
-        }
-      });
+      this.imageUrls = this.blog.images
+        .filter(img => img.url)
+        .map(img => this.blogService.getFullImageUrl(img.url!));
     }
   }  nextImage(event: Event): void {
     event.stopPropagation();

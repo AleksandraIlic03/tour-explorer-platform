@@ -18,7 +18,7 @@ import { JwtInterceptor } from './infrastructure/auth/jwt/jwt.interceptor';
 import { SharedModule } from './shared/shared.module';
 import { ConfirmComponent } from './shared/toasts/confirm-toast/confirm.component';
 import { ToastComponent } from './shared/toasts/notification-toast/toast.component';
-
+import { TourManualModule } from './feature-modules/tour-manual/tour-manual.module';
 @NgModule({
   declarations: [
     AppComponent,
@@ -40,6 +40,7 @@ import { ToastComponent } from './shared/toasts/notification-toast/toast.compone
     AuthModule,
     HttpClientModule,
     SharedModule,
+    TourManualModule
   ],
   providers: [
     {

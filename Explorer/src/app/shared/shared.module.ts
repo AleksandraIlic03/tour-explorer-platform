@@ -2,15 +2,19 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MapComponent } from './map/map.component';
 import { FormsModule } from '@angular/forms';
+import { TourCardComponent } from './tour-card/tour-card.component';
+import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 
 @NgModule({
   declarations: [
-    MapComponent
+    MapComponent,
+    TourCardComponent
   ],
   imports: [
     CommonModule,
-    FormsModule
-  ], 
-  exports: [MapComponent, FormsModule]
+    FormsModule,
+    MaterialModule
+  ],
+  exports: [MapComponent, FormsModule, TourCardComponent, CommonModule, MaterialModule]
 })
 export class SharedModule { }

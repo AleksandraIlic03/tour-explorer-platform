@@ -20,8 +20,8 @@ export class BlogListComponent implements OnInit {
   user: User;
   
   selectedTab: string = 'all'; // 'all', 'myBlogs', 'myDrafts', 'Published', 'Archived', 'Active', 'Famous'
-  scopeTabs: string[] = ['My Blogs', 'My Drafts'];
-  statusTabs: string[] = ['All','Published', 'Archived', 'Active', 'Famous'];
+  scopeTabs: string[] = ['All Blogs', 'My Blogs', 'My Drafts'];
+  statusTabs: string[] = ['Published', 'Archived', 'Active', 'Famous'];
 
   constructor(private blogService: BlogService, private authService: AuthService, private router: Router, private route: ActivatedRoute) { }
 
@@ -61,7 +61,6 @@ export class BlogListComponent implements OnInit {
           blog.id 
             ? this.blogService.getImagesByBlogId(blog.id).pipe(
                 catchError(err => {
-                  console.error(`Failed to load images for blog ${blog.id}:`, err);
                   return of([]);
                 })
               )
@@ -77,7 +76,6 @@ export class BlogListComponent implements OnInit {
             this.filteredBlogs = [...this.blogs];
           },
           error: (err) => {
-            console.error('Error loading images for drafts:', err);
             this.blogs = draftBlogs;
             this.filteredBlogs = [...this.blogs];
           }
@@ -126,7 +124,6 @@ export class BlogListComponent implements OnInit {
           blog.id 
             ? this.blogService.getImagesByBlogId(blog.id).pipe(
                 catchError(err => {
-                  console.error(`Failed to load images for blog ${blog.id}:`, err);
                   return of([]);
                 })
               )
@@ -146,7 +143,6 @@ export class BlogListComponent implements OnInit {
             }
           },
           error: (err) => {
-            console.error('Error loading images:', err);
             this.blogs = sortedBlogs;
             if (status === 'All') {
               this.filteredBlogs = [...this.blogs];
@@ -174,7 +170,6 @@ export class BlogListComponent implements OnInit {
           blog.id 
             ? this.blogService.getImagesByBlogId(blog.id).pipe(
                 catchError(err => {
-                  console.error(`Failed to load images for blog ${blog.id}:`, err);
                   return of([]);
                 })
               )
@@ -187,7 +182,6 @@ export class BlogListComponent implements OnInit {
               blog.images = imagesArray[index];
             });
             this.blogs = myBlogs;
-            // Apply status filter
             if (status === 'All') {
               this.filteredBlogs = [...this.blogs];
             } else {
@@ -195,7 +189,6 @@ export class BlogListComponent implements OnInit {
             }
           },
           error: (err) => {
-            console.error('Error loading images for my blogs:', err);
             this.blogs = myBlogs;
             if (status === 'All') {
               this.filteredBlogs = [...this.blogs];

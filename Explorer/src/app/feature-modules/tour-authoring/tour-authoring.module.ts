@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TourFormComponent } from './tour-form/tour-form.component';
+import { TourFormComponent } from './components/tour-form/tour-form.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ToursComponent } from './tours/tours.component';
+import { ToursComponent } from './components/tours/tours.component';
 import { MatSelectModule } from '@angular/material/select';
-import { TagSelectorComponent } from './tag-selector/tag-selector.component';
+import { TagSelectorComponent } from './components/tag-selector/tag-selector.component';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatAutocompleteModule } from '@angular/material/autocomplete';
@@ -14,13 +14,25 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatTabsModule } from '@angular/material/tabs';
 import { DragDropModule } from '@angular/cdk/drag-drop';
-import { KeyPointFormComponent } from './key-point-form/key-point-form.component';
-import { KeyPointListComponent } from './key-point-list/key-point-list.component';
-import { TourEditComponent } from './tour-edit/tour-edit.component';
-import { TourCreateComponent } from './tour-create/tour-create.component';
+import { KeyPointFormComponent } from './components/key-point-form/key-point-form.component';
+import { KeyPointListComponent } from './components/key-point-list/key-point-list.component';
+import { TourEditComponent } from './components/tour-edit/tour-edit.component';
+import { TourCreateComponent } from './components/tour-create/tour-create.component';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+
+import { TourSaleComponent } from './components/tour-sales/tour-sales.component';
+import { TourSaleFormComponent } from './components/tour-sale-form/tour-sale-form.component';
+import { TourSaleCreateComponent } from './components/tour-sale-create/tour-sale-create.component';
+import { TourSelectorComponent } from './components/tour-selector/tour-selector.component';
+import { MatNativeDateModule } from '@angular/material/core';
+import { MatMomentDateModule } from '@angular/material-moment-adapter';
+import { TourSaleEditComponent } from './components/tour-sale-edit/tour-sale-edit.component';
+import { AiChatbotComponent } from './ai-chatbot/ai-chatbot.component';
+import { AuthorAnalyticsComponent } from './components/author-analytics/author-analytics.component';
+import { NgChartsModule } from 'ng2-charts';
+
 
 @NgModule({
   declarations: [
@@ -30,7 +42,15 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     KeyPointFormComponent,
     KeyPointListComponent,
     TourEditComponent,
-    TourCreateComponent
+    TourCreateComponent,
+
+    TourSaleComponent,
+    TourSaleFormComponent,
+    TourSaleCreateComponent,
+    TourSelectorComponent,
+    TourSaleEditComponent,
+    AiChatbotComponent,
+    AuthorAnalyticsComponent
   ],
   imports: [
     CommonModule,
@@ -48,12 +68,17 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
     DragDropModule,
     MatProgressSpinnerModule,
     SharedModule,
-    MatCheckboxModule
+    MatCheckboxModule,
+    MatNativeDateModule,
+    MatMomentDateModule,
+    NgChartsModule
   ],
   exports: [
     ToursComponent,
     TourFormComponent,
-    TagSelectorComponent
+    TourSaleFormComponent,
+    TagSelectorComponent,
+    TourSelectorComponent
   ]
 })
 export class TourAuthoringModule { }

@@ -136,9 +136,6 @@ export class ReviewFormComponent implements OnInit {
           this.router.navigate([`/public/tours/${this.tourId}`]);
         },
         error: (error) => {
-          console.error('Error updating review:', error);
-          console.error('Error response:', error.error);
-          // Pokušajte da pročitate detalje greške
           if (error.error) {
             alert(`Failed to update review: ${JSON.stringify(error.error)}`);
           } else {
@@ -152,9 +149,6 @@ export class ReviewFormComponent implements OnInit {
           this.router.navigate([`/public/tours/${this.tourId}`]);
         },
         error: (error) => {
-          console.error('Error adding review:', error);
-          console.error('Error response:', error.error);
-          // Pokušajte da pročitate detalje greške
           if (error.error) {
             alert(`Failed to add review: ${JSON.stringify(error.error)}`);
           } else {

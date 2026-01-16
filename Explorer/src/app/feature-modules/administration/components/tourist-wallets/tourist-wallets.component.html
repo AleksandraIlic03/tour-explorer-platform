@@ -1,0 +1,58 @@
+<div class="tourist-wallets-container">
+  <div class="header">
+    <h2>Tourist Wallets</h2>
+  </div>
+
+  <div class="wallets-table" *ngIf="!isLoading && tourists.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Profile</th>
+          <th>Username</th>
+          <th>Full Name</th>
+          <th>Balance (AC)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let tourist of tourists">
+          <td>
+            <img
+              [src]="tourist.profileImagePath ? getFullImageUrl(tourist.profileImagePath) : 'assets/images/default-avatar.jpg'"
+              alt="Profile"
+              class="profile-image"
+            >
+          </td>
+          <td>
+            <a [routerLink]="['/profile', tourist.id]" [queryParams]="{ publicView: true }" class="username-link">
+              {{ tourist.username }}
+            </a>
+          </td>
+
+          <td>
+            <a [routerLink]="['/profile', tourist.id]" [queryParams]="{ publicView: true }" class="username-link">
+              {{ tourist.fullName }}
+            </a>
+          </td>
+
+          <td class="balance-cell">
+            <span class="balance-amount">{{ formatBalance(tourist.balance) }}</span>
+          </td>
+          <td class="actions">
+            <button mat-raised-button color="primary" (click)="onAddCredit(tourist)">
+              Add Credit
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">
+    <p>Loading tourists...</p>
+  </div>
+
+  <div class="no-data" *ngIf="!isLoading && tourists.length === 0">
+    <p>No tourists found.</p>
+  </div>
+</div>

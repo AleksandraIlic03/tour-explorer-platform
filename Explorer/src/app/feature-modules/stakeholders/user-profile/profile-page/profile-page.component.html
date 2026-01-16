@@ -1,0 +1,114 @@
+<div class="profile-container" *ngIf="!isLoading">
+  <div class="profile-card" *ngIf="profile">
+    <div class="profile-header">
+      <h1 *ngIf="!publicView">My Profile</h1>
+      <h1 *ngIf="publicView">{{ profile.name }}'s Profile</h1>
+      <div class="header-buttons">
+        <button *ngIf="!publicView" class="edit-button" routerLink="/profile/edit">
+          Edit Profile
+        </button>
+        <button *ngIf="publicView && profile.id !== currentUserId && isFollowing" class="edit-button" (click)="onUnfollowClick()">
+          Unfollow
+        </button>
+        <button *ngIf="publicView && profile.id !== currentUserId && isFollowing" class="message-button" [routerLink]="['/stakeholders/messages', profile.id]">
+          Send Message
+        </button>
+        <button *ngIf="publicView && profile.id !== currentUserId && !isFollowing" class="edit-button" (click)="onFollowClick()">
+          Follow
+        </button>
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <div class="profile-image-section">
+        <div class="image-wrapper">
+          <img *ngIf="profileImageUrl" [src]="profileImageUrl"
+            alt="Profile picture" class="profile-image">
+          <div *ngIf="!profileImageUrl" class="no-image">
+            <span class="no-image-icon">👤</span>
+          </div>
+        </div>
+
+        <div class="profile-following">
+          <div (click)="onFollowListClick(true)"> {{ formatFollowers(followers.length) }} followers</div>
+          <div (click)="onFollowListClick(false)"> {{ formatFollowers(following.length) }} following</div>
+        </div>
+      </div>
+
+      <div class="profile-details">
+        <div class="detail-group">
+          <label>Name:</label>
+          <p>{{ profile.name }}</p>
+        </div>
+
+        <div class="detail-group">
+          <label>Surname:</label>
+          <p>{{ profile.surname }}</p>
+        </div>
+
+        <div class="detail-group">
+          <label>Email:</label>
+          <p>{{ profile.email }}</p>
+        </div>
+
+        <div class="detail-group" *ngIf="profile.biography">
+          <label>Biography:</label>
+          <p class="biography">{{ profile.biography }}</p>
+        </div>
+
+        <div class="detail-group" *ngIf="profile.motto">
+          <label>Motto:</label>
+          <p class="motto">"{{ profile.motto }}"</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- XP Progress Section -->
+  <div class="xp-section" *ngIf="profile">
+    <h2>Level & Experience</h2>
+    <div class="xp-content">
+      <div class="level-badge">
+        <span class="level-number">{{ profile.level }}</span>
+        <span class="level-label">Level</span>
+      </div>
+      <div class="xp-progress">
+        <div class="xp-info">
+          <span>{{ profile.experiencePoints }} / {{ profile.experiencePoints + profile.xpForNextLevel }} XP</span>
+          <span class="xp-remaining">{{ profile.xpForNextLevel }} XP to Level {{ profile.level + 1 }}</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getXpPercentage()"></div>
+        </div>
+        <div class="xp-percentage">{{ getXpPercentage().toFixed(1) }}%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="statistics-container">
+    <div class="statistics-section" *ngIf="statistics">
+      <h2>Tour Statistics</h2>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <label>Purchased Tours:</label>
+          <p>{{ statistics.purchasedToursCount }}</p>
+        </div>
+        <div class="stat-item">
+          <label>Completed Tours:</label>
+          <p>{{ statistics.completedToursCount }}</p>
+        </div>
+        <div class="stat-item" *ngIf="statistics.mostCommonDifficulty">
+          <label>Most Common Difficulty:</label>
+          <p>{{ statistics.mostCommonDifficulty }}</p>
+        </div>
+        <div class="stat-item" *ngIf="statistics.mostCommonTag">
+          <label>Most Common Tag:</label>
+          <p>{{ statistics.mostCommonTag }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="error-message" *ngIf="errorMessage">
+      <p>{{ errorMessage }}</p>
+    </div>
+  </div>

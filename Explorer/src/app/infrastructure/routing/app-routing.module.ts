@@ -6,32 +6,45 @@ import { RegistrationComponent } from '../auth/registration/registration.compone
 import { AuthGuard } from '../auth/auth.guard';
 
 // Administration
-import { EquipmentComponent } from 'src/app/feature-modules/administration/equipment/equipment.component';
-import { MonumentComponent } from 'src/app/feature-modules/administration/monument/monument.component';
-import { UserManagementComponent } from 'src/app/feature-modules/administration/user-management/user-management.component';
-import { RatingsOverviewComponent } from 'src/app/feature-modules/administration/ratings-overview/ratings-overview.component';
-import { FacilitiesComponent } from 'src/app/feature-modules/administration/facilities/facilities.component';
+import { EquipmentComponent } from 'src/app/feature-modules/administration/components/equipment/equipment.component';
+import { MonumentComponent } from 'src/app/feature-modules/administration/components/monument/monument.component';
+import { UserManagementComponent } from 'src/app/feature-modules/administration/components/user-management/user-management.component';
+import { RatingsOverviewComponent } from 'src/app/feature-modules/administration/components/ratings-overview/ratings-overview.component';
+import { FacilitiesComponent } from 'src/app/feature-modules/administration/components/facilities/facilities.component';
+import { TouristWalletsComponent } from 'src/app/feature-modules/administration/components/tourist-wallets/tourist-wallets.component';
 
 // Stakeholders
-import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/profile-page/profile-page.component';
-import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/pages/edit-profile-page/edit-profile-page.component';
-import { RatingsComponent } from 'src/app/feature-modules/stakeholders/ratings/ratings.component';
-import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholders/tourist-preferences/tourist-preferences.component';
-import { DiaryListComponent } from 'src/app/feature-modules/stakeholders/diary-list/diary-list.component';
-import { DiaryFormComponent } from 'src/app/feature-modules/stakeholders/diary-form/diary-form.component';
-import { DiaryDetailsComponent } from 'src/app/feature-modules/stakeholders/diary-details/diary-details.component';
+import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/user-profile/profile-page/profile-page.component';
+import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/user-profile/edit-profile-page/edit-profile-page.component';
+import { RatingsComponent } from 'src/app/feature-modules/stakeholders/components/ratings/ratings.component';
+import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholders/components/tourist-preferences/tourist-preferences.component';
+import { DiaryListComponent } from 'src/app/feature-modules/stakeholders/components/diary-list/diary-list.component';
+import { DiaryFormComponent } from 'src/app/feature-modules/stakeholders/components/diary-form/diary-form.component';
+import { DiaryDetailsComponent } from 'src/app/feature-modules/stakeholders/components/diary-details/diary-details.component';
 
 // Tours
-import { ToursComponent } from 'src/app/feature-modules/tour-authoring/tours/tours.component';
-import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/tour-edit/tour-edit.component';
-import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/tour-create/tour-create.component';
-import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/session-view/session-view.component';
+import { ToursComponent } from 'src/app/feature-modules/tour-authoring/components/tours/tours.component';
+import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/components/tour-edit/tour-edit.component';
+import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-create/tour-create.component';
+import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/components/session-view/session-view.component';
+import { AuthorAnalyticsComponent } from 'src/app/feature-modules/tour-authoring/components/author-analytics/author-analytics.component';
 
 // Notifications
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
+import { AllProfilesComponent } from 'src/app/feature-modules/stakeholders/user-profile/all-profiles/all-profiles.component';
 
+// Tour Sales
+import { TourSaleComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sales/tour-sales.component';
+import { TourSaleCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sale-create/tour-sale-create.component';
+import { TourSaleEditComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sale-edit/tour-sale-edit.component';
+
+
+import { CouponComponent } from 'src/app/feature-modules/marketplace/coupon/components/coupon.component';
+// Marketplace
+import { BundlesComponent } from 'src/app/feature-modules/marketplace/bundles/bundles.component';
 
 const routes: Routes = [
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
 
   // Auth
@@ -42,7 +55,10 @@ const routes: Routes = [
   { path: 'profile', component: ProfilePageComponent, canActivate: [AuthGuard] },
   { path: 'profile/edit', component: EditProfilePageComponent, canActivate: [AuthGuard] },
   { path: 'clubs', loadChildren: () => import('src/app/feature-modules/stakeholders/stakeholders-module').then(m => m.StakeholdersModule) },
-
+  { path: 'stakeholders', loadChildren: () => import('src/app/feature-modules/stakeholders/stakeholders-module').then(m => m.StakeholdersModule), canActivate: [AuthGuard] },
+  { path: 'profile/:id', component: ProfilePageComponent, data: { publicView: true}},
+  { path: 'send-message', component: AllProfilesComponent, canActivate: [AuthGuard] },
+  
   // Notifications
   { path: 'notifications', component: NotificationsPageComponent, canActivate: [AuthGuard] },
 
@@ -52,6 +68,13 @@ const routes: Routes = [
   { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
   { path: 'admin/ratings', component: RatingsOverviewComponent, canActivate: [AuthGuard] },
   { path: 'facilities', component: FacilitiesComponent, canActivate: [AuthGuard] },
+  { path: 'tourist-wallets', component: TouristWalletsComponent, canActivate: [AuthGuard] },
+
+  // Challenges (admin and tourist)
+  { path: 'administration/challenges', loadChildren: () => import('src/app/feature-modules/challenges/challenges.module').then(m => m.ChallengesModule), canActivate: [AuthGuard] },
+  { path: 'tourist/challenges', loadChildren: () => import('src/app/feature-modules/challenges/challenges.module').then(m => m.ChallengesModule), canActivate: [AuthGuard]},
+
+  { path: 'challenges', loadChildren: () => import('src/app/feature-modules/challenges/challenges.module').then(m => m.ChallengesModule), canActivate: [AuthGuard] },
 
   // Ratings (turista/autor)
   { path: 'ratings', component: RatingsComponent },
@@ -60,6 +83,13 @@ const routes: Routes = [
   { path: 'tours', component: ToursComponent, canActivate: [AuthGuard] },
   { path: 'tours/new', component: TourCreateComponent, canActivate: [AuthGuard] },
   { path: 'tours/:id/edit', component: TourEditComponent, canActivate: [AuthGuard] },
+
+  { path: 'tours/sales', component: TourSaleComponent, canActivate: [AuthGuard] },
+  { path: 'tours/sales/new', component: TourSaleCreateComponent, canActivate: [AuthGuard] },
+  { path: 'tours/sales/:id/edit', component: TourSaleEditComponent, canActivate: [AuthGuard] },
+
+  { path: 'tours/search', loadChildren: () => import('src/app/feature-modules/tour-search/tour-search.module').then(m => m.TourSearchModule) },
+
 
   // Tour Map Module
   {
@@ -103,7 +133,16 @@ const routes: Routes = [
     { path: 'public/tours', loadChildren: () => import('src/app/feature-modules/tour-display/tour-display.module').then(m => m.TourDisplayModule), canActivate: [AuthGuard] },
 
   // Tour review
-  { path: 'tours/:tourId/review', loadChildren: () => import('src/app/feature-modules/tour-display/review-form.module').then(m => m.ReviewFormModule), canActivate: [AuthGuard]}
+  { path: 'tours/:tourId/review', loadChildren: () => import('src/app/feature-modules/tour-display/review-form.module').then(m => m.ReviewFormModule), canActivate: [AuthGuard]},
+
+  // Author Analytics
+  { path: 'author/analytics', component: AuthorAnalyticsComponent, canActivate: [AuthGuard] },
+
+   // Coupons
+  { path: 'coupons', component: CouponComponent, canActivate: [AuthGuard] },
+
+  // Marketplace
+  { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { role: 'author' }}
 
 ];
 
