@@ -2,6 +2,7 @@
   <div class="header">
     <h2>Challenges Management</h2>
     <button mat-raised-button color="primary" (click)="onCreateNew()">
+      <mat-icon>add</mat-icon>
       Create New Challenge
     </button>
   </div>
@@ -28,8 +29,12 @@
             </span>
           </td>
           <td class="actions">
-            <button mat-raised-button color="primary" (click)="onEdit(challenge)">Edit</button>
-            <button mat-raised-button color="accent" (click)="onDelete(challenge.id!)">Delete</button>
+            <button mat-icon-button color="primary" (click)="onEdit(challenge)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="accent" (click)="onDelete(challenge.id!)">
+              <mat-icon>delete</mat-icon>
+            </button>
           </td>
         </tr>
       </tbody>

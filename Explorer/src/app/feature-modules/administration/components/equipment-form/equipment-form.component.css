@@ -1,10 +1,33 @@
-div {
-    width: 400px;
-    display:flex;
-    gap: 20px;
-    flex-direction: column;
+.equipment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
-.mat-icon {
-    vertical-align: middle;
+.form-header {
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 12px;
+}
+
+.form-header h3 {
+  margin: 0;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-start;
 }

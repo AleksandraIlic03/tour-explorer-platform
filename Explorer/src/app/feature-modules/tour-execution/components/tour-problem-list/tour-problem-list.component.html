@@ -2,6 +2,7 @@
   <div class="header">
     <h2>Reported Problems</h2>
     <button *ngIf="user && user.role === 'tourist'" mat-raised-button color="primary" (click)="onCreateNew()">
+      <mat-icon>add</mat-icon>
       Report New Problem
     </button>
   </div>
@@ -27,8 +28,12 @@
           </td>
           <td class="actions">
             <button *ngIf="user && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')" mat-raised-button (click)="onViewComments(problem)">Details</button>
-            <button *ngIf="user && user.role === 'tourist'" mat-raised-button color="primary" (click)="onEdit(problem)">Edit</button>
-            <button *ngIf="user && user.role === 'tourist'" mat-raised-button color="accent" (click)="onDelete(problem.id!)">Delete</button>
+            <button *ngIf="user && user.role === 'tourist'" mat-icon-button color="primary" (click)="onEdit(problem)">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button *ngIf="user && user.role === 'tourist'" mat-icon-button color="accent" (click)="onDelete(problem.id!)">
+              <mat-icon>delete</mat-icon>
+            </button>
           </td>
         </tr>
       </tbody>

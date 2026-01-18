@@ -97,18 +97,6 @@
   gap: 8px;
 }
 
-.header-actions button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.header-actions button mat-icon {
-  font-size: 18px;
-  width: 18px;
-  height: 18px;
-}
-
 .edit-mode-header {
   display: flex;
   align-items: center;
@@ -263,16 +251,8 @@
   align-items: center;
 }
 
-.form-actions button {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .form-actions button mat-icon {
-  font-size: 20px;
-  width: 20px;
-  height: 20px;
+  margin-right: 4px;
 }
 
 /* Other users' ratings section */
@@ -310,7 +290,9 @@
 }
 
 .rating-card-compact:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-color: var(--primary-color);
+  transition: all 0.2s ease;
 }
 
 .rating-header-compact {

@@ -7,8 +7,12 @@
     <div class="header-row">
       <h2>{{ diary.name }}</h2>
       <div class="actions">
-        <button type="button" (click)="onEdit()" class="btn-edit">Edit</button>
-        <button type="button" (click)="onDelete()" class="btn-delete" [disabled]="isDeleting">
+        <button mat-raised-button color="primary" (click)="onEdit()" class="btn-edit">
+          <mat-icon>edit</mat-icon>
+          Edit
+        </button>
+        <button mat-raised-button color="warn" (click)="onDelete()" class="btn-delete" [disabled]="isDeleting">
+          <mat-icon>delete</mat-icon>
           {{ isDeleting ? 'Deleting...' : 'Delete' }}
         </button>
       </div>

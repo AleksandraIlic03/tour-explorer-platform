@@ -1,7 +1,6 @@
 <div class="ratings-container">
   <div class="header">
     <h2>
-      <mat-icon>star_rate</mat-icon>
       Application Ratings
     </h2>
   </div>
@@ -83,18 +82,17 @@
     <!-- Action buttons -->
     <div class="form-actions">
       <button 
-        mat-mdc-raised-button
-        color="primary"
+        mat-mdc-button
         *ngIf="!userRating || editingRating" 
-        (click)="onSubmit()">
-        <mat-icon>{{ editingRating ? 'save' : 'check' }}</mat-icon>
+        (click)="onSubmit()"
+        class="submit-button">
         {{ editingRating ? 'Save Changes' : 'Submit Rating' }}
       </button>
       <button 
         mat-mdc-button
         *ngIf="editingRating" 
-        (click)="onCancel()">
-        <mat-icon>close</mat-icon>
+        (click)="onCancel()"
+        class="cancel-button">
         Cancel
       </button>
     </div>

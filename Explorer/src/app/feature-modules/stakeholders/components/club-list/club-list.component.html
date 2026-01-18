@@ -18,7 +18,10 @@
         My Clubs
       </button>
     </div>
-    <button routerLink="new" mat-raised-button color="primary" class="create-btn" *ngIf="currentUserRole === 'tourist'">Create Club</button>
+    <button routerLink="new" mat-raised-button color="primary" class="create-btn" *ngIf="currentUserRole === 'tourist'">
+      <mat-icon>add</mat-icon>
+      Create Club
+    </button>
   </div>
 
   <div *ngIf="loading" class="loading-msg">Loading clubs...</div>
