@@ -1,27 +1,53 @@
-<div class="admin-ratings-container">
-  <h2>List of All Ratings and Comments</h2>
-
-  <div *ngIf="ratings.length === 0" class="empty-message">
-    There are currently no ratings in the system.
+<div class="ratings-container">
+  <div class="header">
+    <h2>Ratings and Comments</h2>
+    <div class="average-score" *ngIf="ratings.length > 0">
+      <mat-icon>star</mat-icon>
+      <span>Average: {{ getAverageScore() }} / 5</span>
+    </div>
   </div>
 
-  <div *ngIf="ratings.length > 0" class="ratings-list">
-    <div *ngFor="let rating of ratings" class="rating-row">
-      <div class="rating-cell">
-        <strong>User:</strong>
-          <a *ngIf="rating.username" 
-            [routerLink]="['/profile', rating.userId]" 
-            [queryParams]="{ publicView: true }" 
-            class="username-link">
-            {{ rating.username }}
-          </a>
-      </div>
-      <div class="rating-cell">
-        <strong>Rating:</strong> {{ rating.score }} / 5
-      </div>
-      <div class="rating-cell comment">
-        <strong>Comment:</strong> {{ rating.comment || 'No comment' }}
-      </div>
-    </div>
+  <div class="ratings-table" *ngIf="!isLoading && ratings.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>User</th>
+          <th>Rating</th>
+          <th>Comment</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let rating of ratings">
+          <td>
+            <a *ngIf="rating.username" 
+              [routerLink]="['/profile', rating.userId]" 
+              [queryParams]="{ publicView: true }" 
+              class="username-link">
+              {{ rating.username }}
+            </a>
+            <span *ngIf="!rating.username" class="text-muted">Unknown User</span>
+          </td>
+          <td>
+            <div class="rating-display">
+              <mat-icon class="star-icon">star</mat-icon>
+              <span class="rating-value">{{ rating.score }} / 5</span>
+            </div>
+          </td>
+          <td>
+            <span class="comment-text">{{ rating.comment || 'No comment' }}</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="loading" *ngIf="isLoading">
+    <mat-icon>hourglass_empty</mat-icon>
+    <p>Loading ratings...</p>
+  </div>
+
+  <div class="no-data" *ngIf="!isLoading && ratings.length === 0">
+    <mat-icon>inbox</mat-icon>
+    <p>There are currently no ratings in the system.</p>
   </div>
 </div>

@@ -1,31 +1,45 @@
 <div class="ratings-container">
-  <h2 class="page-title">📊 Application Ratings</h2>
-
-  <div *ngIf="message" [class]="isError ? 'message error' : 'message success'">
-    {{ message }}
+  <div class="header">
+    <h2>
+      <mat-icon>star_rate</mat-icon>
+      Application Ratings
+    </h2>
   </div>
 
-  <!-- Jedinstvena kartica za ocenjivanje -->
+  <div *ngIf="message" [class]="isError ? 'message error' : 'message success'">
+    <mat-icon>{{ isError ? 'error' : 'check_circle' }}</mat-icon>
+    <span>{{ message }}</span>
+  </div>
+
+  <!-- User's rating card -->
   <div class="rating-card-main">
-    <!-- Header sa Edit/Delete dugmićima (samo ako postoji ocena i nije u edit modu) -->
+    <!-- Header with Edit/Delete buttons (only if rating exists and not in edit mode) -->
     <div class="card-header" *ngIf="userRating && !editingRating">
-      <h3>✅ Your Rating</h3>
+      <h3>
+        <mat-icon>check_circle</mat-icon>
+        Your Rating
+      </h3>
       <div class="header-actions">
-        <button class="btn-edit" (click)="startEdit(userRating)">✏️ Edit</button>
-        <button class="btn-delete" (click)="deleteRating(userRating.id)">🗑️ Delete</button>
+        <button mat-icon-button color="primary" (click)="startEdit(userRating)" matTooltip="Edit Rating">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteRating(userRating.id)" matTooltip="Delete Rating">
+          <mat-icon>delete</mat-icon>
+        </button>
       </div>
     </div>
 
-    <!-- Edit badge kada je u edit modu -->
+    <!-- Edit mode header -->
     <div class="edit-mode-header" *ngIf="editingRating">
-      <span class="edit-badge">✏️ Editing Your Rating</span>
+      <mat-icon>edit</mat-icon>
+      <span>Editing Your Rating</span>
     </div>
 
-    <!-- Sekcija sa zvezdicama -->
+    <!-- Stars section -->
     <div class="stars-section">
-      <label class="stars-label">Rate the Application:</label>
+      <label class="stars-label">Your Rating:</label>
       <div class="stars-container">
-        <span 
+        <mat-icon
           *ngFor="let star of [1,2,3,4,5]" 
           class="star"
           [class.filled]="star <= currentScore"
@@ -34,67 +48,82 @@
           (click)="!userRating || editingRating ? setRating(star) : null"
           (mouseenter)="!userRating || editingRating ? hoveredStar = star : null"
           (mouseleave)="!userRating || editingRating ? hoveredStar = 0 : null">
-          ★
-        </span>
+          {{ (star <= currentScore || (!userRating || editingRating ? star <= hoveredStar : false)) ? 'star' : 'star_border' }}
+        </mat-icon>
       </div>
-      <div class="rating-text">{{ currentScore }}/5</div>
+      <div class="rating-text">{{ currentScore }} / 5</div>
     </div>
 
-    <!-- Sekcija za komentar -->
+    <!-- Comment section -->
     <div class="comment-section">
-      <label for="comment">Comment (optional):</label>
-      <textarea 
-        *ngIf="!userRating || editingRating"
-        id="comment" 
-        [(ngModel)]="currentComment" 
-        name="comment" 
-        rows="4" 
-        placeholder="Share your thoughts about the application..."></textarea>
+      <mat-form-field appearance="outline" class="full-width" *ngIf="!userRating || editingRating">
+        <mat-label>Comment (optional)</mat-label>
+        <textarea 
+          matInput
+          [(ngModel)]="currentComment" 
+          name="comment" 
+          rows="4" 
+          placeholder="Share your thoughts about the application..."></textarea>
+      </mat-form-field>
       
-      <!-- Prikaz komentara kada nije u edit modu -->
+      <!-- Display comment when not in edit mode -->
       <div class="comment-display" *ngIf="userRating && !editingRating && currentComment">
+        <mat-icon>chat_bubble_outline</mat-icon>
         <p>{{ currentComment }}</p>
       </div>
     </div>
 
     <!-- Metadata -->
     <div class="rating-meta" *ngIf="userRating && !editingRating">
+      <mat-icon>schedule</mat-icon>
       <span class="time-info">{{ (userRating.updatedAt || userRating.createdAt) | date:'medium' }}</span>
       <span *ngIf="userRating.updatedAt" class="edited-label">(edited)</span>
     </div>
 
-    <!-- Akcioni dugmići -->
+    <!-- Action buttons -->
     <div class="form-actions">
       <button 
+        mat-mdc-raised-button
+        color="primary"
         *ngIf="!userRating || editingRating" 
-        (click)="onSubmit()" 
-        class="btn-submit">
-        {{ editingRating ? '💾 Save Changes' : '✅ Submit Rating' }}
+        (click)="onSubmit()">
+        <mat-icon>{{ editingRating ? 'save' : 'check' }}</mat-icon>
+        {{ editingRating ? 'Save Changes' : 'Submit Rating' }}
       </button>
       <button 
+        mat-mdc-button
         *ngIf="editingRating" 
-        (click)="onCancel()" 
-        class="btn-cancel">
-        ✖️ Cancel
+        (click)="onCancel()">
+        <mat-icon>close</mat-icon>
+        Cancel
       </button>
     </div>
   </div>
 
-  <!-- Druge ocene (od drugih korisnika) -->
+  <!-- Other users' ratings -->
   <div class="other-ratings-section" *ngIf="otherRatings.length > 0">
-    <h3 class="section-title">Other Users' Ratings</h3>
+    <h3 class="section-title">
+      <mat-icon>people</mat-icon>
+      Other Users' Ratings
+    </h3>
     
     <div *ngFor="let r of otherRatings" class="rating-card-compact">
       <div class="rating-header-compact">
         <strong>{{ r.username }}</strong>
         <div class="stars-inline">
-          <span *ngFor="let star of [1,2,3,4,5]" class="star-small" [class.filled]="star <= r.score">★</span>
+          <mat-icon *ngFor="let star of [1,2,3,4,5]" class="star-small" [class.filled]="star <= r.score">
+            {{ star <= r.score ? 'star' : 'star_border' }}
+          </mat-icon>
         </div>
-        <span class="time-small">{{ (r.updatedAt || r.createdAt) | date:'short' }}</span>
+        <span class="time-small">
+          <mat-icon>schedule</mat-icon>
+          {{ (r.updatedAt || r.createdAt) | date:'short' }}
+        </span>
       </div>
-      <div class="comment-compact" *ngIf="r.comment">{{ r.comment }}</div>
+      <div class="comment-compact" *ngIf="r.comment">
+        <mat-icon>chat_bubble_outline</mat-icon>
+        <span>{{ r.comment }}</span>
+      </div>
     </div>
   </div>
-
-  
 </div>

@@ -9,6 +9,7 @@ import { RatingsService } from '../../../stakeholders/services/ratings.service';
 })
 export class RatingsOverviewComponent implements OnInit {
   ratings: Rating[] = [];
+  isLoading: boolean = false;
 
   constructor(private ratingsService: RatingsService) { }
 
@@ -17,12 +18,15 @@ export class RatingsOverviewComponent implements OnInit {
   }
 
   loadRatings(): void {
+    this.isLoading = true;
     this.ratingsService.getAll().subscribe({
       next: (r) => {
         this.ratings = r || [];
+        this.isLoading = false;
       },
       error: (err) => {
         this.ratings = [];
+        this.isLoading = false;
       }
     });
   }
