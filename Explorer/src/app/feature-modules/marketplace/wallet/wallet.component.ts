@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { WalletService, Wallet } from '../../marketplace/wallet.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'xp-wallet',
@@ -16,8 +17,10 @@ export class WalletComponent implements OnInit {
 
   constructor(
     private walletService: WalletService,
-    private authService: AuthService
+    private authService: AuthService,
+    private router: Router
   ) {}
+
 
   ngOnInit(): void {
     this.authService.user$.subscribe(user => {
@@ -66,5 +69,13 @@ export class WalletComponent implements OnInit {
 
   closeWallet(): void {
     this.isOpen = false;
+  }
+
+  openTransactions(event: Event): void {
+    // prevent routerLink default behavior and close the wallet UI first
+    event.preventDefault();
+    event.stopPropagation();
+    this.closeWallet();
+    this.router.navigate(['/wallet/transactions']);
   }
 }
