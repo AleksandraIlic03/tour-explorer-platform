@@ -196,7 +196,7 @@
   z-index: 999;
 }
 
-/* Footer / transactions button styling */
+
 .wallet-footer {
   display: flex;
   justify-content: center;
@@ -211,7 +211,7 @@
   border-radius: 8px;
 }
 
-/* spacing between content and footer */
+
 .wallet-content {
-  padding: 18px 18px 8px 18px; /* reduce bottom padding to make footer spacing consistent */
+  padding: 18px 18px 8px 18px;
 }

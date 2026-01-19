@@ -45,7 +45,6 @@
   padding: 8px 12px;
   border-radius: 8px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-  /* outlined card: no fill, soft cream border */
   background: transparent;
   border: 1px solid #f0e6d0;
 }
@@ -67,7 +66,7 @@
 .amount { font-weight: 700; font-size: 15px; color: #8b5e3c; }
 .currency { font-weight: 600; color: #8b5e3c; font-size: 12px; margin-left:6px; }
 
-/* subtle cream hover fill to indicate hover */
+
 .transaction-card:hover { background: rgba(250,243,230,0.45); }
 
 .status-list { margin: 0; }
