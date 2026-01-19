@@ -112,3 +112,14 @@
       <p>{{ errorMessage }}</p>
     </div>
   </div>
+
+  <!-- Badges Section -->
+  <div class="badges-section" *ngIf="badges && badges.length > 0">
+    <h2>Badges</h2>
+    <div class="badges-container">
+      <div class="badge-item" *ngFor="let badge of badges" [title]="badge.description">
+        <img [src]="getBadgeImageUrl(badge)" [alt]="badge.name" class="badge-image">
+        <span class="badge-name">{{ badge.name }}</span>
+      </div>
+    </div>
+  </div>

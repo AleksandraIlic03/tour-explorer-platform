@@ -3,7 +3,7 @@
     <h2>Browse Challenges</h2>
   </div>
 
-  <div class="map-wrapper" *ngIf="initialLocation && challenges.length > 0">
+  <div class="map-wrapper" *ngIf="initialLocation">
     <app-map 
       [markers]="[]"
       [facilities]="[]"
@@ -13,6 +13,10 @@
       [initialLocation]="initialLocation"
       (locationSelected)="onLocationSelected($event)">
     </app-map>
+
+    <div class="no-challenges-message" *ngIf="challenges.length === 0">
+      <p>No challenges available at the moment. Please check back later!</p>
+    </div>
 
     <div class="challenge-info-panel" *ngIf="selectedChallenge">
       <div class="info-header">
