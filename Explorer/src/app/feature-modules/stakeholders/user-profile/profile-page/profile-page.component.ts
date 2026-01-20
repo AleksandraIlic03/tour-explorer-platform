@@ -8,6 +8,10 @@ import { FollowModalComponent } from '../follow-modal/follow-modal.component';
 import { MatDialog } from '@angular/material/dialog';
 import { Follower, Following } from '../../models/follower.model';
 import { ProfileFollowingService } from '../../services/profile-following.service';
+import { BadgeService } from '../../services/badge.service';
+import { Badge } from '../../models/badge.model';
+import { UserBadge } from '../../models/user-badge.model';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-profile-page',
@@ -26,13 +30,15 @@ export class ProfilePageComponent implements OnInit {
 
   followers: Follower[] = [];
   following: Following[] = [];
+  badges: Badge[] = [];
 
   constructor(
     private profileService: ProfileService,
     private authService: AuthService,
     private route: ActivatedRoute,
     private dialog: MatDialog,
-    private followService: ProfileFollowingService
+    private followService: ProfileFollowingService,
+    private badgeService: BadgeService
   ) { }
 ngOnInit(): void {
   this.publicView = this.route.snapshot.data['publicView'] || false;
@@ -91,6 +97,7 @@ ngOnInit(): void {
 
     this.loadFollowers(this.profile.id);
     this.loadFollowing(this.profile.id);
+    this.loadBadges(this.profile.id);
 
     if (data.profileImagePath) {
       this.profileImageUrl = this.profileService.getFullImageUrl(data.profileImagePath);
@@ -170,5 +177,20 @@ ngOnInit(): void {
     if (!this.profile) return 0;
     const totalXpForLevel = this.profile.experiencePoints + this.profile.xpForNextLevel;
     return (this.profile.experiencePoints / totalXpForLevel) * 100;
+  }
+
+  loadBadges(userId: number): void {
+    this.badgeService.getUserBestBadges(userId).subscribe({
+      next: (userBadges: UserBadge[]) => {
+        this.badges = userBadges
+          .filter(ub => ub.badge)
+          .map(ub => ub.badge!);
+      },
+      error: (err) => { console.error('Error loading user badges:', err); }
+    });
+  }
+
+  getBadgeImageUrl(badge: Badge): string {
+    return this.badgeService.getFullImageUrl(badge.imagePath);
   }
 }
