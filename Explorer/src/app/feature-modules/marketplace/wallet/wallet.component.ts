@@ -30,6 +30,7 @@ export class WalletComponent implements OnInit {
             } else if (role === 'author') {
               this.loadAuthorWallet();
             } else {
+              // Do not call wallet for other roles to avoid 403 errors in console.
               this.loading = false;
               this.error = 'Wallet is available only for tourist/author users.';
             }
