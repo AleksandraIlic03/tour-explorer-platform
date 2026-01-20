@@ -21,12 +21,12 @@
           <tr *ngFor="let eq of equipment">
             <td>{{eq.name}}</td>
             <td class="description">{{eq.description}}</td>
-            <td class="acticon-button color="primary" (click)="onEditClicked(eq)">
+            <td>
+              <button mat-icon-button color="primary" (click)="onEditClicked(eq)">
                 <mat-icon>edit</mat-icon>
               </button>
-              <button mat-icon-button color="accent" (click)="deleteEquipment(eq.id || 0)">
-                <mat-icon>delete</mat-icon>mat-raised-button color="accent" (click)="deleteEquipment(eq.id || 0)">
-                Delete
+              <button mat-icon-button color="warn" (click)="deleteEquipment(eq.id || 0)">
+                <mat-icon>delete</mat-icon>
               </button>
             </td>
           </tr>
