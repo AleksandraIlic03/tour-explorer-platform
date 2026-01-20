@@ -254,3 +254,55 @@ a:hover {
   color: var(--primary-color);
 }
 
+/* Moderni Streak Toast koji prati temu aplikacije */
+.streak-toast.mat-mdc-snack-bar-container .mdc-snackbar__surface {
+  /* Koristimo gradijent od tvoje primarne plave do tamnije verzije */
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%) !important;
+  border-radius: 12px !important; /* Nešto zaobljenije za moderan look */
+  padding: 8px 16px !important;
+  box-shadow: 0 10px 25px rgba(81, 171, 187, 0.3) !important; /* "Svetleća" senka u boji aplikacije */
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Tekstualni deo */
+.streak-toast .mdc-snackbar__label {
+  color: white !important;
+  font-family: var(--font) !important;
+  font-weight: 500 !important;
+  font-size: 15px !important;
+  letter-spacing: 0.5px !important;
+}
+
+/* Dugme unutar toasta - Osnovno stanje */
+.streak-toast .mat-mdc-snack-bar-action button {
+  background-color: #FFFEF9 !important; /* Tvoja --header-bg boja */
+  border: none !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  padding: 0 16px !important;
+  border-radius: 20px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+  transition: all 0.3s ease-in-out !important; /* Nešto sporija tranzicija za fluidniji efekat */
+}
+
+/* Tekst unutar dugmeta - Osnovno stanje */
+.streak-toast .mat-mdc-snack-bar-action .mdc-button__label {
+  color: #0d2347 !important; /* Tamna boja teksta */
+  transition: color 0.3s ease-in-out !important;
+}
+
+/* HOVER STANJE - Menja se cela površina */
+.streak-toast .mat-mdc-snack-bar-action button:hover {
+  background-color: #0d2347 !important; /* Površina postaje tamno plava (tvoj --text-dark) */
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+}
+
+/* HOVER STANJE - Tekst postaje beo kada je podloga tamna */
+.streak-toast .mat-mdc-snack-bar-action button:hover .mdc-button__label {
+  color: #ffffff !important;
+}

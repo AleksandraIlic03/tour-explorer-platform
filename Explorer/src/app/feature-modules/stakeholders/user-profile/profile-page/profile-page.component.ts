@@ -8,6 +8,7 @@ import { FollowModalComponent } from '../follow-modal/follow-modal.component';
 import { MatDialog } from '@angular/material/dialog';
 import { Follower, Following } from '../../models/follower.model';
 import { ProfileFollowingService } from '../../services/profile-following.service';
+import { StreakService } from '../../services/streak.service';
 
 @Component({
   selector: 'app-profile-page',
@@ -32,7 +33,8 @@ export class ProfilePageComponent implements OnInit {
     private authService: AuthService,
     private route: ActivatedRoute,
     private dialog: MatDialog,
-    private followService: ProfileFollowingService
+    private followService: ProfileFollowingService,
+    private streakService: StreakService
   ) { }
 ngOnInit(): void {
   this.publicView = this.route.snapshot.data['publicView'] || false;
@@ -88,6 +90,17 @@ ngOnInit(): void {
   private handleProfileData(data: ProfileDto) {
     this.profile = data;
     this.statistics = data.statistics;
+
+    if (!this.publicView) {
+      this.streakService.getMyStreak().subscribe({
+        next: (streak) => {
+          if (this.profile) {
+            this.profile.streak = streak;
+          }
+        },
+        error: (err) => console.error('Could not load streak', err)
+      });
+    }
 
     this.loadFollowers(this.profile.id);
     this.loadFollowing(this.profile.id);

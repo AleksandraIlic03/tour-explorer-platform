@@ -85,6 +85,29 @@
     </div>
   </div>
 
+  <div class="streak-section" *ngIf="!publicView && profile && profile.streak">
+    <h2>Activity Streak</h2>
+    <div class="streak-content">
+      <div class="streak-main">
+        <div class="streak-flame">
+          <span class="streak-number">{{ profile.streak.currentStreak }}</span>
+        </div>
+        <div class="streak-info">
+          <p class="streak-label">Current Streak</p>
+          <p class="streak-date">Started on: {{ profile.streak.startDate | date:'mediumDate' }}</p>
+        </div>
+      </div>
+      
+      <div class="streak-record">
+        <label>Personal Best:</label>
+        <div class="record-badge">
+          <span>{{ profile.streak.longestStreak }} days</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
   <div class="statistics-container">
     <div class="statistics-section" *ngIf="statistics">
       <h2>Tour Statistics</h2>
@@ -112,3 +135,4 @@
       <p>{{ errorMessage }}</p>
     </div>
   </div>
+</div>
