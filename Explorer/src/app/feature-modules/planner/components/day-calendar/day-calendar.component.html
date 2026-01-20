@@ -1,0 +1,20 @@
+<div class="day-view">
+  <div class="hour-row" *ngFor="let slot of slots" 
+    cdkDropList [id]="'day-' + getDate()" [cdkDropListConnectedTo]="['tourList', 'remove-area']" (cdkDropListDropped)="onDrop($event, slot)">
+    
+    {{ slot.hour | number:'2.0' }}:{{ slot.minute | number:'2.0' }}
+    
+    <div class="tour-pill" *ngFor="let block of getBlocksForSlot(slot)"
+      cdkDrag [cdkDragData]="block" [style.top.px]="getBlockTop(block)" [style.height.px]="getBlockHeight(block)">
+      
+      <div class="resize-handle resize-handle-top" (mousedown)="startResize($event, block, 'top')"></div>
+      
+      <div class="pill-content">
+        <mat-icon class="tour-icon">tour</mat-icon>
+        <span>{{ block.tour?.name }}</span>
+      </div>
+      
+      <div class="resize-handle resize-handle-bottom" (mousedown)="startResize($event, block, 'bottom')"></div>
+    </div>
+  </div>
+</div>
