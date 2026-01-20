@@ -24,6 +24,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
+    console.log('ChallengeBrowserComponent ngOnInit');
     // Reset state when component initializes
     this.challenges = [];
     this.selectedChallenge = undefined;
@@ -36,6 +37,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
         latitude: 44.8178,
         longitude: 20.4051
       };
+      console.log('Initial location set:', this.initialLocation);
       this.loadChallenges();
       this.cdr.detectChanges();
     }, 50);
@@ -50,11 +52,15 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   }
 
   loadChallenges(): void {
+    console.log('Loading challenges...');
     this.challengeService.getAllForTourist().subscribe({
       next: (challenges) => {
+        console.log('Challenges loaded:', challenges);
         this.challenges = challenges;
+        this.cdr.detectChanges();
       },
       error: (err) => {
+        console.error('Error loading challenges:', err);
       }
     });
   }
