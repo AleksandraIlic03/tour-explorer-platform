@@ -1,0 +1,13 @@
+<div class="tour-list-container">
+  <div class="search-bar">
+    <mat-icon class="search-icon"> search </mat-icon>
+    <input type="text" class="search-input" placeholder="Search tours..." [(ngModel)]="searchText" (input)="onSearchChange()">
+  </div>
+
+  <div class="tour-drag-list" id="tourList" cdkDropList >
+    <div class="tour-drag-pill" *ngFor="let tour of filteredTours" cdkDrag [cdkDragData]="tour">
+      <mat-icon class="tour-icon"> tour </mat-icon>
+      {{ tour.name }}
+    </div>
+  </div>
+</div>

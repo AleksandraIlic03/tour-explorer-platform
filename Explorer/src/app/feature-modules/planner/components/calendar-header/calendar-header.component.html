@@ -1,0 +1,17 @@
+<div class="calendar-header">
+  <div class="left-part">
+    <button mat-mdc-button class="today" (click)="today.emit()">Today</button>
+    
+    <div class="date-picker">
+      <button mat-mdc-button class="nav-btn" (click)="prev.emit()"> < </button>
+      <div class="title">{{ title }}</div>
+      <button mat-mdc-button class="nav-btn" (click)="next.emit()"> > </button>
+    </div>
+  </div>
+
+  <div class="view-switch">
+    <button mat-mdc-button [class.active]="view === 'month'" (click)="viewChange.emit('month')">Month</button>
+    <button mat-mdc-button [class.active]="view === 'week'" (click)="viewChange.emit('week')">Week</button>
+    <button mat-mdc-button [class.active]="view === 'day'" (click)="viewChange.emit('day')">Day</button>
+  </div>
+</div>

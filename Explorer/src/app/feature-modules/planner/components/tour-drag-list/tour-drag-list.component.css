@@ -1,0 +1,125 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.tour-list-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: 6px;
+
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: var(--header-bg);
+  border: 1px solid var(--border-light);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin: 4px;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid #e0e0e0;
+  background: var(--text-light);
+  box-shadow: var(--shadow);
+}
+
+.search-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: #5f6368;
+  flex-shrink: 0;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-dark);
+  font-size: 14px;
+  padding: 0;
+}
+
+.search-input::placeholder {
+  color: #9aa0a6;
+}
+
+.tour-drag-list {
+  display: flex;
+  flex-direction: column;
+  padding: 6px;
+  gap: 6px;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.tour-drag-list::-webkit-scrollbar {
+  display: none;
+}
+
+.tour-drag-pill {
+  display: flex;
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  cursor: grab;
+  background: var(--subheader-bg);
+  color: var(--text-dark);
+  justify-content: flex-start;
+  align-items: center;
+  height: 38px;
+  min-height: 38px;
+  flex-shrink: 0;
+  width: 224px;
+  min-width: 224px;
+  max-width: 224px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.tour-drag-pill:hover,
+.tour-drag-pill:active {
+  border: 1px solid var(--primary-color);
+}
+
+.tour-drag-pill:active {
+  cursor: grabbing;
+}
+
+.cdk-drag-dragging.tour-drag-pill {
+  opacity: 0;
+}
+
+.tour-drag-list.cdk-drop-list-dragging .tour-drag-pill:not(.cdk-drag-dragging),
+.cdk-drop-list-receiving .tour-drag-pill {
+  transition: none !important;
+}
+
+.tour-drag-pill span,
+.tour-drag-pill>*:not(.tour-icon) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.tour-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
