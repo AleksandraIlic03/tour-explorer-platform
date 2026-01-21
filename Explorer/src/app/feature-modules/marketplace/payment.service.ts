@@ -8,6 +8,7 @@ export interface PaymentRecord {
   tourId: number;
   price: number;
   paidAt?: string; 
+  status?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -18,5 +19,9 @@ export class PaymentService {
 
   create(record: PaymentRecord): Observable<PaymentRecord> {
     return this.http.post<PaymentRecord>(this.baseUrl, record);
+  }
+
+  getPaymentsForTourist(touristId: number): Observable<PaymentRecord[]> {
+    return this.http.get<PaymentRecord[]>(`${environment.apiHost}tourist/wallet/${touristId}/payments`);
   }
 }

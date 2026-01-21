@@ -1,0 +1,45 @@
+<div class="transactions-container">
+  <div class="transactions-header">
+    <div>
+      <h1>Transaction History</h1>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <mat-spinner diameter="36"></mat-spinner>
+  </div>
+
+  <div *ngIf="error" class="error">
+    <mat-icon>error</mat-icon>
+    <span>{{ error }}</span>
+  </div>
+
+  <div *ngIf="!loading && !error && records.length > 0" class="list">
+    <mat-card class="transaction-card" *ngFor="let r of records">
+      <div class="card-content">
+        <div class="left">
+          <div class="title">{{ r.tourName ? r.tourName : ('Tour ID: ' + r.tourId) }}</div>
+          <div class="date">{{ r.paidAt | date:'short' }}</div>
+        </div>
+
+        <div class="right">
+          <div class="amount">{{ r.price | number:'1.2-2' }} <span class="currency">AC</span></div>
+          <div class="status-list">
+            <span class="status-chip" *ngIf="r.status">{{ r.status }}</span>
+          </div>
+        </div>
+      </div>
+    </mat-card>
+  </div>
+
+  <div *ngIf="!loading && !error && records.length === 0" class="empty">
+    <mat-card class="empty-card">
+      <mat-card-content>
+        <div class="empty-inner">
+          <mat-icon>history</mat-icon>
+          <div>No transactions found.</div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

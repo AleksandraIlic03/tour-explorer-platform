@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TourDisplayService } from '../../services/tour-display.service';
+import { TourDisplayService, RequiredEquipment } from '../../services/tour-display.service';
 import { TourDisplay } from '../../models/tour-display.model';
 import { ShoppingCartService } from 'src/app/feature-modules/marketplace/shopping-cart/shopping-cart.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -37,6 +37,11 @@ export class TourDetailComponent implements OnInit {
   lightboxImages: string[] = [];
   lightboxCurrentIndex = 0;
   lightboxCurrentImage = '';
+
+  requiredEquipment: RequiredEquipment[] = [];
+  showEquipment = false;
+  loadingEquipment = false;
+  hasRequiredEquipment = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -105,9 +110,11 @@ export class TourDetailComponent implements OnInit {
         next: (price) => {
           this.price = price;
           this.loading = false;
-          // Check if purchased and review button state
+         
           this.checkIfPurchased(this.tour!.id);
           this.checkReviewButtonState(this.tour!.id);
+         
+          this.loadRequiredEquipment(this.tour!.id);
         },
         error: () => {
           this.error = 'Error loading tour';
@@ -265,6 +272,25 @@ export class TourDetailComponent implements OnInit {
       error: () => {
       }
 
+    });
+  }
+
+  private loadRequiredEquipment(tourId: number): void {
+    this.loadingEquipment = true;
+    this.tourService.getRequiredEquipment(tourId).subscribe({
+      next: (r) => {
+        this.requiredEquipment = r || [];
+        console.log('Required equipment loaded for tour', tourId, this.requiredEquipment);
+        this.showEquipment = this.requiredEquipment.length > 0;
+        this.hasRequiredEquipment = this.requiredEquipment.some(e => e.isRequired);
+        this.loadingEquipment = false;
+      },
+      error: (err) => {
+        console.error('Failed to load required equipment', err);
+        this.requiredEquipment = [];
+        this.hasRequiredEquipment = false;
+        this.loadingEquipment = false;
+      }
     });
   }
 
