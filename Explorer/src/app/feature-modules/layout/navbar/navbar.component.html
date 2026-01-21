@@ -36,8 +36,8 @@
             <!-- Notification Bell (prikazuje se za turistu, autora i admina) -->
             <xp-notification-bell *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')"></xp-notification-bell>
 
-            <!-- Wallet (prikazuje se samo za turiste) -->
-            <xp-wallet *ngIf="user && user.role == 'tourist'"></xp-wallet>
+            <!-- Wallet (prikazuje se za turiste i autore) -->
+            <xp-wallet *ngIf="user && (user.role == 'tourist' || user.role == 'author')"></xp-wallet>
 
             <button *ngIf="user && user.role == 'tourist'" mat-icon-button class="cart-button" (click)="toggleShoppingCart()">
                 <mat-icon>shopping_cart</mat-icon>
