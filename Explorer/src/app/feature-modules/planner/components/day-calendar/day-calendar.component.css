@@ -73,6 +73,11 @@
   padding-top: 5px;
 }
 
+.tour-pill.is-dragging {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
 .resize-handle {
   position: absolute;
   left: 0;

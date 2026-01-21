@@ -141,4 +141,18 @@ export class DayCalendarComponent implements OnChanges {
     document.removeEventListener('mousemove', this.onResizeMove);
     document.removeEventListener('mouseup', this.onResizeEnd);
   }
+
+  draggingBlockId?: number;
+
+  isDragging(block: PlannerTimeBlock): boolean {
+    return this.draggingBlockId === block.id;
+  }
+
+  onDragStarted(block: PlannerTimeBlock) {
+    this.draggingBlockId = block.id;
+  }
+
+  onDragEnded() {
+    this.draggingBlockId = undefined;
+  }
 }

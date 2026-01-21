@@ -23,7 +23,8 @@
           cdkDropList [id]="'day-' + day.date" [cdkDropListConnectedTo]="['tourList', 'remove-area']" (cdkDropListDropped)="onDrop($event, day, slot)">
 
           <div class="tour-pill" *ngFor="let block of getBlocksForDay(day)"
-            cdkDrag [cdkDragData]="block" [style.top.px]="getBlockTop(block)" [style.height.px]="getBlockHeight(block)">
+            cdkDrag [cdkDragData]="block" [style.top.px]="getBlockTop(block)" [style.height.px]="getBlockHeight(block)"
+            [class.is-dragging]="isDragging(block)" (cdkDragStarted)="onDragStarted(block)" (cdkDragEnded)="onDragEnded()">
 
             <div class="resize-handle resize-handle-top" (mousedown)="startResize($event, block, 'top')"></div>
 

@@ -127,6 +127,11 @@
     min-width: 0;
 }
 
+.tour-pill.is-dragging {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
 .resize-handle {
     position: absolute;
     left: 0;

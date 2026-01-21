@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { PlannerDay } from '../../model/planner-day.model';
 import { Tour } from 'src/app/feature-modules/tour-authoring/models/tour.model';
 import { PlannerService } from '../../services/planner.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -7,7 +6,7 @@ import { TourDisplayService } from 'src/app/feature-modules/tour-display/service
 import { PlannerTimeBlock } from '../../model/planner-time-block.model';
 import { CalendarView } from '../calendar-header/calendar-header.component';
 import { Planner } from '../../model/planner.model';
-import { combineLatest } from 'rxjs';
+import { catchError, combineLatest, concatMap, EMPTY, finalize, Subject } from 'rxjs';
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { addMinutesToTime } from 'src/app/shared/utils/time';
 
@@ -18,18 +17,63 @@ import { addMinutesToTime } from 'src/app/shared/utils/time';
 })
 export class PlannerComponent implements OnInit {
   viewMode: 'month' | 'day' = 'month';
-  selectedDate!: string;
-  plannerDay!: PlannerDay;
   touristId: number;
   tours: Tour[];
   view: CalendarView = 'month';
   date = new Date();
   planner: Planner;
 
+  private addAction$ = new Subject<{date: string, tourId: number, start: string, end: string, duration: number}>();
+  private removeAction$ = new Subject<{date: string, blockId: number}>();
+  private moveAction$ = new Subject<{date: string, tourId: number, start: string, end: string, duration: number, prevDate: string, blockId: number}>();
+  private rescheduleAction$ = new Subject<{date: string, blockId: number, start: string, end: string}>();
+
   constructor(private plannerService: PlannerService, private tourService: TourDisplayService, private authService: AuthService) {}
 
   ngOnInit(): void {
     this.touristId = this.authService.user$.value.id;
+
+    this.addAction$.pipe(
+      concatMap(data =>
+        this.plannerService.addBlock(this.touristId, data.date, { tourId: data.tourId, startTime: data.start, endTime: data.end, duration: data.duration })
+          .pipe(
+            catchError(() => EMPTY),
+            finalize(() => this.loadPlanner())
+          )
+      )
+    ).subscribe();
+  
+    this.removeAction$.pipe(
+      concatMap(data => 
+        this.plannerService.removeBlock(this.touristId, data.date, data.blockId)
+          .pipe(
+            catchError(() => EMPTY),
+            finalize(() => this.loadPlanner())
+          )
+      )
+    ).subscribe();
+
+    this.moveAction$.pipe(
+      concatMap(data =>
+        this.plannerService.addBlock(this.touristId, data.date, { tourId: data.tourId, startTime: data.start, endTime: data.end, duration: data.duration })
+          .pipe(
+            concatMap(() => this.plannerService.removeBlock(this.touristId, data.prevDate, data.blockId)),
+            catchError(() => EMPTY),
+            finalize(() => this.loadPlanner())
+          )
+      )
+    ).subscribe();
+    
+    this.rescheduleAction$.pipe(
+      concatMap(data =>
+        this.plannerService.rescheduleBlock(this.touristId, data.date, data.blockId, { startTime: data.start, endTime: data.end })
+          .pipe(
+            catchError(() => EMPTY),
+            finalize(() => this.loadPlanner())
+          )
+      )
+    ).subscribe();
+
     this.loadPlanner();
   }
 
@@ -67,10 +111,12 @@ export class PlannerComponent implements OnInit {
       end = event.block.endTime;
     }
 
-    if(event.prevContainer == 'day-' + event.date) return
-    if(event.prevContainer != 'tourList') this.plannerService.removeBlock(this.touristId, event.prevContainer.replace('day-', ""), event.block.id).subscribe();
-
-    this.plannerService.addBlock(this.touristId, event.date, { tourId: event.tour.id ?? 0, startTime: start, endTime: end, duration: duration }).subscribe(() => this.loadPlanner());
+    if(event.prevContainer == 'day-' + event.date) return;
+    
+    if(event.prevContainer != 'tourList')
+      this.moveAction$.next({ date: event.date, tourId: event.tour.id ?? 0, start, end, duration, blockId: event.block.id, prevDate: event.prevContainer.replace('day-', "") })
+    else
+      this.addAction$.next({ date: event.date, tourId: event.tour.id ?? 0, start, end, duration });
   }
 
   onRemoveDrop(event: CdkDragDrop<any>) {
@@ -78,12 +124,12 @@ export class PlannerComponent implements OnInit {
     if (!block?.id || event.previousContainer.id == 'tourList') return;
 
     const date = event.previousContainer.id.replace('day-', "");
-    this.plannerService.removeBlock(this.touristId, date, block.id).subscribe(() => this.loadPlanner());
+    this.removeAction$.next({ date: date, blockId: block.id });
   }
 
   onRescheduleDrop(data: { block: PlannerTimeBlock, date: string }) {
     if (!data.block.id) return;
-    this.plannerService.rescheduleBlock(this.touristId, data.date, data.block.id, { startTime: data.block.startTime, endTime: data.block.endTime }).subscribe(() => this.loadPlanner());
+    this.rescheduleAction$.next({ date: data.date, blockId: data.block.id, start: data.block.startTime, end: data.block.endTime })
   }
 
   setView(view: CalendarView) {
