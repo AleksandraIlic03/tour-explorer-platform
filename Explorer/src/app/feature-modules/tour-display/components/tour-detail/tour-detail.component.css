@@ -98,6 +98,125 @@
   border-color: rgba(255, 255, 255, 0.5) !important;
 }
 
+.equipment-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.equipment-empty {
+  display: inline-block;
+  margin-left: 8px;
+  color: rgba(255,255,255,0.8);
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.equipment-list {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.equipment-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(59,130,246,0.36); /* stronger blue border like buttons */
+  padding: 6px 14px;
+  border-radius: 999px; /* fully rounded */
+  color: var(--text-dark);
+  font-size: 13px;
+  min-height: 36px;
+  box-shadow: 0 8px 24px rgba(6,95,89,0.08) !important; /* permanent elevated look */
+  position: relative;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  border: 1px solid rgba(59,130,246,0.36) !important; /* permanent blue border for all chips */
+  transform: translateY(-2px) !important; /* keep elevated effect always */
+}
+
+.equipment-item .equipment-name {
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.equipment-item {
+  cursor: default;
+}
+
+/* Accent to visually separate required equipment from general tags */
+
+/* Small circular marker for required items */
+.equipment-item.required::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  box-shadow: 0 2px 6px rgba(2,6,23,0.12);
+}
+
+/* Optional items: subdued, no accent */
+.equipment-item.optional {
+  background: rgba(15,23,42,0.03);
+  border-color: rgba(15,23,42,0.03);
+  color: rgba(15,23,42,0.85);
+}
+
+/* Required chips: primary gradient background with light text */
+.equipment-item.required {
+  background: linear-gradient(135deg, rgba(16,185,129,0.06), rgba(6,95,89,0.04));
+  border: 1px solid rgba(59,130,246,0.36) !important; /* stronger blue border for required */
+  color: var(--text-dark);
+}
+
+.equipment-item:hover {
+  /* keep same visual on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(6,95,89,0.08);
+  border-color: rgba(59,130,246,0.44);
+}
+
+/* Divider separating equipment from tags/other sections */
+.equipment-divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(15,23,42,0.06);
+  margin: 18px 0;
+  border-radius: 1px;
+}
+
+.equipment-flag {
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.06);
+  display: inline-block;
+}
+
+.equipment-flag.required {
+  background: rgba(220,38,38,0.12);
+  color: #7a1717;
+  border-color: rgba(220,38,38,0.2);
+}
+
+.equipment-flag.optional {
+  background: rgba(59,130,246,0.12); /* transparent blue */
+  color: #0f172a; /* dark text for contrast */
+  border-color: rgba(59,130,246,0.18);
+}
+
 .tour-content {
   padding: 32px;
 }

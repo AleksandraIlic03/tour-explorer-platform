@@ -195,3 +195,23 @@
   background: transparent;
   z-index: 999;
 }
+
+
+.wallet-footer {
+  display: flex;
+  justify-content: center;
+  padding: 12px 18px 18px 18px;
+  border-top: 1px solid #f3f3f3;
+  background: #fff;
+}
+
+.transactions-button {
+  min-width: 180px;
+  width: auto;
+  border-radius: 8px;
+}
+
+
+.wallet-content {
+  padding: 18px 18px 8px 18px;
+}

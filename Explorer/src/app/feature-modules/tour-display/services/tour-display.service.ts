@@ -12,6 +12,13 @@ export interface TourPurchaseToken {
   token: string;
 }
 
+export interface RequiredEquipment {
+  id: number;
+  name: string;
+  isRequired: boolean;
+  note?: string;
+}
+
 
 @Injectable({
   providedIn: 'root'
@@ -92,6 +99,10 @@ export class TourDisplayService {
 
   getManualStatus(pageKey: string): Observable<{ seen: boolean }> {
     return this.http.get<{ seen: boolean }>(`${environment.apiHost}tour-manuals/${pageKey}`);
+  }
+
+  getRequiredEquipment(tourId: number): Observable<RequiredEquipment[]> {
+    return this.http.get<RequiredEquipment[]>(`${environment.apiHost}tourist/touristEquipment/tour/${tourId}/required-equipment`);
   }
 
 }
