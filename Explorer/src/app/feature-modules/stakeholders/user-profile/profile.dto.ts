@@ -1,4 +1,5 @@
 import { TouristStatisticsDto } from "../models/dtos/tourist-statistics.dto";
+import { Streak } from "../models/streak.model";
 
 export interface ProfileDto {
   id: number;
@@ -15,4 +16,5 @@ export interface ProfileDto {
   experiencePoints: number;
   xpForNextLevel: number;
   canCreateChallenges: boolean;
+  streak?: Streak;
 }
