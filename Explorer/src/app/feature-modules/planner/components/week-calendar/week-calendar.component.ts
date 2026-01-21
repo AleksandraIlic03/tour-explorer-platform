@@ -33,7 +33,9 @@ export class WeekCalendarComponent implements OnChanges {
   private buildWeek() {
     const base = new Date(this.date);
     const start = new Date(base);
-    start.setDate(base.getDate() - base.getDay());
+    const dayOfWeek = base.getDay();
+    const offset = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+    start.setDate(base.getDate() - offset);
 
     this.days = [];
     for (let i = 0; i < 7; i++) {

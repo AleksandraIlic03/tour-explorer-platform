@@ -35,14 +35,14 @@ export class MonthCalendarComponent implements OnChanges, AfterViewInit, OnDestr
     const month = this.date.getMonth();
 
     const first = new Date(year, month, 1);
-    const offset = first.getDay();
-    const start = new Date(first);
-    start.setDate(first.getDate() - offset);
+    const offset = first.getDay() === 0 ? 6 : first.getDay() - 1;
+    const startDate = new Date(first);
+    startDate.setDate(first.getDate() - offset);
 
     for (let i = 0; i < 42; i++) {
-      const d = new Date(start);
-      d.setDate(start.getDate() + i);
-      this.days.push({ id: 0, date: d.toISOString().split('T')[0], timeBlocks: [] });
+      const d = new Date(startDate);
+      d.setDate(startDate.getDate() + i);
+      this.days.push({ id: 0, date: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, timeBlocks: [] });
     }
   }
 
@@ -88,5 +88,10 @@ export class MonthCalendarComponent implements OnChanges, AfterViewInit, OnDestr
 
   ngOnDestroy(): void {
     this.resizeObserver?.disconnect();
+  }
+
+  isCurrentMonth(day: PlannerDay): boolean {
+    const dayDate = new Date(day.date);
+    return dayDate.getMonth() === this.date.getMonth() && dayDate.getFullYear() === this.date.getFullYear();
   }
 }

@@ -1,12 +1,12 @@
 <div class="month-view">
   <div class="weekdays">
-    <div *ngFor="let d of ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT']">
+    <div *ngFor="let d of ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']">
       {{ d }}
     </div>
   </div>
 
   <div class="month-grid">
-    <div class="day-cell" #pillArea *ngFor="let day of days"
+    <div class="day-cell" #pillArea *ngFor="let day of days" [class.other-month]="!isCurrentMonth(day)"
       cdkDropList [id]="'day-' + day.date" [cdkDropListConnectedTo]="['tourList', 'remove-area']" [cdkDropListData]="day" (cdkDropListDropped)="onDrop($event, day)">
       <div class="day-number">
         {{ day.date | date:'d' }}
