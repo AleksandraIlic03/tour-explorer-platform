@@ -1,0 +1,112 @@
+.day-view {
+  overflow-y: auto;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  position: relative;
+}
+
+.hour-row {
+  height: 60px !important;
+  line-height: 60px;
+  border-bottom: 1px solid var(--border-light);
+  box-sizing: border-box;
+}
+
+::ng-deep .hour-row.cdk-drop-list-dragging {
+  outline: 1px dashed var(--text-dark);
+  background: #e7ebf1;
+}
+
+::ng-deep .cdk-drag-placeholder {
+  display: none !important;
+}
+
+.tour-pill {
+  position: absolute;
+  left: 60px;
+  right: 0;
+  /* ako se budu dodavale neke beleske, ili jos nesto pored: width: 160px; */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  background: var(--subheader-bg);
+  color: var(--text-dark);
+
+  font-size: 11px;
+  padding: 4px;
+  pointer-events: auto;
+  cursor: grab;
+  z-index: 999;
+  box-sizing: border-box;
+}
+
+.tour-pill:hover,
+.tour-pill:active {
+  border: 1px solid var(--primary-color);
+}
+
+.tour-pill:active {
+  cursor: grabbing;
+}
+
+.pill-content {
+  display: flex;
+  gap: 4px;
+  padding: 0 4px;
+  justify-content: flex-start;
+  flex: 1;
+  min-height: 0;
+}
+
+.pill-content span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  line-height: 1;
+  padding-top: 5px;
+}
+
+.tour-pill.is-dragging {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+.resize-handle {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  cursor: ns-resize;
+  z-index: 10;
+}
+
+.resize-handle:hover {
+  background: rgba(var(--primary-color-rgb, 66, 133, 244), 0.2);
+}
+
+.resize-handle-top {
+  top: 0;
+  border-top-left-radius: var(--radius);
+  border-top-right-radius: var(--radius);
+}
+
+.resize-handle-bottom {
+  bottom: 0;
+  border-bottom-left-radius: var(--radius);
+  border-bottom-right-radius: var(--radius);
+}
+
+.tour-icon {
+  font-size: 12px;
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  padding-top: 4px;
+}

@@ -38,10 +38,12 @@ import { TourSaleComponent } from 'src/app/feature-modules/tour-authoring/compon
 import { TourSaleCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sale-create/tour-sale-create.component';
 import { TourSaleEditComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sale-edit/tour-sale-edit.component';
 
-
 import { CouponComponent } from 'src/app/feature-modules/marketplace/coupon/components/coupon.component';
 // Marketplace
 import { BundlesComponent } from 'src/app/feature-modules/marketplace/bundles/bundles.component';
+
+// Planner
+import { PlannerComponent } from 'src/app/feature-modules/planner/components/planner/planner.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -142,8 +144,10 @@ const routes: Routes = [
   { path: 'coupons', component: CouponComponent, canActivate: [AuthGuard] },
 
   // Marketplace
-  { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { role: 'author' }}
+  { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { role: 'author' }},
 
+  // Planner
+  { path: 'planner', component: PlannerComponent, canActivate: [AuthGuard]}
 ];
 
 

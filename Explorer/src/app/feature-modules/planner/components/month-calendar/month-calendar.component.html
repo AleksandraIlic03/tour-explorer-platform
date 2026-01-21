@@ -1,0 +1,27 @@
+<div class="month-view">
+  <div class="weekdays">
+    <div *ngFor="let d of ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']">
+      {{ d }}
+    </div>
+  </div>
+
+  <div class="month-grid">
+    <div class="day-cell" #pillArea *ngFor="let day of days" [class.other-month]="!isCurrentMonth(day)"
+      cdkDropList [id]="'day-' + day.date" [cdkDropListConnectedTo]="['tourList', 'remove-area']" [cdkDropListData]="day" (cdkDropListDropped)="onDrop($event, day)">
+      <div class="day-number">
+        {{ day.date | date:'d' }}
+        <span class="month-label" *ngIf="(day.date | date:'d') === '1'"> {{ day.date | date:'MMM' }} </span>
+      </div>
+
+      <div class="pill-container" *ngIf="day.timeBlocks.length">
+        <div class="tour-pill" cdkDrag [cdkDragData]="block" *ngFor="let block of day.timeBlocks.slice(0, maxPills)">
+          <mat-icon class="tour-icon"> tour </mat-icon>
+          <span>{{ block.tour?.name }}</span>
+        </div>
+      </div>
+
+      <div class="more-pill" *ngIf="day.timeBlocks.length - maxPills > 0">
+        + {{ day.timeBlocks.length - maxPills }} more
+      </div>
+    </div>
+</div>
