@@ -34,6 +34,7 @@ import { DiaryListComponent } from './components/diary-list/diary-list.component
 import { DiaryFormComponent } from './components/diary-form/diary-form.component';
 import { DiaryDetailsComponent } from './components/diary-details/diary-details.component';
 import { FollowModalComponent } from './user-profile/follow-modal/follow-modal.component';
+import { PremiumComponent } from './components/premium-details/premium-details.component';
 
 @NgModule({
   declarations: [    
@@ -55,7 +56,8 @@ import { FollowModalComponent } from './user-profile/follow-modal/follow-modal.c
     DiaryListComponent,
     DiaryFormComponent,
     DiaryDetailsComponent,
-    FollowModalComponent
+    FollowModalComponent,
+    PremiumComponent
   ],
   imports: [
     CommonModule,
@@ -82,7 +84,8 @@ import { FollowModalComponent } from './user-profile/follow-modal/follow-modal.c
     RatingFormComponent,
     DiaryListComponent,
     DiaryFormComponent,
-    DiaryDetailsComponent
+    DiaryDetailsComponent,
+    PremiumComponent
   ]
 })
 export class StakeholdersModule { }
