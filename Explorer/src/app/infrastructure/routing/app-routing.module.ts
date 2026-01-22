@@ -21,6 +21,8 @@ import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholder
 import { DiaryListComponent } from 'src/app/feature-modules/stakeholders/components/diary-list/diary-list.component';
 import { DiaryFormComponent } from 'src/app/feature-modules/stakeholders/components/diary-form/diary-form.component';
 import { DiaryDetailsComponent } from 'src/app/feature-modules/stakeholders/components/diary-details/diary-details.component';
+import { PremiumComponent } from 'src/app/feature-modules/stakeholders/components/premium-details/premium-details.component';
+
 
 // Tours
 import { ToursComponent } from 'src/app/feature-modules/tour-authoring/components/tours/tours.component';
@@ -59,7 +61,9 @@ const routes: Routes = [
   { path: 'stakeholders', loadChildren: () => import('src/app/feature-modules/stakeholders/stakeholders-module').then(m => m.StakeholdersModule), canActivate: [AuthGuard] },
   { path: 'profile/:id', component: ProfilePageComponent, data: { publicView: true}},
   { path: 'send-message', component: AllProfilesComponent, canActivate: [AuthGuard] },
-  
+  { path: 'premium', component: PremiumComponent, canActivate: [AuthGuard], data: { roles: ['tourist', 'author'] }},
+
+
   // Notifications
   { path: 'notifications', component: NotificationsPageComponent, canActivate: [AuthGuard] },
 
