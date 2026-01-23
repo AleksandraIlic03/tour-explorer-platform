@@ -7,5 +7,6 @@ export interface PlannerTimeBlock {
   startTime: string;
   endTime: string;
   duration: number;
+  transportType?: 'Walking' | 'Bicycle' | 'Car';
   position: { x: number; y: number };
 }
