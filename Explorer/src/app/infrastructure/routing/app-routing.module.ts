@@ -8,6 +8,7 @@ import { AuthGuard } from '../auth/auth.guard';
 // Administration
 import { EquipmentComponent } from 'src/app/feature-modules/administration/components/equipment/equipment.component';
 import { MonumentComponent } from 'src/app/feature-modules/administration/components/monument/monument.component';
+import { MonumentFormComponent } from 'src/app/feature-modules/administration/components/monument-form/monument-form.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/components/user-management/user-management.component';
 import { RatingsOverviewComponent } from 'src/app/feature-modules/administration/components/ratings-overview/ratings-overview.component';
 import { FacilitiesComponent } from 'src/app/feature-modules/administration/components/facilities/facilities.component';
@@ -65,6 +66,8 @@ const routes: Routes = [
   // Admin
   { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
   { path: 'monument', component: MonumentComponent, canActivate: [AuthGuard] },
+  { path: 'monument/new', component: MonumentFormComponent, canActivate: [AuthGuard] },
+  { path: 'monument/:id/edit', component: MonumentFormComponent, canActivate: [AuthGuard] },
   { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
   { path: 'admin/ratings', component: RatingsOverviewComponent, canActivate: [AuthGuard] },
   { path: 'facilities', component: FacilitiesComponent, canActivate: [AuthGuard] },
