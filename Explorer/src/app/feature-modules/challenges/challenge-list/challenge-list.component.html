@@ -1,13 +1,16 @@
-<div class="challenge-container">
-  <div class="header">
-    <h2>Challenges Management</h2>
-    <button mat-raised-button color="primary" (click)="onCreateNew()">
+<div class="challenges-container">
+  <div class="challenges-header">
+    <div>
+      <h1>Challenges Management</h1>
+      <p>Create and manage challenges for tourists</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="onCreateNew()" matTooltip="Create a new challenge">
       <mat-icon>add</mat-icon>
       Create New Challenge
     </button>
   </div>
 
-  <div class="challenges-table" *ngIf="challenges.length > 0">
+  <div class="challenges-content" *ngIf="challenges.length > 0">
     <table>
       <thead>
         <tr>
@@ -29,10 +32,10 @@
             </span>
           </td>
           <td class="actions">
-            <button mat-icon-button color="primary" (click)="onEdit(challenge)">
+            <button mat-icon-button (click)="onEdit(challenge)" matTooltip="Edit challenge">
               <mat-icon>edit</mat-icon>
             </button>
-            <button mat-icon-button color="accent" (click)="onDelete(challenge.id!)">
+            <button mat-icon-button color="accent" (click)="onDelete(challenge.id!)" matTooltip="Delete challenge">
               <mat-icon>delete</mat-icon>
             </button>
           </td>
@@ -41,7 +44,9 @@
     </table>
   </div>
 
-  <div class="no-data" *ngIf="challenges.length === 0">
-    <p>No challenges found.</p>
+  <div class="challenges-empty" *ngIf="challenges.length === 0">
+    <mat-icon>emoji_events</mat-icon>
+    <h3>No challenges yet</h3>
+    <p>Create your first challenge to get started</p>
   </div>
 </div>
