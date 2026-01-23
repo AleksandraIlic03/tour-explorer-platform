@@ -1,0 +1,68 @@
+<div class="tour-request-container">
+  <div class="header">
+    <h2>Create New Tour Request</h2>
+  </div>
+
+  <div class="form-card">
+    <form [formGroup]="requestForm">
+      
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Select Author</mat-label>
+          <mat-select formControlName="authorId">
+            <mat-option *ngFor="let author of authors" [value]="author.id">
+              {{ author.name || author.username }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Preferred Difficulty</mat-label>
+          <mat-select formControlName="difficulty">
+            <mat-option [value]="0">Easy</mat-option>
+            <mat-option [value]="1">Medium</mat-option>
+            <mat-option [value]="2">Hard</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description (What do you want to see?)</mat-label>
+        <textarea matInput formControlName="description" rows="4"></textarea>
+      </mat-form-field>
+
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>Max Price (€)</mat-label>
+          <input matInput type="number" formControlName="maxPrice" min="0">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Tags (e.g. Nature, History)</mat-label>
+          <input matInput formControlName="tags" placeholder="Enter tags separated by comma">
+        </mat-form-field>
+      </div>
+
+      <div class="location-section">
+        <h3>Location</h3>
+        <div class="row">
+          <mat-form-field appearance="outline">
+            <mat-label>Latitude</mat-label>
+            <input matInput type="number" formControlName="latitude">
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Longitude</mat-label>
+            <input matInput type="number" formControlName="longitude">
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn-cancel" (click)="onCancel()" type="button">Cancel</button>
+        <button class="btn-submit" (click)="create()" type="submit" [disabled]="!requestForm.valid">Submit Request</button>
+      </div>
+
+    </form>
+  </div>
+</div>

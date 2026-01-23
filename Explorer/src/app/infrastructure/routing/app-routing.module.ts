@@ -28,6 +28,8 @@ import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/compon
 import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-create/tour-create.component';
 import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/components/session-view/session-view.component';
 import { AuthorAnalyticsComponent } from 'src/app/feature-modules/tour-authoring/components/author-analytics/author-analytics.component';
+import { TourRequestListComponent } from 'src/app/feature-modules/tour-request/components/tour-request-list/tour-request-list.component';
+import { TourRequestFormComponent } from 'src/app/feature-modules/tour-request/components/tour-request-form/tour-request-form.component';
 
 // Notifications
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
@@ -90,6 +92,8 @@ const routes: Routes = [
 
   { path: 'tours/search', loadChildren: () => import('src/app/feature-modules/tour-search/tour-search.module').then(m => m.TourSearchModule) },
 
+  { path: 'tour-request', component: TourRequestListComponent, canActivate: [AuthGuard] },
+  { path: 'tour-request/create', component: TourRequestFormComponent, canActivate: [AuthGuard]},
 
   // Tour Map Module
   {

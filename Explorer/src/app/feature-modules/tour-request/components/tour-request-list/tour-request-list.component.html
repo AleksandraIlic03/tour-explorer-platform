@@ -1,0 +1,39 @@
+<div class="tour-request-container">
+  <div class="header">
+    <h2>My Tour Requests</h2>
+    <button class="btn-create" [routerLink]="['/tour-request/create']">
+      Create
+    </button>
+  </div>
+
+  <div class="requests-table" *ngIf="requests.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Location</th>
+          <th>Difficulty</th>
+          <th>Price</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of requests">
+          <td class="description" title="{{r.description}}">{{ r.description }}</td>
+          <td>{{ r.location.latitude | number:'1.2-2' }}, {{ r.location.longitude | number:'1.2-2' }}</td>
+          <td>{{ getDifficultyLabel(r.difficulty) }}</td>
+          <td>{{ r.maxPrice }}$</td>
+          <td>
+            <span [class]="'status-badge ' + getStatusClass(r.status || 'Pending')">
+              {{ r.status || 'Pending' }}
+            </span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="no-data" *ngIf="requests.length === 0">
+    <p>No tour requests found.</p>
+  </div>
+</div>
