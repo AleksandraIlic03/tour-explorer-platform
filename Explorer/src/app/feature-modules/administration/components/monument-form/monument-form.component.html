@@ -77,8 +77,9 @@
       <div class="map-container">
         <p class="map-instruction">Click on the map to select location</p>
         <app-map 
+          *ngIf="!shouldEdit || monument"
           [isLocationPicker]="true"
-          [initialLocation]="shouldEdit && monument ? monument.location : undefined"
+          [initialLocation]="monument?.location"
           (locationSelected)="onLocationSelected($event)">
         </app-map>
       </div>

@@ -16,24 +16,20 @@
                 <thead>
                     <tr>
                         <th>Name</th>
-                        <th>Description</th>
                         <th>Year</th>
                         <th>Status</th>
-                        <th>Location</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let mo of monument" (click)="onEditClicked(mo)">
                         <td>{{mo.name}}</td>
-                        <td>{{mo.description}}</td>
                         <td>{{mo.year}}</td>
                         <td>
                             <span class="status-pill" [class.active]="mo.status === 'Active'">
                                 {{mo.status}}
                             </span>
                         </td>
-                        <td>{{mo.location.latitude}}, {{mo.location.longitude}}</td>
                         <td (click)="$event.stopPropagation()">
                             <button mat-icon-button color="accent" (click)="deleteMonument(mo.id || 0)" matTooltip="Delete monument">
                                 <mat-icon>delete</mat-icon>

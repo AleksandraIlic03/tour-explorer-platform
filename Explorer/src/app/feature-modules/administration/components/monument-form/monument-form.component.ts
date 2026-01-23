@@ -29,6 +29,12 @@ export class MonumentFormComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    const id = this.route.snapshot.params['id'];
+    if (id) {
+      this.shouldEdit = true;
+      this.loadMonument(parseInt(id));
+    }
+
     this.monumentForm.get('location.latitude')?.valueChanges.subscribe(() => {
       this.onManualCoordinateChange();
     });
