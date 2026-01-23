@@ -1,9 +1,11 @@
 <div class="tour-problem-container">
-  <div class="header">
-    <h2>Reported Problems</h2>
-    <button *ngIf="user && user.role === 'tourist'" mat-raised-button color="primary" (click)="onCreateNew()">
+  <div class="tour-problem-header">
+    <div>
+      <h1>Reported Problems</h1>
+      <p>View and manage reported tour issues</p>
+    </div>
+    <button *ngIf="user && user.role === 'tourist'" mat-icon-button color="primary" (click)="onCreateNew()" matTooltip="Report new problem">
       <mat-icon>add</mat-icon>
-      Report New Problem
     </button>
   </div>
 
@@ -27,11 +29,13 @@
             </span>
           </td>
           <td class="actions">
-            <button *ngIf="user && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')" mat-raised-button (click)="onViewComments(problem)">Details</button>
-            <button *ngIf="user && user.role === 'tourist'" mat-icon-button color="primary" (click)="onEdit(problem)">
+            <button *ngIf="user && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')" mat-icon-button (click)="onViewComments(problem)" matTooltip="View details">
+              <mat-icon>visibility</mat-icon>
+            </button>
+            <button *ngIf="user && user.role === 'tourist'" mat-icon-button color="primary" (click)="onEdit(problem)" matTooltip="Edit problem">
               <mat-icon>edit</mat-icon>
             </button>
-            <button *ngIf="user && user.role === 'tourist'" mat-icon-button color="accent" (click)="onDelete(problem.id!)">
+            <button *ngIf="user && user.role === 'tourist'" mat-icon-button color="warn" (click)="onDelete(problem.id!)" matTooltip="Delete problem">
               <mat-icon>delete</mat-icon>
             </button>
           </td>
@@ -40,7 +44,9 @@
     </table>
   </div>
 
-  <div class="no-data" *ngIf="problems.length === 0">
-    <p>No reported problems.</p>
+  <div class="tour-problem-empty" *ngIf="problems.length === 0">
+    <mat-icon>report_problem</mat-icon>
+    <h3>No Problems Reported</h3>
+    <p>There are currently no reported tour problems</p>
   </div>
 </div>
