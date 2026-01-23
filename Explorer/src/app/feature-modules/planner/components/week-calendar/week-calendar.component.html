@@ -19,6 +19,11 @@
 
     <div class="days-grid" #daysGrid>
       <div class="day-column" #dayColumn *ngFor="let day of days">
+        <div class="warnings" *ngIf="getWarnings(day).length">
+           <div class="warning" *ngFor="let warning of getWarnings(day)">
+             <mat-icon>warning</mat-icon> {{ warning.message }}
+           </div>
+        </div>
         <div class="hour-cell" *ngFor="let slot of slots"
           cdkDropList [id]="'day-' + day.date" [cdkDropListConnectedTo]="['tourList', 'remove-area']" (cdkDropListDropped)="onDrop($event, day, slot)">
 
