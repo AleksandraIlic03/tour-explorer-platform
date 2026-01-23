@@ -1,0 +1,72 @@
+<div class="user-form-container">
+  <div class="back-button-container">
+    <button mat-button routerLink="/users" matTooltip="Back to user management">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Users
+    </button>
+  </div>
+
+  <div class="user-form-header">
+    <h2>Add New User</h2>
+    <p>Create a new user account for the system</p>
+  </div>
+
+  <form [formGroup]="createForm" (ngSubmit)="onCreateUser()" class="user-form-content">
+    <div class="form-section">
+      <h3>Account Information</h3>
+      <div class="form-fields">
+        <mat-form-field appearance="outline">
+          <mat-label>Username</mat-label>
+          <input matInput formControlName="username" placeholder="Enter username"/>
+          <mat-error *ngIf="createForm.get('username')?.hasError('required')">
+            Username is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" formControlName="password" placeholder="Enter password"/>
+          <mat-error *ngIf="createForm.get('password')?.hasError('required')">
+            Password is required
+          </mat-error>
+          <mat-error *ngIf="createForm.get('password')?.hasError('minlength')">
+            Password must be at least 6 characters
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" placeholder="Enter email address"/>
+          <mat-error *ngIf="createForm.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error *ngIf="createForm.get('email')?.hasError('email')">
+            Please enter a valid email address
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Role</mat-label>
+          <mat-select formControlName="role">
+            <mat-option value="Administrator">Administrator</mat-option>
+            <mat-option value="Author">Author</mat-option>
+            <mat-option value="Tourist">Tourist</mat-option>
+          </mat-select>
+          <mat-error *ngIf="createForm.get('role')?.hasError('required')">
+            Role is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button mat-button type="button" routerLink="/users" matTooltip="Cancel">
+        Cancel
+      </button>
+      <button mat-raised-button color="primary" type="submit" [disabled]="createForm.invalid" matTooltip="Create user">
+        <mat-icon>person_add</mat-icon>
+        Create User
+      </button>
+    </div>
+  </form>
+</div>
