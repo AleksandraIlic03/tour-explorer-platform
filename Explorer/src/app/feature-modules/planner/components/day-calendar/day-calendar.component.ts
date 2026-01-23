@@ -4,6 +4,7 @@ import { Tour } from 'src/app/feature-modules/tour-authoring/models/tour.model';
 import { PlannerDay } from '../../model/planner-day.model';
 import { PlannerTimeBlock } from '../../model/planner-time-block.model';
 import { addMinutesToTime, formatSlot, minutesToTime, timeToMinutes } from 'src/app/shared/utils/time';
+import { PlannerWarning } from '../../model/planner-warning.model';
 
 @Component({
   selector: 'app-day-calendar',
@@ -20,6 +21,7 @@ export class DayCalendarComponent implements OnChanges {
   slots = Array.from({ length: 96 }, (_, i) => ({ hour: Math.floor(i / 4), minute: (i % 4) * 15 }));
   currentDay?: PlannerDay;
   slotHeight = 60;
+  cachedWarnings: PlannerWarning[] = [];
 
   private resizingBlock?: PlannerTimeBlock;
   private resizeEdge?: 'top' | 'bottom';
@@ -29,6 +31,7 @@ export class DayCalendarComponent implements OnChanges {
 
   ngOnChanges() {
     this.currentDay = this.plannerDays.find(d => d.date === this.getDate());
+    this.cachedWarnings = this.currentDay?.warnings || []; 
   }
 
   getBlocksForSlot(slot: { hour: number, minute: number }): PlannerTimeBlock[] {
@@ -65,7 +68,7 @@ export class DayCalendarComponent implements OnChanges {
     const prevContainer = event.previousContainer.id;
     const tour = prevContainer === 'tourList' ? event.item.data : event.item.data.tour;
 
-    const block = { id: blockId, tourId: tour.id, startTime: `${hour.toString().padStart(2, '0')}:00`, endTime: '' };
+    const block = { id: blockId, tourId: tour.id, startTime: `${hour.toString().padStart(2, '0')}:00`, endTime: ''};
     this.tourDropped.emit({ prevContainer, date: this.getDate(), tour: tour, block: block });
   }
 
@@ -155,4 +158,12 @@ export class DayCalendarComponent implements OnChanges {
   onDragEnded() {
     this.draggingBlockId = undefined;
   }
+
+  getWarnings(): PlannerWarning[] {
+     return this.currentDay?.warnings || [];
+  }
+
 }
+
+
+

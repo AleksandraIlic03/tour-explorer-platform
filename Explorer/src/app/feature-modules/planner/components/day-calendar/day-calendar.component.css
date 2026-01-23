@@ -110,3 +110,17 @@
   flex: 0 0 auto;
   padding-top: 4px;
 }
+
+.warnings {
+  margin-bottom: 10px;
+  padding: 5px;
+  z-index: 1000;
+}
+.warning {
+  color: #b71c1c;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
