@@ -13,6 +13,7 @@ import { UserManagementComponent } from 'src/app/feature-modules/administration/
 import { UserFormComponent } from 'src/app/feature-modules/administration/components/user-form/user-form.component';
 import { RatingsOverviewComponent } from 'src/app/feature-modules/administration/components/ratings-overview/ratings-overview.component';
 import { FacilitiesComponent } from 'src/app/feature-modules/administration/components/facilities/facilities.component';
+import { FacilityFormComponent } from 'src/app/feature-modules/administration/components/facility-form/facility-form.component';
 import { TouristWalletsComponent } from 'src/app/feature-modules/administration/components/tourist-wallets/tourist-wallets.component';
 
 // Stakeholders
@@ -73,6 +74,8 @@ const routes: Routes = [
   { path: 'users/new', component: UserFormComponent, canActivate: [AuthGuard] },
   { path: 'admin/ratings', component: RatingsOverviewComponent, canActivate: [AuthGuard] },
   { path: 'facilities', component: FacilitiesComponent, canActivate: [AuthGuard] },
+  { path: 'facilities/new', component: FacilityFormComponent, canActivate: [AuthGuard] },
+  { path: 'facilities/:id/edit', component: FacilityFormComponent, canActivate: [AuthGuard] },
   { path: 'tourist-wallets', component: TouristWalletsComponent, canActivate: [AuthGuard] },
 
   // Challenges (admin and tourist)
