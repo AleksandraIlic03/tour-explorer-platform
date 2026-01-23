@@ -4,6 +4,7 @@ import { MapComponent } from './map/map.component';
 import { FormsModule } from '@angular/forms';
 import { TourCardComponent } from './tour-card/tour-card.component';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
+import { RouterModule } from '@angular/router';
 
 @NgModule({
   declarations: [
@@ -13,7 +14,8 @@ import { MaterialModule } from 'src/app/infrastructure/material/material.module'
   imports: [
     CommonModule,
     FormsModule,
-    MaterialModule
+    MaterialModule,
+    RouterModule
   ],
   exports: [MapComponent, FormsModule, TourCardComponent, CommonModule, MaterialModule]
 })

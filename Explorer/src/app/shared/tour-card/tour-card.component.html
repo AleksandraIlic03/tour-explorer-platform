@@ -6,13 +6,11 @@
   </ng-container>
   <div class="tour-card-header">
 
-
     <img *ngIf="isTourWithThumbnail(tour)" [src]="getThumbnailUrl()" alt="{{ tour.name }}" class="tour-thumbnail">
 
     <div *ngIf="!isTourWithThumbnail(tour)" class="tour-thumbnail-placeholder">
       <span>🏞️</span>
     </div>
-    
 
     <div class="tour-authoring" *ngIf="authorTours">
       <div class="tour-status-container">
@@ -41,10 +39,12 @@
       </div>
     </div>
 
-    <h3>{{ tour.name }}</h3>
+    <h3 class="tour-name">{{ tour.name }}</h3>
     <p class="tour-description">{{ tour.description || 'No description available' }}</p>
 
     <ng-container *ngIf="!authorTours && isTourDisplay(tour)">
+      <a [routerLink]="['/profile', tour.authorId]" [queryParams]="{ publicView: true }" class="name-link">{{ tour.author }}</a>
+      
       <div class="tour-rating" *ngIf="tour.averageRating !== null && tour.averageRating !== undefined">
         <span class="star-rating">
           <span *ngFor="let filled of getStarArray(tour.averageRating)" [class.filled]="filled">★</span>

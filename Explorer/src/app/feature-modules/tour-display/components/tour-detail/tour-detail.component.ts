@@ -8,10 +8,11 @@ import { ReviewEdit } from '../../models/review.model';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 import { TourPrice } from 'src/app/feature-modules/tour-authoring/models/tour-price.model';
-import { switchMap } from 'rxjs';
+import { forkJoin, switchMap } from 'rxjs';
 import { TourSaleService } from 'src/app/feature-modules/tour-authoring/services/tour-sales.service';
 
 import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
+import { ProfileService } from 'src/app/feature-modules/stakeholders/user-profile/profile.service';
 
 
 @Component({
@@ -45,11 +46,9 @@ export class TourDetailComponent implements OnInit {
     private cartService: ShoppingCartService,
     private authService: AuthService,
     private toastService: ToastService,
-
     private saleService: TourSaleService,
-
+    private profileService: ProfileService,
     private tourAuthoringService: TourAuthoringService
-
   ) { }
 
   ngOnInit(): void {
@@ -99,11 +98,15 @@ export class TourDetailComponent implements OnInit {
     this.tourService.getTourById(id).pipe(
       switchMap(tour => {
         this.tour = tour;
-        return this.saleService.getFinalPrice(tour.id);
+        return forkJoin({
+          price: this.saleService.getFinalPrice(tour.id),
+          author: this.profileService.getPublicProfile(tour.authorId)
+        });
       }))
       .subscribe({
-        next: (price) => {
+        next: ({ price, author }) => {
           this.price = price;
+          this.tour = { ...this.tour!, author: `${author.name} ${author.surname}` };
           this.loading = false;
           // Check if purchased and review button state
           this.checkIfPurchased(this.tour!.id);

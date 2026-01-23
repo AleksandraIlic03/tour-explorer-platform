@@ -8,9 +8,6 @@
 
     <div class="tour-detail" *ngIf="tour">
         <div class="tour-card">
-
-
-
             <div class="tour-header">
                 <div>
                     <h2>{{ tour.name }}</h2>
@@ -28,6 +25,10 @@
                     </div>
                     
                     <div class="tour-meta-bar">
+                        <div class="meta-item" *ngIf="tour.author">
+                            <strong>Author:</strong>
+                            <a [routerLink]="['/profile', tour.authorId]" [queryParams]="{ publicView: true }" class="value author">{{ tour.author }}</a>
+                        </div>
                         <div class="meta-item" *ngIf="tour.publishedDate">
                             <strong>Published:</strong>
                             <span class="value">{{ tour.publishedDate | date:'dd.MM.yyyy.' }}</span>
