@@ -90,8 +90,8 @@
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['public/tours']">Explore Tours</button>
 
-  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
-    [routerLink]="['diaries']">Diaries</button>
+  <button *ngIf="user && user.role === 'tourist' && currentRoute !== '/my-tours'" color="primary" mat-raised-button
+    [routerLink]="['/my-tours']">My Tours</button>
 
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['challenges/browse']">Browse Challenges</button>

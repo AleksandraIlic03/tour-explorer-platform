@@ -19,6 +19,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { BundlesComponent } from './bundles/bundles.component';
 import { BundleCardComponent } from './bundles/bundle-card/bundle-card.component';
 import { BundleFormComponent } from './bundles/bundle-form/bundle-form.component';
+import { MatBadgeModule } from '@angular/material/badge';
 
 @NgModule({
   declarations: [
@@ -48,7 +49,8 @@ import { BundleFormComponent } from './bundles/bundle-form/bundle-form.component
     MatFormFieldModule,
     MatSelectModule,
     MatDialogModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    MatBadgeModule
   ]
 })
 export class MarketplaceModule { }

@@ -67,4 +67,9 @@ export class WalletComponent implements OnInit {
   closeWallet(): void {
     this.isOpen = false;
   }
+
+  get badgeBalance(): string {
+    if (this.balance > 99) return '99+';
+    return Number(this.balance).toFixed(1).replace(/\.?0+$/, '');
+  }
 }

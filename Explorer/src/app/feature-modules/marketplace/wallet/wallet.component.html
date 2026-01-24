@@ -1,7 +1,6 @@
 <div class="wallet-container">
   <button mat-icon-button class="wallet-button" (click)="toggleWallet()" [title]="'Balance: ' + balance + ' AC'">
-    <mat-icon>account_balance_wallet</mat-icon>
-    <span class="balance-badge">{{ balance | number:'1.0-0' }}</span>
+    <mat-icon class="icon" [matBadge]="badgeBalance" matBadgeSize="small" aria-hidden="false">account_balance_wallet</mat-icon>
   </button>
 
   <div class="wallet-dropdown" *ngIf="isOpen" (click)="$event.stopPropagation()">

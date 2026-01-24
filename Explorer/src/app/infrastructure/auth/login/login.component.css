@@ -12,6 +12,7 @@ div {
 
 p {
     margin-top: 10px;
+    color: var(--text-dark);
 }
 
 .error-message {

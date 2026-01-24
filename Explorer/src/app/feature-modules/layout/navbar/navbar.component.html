@@ -1,48 +1,34 @@
 <mat-toolbar>
     <div>
-        <p class="toolbar-title">Explorer</p>
+        <p class="toolbar-title" [routerLink]="['home']">Explorer</p>
 
-        <div id="buttons">
-
-         
+        <div id="buttons" [class.active]="user && user.username === ''">
             <button *ngIf="user && user.username === ''" mat-raised-button [routerLink]="['login']">
-                Login
-            </button>
-
-            <button *ngIf="user && user.username === ''" mat-raised-button [routerLink]="['register']">
-                Register
-            </button>
-
-
-            <button *ngIf="user && user.username !== ''" mat-raised-button color="accent" (click)="onLogout()">
-                Logout
-            </button>
-
-
-            <button *ngIf="currentRoute !== '/home'" mat-raised-button color="primary" [routerLink]="['home']">
-                Home
-            </button>
-
-
-            <button *ngIf="user && user.role !== 'administrator' && user.username !== '' && currentRoute !== '/profile'" mat-raised-button
-                color="primary" [routerLink]="['/profile']">
-                My Profile
-            </button>
-
-            <button *ngIf="user && user.role === 'tourist' && currentRoute !== '/my-tours'" mat-raised-button color="primary" [routerLink]="['/my-tours']">
-                My Tours
+                Sign in
             </button>
             
-            <!-- Notification Bell (prikazuje se za turistu, autora i admina) -->
-            <xp-notification-bell *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')"></xp-notification-bell>
+            <xp-notification-bell *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')" matTooltip="My notifications"></xp-notification-bell>
 
-            <!-- Wallet (prikazuje se samo za turiste) -->
-            <xp-wallet *ngIf="user && user.role == 'tourist'"></xp-wallet>
+            <xp-wallet *ngIf="user && (user.role === 'tourist' || user.role === 'author')" matTooltip="My Wallet"></xp-wallet>
 
-            <button *ngIf="user && user.role == 'tourist'" mat-icon-button class="cart-button" (click)="toggleShoppingCart()">
+            <button *ngIf="user && user.role == 'tourist'" mat-icon-button class="cart-button" (click)="toggleShoppingCart()" matTooltip="My Cart">
                 <mat-icon>shopping_cart</mat-icon>
             </button>
             <app-shopping-cart></app-shopping-cart>
         </div>
+
+        <img [src]="(profileImage$ | async) ? (profileImage$ | async) : 'assets/images/default-avatar.jpg'" *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')"
+            alt="Profile" class="profile-image" matTooltip="My Account" [matMenuTriggerFor]="accountMenu" />
+          
+        <mat-menu #accountMenu="matMenu" [class]="'account-menu'">
+            <button mat-menu-item [routerLink]="['/profile']" *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author')">
+                <mat-icon>person</mat-icon>
+                Profile
+            </button>
+            <button mat-menu-item [class]="'logout'" (click)="onLogout()">
+                <mat-icon>logout</mat-icon>
+                Logout
+            </button>
+        </mat-menu>
     </div>
 </mat-toolbar>
