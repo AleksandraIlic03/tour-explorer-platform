@@ -1,53 +1,46 @@
-<div id="facilities">
-    <p>Facilities</p>
-    <hr>
-
-    <div id="facilities-details">
+<div class="facilities-container">
+    <div class="facilities-header">
         <div>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Latitude</th>
-                        <th>Longitude</th>
-                        <th>Type</th>
-                        <th></th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr *ngFor="let f of facilities">
-                        <td>{{ f.name }}</td>
-                        <td>{{ f.latitude }}</td>
-                        <td>{{ f.longitude }}</td>
-                        <td>{{ facilityTypeNames[f.type] }}</td>
-                        <td>
-                            <button color="accent" (click)="deleteFacility(f.id || 0)" mat-icon-button>
-                                <mat-icon>delete</mat-icon>
-                            </button>
-                            <button color="primary" (click)="onEditClicked(f)" mat-icon-button>
-                                <mat-icon>edit</mat-icon>
-                            </button>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td colspan="5">
-                            <button color="primary" (click)="onAddClicked()" mat-icon-button>
-                                <mat-icon>add</mat-icon>
-                            </button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <h1>Facilities</h1>
+            <p>Manage public facilities and points of interest</p>
         </div>
+        <button mat-raised-button color="primary" (click)="onAddClicked()" matTooltip="Add new facility">
+            <mat-icon>add</mat-icon>
+            Add Facility
+        </button>
+    </div>
 
-        <div>
-            <xp-facility-form
-                *ngIf="shouldRenderFacilityForm"
-                [shouldEdit]="shouldEdit"
-                [facility]="selectedFacility"
-                (facilityUpdated)="getFacilities()">
-            </xp-facility-form>
+    <div class="facilities-content">
+        <table *ngIf="facilities.length > 0">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let f of facilities" (click)="onEditClicked(f)">
+                    <td>{{ f.name }}</td>
+                    <td>
+                        <span class="type-pill">{{ facilityTypeNames[f.type] }}</span>
+                    </td>
+                    <td (click)="$event.stopPropagation()">
+                        <button mat-icon-button (click)="onEditClicked(f)" matTooltip="Edit facility">
+                            <mat-icon>edit</mat-icon>
+                        </button>
+                        <button mat-icon-button color="accent" (click)="deleteFacility(f.id || 0)" matTooltip="Delete facility">
+                            <mat-icon>delete</mat-icon>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div *ngIf="!facilities || facilities.length === 0" class="facilities-empty">
+            <mat-icon>location_on</mat-icon>
+            <h3>No facilities yet</h3>
+            <p>Add your first facility to get started</p>
         </div>
     </div>
 </div>

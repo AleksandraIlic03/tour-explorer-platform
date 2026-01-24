@@ -4,18 +4,24 @@
   margin: 0 auto;
 }
 
-.header {
+.tourist-wallets-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
 }
 
-.header h2 {
-  margin: 0;
+.tourist-wallets-header h1 {
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin: 0 0 8px 0;
   color: var(--text-dark);
-  font-weight: 600;
-  font-size: 1.75rem;
+}
+
+.tourist-wallets-header p {
+  color: var(--text-medium);
+  margin: 0;
+  font-size: 14px;
 }
 
 .wallets-table {
@@ -85,6 +91,7 @@ td {
   border-bottom: 1px solid var(--border-light);
   color: var(--text-dark);
   font-size: 14px;
+  vertical-align: middle;
 }
 
 td:nth-child(1) {
@@ -118,6 +125,7 @@ tbody tr:hover {
   justify-content: center;
   align-items: center;
   gap: 8px;
+  padding: 25.75px 0;
 }
 
 .loading,

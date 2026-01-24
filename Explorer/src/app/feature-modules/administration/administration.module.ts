@@ -13,6 +13,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MonumentFormComponent } from './components/monument-form/monument-form.component';
 import { MonumentComponent } from './components/monument/monument.component';
 import { UserManagementComponent } from './components/user-management/user-management.component';
+import { UserFormComponent } from './components/user-form/user-form.component';
 import { RatingsOverviewComponent } from './components/ratings-overview/ratings-overview.component';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { TouristWalletsComponent } from './components/tourist-wallets/tourist-wallets.component';
@@ -30,6 +31,7 @@ import { RouterModule } from '@angular/router';
     MonumentFormComponent,
     MonumentComponent,
     UserManagementComponent,
+    UserFormComponent,
     RatingsOverviewComponent,
     TouristWalletsComponent,
     AddCreditDialogComponent,

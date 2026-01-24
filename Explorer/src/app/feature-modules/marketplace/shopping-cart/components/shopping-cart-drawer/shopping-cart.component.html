@@ -42,7 +42,10 @@
   <div color="primary" class="drawer-footer">
     <div class="pricing">
       <span>Total:</span>
-      <div class="total-price">{{ cart?.total | currency:'USD':'symbol':'1.0-2' }}</div>
+      <div class="total-price">
+        {{ cart?.total | number:'1.0-2' }}
+        <mat-icon>fiber_smart_record</mat-icon>
+      </div>
     </div>
     <button mat-raised-button color="accent" class="checkout-button" [disabled]="cart?.items?.length === 0" (click)="checkout()">Checkout</button>
   </div>

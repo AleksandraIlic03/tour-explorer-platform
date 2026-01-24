@@ -31,6 +31,7 @@ export interface TourReview {
 export interface TourDisplay {
   id: number;
   authorId: number;
+  author?: string;
   name: string;
   description?: string;
   difficulty: 'Easy' | 'Medium' | 'Hard';

@@ -1,8 +1,10 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AdministrationService } from '../../services/administration.service';
 import { Facility } from '../../models/facility.model';
 import { FacilityType } from '../../models/facility-type.enum';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-facilities',
@@ -12,18 +14,19 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 export class FacilitiesComponent implements OnInit {
 
   facilities: Facility[] = [];
-  selectedFacility: Facility | null = null;
-  shouldRenderFacilityForm: boolean = false;
-  shouldEdit: boolean = false;
 
   facilityTypeNames = {
     [FacilityType.wc]: 'WC',
-    [FacilityType.restaurant]: 'Restoran',
+    [FacilityType.restaurant]: 'Restaurant',
     [FacilityType.parking]: 'Parking',
-    [FacilityType.other]: 'Ostalo'
+    [FacilityType.other]: 'Other'
   };
 
-  constructor(private service: AdministrationService) {}
+  constructor(
+    private service: AdministrationService,
+    private router: Router,
+    private toastService: ToastService
+  ) {}
 
   ngOnInit(): void {
     this.getFacilities();
@@ -32,26 +35,29 @@ export class FacilitiesComponent implements OnInit {
   getFacilities(): void {
     this.service.getFacilities().subscribe({
       next: (result: PagedResults<Facility>) => this.facilities = result.results,
-      error: () => {}
+      error: () => {
+        this.toastService.error('Failed to load facilities');
+      }
     });
   }
 
   deleteFacility(id: number): void {
     this.service.deleteFacility(id).subscribe({
-      next: () => this.getFacilities(),
-      error: () => {}
+      next: () => {
+        this.getFacilities();
+        this.toastService.success('Facility deleted successfully');
+      },
+      error: () => {
+        this.toastService.error('Failed to delete facility');
+      }
     });
   }
 
   onEditClicked(facility: Facility): void {
-    this.selectedFacility = facility;
-    this.shouldRenderFacilityForm = true;
-    this.shouldEdit = true;
+    this.router.navigate(['/facilities', facility.id, 'edit']);
   }
 
   onAddClicked(): void {
-    this.selectedFacility = null;
-    this.shouldRenderFacilityForm = true;
-    this.shouldEdit = false;
+    this.router.navigate(['/facilities/new']);
   }
 }

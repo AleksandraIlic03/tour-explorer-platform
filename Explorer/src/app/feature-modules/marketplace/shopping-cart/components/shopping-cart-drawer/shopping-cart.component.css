@@ -98,6 +98,17 @@ mat-list {
   font-weight: 600;
   color: var(--primary-color);
   font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.total-price mat-icon {
+  font-size: 1.4rem;
+  height: 1.4rem;
+  width: 1.4rem;
+  margin-bottom: 0.1rem;
 }
 
 .close-btn {
