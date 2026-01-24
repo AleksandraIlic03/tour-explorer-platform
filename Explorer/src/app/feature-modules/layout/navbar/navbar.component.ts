@@ -2,8 +2,11 @@ import { Component, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { Router, NavigationEnd } from '@angular/router';
-import { filter } from 'rxjs/operators';
+import { filter, map } from 'rxjs/operators';
 import { ShoppingCartService } from '../../marketplace/shopping-cart/shopping-cart.service';
+import { ProfileService } from '../../stakeholders/user-profile/profile.service';
+import { ProfileDto } from '../../stakeholders/user-profile/profile.dto';
+import { Observable, of } from 'rxjs';
 
 @Component({
   selector: 'xp-navbar',
@@ -13,13 +16,19 @@ import { ShoppingCartService } from '../../marketplace/shopping-cart/shopping-ca
 export class NavbarComponent implements OnInit {
 
   user: User | undefined;
+  profileImage$: Observable<string>;
 
-constructor(private authService: AuthService, private router: Router, private cartService: ShoppingCartService) {}
+constructor(private authService: AuthService, private router: Router, private cartService: ShoppingCartService, private profileService: ProfileService) {}
 currentRoute: string = '';
 
   ngOnInit(): void {
     this.authService.user$.subscribe(user => {
       this.user = user;
+
+      if (!this.user || this.user.role == 'administrator') return;
+      this.profileImage$ = this.profileService.getProfile(this.user.id).pipe(
+        map(profile => this.profileService.getFullImageUrl(profile.profileImagePath || profile.profileImageBase64 || ''))
+      );
     });
 
     this.router.events
