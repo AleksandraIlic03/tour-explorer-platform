@@ -60,11 +60,20 @@
 
   <div class="tour-footer">
     <div class="tour-pricing" *ngIf="price?.discountPercentage != 0 && price?.basePrice != 0; else regularPrice">
-      <div class="old-tour-price">{{ price?.basePrice | currency:'USD':'symbol':'1.0-2' }}</div>
-      <div class="new-tour-price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</div>
+      <div class="old-tour-price">
+        <span>{{ price?.basePrice | number:'1.0-2' }}</span>
+        <mat-icon class="strike">fiber_smart_record</mat-icon>
+      </div>
+      <div class="new-tour-price">
+        {{ price?.finalPrice | number:'1.0-2' }}
+        <mat-icon>fiber_smart_record</mat-icon>
+      </div>
     </div>
     <ng-template #regularPrice>
-      <div class="tour-price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</div>
+      <div class="tour-price">
+        {{ price?.finalPrice | number:'1.0-2' }}
+        <mat-icon>fiber_smart_record</mat-icon>
+      </div>
     </ng-template>
     <div class="tour-difficulty {{tour.difficulty.toLowerCase()}}">
       {{ tour.difficulty }}

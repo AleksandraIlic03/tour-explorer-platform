@@ -203,24 +203,58 @@
 
 .tour-card .tour-price, .tour-card .old-tour-price, .tour-card .new-tour-price {
   font-weight: 600;
-  color: var(--primary-dark);
+  color: var(--primary-color);
   font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.tour-card .tour-price mat-icon, .tour-card .new-tour-price mat-icon {
+  font-size: 1.4rem;
+  height: 1.4rem;
+  width: 1.4rem;
+}
+
+.tour-card .old-tour-price mat-icon {
+  font-size: 0.9rem;
+  height: 0.9rem;
+  width: 0.9rem;
+  margin-top: -0.15rem;
+  overflow: visible;
+}
+
+.strike {
+  position: relative;
+  display: inline-block;
+}
+
+.strike::after {
+  content: "";
+  position: absolute;
+  left: -0.2rem;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: currentColor;
 }
 
 .tour-card .old-tour-price {
   color: var(--text-muted);
   font-size: 0.8rem;
-  text-decoration: line-through;
+  align-items: start;
+  gap: 3px;
 }
 
-.tour-card .new-tour-price {
-  color: var(--primary-dark);
+.tour-card .old-tour-price span {
+  text-decoration: line-through;
 }
 
 .tour-pricing {
   display: flex;
   line-height: normal;
-  gap: 2px;
+  gap: 4px;
 }
 
 .tour-card .tour-difficulty,

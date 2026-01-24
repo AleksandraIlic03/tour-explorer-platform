@@ -24,17 +24,59 @@
     color: var(--primary-color);
 }
 
+.discounted-pricing span, .regular-price {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+    margin: 6.5px 0 4.5px;
+}
+
+.item-pricing mat-icon {
+  font-size: 1.3rem;
+  height: 1.3rem;
+  width: 1.3rem;
+}
+
 .discounted-pricing {
     display: flex;
-    gap: 2px;
+    gap: 4px;
     justify-content: flex-end;
+}
+
+.old-price mat-icon {
+  font-size: 0.7rem;
+  height: 0.7rem;
+  width: 0.7rem;
+  margin-top: -0.06rem;
+  overflow: visible;
+}
+
+.strike {
+  position: relative;
+  display: inline-block;
+}
+
+.strike::after {
+  content: "";
+  position: absolute;
+  left: -0.3rem;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: currentColor;
 }
 
 .old-price {
     color: var(--text-muted);
     font-size: 0.6rem;
-    margin-top: -4px;
+    align-items: start !important;
+    gap: 3px !important;
+}
+
+.old-price span {
     text-decoration: line-through;
+    margin: 0 !important;
 }
 
 .item-name:hover {

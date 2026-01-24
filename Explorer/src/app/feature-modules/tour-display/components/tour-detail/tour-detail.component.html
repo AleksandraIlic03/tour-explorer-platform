@@ -74,11 +74,20 @@
                     <div class="info-card">
                         <strong class="info-label">Price</strong>
                         <div class="info-pricing" *ngIf="price?.discountPercentage != 0 && price?.basePrice != 0; else regularPrice">
-                            <span class="info-value old-price">{{ price?.basePrice | currency:'USD':'symbol':'1.0-2' }}</span>
-                            <span class="info-value new-price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</span>
+                            <div class="info-value old-price">
+                                <span>{{ price?.basePrice | number:'1.0-2' }}</span>
+                                <mat-icon class="strike">fiber_smart_record</mat-icon>
+                            </div>
+                            <div class="info-value new-price">
+                                {{ price?.finalPrice | number:'1.0-2' }}
+                                <mat-icon>fiber_smart_record</mat-icon>
+                            </div>
                         </div>
                         <ng-template #regularPrice>
-                            <span class="info-value price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</span>
+                            <div class="info-value price">
+                                {{ price?.finalPrice | number:'1.0-2' }}
+                                <mat-icon>fiber_smart_record</mat-icon>
+                            </div>
                         </ng-template>
                     </div>
                     <div class="info-card">
