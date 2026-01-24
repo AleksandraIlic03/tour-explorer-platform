@@ -35,6 +35,7 @@ import { DiaryFormComponent } from './components/diary-form/diary-form.component
 import { DiaryDetailsComponent } from './components/diary-details/diary-details.component';
 import { FollowModalComponent } from './user-profile/follow-modal/follow-modal.component';
 import { PremiumComponent } from './components/premium-details/premium-details.component';
+import { BadgeBrowserComponent } from './components/badge-browser/badge-browser.component';
 
 @NgModule({
   declarations: [    
@@ -57,7 +58,8 @@ import { PremiumComponent } from './components/premium-details/premium-details.c
     DiaryFormComponent,
     DiaryDetailsComponent,
     FollowModalComponent,
-    PremiumComponent
+    PremiumComponent,
+    BadgeBrowserComponent
   ],
   imports: [
     CommonModule,

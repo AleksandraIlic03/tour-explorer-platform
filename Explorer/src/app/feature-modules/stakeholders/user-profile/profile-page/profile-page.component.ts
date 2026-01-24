@@ -3,6 +3,7 @@ import { ProfileService } from '../profile.service';
 import { ProfileDto } from '../profile.dto';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { TouristStatisticsDto } from '../../models/dtos/tourist-statistics.dto';
+import { AuthorStatisticsDto } from '../../models/dtos/author-statistics.dto';
 import { ActivatedRoute } from '@angular/router';
 import { FollowModalComponent } from '../follow-modal/follow-modal.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -13,6 +14,7 @@ import { BadgeService } from '../../services/badge.service';
 import { Badge } from '../../models/badge.model';
 import { UserBadge } from '../../models/user-badge.model';
 import { forkJoin } from 'rxjs';
+import { BadgeBrowserComponent } from '../../components/badge-browser/badge-browser.component';
 
 @Component({
   selector: 'app-profile-page',
@@ -21,13 +23,14 @@ import { forkJoin } from 'rxjs';
 })
 export class ProfilePageComponent implements OnInit {
   profile?: ProfileDto;
-  statistics?: TouristStatisticsDto;
+  statistics?: TouristStatisticsDto | AuthorStatisticsDto;
   isLoading = true;
   errorMessage = '';
   profileImageUrl?: string;
   publicView = false;
   currentUserId?: number;
   isFollowing: boolean;
+  isAuthor = false;
 
   followers: Follower[] = [];
   following: Following[] = [];
@@ -95,7 +98,13 @@ ngOnInit(): void {
 
   private handleProfileData(data: ProfileDto) {
     this.profile = data;
-    this.statistics = data.statistics;
+    // Prikaži odgovarajuću statistiku na osnovu uloge korisnika
+    const userRole = this.authService.user$.value?.role;
+    if (userRole === 'author' && data.authorStatistics) {
+      this.statistics = data.authorStatistics;
+    } else {
+      this.statistics = data.statistics;
+    }
 
     if (!this.publicView) {
       this.streakService.getMyStreak().subscribe({
@@ -205,5 +214,22 @@ ngOnInit(): void {
 
   getBadgeImageUrl(badge: Badge): string {
     return this.badgeService.getFullImageUrl(badge.imagePath);
+  }
+
+  openBadgeBrowser(): void {
+    this.dialog.open(BadgeBrowserComponent, {
+      width: '900px',
+      maxWidth: '95vw',
+      maxHeight: '90vh'
+    });
+  }
+
+  // Helper metode za type guard
+  isTouristStatistics(stats: TouristStatisticsDto | AuthorStatisticsDto): stats is TouristStatisticsDto {
+    return (stats as TouristStatisticsDto).purchasedToursCount !== undefined;
+  }
+
+  isAuthorStatistics(stats: TouristStatisticsDto | AuthorStatisticsDto): stats is AuthorStatisticsDto {
+    return (stats as AuthorStatisticsDto).publishedToursCount !== undefined;
   }
 }
