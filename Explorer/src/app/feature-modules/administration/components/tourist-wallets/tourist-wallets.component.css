@@ -125,6 +125,7 @@ tbody tr:hover {
   justify-content: center;
   align-items: center;
   gap: 8px;
+  padding: 25.75px 0;
 }
 
 .loading,
