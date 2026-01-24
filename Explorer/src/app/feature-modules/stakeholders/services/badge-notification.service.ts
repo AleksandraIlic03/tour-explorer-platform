@@ -5,6 +5,7 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { interval, Subscription } from 'rxjs';
 import { switchMap, filter } from 'rxjs/operators';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +19,8 @@ export class BadgeNotificationService {
     private badgeService: BadgeService,
     private toastService: ToastService,
     private authService: AuthService,
-    private snackBar: MatSnackBar
+    private snackBar: MatSnackBar,
+    private router: Router
   ) { }
 
   startMonitoring(): void {
@@ -51,19 +53,15 @@ export class BadgeNotificationService {
   }
 
   private startPolling(): void {
-    // Poll every 30 seconds
-    this.pollSubscription = interval(30000).pipe(
+    // Poll every 3 seconds for faster badge notifications
+    this.pollSubscription = interval(3000).pipe(
       filter(() => !!this.userId),
       switchMap(() => this.badgeService.getUserBestBadges(this.userId!))
     ).subscribe({
       next: (badges) => {
         if (badges.length > this.lastBadgeCount) {
           const newBadges = badges.slice(this.lastBadgeCount);
-          newBadges.forEach(userBadge => {
-            if (userBadge.badge) {
-              this.showBadgeNotification(userBadge.badge.name, userBadge.badge.imagePath);
-            }
-          });
+          this.showMultipleBadgeNotifications(newBadges);
           this.lastBadgeCount = badges.length;
         }
       },
@@ -77,11 +75,28 @@ export class BadgeNotificationService {
     const message = `🎖️ Congratulations! You earned the "${badgeName}" badge!`;
     
     // Show snackbar with streak-toast styling
-    this.snackBar.open(message, 'View', {
+    const snackBarRef = this.snackBar.open(message, 'View', {
       duration: 5000,
       horizontalPosition: 'center',
       verticalPosition: 'top',
       panelClass: ['streak-toast']
+    });
+
+    // Kada korisnik klikne na "View", vodi ga na profil
+    snackBarRef.onAction().subscribe(() => {
+      this.router.navigate(['/profile']);
+    });
+  }
+
+  // Prikazuje više badge-ova sa delay-om između njih
+  private showMultipleBadgeNotifications(userBadges: any[]): void {
+    userBadges.forEach((userBadge, index) => {
+      if (userBadge.badge) {
+        // Dodaj delay od 2 sekunde između svakog badge-a
+        setTimeout(() => {
+          this.showBadgeNotification(userBadge.badge.name, userBadge.badge.imagePath);
+        }, index * 1000);
+      }
     });
   }
 
@@ -93,11 +108,7 @@ export class BadgeNotificationService {
       next: (badges) => {
         if (badges.length > this.lastBadgeCount) {
           const newBadges = badges.slice(this.lastBadgeCount);
-          newBadges.forEach(userBadge => {
-            if (userBadge.badge) {
-              this.showBadgeNotification(userBadge.badge.name, userBadge.badge.imagePath);
-            }
-          });
+          this.showMultipleBadgeNotifications(newBadges);
           this.lastBadgeCount = badges.length;
         }
       },
@@ -105,3 +116,4 @@ export class BadgeNotificationService {
     });
   }
 }
+

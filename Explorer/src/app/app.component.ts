@@ -21,6 +21,9 @@ export class AppComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.checkIfUserExists();
 
+    // Izloži badgeNotificationService globalno
+    (window as any).badgeNotificationService = this.badgeNotificationService;
+
     this.authService.user$.subscribe(user => {
       this.user = user;
       if (user) {

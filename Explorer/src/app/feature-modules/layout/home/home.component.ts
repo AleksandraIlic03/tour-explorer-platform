@@ -69,6 +69,11 @@ export class HomeComponent implements OnInit, OnDestroy {
               this.streak = updatedStreak;
               let xpEarned = wasEmpty ? 10 : 7 * updatedStreak.currentStreak;
               this.showStreakToast(updatedStreak, xpEarned);
+              // Proveri za nove badge-ove odmah
+              setTimeout(() => {
+                const badgeService = (window as any).badgeNotificationService;
+                if (badgeService) badgeService.checkForNewBadges();
+              }, 500);
             },
             error: (err) => {
               localStorage.removeItem(storageKey);
