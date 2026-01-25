@@ -1,6 +1,5 @@
 <mat-toolbar color="accent" class="subheader">
-  <!-- ...existing code... -->
-  <!-- Autor / Tourist -->
+ 
 
   <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" mat-raised-button color="primary"
     [routerLink]="['ratings']">
@@ -35,8 +34,8 @@
     Manage Tours
   </button>
 
-  <button *ngIf="user && user.role === 'author'" mat-raised-button color="primary" [routerLink]="['author/analytics']">
-    Analytics
+  <button *ngIf="user && user.role === 'author' && isPremiumUser" mat-raised-button color="primary" [routerLink]="['author/analytics']">
+    Statistics
   </button>
 
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['monument']">
