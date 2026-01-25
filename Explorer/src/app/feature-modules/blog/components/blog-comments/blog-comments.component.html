@@ -1,26 +1,33 @@
 <div class="comments-container">
-  <h3>Comments ({{ comments.length }})</h3>
+  <div class="comments-header">
+    <h3>Comments</h3>
+    <span class="comments-count">{{ comments.length }}</span>
+  </div>
 
   <div *ngIf="message" [class]="isError ? 'message error' : 'message success'">
     {{ message }}
   </div>
 
-  <!-- Lista komentara -->
-  <div *ngIf="comments.length === 0" class="empty-message">
-    The are no comments for this blog.
+  <div *ngIf="comments.length === 0" class="comments-empty">
+    <mat-icon>chat_bubble_outline</mat-icon>
+    <h3>No comments yet</h3>
+    <p>Be the first to share your thoughts</p>
   </div>
 
   <div *ngFor="let comment of comments" class="comment-card">
     <div class="comment-header">
-      <strong>{{ comment.username }}</strong>
-      <span class="time">{{ (comment.updatedAt || comment.createdAt) | date:'medium' }}</span>
-      <span *ngIf="comment.updatedAt" class="edited-label">(edited)</span>
+      <div class="comment-user">
+        <strong>{{ comment.username }}</strong>
+        <span class="comment-edited" *ngIf="comment.updatedAt">(edited)</span>
+      </div>
+      <span class="comment-time">
+        <mat-icon>schedule</mat-icon>
+        {{ (comment.updatedAt || comment.createdAt) | date:'MMM d, yyyy h:mm a' }}
+      </span>
     </div>
     
-    <!-- Prikaži tekst komentara samo ako se NE menja -->
     <div class="comment-text" *ngIf="editingComment?.id !== comment.id">{{ comment.text }}</div>
     
-    <!-- Forma za izmenu se prikazuje direktno ispod komentara koji se menja -->
     <div *ngIf="editingComment?.id === comment.id" class="inline-edit-form">
       <app-comment-form
         [comment]="editingComment"
@@ -30,40 +37,34 @@
     </div>
 
     <div class="comment-actions" *ngIf="comment.userId === currentUserId && editingComment?.id !== comment.id">
-      <span class="button-wrapper" [title]="!canEditOrDelete(comment) ? getEditDisabledReason(comment) : ''">
-        <button 
-          mat-raised-button
-          (click)="startEdit(comment)" 
-          class="mat-mdc-raised-button" 
-          [disabled]="!canEditOrDelete(comment)">
-          ✏️ Edit
-        </button>
-      </span>
-      <span class="button-wrapper" [title]="!canEditOrDelete(comment) ? getEditDisabledReason(comment) : ''">
-        <button 
-          mat-raised-button
-          color="accent"
-          (click)="deleteComment(comment.id!)" 
-          class="mat-mdc-raised-button mat-accent"
-          [disabled]="!canEditOrDelete(comment)">
-          🗑️ Delete
-        </button>
-      </span>
+      <button 
+        mat-icon-button
+        (click)="startEdit(comment)"
+        [disabled]="!canEditOrDelete(comment)"
+        [matTooltip]="!canEditOrDelete(comment) ? getEditDisabledReason(comment) : 'Edit comment'">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button 
+        mat-icon-button
+        color="warn"
+        (click)="deleteComment(comment.id!)"
+        [disabled]="!canEditOrDelete(comment)"
+        [matTooltip]="!canEditOrDelete(comment) ? getEditDisabledReason(comment) : 'Delete comment'">
+        <mat-icon>delete</mat-icon>
+      </button>
     </div>
   </div>
 
-  <!-- Floating button za dodavanje novog komentara -->
-  <div *ngIf="canAddComment() && !showAddForm && !editingComment" class="floating-add-button">
+  <div *ngIf="canAddComment() && !showAddForm && !editingComment" class="add-button-container">
     <button 
       mat-raised-button 
       color="primary"
-      (click)="toggleAddForm()" 
-      class="mat-mdc-raised-button mat-primary">
-      ➕ Add comment
+      (click)="toggleAddForm()">
+      <mat-icon>add</mat-icon>
+      Add Comment
     </button>
   </div>
 
-  <!-- Forma za dodavanje novog komentara (pojavljuje se kada se klikne +) -->
   <div *ngIf="showAddForm && !editingComment" class="add-comment-form">
     <app-comment-form
       [comment]="null"
@@ -73,6 +74,7 @@
   </div>
 
   <div *ngIf="!canAddComment() && blogStatus !== 'Published'" class="info-message">
-    💬 Comments can only be added to published blogs.
+    <mat-icon>info</mat-icon>
+    <p>Comments can only be added to published blogs</p>
   </div>
 </div>

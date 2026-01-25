@@ -2,6 +2,7 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 24px;
+  font-family: var(--font);
 }
 
 .blog-list-header {
@@ -34,6 +35,7 @@
   align-items: center;
   gap: 8px;
   transition: all 0.2s ease;
+  text-transform: none;
 }
 
 .create-btn mat-icon {
@@ -47,6 +49,7 @@
   align-items: center;
   gap: 8px;
   transition: all 0.2s ease;
+  text-transform: none;
 }
 
 .filter-toggle-btn mat-icon {
@@ -95,6 +98,7 @@
 
 .filter-btn {
   transition: all 0.2s ease;
+  text-transform: none;
 }
 
 .filter-btn.active {
@@ -112,25 +116,30 @@
 
 .blog-empty {
   text-align: center;
-  padding: 60px 20px;
-  color: var(--text-medium);
+  padding: 80px 20px;
+  background: var(--header-bg);
+  border-radius: var(--radius);
+  border: 2px dashed var(--border-light);
 }
 
 .blog-empty mat-icon {
   font-size: 64px;
   width: 64px;
   height: 64px;
+  color: var(--text-medium);
   opacity: 0.5;
   margin-bottom: 16px;
 }
 
 .blog-empty h3 {
-  margin: 0 0 8px 0;
   color: var(--text-dark);
-  font-weight: 500;
+  font-size: 1.5rem;
+  margin: 0 0 8px 0;
+  font-weight: 400;
 }
 
 .blog-empty p {
+  color: var(--text-medium);
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }

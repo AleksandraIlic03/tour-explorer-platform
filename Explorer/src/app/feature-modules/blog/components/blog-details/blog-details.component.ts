@@ -55,6 +55,10 @@ export class BlogDetailsComponent implements OnInit {
   });
   }
 
+  goBack(): void {
+    this.router.navigate(['/blog']);
+  }
+
   goToEdit(): void {
     if (this.blog) this.router.navigate(['/blog/edit', this.blog.id]);
   }

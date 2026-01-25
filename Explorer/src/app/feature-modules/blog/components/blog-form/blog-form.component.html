@@ -1,90 +1,118 @@
-<div class="form-container">
-  <h2 class="form-title">{{ blog ? 'Edit Blog' : 'Create Blog' }}</h2>
+<div class="blog-form-container">
+  <div class="blog-form-header">
+    <h1>{{ blog ? 'Edit Blog' : 'Create Blog' }}</h1>
+    <p *ngIf="!blog">Share your experiences and insights with the community</p>
+    <p *ngIf="blog && editMode === 'full'">Update your blog content and images</p>
+    <p *ngIf="blog && editMode === 'description-only'">Update only the description</p>
+    <p *ngIf="blog && editMode === 'read-only'">This blog is archived and cannot be edited</p>
+  </div>
+
   <form [formGroup]="blogForm" (ngSubmit)="submitForm()">
-  <mat-form-field>
-    <mat-label>Title</mat-label>
-    <input matInput formControlName="title" [readonly]="editMode === 'description-only' || editMode === 'read-only'" />
-  </mat-form-field>
+    <mat-form-field>
+      <mat-label>Title</mat-label>
+      <input matInput formControlName="title" [readonly]="editMode === 'description-only' || editMode === 'read-only'" />
+    </mat-form-field>
 
-  <mat-form-field>
-    <mat-label>Description</mat-label>
-    <textarea matInput formControlName="description" rows="5" [readonly]="editMode === 'read-only'"></textarea>
-  </mat-form-field>
+    <mat-form-field>
+      <mat-label>Description</mat-label>
+      <textarea matInput formControlName="description" rows="6" [readonly]="editMode === 'read-only'"></textarea>
+    </mat-form-field>
 
-  <div class="existing-images" *ngIf="existingImages.length > 0">
-  <p>Existing images:</p>
-  <div class="image-container">
-   <div class="image-wrapper" *ngFor="let img of existingImages">
-    <img [src]="img.url" class="preview-image" alt="Existing blog image" />
-    <button type="button" class="delete-btn" (click)="removeExistingImage(img)" 
-            *ngIf="editMode === 'full'" [disabled]="isSubmitting">✕</button>
-  </div>
-  </div>
-</div>
-
-  <div *ngIf="editMode === 'full'" class="file-input-container">
-    <label class="file-input-label">
-      <input type="file" (change)="onFileSelected($event)" multiple [disabled]="isSubmitting" accept="image/*" id="fileInput" />
-      <span class="file-input-text">
-        <span class="file-button">Choose Files</span>
-        <span class="file-count" *ngIf="selectedFiles.length > 0">
-          {{ selectedFiles.length }} {{ selectedFiles.length === 1 ? 'file selected' : 'files selected' }}
-        </span>
-        <span class="file-count" *ngIf="selectedFiles.length === 0">No file chosen</span>
-      </span>
-    </label>
-  </div>
-
-  <div class="selected-images" *ngIf="selectedImagePreviews.length > 0">
-    <p>Selected images (to be uploaded):</p>
-    <div class="image-container">
-      <div class="image-wrapper" *ngFor="let preview of selectedImagePreviews; let i = index">
-        <img [src]="preview" class="preview-image" alt="Selected image preview" />
-        <button type="button" class="delete-btn" (click)="removeSelectedImage(i)" [disabled]="isSubmitting">✕</button>
+    <div class="existing-images" *ngIf="existingImages.length > 0">
+      <h3>Current Images</h3>
+      <div class="image-grid">
+        <div class="image-wrapper" *ngFor="let img of existingImages">
+          <img [src]="img.url" class="preview-image" alt="Blog image" />
+          <button 
+            type="button" 
+            mat-icon-button
+            class="delete-btn" 
+            (click)="removeExistingImage(img)" 
+            *ngIf="editMode === 'full'" 
+            [disabled]="isSubmitting"
+            matTooltip="Remove image">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="button-container">
-    <ng-container *ngIf="editMode === 'full' && blog?.status === 'Draft'">
-  <button mat-raised-button color="primary" type="button" 
-      (click)="submitForm('draft')" [disabled]="(pendingAction === 'savingDraft' || pendingAction === 'creating') || blogForm.invalid">
-    {{ pendingAction === 'savingDraft' ? 'Saving...' : (pendingAction === 'creating' ? 'Creating...' : 'Save Draft') }}
-  </button>
-  <button mat-raised-button color="accent" type="button" 
-      (click)="submitForm('publish')" [disabled]="(pendingAction === 'publishing' || pendingAction === 'savingDraft' || pendingAction === 'creating') || blogForm.invalid">
-    {{ pendingAction === 'publishing' ? 'Publishing...' : 'Publish' }}
-  </button>
-    </ng-container>
+    <div *ngIf="editMode === 'full'" class="file-input-section">
+      <label class="file-input-label">
+        <input type="file" (change)="onFileSelected($event)" multiple [disabled]="isSubmitting" accept="image/*" id="fileInput" />
+        <span class="file-input-content">
+          <mat-icon>add_photo_alternate</mat-icon>
+          <span class="file-text">
+            <span class="file-button">Choose Images</span>
+            <span class="file-count" *ngIf="selectedFiles.length > 0">
+              {{ selectedFiles.length }} {{ selectedFiles.length === 1 ? 'file selected' : 'files selected' }}
+            </span>
+            <span class="file-hint" *ngIf="selectedFiles.length === 0">No files chosen</span>
+          </span>
+        </span>
+      </label>
+    </div>
 
-    <ng-container *ngIf="editMode === 'full' && (!blog || blog?.status !== 'Draft')">
-      <ng-container *ngIf="!blog">
+    <div class="selected-images" *ngIf="selectedImagePreviews.length > 0">
+      <h3>Images to Upload</h3>
+      <div class="image-grid">
+        <div class="image-wrapper" *ngFor="let preview of selectedImagePreviews; let i = index">
+          <img [src]="preview" class="preview-image" alt="Selected image" />
+          <button 
+            type="button" 
+            mat-icon-button
+            class="delete-btn" 
+            (click)="removeSelectedImage(i)" 
+            [disabled]="isSubmitting"
+            matTooltip="Remove image">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="button-container">
+      <ng-container *ngIf="editMode === 'full' && blog?.status === 'Draft'">
         <button mat-raised-button color="primary" type="button" 
-                (click)="submitForm('draft')" [disabled]="isSubmitting || blogForm.invalid">
-          {{ pendingAction === 'creating' ? 'Creating...' : 'Create Draft' }}
+            (click)="submitForm('draft')" [disabled]="(pendingAction === 'savingDraft' || pendingAction === 'creating') || blogForm.invalid">
+          <mat-icon>save</mat-icon>
+          {{ pendingAction === 'savingDraft' ? 'Saving...' : (pendingAction === 'creating' ? 'Creating...' : 'Save Draft') }}
         </button>
         <button mat-raised-button color="accent" type="button" 
-                (click)="submitForm('createAndPublish')" [disabled]="isSubmitting || blogForm.invalid">
+            (click)="submitForm('publish')" [disabled]="(pendingAction === 'publishing' || pendingAction === 'savingDraft' || pendingAction === 'creating') || blogForm.invalid">
+          <mat-icon>publish</mat-icon>
           {{ pendingAction === 'publishing' ? 'Publishing...' : 'Publish' }}
         </button>
       </ng-container>
-      <ng-container *ngIf="blog">
-        <button mat-raised-button color="primary" type="button" 
-                (click)="submitForm('update')" [disabled]="isSubmitting || blogForm.invalid">
-          {{ pendingAction === 'updating' ? 'Updating...' : 'Update' }}
+
+      <ng-container *ngIf="editMode === 'full' && (!blog || blog?.status !== 'Draft')">
+        <ng-container *ngIf="!blog">
+          <button mat-raised-button color="primary" type="button" 
+                  (click)="submitForm('draft')" [disabled]="isSubmitting || blogForm.invalid">
+            <mat-icon>save</mat-icon>
+            {{ pendingAction === 'creating' ? 'Creating...' : 'Create Draft' }}
+          </button>
+          <button mat-raised-button color="accent" type="button" 
+                  (click)="submitForm('createAndPublish')" [disabled]="isSubmitting || blogForm.invalid">
+            <mat-icon>publish</mat-icon>
+            {{ pendingAction === 'publishing' ? 'Publishing...' : 'Publish' }}
+          </button>
+        </ng-container>
+        <ng-container *ngIf="blog">
+          <button mat-raised-button color="primary" type="button" 
+                  (click)="submitForm('update')" [disabled]="isSubmitting || blogForm.invalid">
+            <mat-icon>update</mat-icon>
+            {{ pendingAction === 'updating' ? 'Updating...' : 'Update' }}
+          </button>
+        </ng-container>
+      </ng-container>
+
+      <ng-container *ngIf="editMode === 'description-only'">
+        <button mat-raised-button color="primary" type="submit" [disabled]="isSubmitting || blogForm.invalid">
+          <mat-icon>update</mat-icon>
+          {{ isSubmitting ? 'Updating...' : 'Update Description' }}
         </button>
       </ng-container>
-    </ng-container>
-
-    <ng-container *ngIf="editMode === 'description-only'">
-      <button mat-raised-button color="primary" type="submit" [disabled]="isSubmitting || blogForm.invalid">
-        {{ isSubmitting ? 'Updating...' : 'Update Description' }}
-      </button>
-    </ng-container>
-
-    <ng-container *ngIf="editMode === 'read-only'">
-      <p class="archived-message">This blog is archived and cannot be edited.</p>
-    </ng-container>
-  </div>
-</form>
+    </div>
+  </form>
 </div>
