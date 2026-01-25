@@ -1,0 +1,69 @@
+<div class="badge-browser-container">
+  <div class="header">
+    <h2>All Badges</h2>
+    <button mat-icon-button (click)="close()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div class="filters">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search badges</mat-label>
+      <input matInput [(ngModel)]="searchText" (ngModelChange)="onSearchChange()" placeholder="Search by name or description">
+      <mat-icon matPrefix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Ownership</mat-label>
+      <mat-select [(ngModel)]="selectedOwnership" (selectionChange)="onOwnershipChange()">
+        <mat-option *ngFor="let option of ownershipOptions" [value]="option.value">
+          {{ option.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Role</mat-label>
+      <mat-select [(ngModel)]="selectedRole" (selectionChange)="onRoleChange()">
+        <mat-option *ngFor="let role of roles" [value]="role.value">
+          {{ role.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Rank</mat-label>
+      <mat-select [(ngModel)]="selectedRank" (selectionChange)="onRankChange()">
+        <mat-option *ngFor="let rank of ranks" [value]="rank.value">
+          {{ rank.label }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="loading-spinner" *ngIf="isLoading">
+    <mat-spinner></mat-spinner>
+    <p>Loading badges...</p>
+  </div>
+
+  <div class="badges-grid" *ngIf="!isLoading && filteredBadges.length > 0">
+    <div class="badge-card" *ngFor="let badge of filteredBadges" [title]="badge.description">
+      <img [src]="getBadgeImageUrl(badge)" [alt]="badge.name" class="badge-image">
+      <div class="badge-info">
+        <h3>{{ badge.name }}</h3>
+        <p class="badge-description">{{ badge.description }}</p>
+        <div class="badge-tags">
+          <span class="badge-tag role-tag">{{ getRoleName(badge.role) }}</span>
+          <span class="badge-tag rank-tag" [class]="'rank-' + getRankName(badge.rank).toLowerCase()">
+            {{ getRankName(badge.rank) }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="no-badges" *ngIf="!isLoading && filteredBadges.length === 0">
+    <mat-icon>badge</mat-icon>
+    <p>No badges found matching your criteria</p>
+  </div>
+</div>

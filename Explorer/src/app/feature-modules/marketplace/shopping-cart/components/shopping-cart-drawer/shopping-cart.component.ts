@@ -105,6 +105,12 @@ export class ShoppingCartComponent implements OnInit {
             // notify wallet update subscribers
             this.walletService.notifyWalletUpdate();
 
+            // Proveri za nove badge-ove odmah
+            setTimeout(() => {
+              const badgeService = (window as any).badgeNotificationService;
+              if (badgeService) badgeService.checkForNewBadges();
+            }, 500);
+
             // create payment records and notifications for each purchased tour (fire-and-forget)
             cart.items.forEach(item => {
               // create payment record
