@@ -66,11 +66,11 @@ export class BundlesComponent implements OnInit {
   onPublish(id: number): void {
     this.service.publish(id).subscribe({
         next: () => {
-            this.toastService.success('Bundle published successfully.');
+            this.toastService.success('Bundle published successfully');
             this.loadBundles();
         },
         error: (err) => {
-            const errorMsg = err.error?.message || "Cannot publish! You need at least 2 published tours.";
+            const errorMsg = err.error?.message || "Cannot publish! You need at least 2 published tours";
             this.toastService.error(errorMsg, 8000);
         }
     });

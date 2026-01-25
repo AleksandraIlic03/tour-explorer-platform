@@ -89,8 +89,8 @@ export class TourFormComponent implements OnChanges {
       next: (res) => {
         this.allEquipment = res.results;
       },
-      error: (err) => {
-        this.toastService.error('Failed to load equipment list.');
+      error: () => {
+        this.toastService.error('Failed to load equipment list');
       }
     });
   }
@@ -180,11 +180,11 @@ export class TourFormComponent implements OnChanges {
           durationBicycle: bicycleDuration,
           durationCar: carDuration
         });
-        this.toastService.success('Tour was successfully updated!');
+        this.toastService.success('Tour was successfully updated');
         this.tourUpdated.emit(updatedTour);
       },
       error: (err) => {
-        this.toastService.error('Failed to update tour. Please try again.');
+        this.toastService.error('Failed to update tour. Please try again');
       }
     });
   }
@@ -222,7 +222,7 @@ export class TourFormComponent implements OnChanges {
 
   onKeyPointSubmitted(keyPointDto: CreateKeyPointDto): void {
     if (!this.tour?.id) {
-      alert('Please save the tour first before adding key points.');
+      this.toastService.error('Please save the tour first before adding key points');
       return;
     }
 
@@ -236,8 +236,8 @@ export class TourFormComponent implements OnChanges {
           this.editingKeyPoint = undefined;
           // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
         },
-        error: (err) => {
-          alert('Error updating key point.');
+        error: () => {
+          this.toastService.error('Error updating key point');
         }
       });
     } else {
@@ -249,8 +249,8 @@ export class TourFormComponent implements OnChanges {
           this.showKeyPointForm = false;
           // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
         },
-        error: (err) => {
-          alert('Error adding key point.');
+        error: () => {
+          this.toastService.error('Error adding key point');
         }
       });
     }
@@ -283,8 +283,8 @@ export class TourFormComponent implements OnChanges {
           this.keyPoints = updatedTour.keyPoints ? [...updatedTour.keyPoints].sort((a, b) => a.position - b.position) : [];
           // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
         },
-        error: (err) => {
-          alert('Error deleting key point.');
+        error: () => {
+          this.toastService.error('Error deleting key point');
         }
       });
     }
@@ -313,8 +313,8 @@ export class TourFormComponent implements OnChanges {
         this.keyPoints = updatedTour.keyPoints ? [...updatedTour.keyPoints].sort((a, b) => a.position - b.position) : [];
         // Ne emitujemo tourUpdated da ne bismo osvježili parent komponentu i vratili se na listu
       },
-      error: (err) => {
-        alert('Error reordering key points.');
+      error: () => {
+        this.toastService.error('Error reordering key points');
       }
     });
   }
@@ -377,12 +377,12 @@ export class TourFormComponent implements OnChanges {
     const equipmentId = equipment.id;
 
     if (!tourId || !equipmentId) {
-      this.toastService.error('Invalid tour or equipment id.');
+      this.toastService.error('Invalid tour or equipment id');
       return;
     }
 
     if (!this.canEditEquipment) {
-      this.toastService.error('Equipment can only be modified for tours that are not archived.');
+      this.toastService.error('Equipment can only be modified for tours that are not archived');
       return;
     }
 
@@ -393,7 +393,7 @@ export class TourFormComponent implements OnChanges {
           this.selectedEquipmentIds = updatedTour.requiredEquipmentIds ?? [];
         },
         error: (err) => {
-          this.toastService.error('Failed to add equipment.');
+          this.toastService.error('Failed to add equipment');
         }
       });
     } else {
@@ -403,7 +403,7 @@ export class TourFormComponent implements OnChanges {
           this.selectedEquipmentIds = updatedTour.requiredEquipmentIds ?? [];
         },
         error: (err) => {
-          this.toastService.error('Failed to remove equipment.');
+          this.toastService.error('Failed to remove equipment');
         }
       });
     }

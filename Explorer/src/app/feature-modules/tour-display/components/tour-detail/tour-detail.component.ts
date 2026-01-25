@@ -225,7 +225,7 @@ export class TourDetailComponent implements OnInit {
 
     else {
       this.cartService.addToCart(this.touristId, this.tour.id).subscribe({
-        next: () => this.toastService.info("Tour added to cart. Please proceed to checkout so you may start the tour."),
+        next: () => this.toastService.info("Tour added to cart. Please proceed to checkout so you may start the tour"),
         error: err => {
           if (err.status === 409) this.toastService.info('Tour is already in your cart');
           else {

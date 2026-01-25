@@ -65,7 +65,7 @@ export class SessionViewComponent implements AfterViewInit {
   startSession() {
     this.tourService.start(this.tourId).subscribe(result => {
       this.executionId = result.executionId;
-      this.toastService.info('Tour is now active.');
+      this.toastService.info('Tour is now active');
 
       const kp = result.nextKeyPoint;
 
@@ -93,7 +93,7 @@ export class SessionViewComponent implements AfterViewInit {
 
       if (res.isNearKeyPoint) {
         if (res.unlockedSecret && res.secretText) {
-          this.toastService.info('Secred for this keypoint is unlocked!');
+          this.toastService.info('Secret for this keypoint is unlocked');
           if (this.nextKeypoint) {
             this.nextKeypoint.unlocked = true;
             this.nextKeypoint.secret = res.secretText;
@@ -110,7 +110,7 @@ export class SessionViewComponent implements AfterViewInit {
         if (!res.nextKeyPoint) {
           this.nextKeypoint = undefined;
           this.nextKeypointLocation = undefined;
-          this.toastService.info('You have reached the last keypoint! You may now finish the tour.');
+          this.toastService.info('You have reached the last keypoint! You may now finish the tour');
         }
       }
     });
@@ -131,7 +131,7 @@ export class SessionViewComponent implements AfterViewInit {
     if (confirmed) {
       this.tourService.complete(this.executionId!)
         .subscribe(() => {
-          this.toastService.success('Tour completed successfully!');
+          this.toastService.success('Tour completed successfully');
           this.showReviewPrompt = true;
         });
     };
@@ -153,7 +153,7 @@ export class SessionViewComponent implements AfterViewInit {
     if (confirmed) {
       this.tourService.abandon(this.executionId!)
         .subscribe(() => {
-          this.toastService.success('Tour abandoned.');
+          this.toastService.success('Tour abandoned');
           this.router.navigate(['/home']);
         });
     }

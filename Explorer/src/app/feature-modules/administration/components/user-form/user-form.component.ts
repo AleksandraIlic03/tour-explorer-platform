@@ -41,8 +41,8 @@ export class UserFormComponent implements OnInit {
         this.router.navigate(['/users']);
         this.toastService.success('User created successfully');
       },
-      error: (err) => {
-        this.toastService.error(err.error?.message || 'Failed to create user');
+      error: () => {
+        this.toastService.error('Failed to create user');
       }
     });
   }
