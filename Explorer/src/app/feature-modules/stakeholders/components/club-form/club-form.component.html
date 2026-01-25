@@ -1,5 +1,12 @@
 <div class="club-form-container">
   
+  <div class="back-button-container">
+    <button mat-button (click)="goBack()" matTooltip="Go back to clubs">
+      <mat-icon>arrow_back</mat-icon>
+      Back
+    </button>
+  </div>
+
   <div class="club-form-header">
     <h1>{{ editMode ? 'Edit Club' : 'Create New Club' }}</h1>
     <p>{{ editMode ? 'Update your club information and settings' : 'Start your own club and invite members to join' }}</p>

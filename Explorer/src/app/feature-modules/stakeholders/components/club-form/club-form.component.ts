@@ -1,5 +1,6 @@
 import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Location } from '@angular/common';
 import { ClubService } from '../../services/club.service';
 import { Router, ActivatedRoute } from '@angular/router';
 
@@ -26,7 +27,8 @@ export class ClubFormComponent implements OnInit {
     private fb: FormBuilder,
     private clubService: ClubService,
     public router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
+    private location: Location
   ) {
     this.form = this.fb.group({
       name: ['', Validators.required],
@@ -54,6 +56,10 @@ export class ClubFormComponent implements OnInit {
         }
       });
     }
+  }
+
+  goBack(): void {
+    this.location.back();
   }
 
   private loadForEdit(id: number): void {
