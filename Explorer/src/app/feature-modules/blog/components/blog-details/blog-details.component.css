@@ -126,7 +126,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
   margin-bottom: 32px;
   padding: 24px;
   background: var(--header-bg);
@@ -178,35 +178,34 @@
 }
 
 .vote-btn.upvote.active {
-  background: rgba(34, 197, 94, 0.1);
-  color: #16a34a;
-  border-color: #16a34a;
+  background: transparent;
+  color: #FF4500;
 }
 
 .vote-btn.downvote.active {
-  background: rgba(239, 68, 68, 0.1);
-  color: #dc2626;
-  border-color: #dc2626;
+  background: transparent;
+  color: #7193FF;
 }
 
 .vote-count {
-  font-size: 1.5rem;
+  font-size: 0.875rem;
   font-weight: 700;
   text-align: center;
   color: var(--text-dark);
   line-height: 1;
-  min-width: 50px;
+  min-width: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 2px 0;
 }
 
 .vote-count.positive {
-  color: #16a34a;
+  color: #FF4500;
 }
 
 .vote-count.negative {
-  color: #dc2626;
+  color: #7193FF;
 }
 
 .status-badge {

@@ -15,15 +15,15 @@
     </div>
 
     <div class="form-actions">
-      <button mat-raised-button color="primary" type="submit">
-        <mat-icon>{{ isEditing() ? 'save' : 'send' }}</mat-icon>
-        {{ isEditing() ? 'Save Changes' : 'Add Comment' }}
-      </button>
       <button 
         mat-button
         type="button" 
         (click)="onCancel()">
         Cancel
+      </button>
+      <button mat-raised-button color="primary" type="submit">
+        <mat-icon>{{ isEditing() ? 'save' : 'send' }}</mat-icon>
+        {{ isEditing() ? 'Save Changes' : 'Add Comment' }}
       </button>
     </div>
   </form>
