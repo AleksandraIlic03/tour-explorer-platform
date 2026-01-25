@@ -93,6 +93,7 @@ export class MyToursComponent implements OnInit {
   ];
 
   openMyToursManual(): void { 
+    (document.activeElement as HTMLElement | null)?.blur();
     this.tourDisplayService.getManualStatus('mytoursmanual').subscribe(res => { 
       const seen = res.seen; 
       this.dialog.open(TourManualModalComponent, { 

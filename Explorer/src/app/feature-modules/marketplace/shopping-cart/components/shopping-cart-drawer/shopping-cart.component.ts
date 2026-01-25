@@ -90,7 +90,7 @@ export class ShoppingCartComponent implements OnInit {
       next: wallet => {
         if (wallet.balance < this.cart!.total) {
           const need = (this.cart!.total - wallet.balance).toFixed(2);
-          this.toastService.error(`Insufficient AC. You need ${need} AC`);
+          this.toastService.error(`Insufficient AC. You are missing ${need} AC`);
           return;
         }
 

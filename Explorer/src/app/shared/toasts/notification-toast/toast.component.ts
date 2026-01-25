@@ -20,7 +20,7 @@ export class ToastComponent implements OnInit {
     this.toastService.toasts$.subscribe(toast => {
       const toastWithState: ToastWithState = { ...toast, state: 'entering' };
       this.toasts.push(toastWithState);
-      
+
       setTimeout(() => toastWithState.state = 'visible', 10);
       setTimeout(() => this.removeToast(toastWithState), toast.duration || 3000);
     });
@@ -36,7 +36,7 @@ export class ToastComponent implements OnInit {
       success: 'Success',
       error: 'Error',
       warning: 'Warning',
-      info: 'Informational'
+      info: 'Info'
     };
     return titles[type] || 'Notification';
   }
