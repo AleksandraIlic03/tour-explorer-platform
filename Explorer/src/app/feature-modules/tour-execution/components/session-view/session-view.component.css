@@ -91,23 +91,28 @@ app-map {
 
 .tourexe-manual-button {
   position: absolute;
-  top: 20px;
-  left: 65px;
-  z-index: 1000;
-  background: var(--primary-color);
-  color: var(--text-light);
-  min-width: 160px;
-  font-weight: 500;
-  text-transform: none;
-  padding: 10px 16px;
-  border-radius: var(--radius);
-  border: none;
-  cursor: pointer;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
+  top: 100px;
+  left: 28px;
+  z-index: 999;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  width: 34px;
+  height: 34px;
+  line-height: 1;
+  text-align: center;
+  color: black;
+  background-color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.2s ease-in-out;
 }
 
-
 .tourexe-manual-button:hover {
-  background: var(--primary-dark);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  background-color: #f4f4f4;
+  color: var(--primary-dark);
+  cursor: pointer;
+}
+
+.tourexe-manual-button:active {
+  background-color: #e0e0e0;
 }

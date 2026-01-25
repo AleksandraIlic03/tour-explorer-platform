@@ -80,6 +80,7 @@ export class TourListComponent implements OnInit {
   ];
   
  openBuyManual(): void { 
+    (document.activeElement as HTMLElement | null)?.blur();
     this.tourService.getManualStatus('buymanual').subscribe(res => { 
       const seen = res.seen; 
       this.dialog.open(TourManualModalComponent, { 

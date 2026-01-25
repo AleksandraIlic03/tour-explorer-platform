@@ -180,6 +180,7 @@ export class SessionViewComponent implements AfterViewInit {
   ];
 
   openTourExeManual(): void {
+    (document.activeElement as HTMLElement | null)?.blur();
     this.tourDisplayService.getManualStatus('tourexemanual').subscribe(res => {
       const seen = res.seen;
       this.dialog.open(TourManualModalComponent, {

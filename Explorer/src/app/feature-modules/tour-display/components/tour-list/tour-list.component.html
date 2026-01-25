@@ -2,7 +2,9 @@
   <div class="tour-list-header">
     <h1>Available Tours</h1>
     <p>Discover amazing tours for your next adventure</p>
-      <button mat-mdc-raised-button color="primary" class="purchase-manual-button" (click)="openBuyManual()">Purchase manual</button>
+    <button mat-icon-button class="purchase-manual-button" (click)="openBuyManual()" matTooltip="Purchase instructions">
+      <mat-icon>help</mat-icon>
+    </button>
   </div>
 
   <div class="tour-filter-tabs">
