@@ -13,6 +13,7 @@ export class SubheaderComponent implements OnInit {
 
   user: User | undefined;
   currentRoute: string = '';
+  isPremiumUser: boolean = false;
 
   constructor(private authService: AuthService, private router: Router) { }
 
@@ -25,7 +26,14 @@ export class SubheaderComponent implements OnInit {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: any) => {
         this.currentRoute = event.urlAfterRedirects;
+        // Always check premium status on navigation
+        this.isPremiumUser = localStorage.getItem('isPremiumUser') === 'true';
       });
+
+    // Also check on storage event (for multi-tab)
+    window.addEventListener('storage', () => {
+      this.isPremiumUser = localStorage.getItem('isPremiumUser') === 'true';
+    });
   }
 
   onLogout(): void {

@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { PremiumService } from '../../services/premium.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-premium',
@@ -19,8 +20,12 @@ export class PremiumComponent implements OnInit {
 
   constructor(
     private premiumService: PremiumService,
-    private authService: AuthService
+    private authService: AuthService,
+    private router: Router
   ) {}
+  onExplore(): void {
+    this.router.navigate(['/home']);
+  }
 
   ngOnInit(): void {
     this.authService.user$.subscribe(user => {
@@ -42,7 +47,12 @@ export class PremiumComponent implements OnInit {
 
   onPurchase(): void {
     this.premiumService.purchase().subscribe({
-      next: () => this.refreshStatus()
+      next: () => {
+        this.refreshStatus();
+        localStorage.setItem('isPremiumUser', 'true');
+        // Full page reload to refresh wallet and all UI
+        window.location.reload();
+      }
     });
   }
 

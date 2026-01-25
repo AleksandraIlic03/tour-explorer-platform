@@ -1,75 +1,171 @@
-.premium-page {
-  max-width: 800px;
+.premium-modern {
+  max-width: 900px;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 2.5rem 1rem;
+  background: var(--background-color);
+  border-radius: 24px;
+  box-shadow: 0 4px 32px rgba(81,171,187,0.08);
   text-align: center;
+}
+.premium-title {
+  font-size: 2.5rem;
+  font-weight: 700;
   color: var(--text-dark);
+  margin-bottom: 2.5rem;
+  letter-spacing: -1px;
 }
-
-.promo-box {
-  background-color: var(--card-bg);
-  padding: 1.5rem;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  margin-bottom: 2rem;
-  border: 1px solid var(--border-light);
-  text-align: left;
-}
-
-.promo-box h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  color: var(--text-dark);
-}
-
-.promo-box ul {
-  list-style-type: disc;
-  padding-left: 1.5rem;
-  margin: 0;
-  color: var(--text-medium);
-}
-
-.promo-info {
-  margin-bottom: 2rem;
-  font-size: 1rem;
-  color: var(--text-dark);
-}
-
-.promo-info p {
-  margin: 0.25rem 0;
-  font-weight: 500;
-}
-
-/* Dugmad koriste Angular Material i globalne boje */
-.button-group {
+.premium-cards {
   display: flex;
+  gap: 2rem;
   justify-content: center;
-  gap: 1rem;
   flex-wrap: wrap;
 }
-
-.button-group .mat-mdc-raised-button {
-  border-radius: var(--radius);
-  font-weight: 500;
-  text-transform: none;
+.premium-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  box-shadow: 0 2px 16px rgba(81,171,187,0.10);
+  padding: 2.5rem 2rem 2rem 2rem;
+  min-width: 290px;
+  max-width: 340px;
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.basic-card {
+  border: 1.5px solid var(--border-light);
+}
+.premium-card-main {
+  border: 2.5px solid var(--primary-color);
+  box-shadow: 0 4px 32px rgba(81,171,187,0.13);
+}
+.card-popular {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: var(--primary-color);
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.3rem 1.1rem;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(81,171,187,0.18);
+  z-index: 2;
+}
+.premium-active {
+  margin: 0.5rem 0 1rem 0;
+  color: #10b981;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+.card-icon {
+  font-size: 2.5rem;
+  color: var(--primary-color);
+  margin-bottom: 0.7rem;
+}
+.card-icon.premium {
+  color: #10b981;
+}
+.card-header {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.2rem;
+}
+.card-desc {
+  font-size: 1rem;
+  color: var(--text-medium);
+  margin-bottom: 1.2rem;
+}
+.card-price {
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  margin-bottom: 1.2rem;
+}
+.price-main {
+  font-size: 2.1rem;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+.price-sub {
+  font-size: 1rem;
+  color: var(--text-medium);
+  font-weight: 400;
+}
+.card-btn {
+  width: 140px;
+  min-width: 100px;
+  max-width: 180px;
+  padding: 0.7rem 0;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin: 0.5rem 0;
+  box-shadow: 0 2px 8px rgba(81,171,187,0.10);
+  transition: all 0.18s;
+  cursor: pointer;
   font-family: var(--font);
-  padding: 0.75rem 1.5rem;
+  display: inline-block;
 }
-
-/* Purchase dugme */
-.purchase-btn {
-  background-color: var(--primary-color);
-  color: var(--text-light);
+.basic-btn {
+  background: #f1f5f6;
+  color: var(--primary-dark);
+  box-shadow: 0 2px 8px rgba(81,171,187,0.08);
 }
-
-/* Extend dugme */
-.extend-btn {
-  background-color: var(--primary-color);
-  color: var(--text-light);
+.basic-btn:hover {
+  background: #e0f7fa;
 }
-
-/* Cancel dugme */
+.premium-btn {
+  background: var(--primary-color);
+  color: #fff;
+}
+.premium-btn:hover {
+  background: var(--primary-dark);
+}
 .cancel-btn {
-  background-color: var(--error-color);
-  color: var(--text-light);
+  background: var(--error-color);
+  color: #fff;
+  margin-top: 0;
+  margin-bottom: 0;
+  box-shadow: 0 2px 8px rgba(185,28,28,0.10);
+}
+.cancel-btn:hover {
+  background: #b91c1c;
+}
+.card-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 1rem;
+  text-align: left;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+.card-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
+}
+.card-features mat-icon {
+  color: #10b981;
+  font-size: 1.2rem;
+}
+.premium-actions {
+  display: flex;
+  flex-direction: row;
+  gap: 1.2rem;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+@media (max-width: 900px) {
+  .premium-cards {
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+  }
 }
