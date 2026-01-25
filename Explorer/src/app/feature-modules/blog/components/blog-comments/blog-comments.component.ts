@@ -149,10 +149,7 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
       const diffMinutes = (now.getTime() - createdAt.getTime()) / (1000 * 60);
       
       if (diffMinutes >= 10 && diffMinutes <= 10.33) {
-        this.toastService.info(
-          `⏰ You have 5 minutes left to edit your comment.`,
-          7000
-        );
+        this.toastService.info(`You have 5 minutes left to edit your comment`, 7000);
         this.notifiedComments.add(comment.id!);
       }
     });

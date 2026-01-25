@@ -291,12 +291,6 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
       waypoints: [start, end],
       router: L.Routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', { profile: 'mapbox/walking' })
     }).addTo(this.map);
-
-    this.routeControl.on('routesfound', (e: any) => {
-      var routes = e.routes;
-      var summary = routes[0].summary;
-      //alert('Total distance is ' + summary.totalDistance / 1000 + ' km and total time is ' + Math.round(summary.totalTime % 3600 / 60) + ' minutes');
-    });
   }
 
   resetRoute(): void {

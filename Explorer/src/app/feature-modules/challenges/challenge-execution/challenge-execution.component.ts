@@ -254,7 +254,7 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
         
         this.router.navigate(['/challenges/browse']).then(() => {
           this.toastService.success(
-            `🎉 ${challengeName} completed with the group! You earned ${experiencePoints} XP!`,
+            `🎉 ${challengeName} completed with the group! You earned ${experiencePoints} XP`,
             5000
           );
         });
@@ -287,14 +287,14 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
         
         this.router.navigate(['/challenges/browse']).then(() => {
           this.toastService.success(
-            `🎉 ${challengeName} completed! You earned ${experiencePoints} XP!`,
+            `🎉 ${challengeName} completed! You earned ${experiencePoints} XP`,
             5000
           );
         });
       },
       error: (err) => {
         console.error('Error completing challenge:', err);
-        this.toastService.error('Failed to complete challenge. Please try again.');
+        this.toastService.error('Failed to complete challenge. Please try again');
       }
     });
   }

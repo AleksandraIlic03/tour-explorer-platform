@@ -342,8 +342,8 @@ onReject(): void {
     request.subscribe({
       next: () => {
         const successMessage = this.isEditMode 
-          ? 'Challenge successfully updated!' 
-          : 'Challenge successfully created!';
+          ? 'Challenge successfully updated' 
+          : 'Challenge successfully created';
         this.toastService.success(successMessage);
         
         const path = this.isTourist ? '/tourist/challenges' : '/administration/challenge';
@@ -351,7 +351,7 @@ onReject(): void {
       },
       error: (err) => {
         console.error('Error saving challenge:', err);
-        this.toastService.error('Error saving challenge. Please try again.');
+        this.toastService.error('Error saving challenge. Please try again');
       }
     });
   }

@@ -4,6 +4,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { TourDisplayService } from '../../services/tour-display.service';
 import { ReviewEdit } from '../../models/review.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-review-form',
@@ -24,7 +25,8 @@ export class ReviewFormComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private tourService: TourDisplayService,
-    private authService: AuthService
+    private authService: AuthService,
+    private toastService: ToastService
   ) {
     this.reviewForm = new FormGroup({
       grade: new FormControl(5, Validators.required),
@@ -97,7 +99,7 @@ export class ReviewFormComponent implements OnInit {
     const username = user?.username || 'Unknown';
     
     if (!userId) {
-      alert('User ID not found. Please log in again.');
+      this.toastService.error('User ID not found. Please log in again');
       return;
     }
 
@@ -135,12 +137,8 @@ export class ReviewFormComponent implements OnInit {
         next: () => {
           this.router.navigate([`/public/tours/${this.tourId}`]);
         },
-        error: (error) => {
-          if (error.error) {
-            alert(`Failed to update review: ${JSON.stringify(error.error)}`);
-          } else {
-            alert('Failed to update review. Please try again.');
-          }
+        error: () => {
+          this.toastService.error('Failed to update review. Please try again');
         }
       });
     } else {
@@ -148,12 +146,8 @@ export class ReviewFormComponent implements OnInit {
         next: () => {
           this.router.navigate([`/public/tours/${this.tourId}`]);
         },
-        error: (error) => {
-          if (error.error) {
-            alert(`Failed to add review: ${JSON.stringify(error.error)}`);
-          } else {
-            alert('Failed to add review. Please try again.');
-          }
+        error: () => {
+          this.toastService.error('Failed to add review. Please try again');
         }
       });
     }
