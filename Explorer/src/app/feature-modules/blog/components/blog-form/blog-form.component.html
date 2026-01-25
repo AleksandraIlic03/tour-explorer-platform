@@ -1,4 +1,12 @@
 <div class="blog-form-container">
+  
+  <div class="back-button-container">
+    <button mat-button (click)="goBack()" matTooltip="Go back to blogs">
+      <mat-icon>arrow_back</mat-icon>
+      Back
+    </button>
+  </div>
+
   <div class="blog-form-header">
     <h1>{{ blog ? 'Edit Blog' : 'Create Blog' }}</h1>
     <p *ngIf="!blog">Share your experiences and insights with the community</p>

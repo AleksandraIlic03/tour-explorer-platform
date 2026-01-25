@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output, OnChanges, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { Location } from '@angular/common';
 import { BlogPost } from '../../models/blog.model';
 import { BlogService } from '../../services/blog.service';
 import { Observable, forkJoin } from 'rxjs';
@@ -29,7 +30,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
   pendingAction: 'creating' | 'savingDraft' | 'publishing' | 'uploading' | 'updating' | null = null;
   editMode: 'full' | 'description-only' | 'read-only' = 'full';
 
-  constructor(private blogService: BlogService, private router: Router, private route: ActivatedRoute,  private snackBar: MatSnackBar) { }
+  constructor(private blogService: BlogService, private router: Router, private route: ActivatedRoute, private location: Location, private snackBar: MatSnackBar) { }
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -70,6 +71,10 @@ export class BlogFormComponent implements OnChanges, OnInit {
       });
       this.setEditMode(this.blog.status);
     }
+  }
+
+  goBack(): void {
+    this.location.back();
   }
 
   setEditMode(status: string | undefined): void {
