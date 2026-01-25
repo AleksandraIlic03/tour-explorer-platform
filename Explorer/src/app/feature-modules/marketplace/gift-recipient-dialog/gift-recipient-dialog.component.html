@@ -1,0 +1,28 @@
+<h2 mat-dialog-title>Select recipient</h2>
+<div mat-dialog-content>
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="!loading && following.length === 0">No tourist friends available to receive gifts.</div>
+  <div *ngIf="!loading && following.length > 0">
+    <mat-form-field appearance="outline" style="width:100%; margin-bottom:8px;">
+      <mat-label>Search friends</mat-label>
+      <input matInput [(ngModel)]="search" (ngModelChange)="onSearchChange($event)" placeholder="Search by name">
+      <button mat-icon-button matSuffix *ngIf="search" (click)="clearSearch($event)">
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <mat-selection-list>
+      <mat-list-option *ngFor="let f of filteredFollowing" [value]="f.followingId" (click)="select(f.followingId)" [selected]="selectedId === f.followingId">
+        {{ f.followingName }}
+      </mat-list-option>
+    </mat-selection-list>
+  </div>
+    <mat-form-field appearance="fill" style="width:100%; margin-top:12px;">
+    <mat-label>Add a short message (optional)</mat-label>
+    <textarea matInput rows="4" [(ngModel)]="message"></textarea>
+  </mat-form-field>
+</div>
+<div mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="confirm()" [disabled]="!selectedId">Save</button>
+</div>

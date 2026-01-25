@@ -53,6 +53,29 @@ export class NotificationsPageComponent implements OnInit {
   }
 
   private navigateToNotificationTarget(notification: Notification): void {
+    const title = (notification.title || '').toLowerCase();
+    const msg = (notification.message || '').toLowerCase();
+    const type = (notification.type || '').toLowerCase();
+
+
+    if (title.includes('new tour') || msg.includes('added to your collection') || msg.includes('added to your collection.')) {
+      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => this.router.navigate(['/my-tours']));
+      return;
+    }
+
+    const looksLikeGift = type.includes('gift') || /gift/i.test(msg) || /poklon/i.test(msg);
+
+   
+    if (looksLikeGift) {
+      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => this.router.navigate(['/my-tours']));
+      return;
+    }
+
+ 
+    if (notification.tourId) {
+      this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => this.router.navigate(['/public/tours', notification.tourId]));
+      return;
+    }
     if (notification.clubId) {
       this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
         this.router.navigate(['/clubs/details', notification.clubId]);
