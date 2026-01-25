@@ -20,8 +20,12 @@ export class ClubListComponent implements OnInit, OnChanges {
   currentUserId: number | null = null;
   currentUserRole: string | null = null;
   activeTab: 'all' | 'my' = 'all';
+  scopeTabIndex: number = 0;
   allClubs: any[] = [];
   myClubs: any[] = [];
+  filteredClubs: any[] = [];
+  searchTerm: string = '';
+  showFilters: boolean = false;
 
   constructor(private clubService: ClubService, private router: Router, private auth: AuthService) { }
 
@@ -149,9 +153,33 @@ export class ClubListComponent implements OnInit, OnChanges {
     });
   }
 
-  switchTab(tab: 'all' | 'my'): void {
-    this.activeTab = tab;
+  onTabChange(index: number): void {
+    this.activeTab = index === 0 ? 'all' : 'my';
+    this.scopeTabIndex = index;
+    this.searchTerm = '';
     this.filterClubsByTab();
+  }
+
+  toggleFilters(): void {
+    this.showFilters = !this.showFilters;
+  }
+
+  onSearchChange(): void {
+    this.applySearch();
+  }
+
+  applySearch(): void {
+    if (!this.searchTerm.trim()) {
+      this.filteredClubs = [...this.clubs];
+      return;
+    }
+
+    const searchLower = this.searchTerm.toLowerCase().trim();
+    this.filteredClubs = this.clubs.filter(club => {
+      const nameMatch = club.name?.toLowerCase().includes(searchLower);
+      const descriptionMatch = club.description?.toLowerCase().includes(searchLower);
+      return nameMatch || descriptionMatch;
+    });
   }
 
   private filterClubsByTab(): void {
@@ -164,6 +192,8 @@ export class ClubListComponent implements OnInit, OnChanges {
       );
       this.clubs = this.myClubs;
     }
+    this.filteredClubs = [...this.clubs];
+    this.applySearch();
   }
 
   loadMembershipStatuses(): void {
