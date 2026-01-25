@@ -19,9 +19,12 @@ export class BlogListComponent implements OnInit {
   filteredBlogs: BlogPost[] = [];
   user: User;
   
-  selectedTab: string = 'all'; // 'all', 'myBlogs', 'myDrafts', 'Published', 'Archived', 'Active', 'Famous'
-  scopeTabs: string[] = ['All Blogs', 'My Blogs', 'My Drafts'];
-  statusTabs: string[] = ['Published', 'Archived', 'Active', 'Famous'];
+  selectedTab: string = 'all'; // 'all', 'myBlogs'
+  scopeTabIndex: number = 0; // 0 = All Blogs, 1 = My Blogs
+  statusTabs: string[] = ['Draft', 'Published', 'Archived', 'Active', 'Famous'];
+  selectedStatusFilters: string[] = [];
+  showFilters: boolean = false;
+  searchTerm: string = '';
 
   constructor(private blogService: BlogService, private authService: AuthService, private router: Router, private route: ActivatedRoute) { }
 
@@ -30,12 +33,12 @@ export class BlogListComponent implements OnInit {
     
     this.route.queryParams.subscribe(params => {
       const tab = params['tab'];
-      if (tab === 'myDrafts') {
-        this.selectedTab = 'myDrafts';
-      } else if (tab === 'myBlogs') {
+      if (tab === 'myBlogs') {
         this.selectedTab = 'myBlogs';
+        this.scopeTabIndex = 1;
       } else {
         this.selectedTab = 'all';
+        this.scopeTabIndex = 0;
       }
       this.loadAndFilterBlogs();
     });
@@ -46,70 +49,70 @@ export class BlogListComponent implements OnInit {
      this.router.navigate(['details', blogId], { relativeTo: this.route });
   }
 
-  loadMyDrafts(): void {
-    this.blogService.getMyBlogs().subscribe({
-      next: (data) => {
-        const draftBlogs = data.filter(blog => blog.status === 'Draft').sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
-        
-        if (draftBlogs.length === 0) {
-          this.blogs = [];
-          this.filteredBlogs = [];
-          return;
-        }
-
-        const imageRequests = draftBlogs.map(blog => 
-          blog.id 
-            ? this.blogService.getImagesByBlogId(blog.id).pipe(
-                catchError(err => {
-                  return of([]);
-                })
-              )
-            : of([])
-        );
-
-        forkJoin(imageRequests).subscribe({
-          next: (imagesArray) => {
-            draftBlogs.forEach((blog, index) => {
-              blog.images = imagesArray[index];
-            });
-            this.blogs = draftBlogs;
-            this.filteredBlogs = [...this.blogs];
-          },
-          error: (err) => {
-            this.blogs = draftBlogs;
-            this.filteredBlogs = [...this.blogs];
-          }
-        });
-      }
-    });
+  onTabChange(index: number): void {
+    if (index === 0) {
+      this.selectedTab = 'all';
+    } else if (index === 1) {
+      this.selectedTab = 'myBlogs';
+    }
+    this.selectedStatusFilters = [];
+    this.loadAndFilterBlogs();
   }
 
-  selectTab(tab: string): void {
-    if (tab === 'All Blogs') {
-      this.selectedTab = 'all';
-    } else if (tab === 'My Blogs') {
-      this.selectedTab = 'myBlogs';
-    } else if (tab === 'My Drafts') {
-      this.selectedTab = 'myDrafts';
+  toggleFilters(): void {
+    this.showFilters = !this.showFilters;
+  }
+
+  toggleStatusFilter(status: string): void {
+    const index = this.selectedStatusFilters.indexOf(status);
+    if (index > -1) {
+      this.selectedStatusFilters.splice(index, 1);
     } else {
-      this.selectedTab = tab;
+      this.selectedStatusFilters.push(status);
     }
-    this.loadAndFilterBlogs();
+    this.applyFilters();
+  }
+
+  isStatusSelected(status: string): boolean {
+    return this.selectedStatusFilters.includes(status);
+  }
+
+  onSearchChange(): void {
+    this.applyFilters();
+  }
+
+  applyFilters(): void {
+    let filtered = [...this.blogs];
+
+    // Apply status filters if any selected
+    if (this.selectedStatusFilters.length > 0) {
+      filtered = filtered.filter(blog => 
+        this.selectedStatusFilters.includes(blog.status || 'Draft')
+      );
+    }
+
+    // Apply search filter
+    if (this.searchTerm.trim()) {
+      const searchLower = this.searchTerm.toLowerCase().trim();
+      filtered = filtered.filter(blog => {
+        const titleMatch = blog.title?.toLowerCase().includes(searchLower);
+        const descriptionMatch = blog.description?.toLowerCase().includes(searchLower);
+        return titleMatch || descriptionMatch;
+      });
+    }
+
+    this.filteredBlogs = filtered;
   }
 
   loadAndFilterBlogs(): void {
     if (this.selectedTab === 'all') {
-      this.loadAllBlogsAndFilter('All');
+      this.loadAllBlogs();
     } else if (this.selectedTab === 'myBlogs') {
-      this.loadMyBlogsAndFilter('All');
-    } else if (this.selectedTab === 'myDrafts') {
-      this.loadMyDrafts();
-    } else {
-      this.loadAllBlogsAndFilter(this.selectedTab);
+      this.loadMyBlogs();
     }
   }
 
-  loadAllBlogsAndFilter(status: string): void {
+  loadAllBlogs(): void {
     this.blogService.getAllBlogs().subscribe({
       next: (data) => {
         const sortedBlogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
@@ -136,26 +139,20 @@ export class BlogListComponent implements OnInit {
               blog.images = imagesArray[index];
             });
             this.blogs = sortedBlogs;
-            if (status === 'All') {
-              this.filteredBlogs = [...this.blogs];
-            } else {
-              this.filteredBlogs = this.blogs.filter(blog => blog.status === status);
-            }
+            this.filteredBlogs = [...this.blogs];
+            this.applyFilters();
           },
           error: (err) => {
             this.blogs = sortedBlogs;
-            if (status === 'All') {
-              this.filteredBlogs = [...this.blogs];
-            } else {
-              this.filteredBlogs = this.blogs.filter(blog => blog.status === status);
-            }
+            this.filteredBlogs = [...this.blogs];
+            this.applyFilters();
           }
         });
       }
     });
   }
 
-  loadMyBlogsAndFilter(status: string): void {
+  loadMyBlogs(): void {
     this.blogService.getMyBlogs().subscribe({
       next: (data) => {
         const myBlogs = data.sort((a, b) => new Date(b.createdAt as string).getTime() - new Date(a.createdAt as string).getTime());
@@ -182,19 +179,13 @@ export class BlogListComponent implements OnInit {
               blog.images = imagesArray[index];
             });
             this.blogs = myBlogs;
-            if (status === 'All') {
-              this.filteredBlogs = [...this.blogs];
-            } else {
-              this.filteredBlogs = this.blogs.filter(blog => blog.status === status);
-            }
+            this.filteredBlogs = [...this.blogs];
+            this.applyFilters();
           },
           error: (err) => {
             this.blogs = myBlogs;
-            if (status === 'All') {
-              this.filteredBlogs = [...this.blogs];
-            } else {
-              this.filteredBlogs = this.blogs.filter(blog => blog.status === status);
-            }
+            this.filteredBlogs = [...this.blogs];
+            this.applyFilters();
           }
         });
       }
