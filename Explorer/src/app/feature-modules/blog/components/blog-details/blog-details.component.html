@@ -39,32 +39,44 @@
     </div>
   </div>
 <hr class="divider">
+  
   <div class="vote-container">
-    <p class="vote-label">Leave your vote</p>
+    <div class="vote-header">
+      <mat-icon>how_to_vote</mat-icon>
+      <h3>Rate This Blog</h3>
+    </div>
+    
     <div class="vote-actions">
       <button 
         mat-icon-button 
         class="vote-btn upvote" 
         [class.active]="userVoteType === 'Upvote'"
         (click)="onUpvote()"
-        matTooltip="Upvote">
-        <mat-icon>add</mat-icon>
+        matTooltip="Upvote this blog">
+        <mat-icon>thumb_up</mat-icon>
       </button>
-      <span class="vote-count" 
-            [class.positive]="(blog.voteScore || 0) > 0" 
-            [class.negative]="(blog.voteScore || 0) < 0">
-        {{ blog.voteScore || 0 }}
-      </span>
+      
+      <div class="vote-score">
+        <span class="score-number" 
+              [class.positive]="(blog.voteScore || 0) > 0" 
+              [class.negative]="(blog.voteScore || 0) < 0"
+              [class.neutral]="(blog.voteScore || 0) === 0">
+          {{ blog.voteScore || 0 }}
+        </span>
+        <span class="score-label">score</span>
+      </div>
+      
       <button 
         mat-icon-button 
         class="vote-btn downvote" 
         [class.active]="userVoteType === 'Downvote'"
         (click)="onDownvote()"
-        matTooltip="Downvote">
-        <mat-icon>remove</mat-icon>
+        matTooltip="Downvote this blog">
+        <mat-icon>thumb_down</mat-icon>
       </button>
     </div>
   </div>
+  
   <!-- Sekcija za komentare -->
   <app-blog-comments 
     [blogId]="blog.id!" 
