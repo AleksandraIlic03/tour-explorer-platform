@@ -1,75 +1,114 @@
 .premium-page {
   max-width: 800px;
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  padding: 24px;
   color: var(--text-dark);
 }
 
+/* Naslov sekcija */
+.premium-page > h1 {
+  margin: 0 0 16px 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+/* PROMO BOX – vidljiviji "frame" + header */
 .promo-box {
-  background-color: var(--card-bg);
-  padding: 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  margin-bottom: 2rem;
-  border: 1px solid var(--border-light);
-  text-align: left;
+  overflow: hidden; /* da header strip bude čist */
 }
 
+/* razmak između kartica */
+.promo-box + .promo-box,
+.promo-box + .promo-info {
+  margin-top: 16px;
+}
+
+/* Header strip sa jasnijim akcentom */
 .promo-box h2 {
-  font-size: 1.5rem;
-  margin-bottom: 1rem;
-  color: var(--text-dark);
-}
-
-.promo-box ul {
-  list-style-type: disc;
-  padding-left: 1.5rem;
   margin: 0;
-  color: var(--text-medium);
+  padding: 14px 18px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-dark);
+
+  /* jači vizuelni identitet bez novih boja */
+  background: linear-gradient(
+    135deg,
+    rgba(81, 171, 187, 0.28) 0%,
+    rgba(81, 171, 187, 0.10) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-bottom: 1px solid var(--border-light);
 }
 
+/* Content */
+.promo-box ul {
+  margin: 0;
+  padding: 16px 18px 18px 18px;
+  list-style: none;
+}
+
+/* Lepše stavke sa check markerom */
+.promo-box li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--text-medium);
+  line-height: 1.5;
+}
+
+.promo-box li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.promo-box li + li {
+  margin-top: 10px;
+}
+
+/* INFO BOX – kartica sa podeljenim redovima */
 .promo-info {
-  margin-bottom: 2rem;
-  font-size: 1rem;
-  color: var(--text-dark);
+  margin-top: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
 }
 
 .promo-info p {
-  margin: 0.25rem 0;
-  font-weight: 500;
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  color: var(--text-medium);
 }
 
-/* Dugmad koriste Angular Material i globalne boje */
+.promo-info p strong {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.promo-info p + p {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* Buttons – samo layout */
 .button-group {
   display: flex;
-  justify-content: center;
-  gap: 1rem;
+  justify-content: flex-end;
+  gap: 12px;
   flex-wrap: wrap;
-}
-
-.button-group .mat-mdc-raised-button {
-  border-radius: var(--radius);
-  font-weight: 500;
-  text-transform: none;
-  font-family: var(--font);
-  padding: 0.75rem 1.5rem;
-}
-
-/* Purchase dugme */
-.purchase-btn {
-  background-color: var(--primary-color);
-  color: var(--text-light);
-}
-
-/* Extend dugme */
-.extend-btn {
-  background-color: var(--primary-color);
-  color: var(--text-light);
-}
-
-/* Cancel dugme */
-.cancel-btn {
-  background-color: var(--error-color);
-  color: var(--text-light);
+  margin-top: 16px;
 }

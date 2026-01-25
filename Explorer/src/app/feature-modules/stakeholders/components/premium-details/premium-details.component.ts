@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { PremiumService } from '../../services/premium.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-premium',
@@ -18,6 +19,7 @@ export class PremiumComponent implements OnInit {
   user: User | undefined;
 
   constructor(
+    private toastService: ToastService,
     private premiumService: PremiumService,
     private authService: AuthService
   ) {}
@@ -41,24 +43,38 @@ export class PremiumComponent implements OnInit {
   }
 
   onPurchase(): void {
-    this.premiumService.purchase().subscribe({
-      next: () => this.refreshStatus()
-    });
-  }
-
-  onExtend(): void {
-    this.premiumService.extend().subscribe({
-      next: () => this.refreshStatus(),
-      error: (err) => {
-        console.error('Extend failed:', err);
-        console.error('Server message:', err.error);
+  this.premiumService.purchase().subscribe({
+    next: () => {
+      this.isPremium = true;
+      this.toastService.success('Premium purchased successfully.');
+    },
+    error: (err) => {
+      this.toastService.error(err?.error?.text ?? 'Failed to purchase Premium. Please try again.');
     }
-    });
-  }
+  });
+}
 
-  onCancel(): void {
-    this.premiumService.cancel().subscribe({
-      next: () => this.refreshStatus()
-    });
-  }
+onExtend(): void {
+  this.premiumService.extend().subscribe({
+    next: () => {
+      this.toastService.info('Premium extended for 30 days.');
+    },
+    error: (err) => {
+      this.toastService.error(err?.error?.text ?? 'Failed to extend Premium. Please try again.');
+    }
+  });
+}
+
+onCancel(): void {
+  this.premiumService.cancel().subscribe({
+    next: () => {
+      this.isPremium = false;
+      this.toastService.info('Premium cancelled.');
+    },
+    error: (err) => {
+      this.toastService.error(err?.error?.text ?? 'Failed to cancel Premium. Please try again.');
+    }
+  });
+}
+
 }

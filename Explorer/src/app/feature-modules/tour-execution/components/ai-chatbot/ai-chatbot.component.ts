@@ -21,6 +21,10 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
   isLoading = false;
   username = 'User';
   private shouldScroll = false;
+  private readonly FREE_LIMIT = 5;
+  private readonly QUOTA_KEY = 'ai_chat_quota_keypoint_v1';
+  isRateLimited = false;
+  remainingMessages = this.FREE_LIMIT;
 
   constructor(
     private aiService: AiChatbotService,
@@ -28,6 +32,7 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
   ) { }
 
   ngOnInit(): void {
+    this.refreshQuota();
     this.authService.user$.subscribe(user => {
       if (user) {
         this.username = user.username;
@@ -57,6 +62,18 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
   }
 
   sendMessage(): void {
+    this.refreshQuota();
+
+    if (this.isRateLimited) {
+      this.messages.push({
+        role: 'assistant',
+        content: `Daily limit reached (${this.FREE_LIMIT} messages).`,
+        timestamp: new Date()
+      });
+      this.shouldScroll = true;
+      return;
+    }
+    
     if (!this.userInput.trim() || this.isLoading) {
       return;
     }
@@ -68,6 +85,9 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
     };
 
     this.messages.push(userMessage);
+    const q = this.getQuota();
+    this.saveQuota(q.used + 1, q.resetAt);
+    this.refreshQuota();
     this.shouldScroll = true;
 
     const messageToSend = this.buildContextualMessage(this.userInput);
@@ -106,6 +126,33 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
       }
     });
   }
+
+  private getQuota() {
+    const raw = localStorage.getItem(this.QUOTA_KEY);
+    const now = Date.now();
+    const dayMs = 24 * 60 * 60 * 1000;
+
+    if (!raw) return { used: 0, resetAt: now + dayMs };
+
+    try {
+      const q = JSON.parse(raw) as { used: number; resetAt: number };
+      if (now > q.resetAt) return { used: 0, resetAt: now + dayMs };
+      return q;
+    } catch {
+      return { used: 0, resetAt: now + dayMs };
+    }
+  }
+
+  private saveQuota(used: number, resetAt: number) {
+    localStorage.setItem(this.QUOTA_KEY, JSON.stringify({ used, resetAt }));
+  }
+
+  private refreshQuota() {
+    const q = this.getQuota();
+    this.remainingMessages = Math.max(0, this.FREE_LIMIT - q.used);
+    this.isRateLimited = this.remainingMessages <= 0;
+  }
+
 
   private buildContextualMessage(userMessage: string): string {
     let context = '';
