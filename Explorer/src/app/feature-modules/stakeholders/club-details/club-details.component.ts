@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { ClubService } from '../services/club.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { MatDialog } from '@angular/material/dialog';
@@ -30,6 +31,7 @@ export class ClubDetailsComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
+    private location: Location,
     private clubService: ClubService,
     private authService: AuthService,
     private dialog: MatDialog
@@ -193,6 +195,10 @@ export class ClubDetailsComponent implements OnInit {
   previousImage(): void {
     if (!this.club?.images?.length) return;
     this.currentImageIndex = (this.currentImageIndex - 1 + this.club.images.length) % this.club.images.length;
+  }
+
+  goBack(): void {
+    this.location.back();
   }
 
   goToEdit(): void {

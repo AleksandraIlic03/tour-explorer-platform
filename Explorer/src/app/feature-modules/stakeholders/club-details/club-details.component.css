@@ -1,292 +1,222 @@
-.club-details {
-  max-width: 800px;
-  margin: 40px auto;
-  padding: 0 20px;
-  text-align: center;
-  font-family: 'Roboto', sans-serif;
+/* Root Container */
+.club-details-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Back Button */
+.back-button-container {
+  margin-bottom: 24px;
+}
+
+.back-button-container button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--header-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-dark) !important;
+  transition: all 0.2s ease;
+}
+
+.back-button-container button:hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+.back-button-container mat-icon {
+  font-size: 20px;
+}
+
+/* Page Header */
+.club-details-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-content h1 {
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+  color: var(--text-dark);
+  margin: 0 0 12px 0;
+}
+
+.header-content p {
+  font-size: 1.1rem;
+  color: var(--text-medium);
+  margin: 0;
   line-height: 1.6;
 }
 
-.club-details h2 {
-  font-size: 2rem;
-  margin-bottom: 20px;
-  font-weight: 600;
-  color: #333;
-}
-
-.action-buttons {
-  margin-bottom: 20px;
+.header-actions {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.invite-actions {
-  margin-bottom: 30px;
-  padding: 20px;
-  background: #f0f8ff;
-  border-radius: 8px;
-  border: 2px solid #51abbb;
-  text-align: center;
-}
-
-.pending-requests {
-  margin-bottom: 30px;
-  padding: 20px;
-  background: rgba(81, 171, 187, 0.05);
-  border-radius: 8px;
-  border: 2px solid #51abbb;
-}
-
-.pending-requests h3 {
-  margin-top: 0;
-  margin-bottom: 20px;
-  font-size: 1.3rem;
-  color: #333;
-  text-align: left;
-}
-
-.request-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.request-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 16px;
-  background: white;
-  border-radius: 6px;
-  border: 1px solid #ddd;
-  transition: box-shadow 0.2s ease;
-}
-
-.request-item:hover {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.request-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  text-align: left;
-}
-
-.request-info strong {
-  font-size: 1rem;
-  color: #333;
-}
-
-.request-date {
-  font-size: 0.85rem;
-  color: #666;
-}
-
-.request-actions {
-  display: flex;
-  gap: 10px;
-}
-
-.request-actions button {
-  min-width: 100px;
-  padding: 8px 16px;
-  font-size: 0.9rem;
-}
-
-.request-actions button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.no-requests {
-  text-align: center;
-  padding: 30px;
-  color: #666;
-  font-style: italic;
-}
-
-.join-club-section {
-  margin-top: 30px;
-  text-align: center;
-}
-
-.join-club-btn {
-  min-width: 200px;
-  padding: 12px 40px;
-  font-size: 1.1rem;
-  font-weight: 500;
-}
-
-.member-badge {
-  display: inline-flex;
-  align-items: center;
   gap: 8px;
-  padding: 12px 30px;
-  background: #e8f5e9;
-  border: 2px solid #4caf50;
-  border-radius: 8px;
-  color: #2e7d32;
-  font-size: 1.1rem;
-  font-weight: 500;
+  align-items: center;
 }
 
-.badge-icon {
-  font-size: 1.3rem;
-  color: #4caf50;
+.header-actions button {
+  width: 44px;
+  height: 44px;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  border: 1px solid var(--border-color) !important;
+  background: var(--card-bg) !important;
+  color: var(--text-dark) !important;
+  transition: all 0.2s ease;
 }
 
-.member-badge-wrapper {
-  display: inline-block;
+.header-actions button:hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
 }
 
-.member-badge-wrapper button[disabled] {
-  cursor: not-allowed;
-  opacity: 0.9;
+.header-actions mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Closed Banner */
+.closed-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: rgba(81, 171, 187, 0.1);
+  border: 1px solid var(--primary-color);
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+  color: var(--text-dark);
+  box-shadow: var(--shadow);
+}
+
+.closed-banner mat-icon {
+  color: var(--primary-color);
+  font-size: 24px;
+}
+
+.closed-banner strong {
+  color: var(--primary-color);
+}
+
+/* Invite Actions */
+.invite-actions {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  background: var(--card-bg);
+  border: 2px solid var(--primary-color);
+  border-radius: var(--radius);
+  margin-bottom: 32px;
+  box-shadow: var(--shadow);
+}
+
+.invite-actions mat-icon {
+  color: var(--primary-color);
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+}
+
+.invite-content {
+  flex: 1;
 }
 
 .invite-message {
-  margin-bottom: 16px;
   font-size: 1.1rem;
   font-weight: 500;
-  color: #333;
+  color: var(--text-dark);
+  margin: 0 0 16px 0;
 }
 
 .invite-buttons {
   display: flex;
   gap: 12px;
-  justify-content: center;
+  align-items: center;
 }
 
 .invite-buttons button {
-  min-width: 120px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
 }
 
-/* Make invite / join-related buttons use the same accent text color as invite border */
-.invite-buttons button,
-.join-club-btn,
-.requests-button .button-content {
-  color: #51abbb;
+.invite-buttons mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
 }
 
-.left-buttons {
+/* Club Content */
+.club-content {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* Club Actions */
+.club-actions {
   display: flex;
   gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
 }
 
-/* Style for the owner Invite button to match invite/join accent */
-.left-buttons .invite-btn {
-  background: #eaf7fb; /* light blue background */
-  border: 1px solid #51abbb;
-  color: #51abbb;
-  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+.club-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
 }
-.left-buttons .invite-btn:hover {
-  background: #d4eef3;
+
+.club-actions mat-icon {
+  font-size: 20px;
 }
 
 .requests-button {
   position: relative;
 }
 
-.requests-button .button-content {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .requests-button .badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 24px;
-  height: 24px;
+  min-width: 20px;
+  height: 20px;
   padding: 0 6px;
-  background: #ff5252;
-  color: white;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: bold;
+  background: var(--error-color);
+  color: var(--text-light);
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 8px;
 }
 
-.right-buttons {
-  display: flex;
-  gap: 8px;
-}
-
-.right-buttons .icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 18px;
-  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
-  transition: transform .12s ease, box-shadow .12s ease;
-}
-
-.right-buttons .icon:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 18px rgba(0,0,0,0.12);
-}
-
-.right-buttons .edit {
-  background: #d4eef3;
-  border: 1px solid #51abbb;
-}
-
-.right-buttons .delete {
-  background: #ffebee;
-  border: 1px solid #ff8a80;
-}
-
-/* Prominent closed banner */
-.closed-banner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+/* Image Section */
+.image-section {
   width: 100%;
-  padding: 14px 18px;
-  background: linear-gradient(90deg, #eaf7fb 0%, #d4eef3 100%);
-  border-radius: 8px;
-  margin-bottom: 18px;
-  color: #01579b;
-  font-weight: 700;
-  font-size: 1.06rem;
-  border: 1px solid #51abbb;
-  box-shadow: 0 6px 18px rgba(5,100,150,0.06);
-  text-align: center;
-}
-
-.closed-banner strong { margin: 0; }
-
-/* Close button styling: use a warning/amber tone to fit between edit (blue) and delete (red) */
-.right-buttons .close {
-  background: #fff3e0;
-  border: 1px solid #ffb74d;
-  color: #e65100;
-}
-
-.description {
-  font-size: 1.1rem;
-  color: #555;
-  margin-bottom: 30px;
-  text-align: justify;
 }
 
 .image-carousel {
   position: relative;
   width: 100%;
-  max-width: 800px;
-  margin: 30px auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
 }
 
 .club-image {
@@ -294,109 +224,174 @@
   height: 400px;
   object-fit: cover;
   display: block;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
 .carousel-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(51, 171, 187, 0.9);
-  color: white;
-  border: none;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 32px;
-  font-weight: bold;
-  transition: background 0.3s;
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-dark) !important;
+  width: 40px;
+  height: 40px;
+  transition: all 0.2s ease;
   z-index: 10;
 }
 
 .carousel-btn:hover {
-  background: rgba(51, 171, 187, 1);
+  background: var(--card-bg) !important;
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+.carousel-btn mat-icon {
+  font-size: 28px;
 }
 
 .carousel-btn.prev {
-  left: 10px;
+  left: 16px;
 }
 
 .carousel-btn.next {
-  right: 10px;
+  right: 16px;
 }
 
 .image-indicator {
   position: absolute;
-  bottom: 15px;
+  bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(0, 0, 0, 0.7);
-  color: white;
+  background: rgba(13, 35, 71, 0.8);
+  color: var(--text-light);
   padding: 8px 16px;
   border-radius: 20px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
 }
 
-.no-image {
+/* Empty State */
+.club-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   padding: 60px 20px;
-  background-color: #f5f5f5;
-  border-radius: 8px;
-  margin: 30px auto;
+  text-align: center;
+  background: var(--background-color);
+  border-radius: var(--radius);
 }
 
-.no-image p {
-  color: #999;
-  font-size: 16px;
+.club-empty mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  opacity: 0.5;
+  color: var(--text-medium);
+  margin-bottom: 16px;
+}
+
+.club-empty h3 {
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin: 0 0 8px 0;
+}
+
+.club-empty p {
+  font-size: 1rem;
+  color: var(--text-medium);
   margin: 0;
 }
 
-.not-found {
-  max-width: 800px;
-  margin: 40px auto;
-  padding: 40px 20px;
-  text-align: center;
+/* Join Section */
+.join-section {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
-.not-found p {
-  font-size: 18px;
-  color: #999;
+.join-section button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 180px;
+  padding: 12px 24px !important;
+  font-size: 1rem !important;
+  transition: all 0.2s ease;
 }
 
-/* Tabs Styling */
+.join-section mat-icon {
+  font-size: 20px;
+}
+
+.member-badge {
+  background: rgba(81, 171, 187, 0.1) !important;
+  border: 1px solid var(--primary-color) !important;
+  color: var(--primary-color) !important;
+  cursor: default !important;
+}
+
+/* Tabs */
 .club-tabs {
-  margin-top: 30px;
+  margin-top: 32px;
 }
 
 .tab-content {
-  padding: 20px 0;
-  text-align: left;
+  padding: 24px 0;
 }
 
-.tab-content.messages-tab {
+.tab-content h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin: 0 0 16px 0;
+}
+
+.club-description {
+  font-size: 1rem;
+  color: var(--text-dark);
+  line-height: 1.8;
+  text-align: justify;
+}
+
+.messages-tab {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  padding: 40px 20px;
+  padding: 40px 20px !important;
+  text-align: center;
 }
 
-.tab-content.messages-tab button {
-  min-width: 200px;
+.messages-tab mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: var(--primary-color);
+  opacity: 0.7;
 }
 
-.tab-content.messages-tab mat-icon {
-  margin-right: 8px;
+.messages-tab p {
+  color: var(--text-medium);
+  margin: 0;
 }
 
-.tab-content .description {
-  text-align: left;
-  font-size: 16px;
-  color: #555;
-  line-height: 1.8;
+.messages-tab button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 180px;
+  transition: all 0.2s ease;
+}
+
+.messages-tab button mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  opacity: 1;
 }

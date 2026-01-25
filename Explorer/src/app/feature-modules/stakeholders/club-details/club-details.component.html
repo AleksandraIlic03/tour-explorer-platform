@@ -1,104 +1,162 @@
-<div *ngIf="club" class="club-details">
-  <div class="action-buttons" *ngIf="isOwner">
-    <div class="left-buttons">
-      <button mat-raised-button color="accent" (click)="showMembers()">Show Members</button>
-      <button mat-raised-button color="primary" class="invite-btn" (click)="inviteMembers()" [disabled]="clubClosed">+ Invite</button>
-      <button 
-        mat-raised-button 
-        [color]="pendingRequestsCount > 0 ? 'warn' : 'basic'"
-        (click)="openPendingRequestsDialog()"
-        class="requests-button">
-        <span class="button-content">
-           Join Requests
-          <span class="badge" *ngIf="pendingRequestsCount > 0">{{ pendingRequestsCount }}</span>
-        </span>
-      </button>
-    </div>
-    <div class="right-buttons">
-      <button class="icon edit" title="Edit" (click)="goToEdit()">✎</button>
-      <button class="icon delete" title="Delete" (click)="deleteClub()">🗑</button>
-      <button class="icon close" title="Close" *ngIf="!clubClosed" (click)="closeClub()">🚫</button>
-    </div>
+<div class="club-details-container" *ngIf="club">
+  
+  <div class="back-button-container">
+    <button mat-button (click)="goBack()" matTooltip="Go back to clubs list">
+      <mat-icon>arrow_back</mat-icon>
+      Back
+    </button>
   </div>
 
-  <!-- Pending requests are shown in a dialog. -->
-
-  <div class="invite-actions" *ngIf="myInvite && !isOwner">
-    <p class="invite-message">You have been invited to join this club</p>
-    <div class="invite-buttons">
-      <button mat-raised-button color="primary" (click)="acceptInvite()">✓ Accept</button>
-      <button mat-raised-button color="warn" (click)="rejectInvite()">✕ Reject</button>
+  <div class="club-details-header">
+    <div class="header-content">
+      <h1>{{ club.name }}</h1>
+    </div>
+    <div class="header-actions" *ngIf="isOwner">
+      <button mat-icon-button (click)="goToEdit()" matTooltip="Edit club details">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button (click)="closeClub()" *ngIf="!clubClosed" matTooltip="Close club">
+        <mat-icon>block</mat-icon>
+      </button>
+      <button mat-icon-button (click)="deleteClub()" matTooltip="Delete club">
+        <mat-icon>delete</mat-icon>
+      </button>
     </div>
   </div>
 
   <div class="closed-banner" *ngIf="clubClosed" role="alert" aria-live="assertive">
-    <strong>Club closed:</strong> This club is closed and no longer accepts new members or invitations.
+    <mat-icon>info</mat-icon>
+    <span><strong>Club Closed:</strong> This club is closed and no longer accepts new members or invitations.</span>
   </div>
-  <h2>{{ club.name }}</h2>
-  <p class="description">{{ club.description }}</p>
 
-  <div *ngIf="currentImageUrl" class="image-carousel">
-    <button class="carousel-btn prev" (click)="previousImage()" *ngIf="hasMultipleImages" mat-icon-button>
-      <span>‹</span>
-    </button>
-    <img [src]="currentImageUrl" alt="Club image" class="club-image">
-    <button class="carousel-btn next" (click)="nextImage()" *ngIf="hasMultipleImages" mat-icon-button>
-      <span>›</span>
-    </button>
-    <div class="image-indicator" *ngIf="hasMultipleImages">
-      {{ currentImageIndex + 1 }} / {{ club.images.length }}
+  <div class="invite-actions" *ngIf="myInvite && !isOwner">
+    <mat-icon>mail</mat-icon>
+    <div class="invite-content">
+      <p class="invite-message">You have been invited to join this club</p>
+      <div class="invite-buttons">
+        <button mat-raised-button color="primary" (click)="acceptInvite()">
+          <mat-icon>check</mat-icon>
+          Accept
+        </button>
+        <button mat-raised-button color="accent" (click)="rejectInvite()">
+          <mat-icon>close</mat-icon>
+          Reject
+        </button>
+      </div>
     </div>
   </div>
 
-  <div *ngIf="!club.images || club.images.length === 0" class="no-image">
-    <p>No images available</p>
-  </div>
-
-  <!-- Tourist Join Club Action -->
-  <div class="join-club-section" *ngIf="!isOwner && !myInvite && !clubClosed">
-    <button 
-      mat-raised-button 
-      color="primary" 
-      class="join-club-btn"
-      (click)="requestToJoin()"
-      *ngIf="membershipStatus === 'None' && !optimisticPending">
-      Join Club
-    </button>
-    <button 
-      mat-raised-button 
-      color="warn" 
-      class="join-club-btn"
-      (click)="cancelJoinRequest()"
-      *ngIf="membershipStatus === 'Pending' || optimisticPending">
-      Cancel Request
-    </button>
-    <span class="member-badge-wrapper" *ngIf="membershipStatus === 'Member'"  >
-      <button mat-raised-button color="accent" class="join-club-btn" disabled>
-        ✓ Member
+  <div class="club-content">
+    
+    <div class="club-actions" *ngIf="isOwner">
+      <button mat-raised-button (click)="showMembers()" matTooltip="View all club members">
+        <mat-icon>people</mat-icon>
+        Members
       </button>
-    </span>
-  </div>
+      <button mat-raised-button color="primary" (click)="inviteMembers()" [disabled]="clubClosed" matTooltip="Invite new members">
+        <mat-icon>person_add</mat-icon>
+        Invite
+      </button>
+      <button 
+        mat-raised-button 
+        [color]="pendingRequestsCount > 0 ? 'accent' : ''"
+        (click)="openPendingRequestsDialog()"
+        class="requests-button"
+        matTooltip="View pending join requests">
+        <mat-icon>how_to_reg</mat-icon>
+        Join Requests
+        <span class="badge" *ngIf="pendingRequestsCount > 0">{{ pendingRequestsCount }}</span>
+      </button>
+    </div>
 
-  <!-- Club Messages Section -->
-  <mat-tab-group class="club-tabs" *ngIf="membershipStatus === 'Member' || isOwner">
-    <mat-tab label="Club Info">
-      <div class="tab-content">
-        <p class="description">{{ club.description }}</p>
-      </div>
-    </mat-tab>
-    <mat-tab label="Messages">
-      <div class="tab-content messages-tab">
-        <p>Connect with club members through messages.</p>
-        <button mat-raised-button color="primary" [routerLink]="['/clubs/details', club.id, 'messages']">
-          <mat-icon>chat</mat-icon>
-          Open Club Chat
+    <div class="image-section" *ngIf="club.images && club.images.length > 0">
+      <div class="image-carousel">
+        <button 
+          mat-icon-button 
+          class="carousel-btn prev" 
+          (click)="previousImage()" 
+          *ngIf="hasMultipleImages"
+          matTooltip="Previous image">
+          <mat-icon>chevron_left</mat-icon>
         </button>
+        <img [src]="currentImageUrl" alt="Club image" class="club-image">
+        <button 
+          mat-icon-button 
+          class="carousel-btn next" 
+          (click)="nextImage()" 
+          *ngIf="hasMultipleImages"
+          matTooltip="Next image">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+        <div class="image-indicator" *ngIf="hasMultipleImages">
+          {{ currentImageIndex + 1 }} / {{ club.images.length }}
+        </div>
       </div>
-    </mat-tab>
-  </mat-tab-group>
+    </div>
+
+    <div class="club-empty" *ngIf="!club.images || club.images.length === 0">
+      <mat-icon>image</mat-icon>
+      <h3>No Images Available</h3>
+      <p>This club doesn't have any images yet</p>
+    </div>
+
+    <div class="join-section" *ngIf="!isOwner && !myInvite && !clubClosed">
+      <button 
+        mat-raised-button 
+        color="primary" 
+        (click)="requestToJoin()"
+        *ngIf="membershipStatus === 'None' && !optimisticPending"
+        matTooltip="Request to join this club">
+        <mat-icon>login</mat-icon>
+        Join Club
+      </button>
+      <button 
+        mat-raised-button 
+        color="accent" 
+        (click)="cancelJoinRequest()"
+        *ngIf="membershipStatus === 'Pending' || optimisticPending"
+        matTooltip="Cancel your join request">
+        <mat-icon>close</mat-icon>
+        Cancel Request
+      </button>
+      <button 
+        mat-raised-button 
+        class="member-badge"
+        disabled
+        *ngIf="membershipStatus === 'Member'"
+        matTooltip="You are a member of this club">
+        <mat-icon>check_circle</mat-icon>
+        Member
+      </button>
+    </div>
+
+    <mat-tab-group class="club-tabs" *ngIf="membershipStatus === 'Member' || isOwner">
+      <mat-tab label="Club Information">
+        <div class="tab-content">
+          <h3>About This Club</h3>
+          <p class="club-description">{{ club.description }}</p>
+        </div>
+      </mat-tab>
+      <mat-tab label="Messages">
+        <div class="tab-content messages-tab">
+          <mat-icon>chat</mat-icon>
+          <h3>Club Chat</h3>
+          <p>Connect with club members through messages</p>
+          <button mat-raised-button color="primary" [routerLink]="['/clubs/details', club.id, 'messages']">
+            <mat-icon>forum</mat-icon>
+            Open Chat
+          </button>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
 
 </div>
 
-<div *ngIf="!club" class="not-found">
-  <p>Club not found.</p>
+<div class="club-details-container" *ngIf="!club">
+  <div class="club-empty">
+    <mat-icon>error_outline</mat-icon>
+    <h3>Club Not Found</h3>
+    <p>The club you're looking for doesn't exist or has been removed</p>
+  </div>
 </div>
