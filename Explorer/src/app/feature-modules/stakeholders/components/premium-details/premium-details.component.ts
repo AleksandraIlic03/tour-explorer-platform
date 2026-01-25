@@ -39,6 +39,11 @@ export class PremiumComponent implements OnInit {
     this.premiumService.getStatus().subscribe({
       next: status => {
         this.isPremium = status;
+        if (status) {
+          localStorage.setItem('isPremiumUser', 'true');
+        } else {
+          localStorage.removeItem('isPremiumUser');
+        }
         console.log('premium', status);
       },
       error: err => console.error('Failed to get premium status', err)
@@ -68,7 +73,10 @@ export class PremiumComponent implements OnInit {
 
   onCancel(): void {
     this.premiumService.cancel().subscribe({
-      next: () => this.refreshStatus()
+      next: () => {
+        this.refreshStatus();
+        window.location.reload();
+      }
     });
   }
 }
