@@ -105,4 +105,12 @@ export class TourDisplayService {
     return this.http.get<RequiredEquipment[]>(`${environment.apiHost}tourist/touristEquipment/tour/${tourId}/required-equipment`);
   }
 
+  spinPremiumWheel(): Observable<TourDisplay> {
+    return this.http.post<TourDisplay>(`${this.apiUrl}/premium-wheel`, {});
+  }
+
+    checkPremiumWheelAvailability(): Observable<{ canSpin: boolean }> {
+      return this.http.get<{ canSpin: boolean }>(`${this.apiUrl}/premium-wheel/availability`);
+    }
+
 }

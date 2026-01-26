@@ -1,5 +1,5 @@
 <mat-toolbar color="accent" class="subheader">
-  <!-- Autor / Tourist -->
+ 
 
   <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" mat-raised-button color="primary"
     [routerLink]="['ratings']">
@@ -34,8 +34,8 @@
     Manage Tours
   </button>
 
-  <button *ngIf="user && user.role === 'author'" mat-raised-button color="primary" [routerLink]="['author/analytics']">
-    Analytics
+  <button *ngIf="user && user.role === 'author' && isPremiumUser" mat-raised-button color="primary" [routerLink]="['author/analytics']">
+    Statistics
   </button>
 
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['monument']">
@@ -85,7 +85,7 @@
   <!-- Tourist -->
   <button *ngIf="(user?.role | lowercase) === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['clubs']">Clubs</button>
-  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
+  <button *ngIf="user && user.role === 'tourist' && isPremiumUser" color="primary" mat-raised-button
     [routerLink]="['tourist/preferences']">Preferences</button>
 
   <button *ngIf="user && (user.role === 'tourist' || user.role === 'administrator' || user.role === 'author')" color="primary" mat-raised-button
@@ -106,8 +106,12 @@
     <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['tours/search']">Tour Search</button>
 
-  <!-- All users-->
+    <!-- All users-->
   <button *ngIf="user && (user.role === 'author' || user.role === 'tourist' || user.role === 'administrator')" mat-raised-button color="primary" [routerLink]="['/send-message']">
     Send Message
   </button>
+
+<!-- removed stray closing button tag -->
+  <!-- User profile/avatar section -->
+  <!-- ...existing code... -->
 </mat-toolbar>

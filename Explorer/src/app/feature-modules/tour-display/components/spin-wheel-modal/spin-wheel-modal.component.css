@@ -1,0 +1,24 @@
+.spin-wheel-modal {
+  position: relative;
+  padding: 1rem;
+  background: var(--background-color);
+  border-radius: 16px;
+  max-width: 1000px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.close-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 100;
+}
+
+.close-button mat-icon {
+  color: var(--text-medium);
+}
+
+.close-button:hover mat-icon {
+  color: var(--text-dark);
+}

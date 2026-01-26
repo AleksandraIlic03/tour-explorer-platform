@@ -13,6 +13,7 @@ import { ShoppingCartService } from '../../marketplace/shopping-cart/shopping-ca
 export class NavbarComponent implements OnInit {
 
   user: User | undefined;
+  isPremiumUser: boolean = false;
 
 constructor(private authService: AuthService, private router: Router, private cartService: ShoppingCartService) {}
 currentRoute: string = '';
@@ -26,7 +27,13 @@ currentRoute: string = '';
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: any) => {
         this.currentRoute = event.urlAfterRedirects;
+        this.isPremiumUser = localStorage.getItem('isPremiumUser') === 'true';
       });
+
+    // Also check on storage event (for multi-tab)
+    window.addEventListener('storage', () => {
+      this.isPremiumUser = localStorage.getItem('isPremiumUser') === 'true';
+    });
   }
 
   onLogout(): void {
