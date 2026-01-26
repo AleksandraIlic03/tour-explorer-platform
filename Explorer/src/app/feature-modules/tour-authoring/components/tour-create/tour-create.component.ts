@@ -21,8 +21,6 @@ export class TourCreateComponent implements OnInit {
   }
 
   onTourCreated(tour: Tour): void {
-    // Navigate back to tours list
-    this.router.navigate(['/tours']);
   }
 
   onCancel(): void {

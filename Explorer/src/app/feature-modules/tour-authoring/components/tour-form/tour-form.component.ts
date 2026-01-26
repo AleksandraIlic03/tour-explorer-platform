@@ -15,7 +15,7 @@ import { Equipment } from 'src/app/feature-modules/administration/models/equipme
 export class TourFormComponent implements OnChanges {
 
   @Output() tourUpdated = new EventEmitter<Tour>();
-  @Input() tour: Tour;
+  @Input() tour?: Tour;
   @Input() shouldEdit: boolean = false;
   @Input() authorId: number;
 
@@ -122,21 +122,88 @@ export class TourFormComponent implements OnChanges {
   }
 
   addTour(): void {
-    const tour: Tour = {
-      name: this.tourForm.value.name || "",
-      description: this.tourForm.value.description || "",
-      difficulty: this.tourForm.value.difficulty || 'Easy',
-      tags: this.tourForm.value.tags || [],
-      price: 0.0,
-      status: 'Draft',
-      authorId: this.authorId,
-      keyPoints: []
-    };
-    this.service.addTour(tour).subscribe({
-      next: (tour) => {
-        this.tour = tour;
-        this.keyPoints = tour.keyPoints ? [...tour.keyPoints].sort((a, b) => a.position - b.position) : [];
-        this.tourUpdated.emit(tour);
+  if (this.tourForm.invalid) return;
+
+  const tour: Tour = {
+    name: this.tourForm.value.name || "",
+    description: this.tourForm.value.description || "",
+    difficulty: this.tourForm.value.difficulty || 'Easy',
+    tags: this.tourForm.value.tags || [],
+    price: this.tourForm.value.price || 0,
+    status: 'Draft',
+    authorId: this.authorId,
+    keyPoints: [],
+    durations: [],
+    requiredEquipmentIds: []
+  };
+
+  this.service.addTour(tour).subscribe({
+    next: (createdTour) => {
+      // 1. Čuvanje kreiranog objekta
+      this.tour = createdTour;
+      
+      const mappedDifficulty = typeof createdTour.difficulty === 'number' 
+        ? this.difficulties[createdTour.difficulty] 
+        : createdTour.difficulty;
+
+      const mappedStatus = typeof createdTour.status === 'number'
+        ? this.statuses[createdTour.status]
+        : createdTour.status;
+
+      // Ažuriramo lokalni objekat da bi ostatak aplikacije video stringove
+      this.tour.difficulty = mappedDifficulty as TourDifficulty;
+      this.tour.status = mappedStatus as TourStatus;
+      
+      this.shouldEdit = true;
+      this.loadEquipment();
+
+      // 3. Ažuriramo formu sa ispravnim string vrednostima
+      this.tourForm.patchValue({
+        ...this.tour,
+        difficulty: mappedDifficulty as TourDifficulty, // Ovo osigurava da mat-select "prepozna" vrednost
+        status: mappedStatus as TourStatus
+      });
+
+      setTimeout(() => {
+        this.selectedTabIndex = 1; 
+      }, 0);
+
+      this.toastService.success('Tour created! Now add your key points on the map.');
+      this.tourUpdated.emit(this.tour);
+    },
+    error: (err) => {
+      this.toastService.error('Error while creating tour.');
+    }
+  });
+}
+
+  publishTour(): void {
+    if (!this.tour?.id) return;
+
+    // Provera minimalnih uslova pre slanja na backend
+    if (this.keyPoints.length < 2) {
+      this.toastService.error('You need at least 2 key points to publish a tour.');
+      return;
+    }
+
+    this.service.publishTour(this.tour.id).subscribe({
+      next: (publishedTour) => {
+        this.tour = publishedTour;
+
+        const mappedStatus = typeof publishedTour.status === 'number'
+          ? this.statuses[publishedTour.status]
+          : publishedTour.status;
+
+        this.tour.status = mappedStatus as TourStatus;
+
+        this.tourForm.patchValue({ status: mappedStatus as TourStatus });
+
+        this.toastService.success('Congratulations! Your tour is now published.');
+        this.tourUpdated.emit(publishedTour);
+      },
+      error: (err) => {
+        console.error(err);
+        this.toastService.error('Failed to publish tour. Make sure it has all required data.');
       }
     });
   }
@@ -164,7 +231,7 @@ export class TourFormComponent implements OnChanges {
       keyPoints: this.keyPoints,
       durations: durations.length > 0 ? durations : undefined
     };
-    tour.id = this.tour.id;
+    tour.id = this.tour?.id;
     this.service.updateTour(tour).subscribe({
       next: (updatedTour) => {
         this.tour = updatedTour;
@@ -198,7 +265,7 @@ export class TourFormComponent implements OnChanges {
       setTimeout(() => {
         this.editingKeyPoint = undefined;
         this.showKeyPointForm = true;
-      }, 100);
+      }, 300);
     } else {
       this.editingKeyPoint = undefined;
       this.showKeyPointForm = true;
@@ -222,9 +289,21 @@ export class TourFormComponent implements OnChanges {
 
   onKeyPointSubmitted(keyPointDto: CreateKeyPointDto): void {
     if (!this.tour?.id) {
-      alert('Please save the tour first before adding key points.');
+      this.toastService.error('Please save the tour first.');
       return;
     }
+
+    // Osiguraj da su brojevi, bez obzira na input format
+    const lat = Number(keyPointDto.location.latitude);
+    const lng = Number(keyPointDto.location.longitude);
+
+    if (isNaN(lat) || isNaN(lng)) {
+      this.toastService.error('Invalid coordinates format.');
+      return;
+    }
+
+    keyPointDto.location.latitude = lat;
+    keyPointDto.location.longitude = lng;
 
     if (this.editingKeyPoint && this.editingKeyPoint.id) {
       // Update existing key point
