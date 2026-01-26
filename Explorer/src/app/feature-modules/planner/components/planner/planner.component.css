@@ -48,6 +48,52 @@
   min-height: 0;
 }
 
+.tabs {
+  width: 260px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+::ng-deep .tabs .mat-mdc-tab-body-wrapper {
+  flex: 1;
+  min-height: 0;
+}
+
+::ng-deep .tabs .mat-mdc-tab-body {
+  flex: 1;
+  min-height: 0;
+}
+
+::ng-deep .tabs .mat-mdc-tab-body-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+::ng-deep .tabs .mat-mdc-tab-labels {
+  height: 40px;
+}
+
+::ng-deep .tabs .mat-mdc-tab {
+  height: 40px !important;
+  min-height: 40px;
+  font-family: var(--font) !important;
+}
+
+::ng-deep .tabs .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
+::ng-deep .tabs .mdc-tab-indicator__content.mdc-tab-indicator__content--underline {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+::ng-deep .tabs .mat-mdc-tab:hover .mdc-tab__ripple::before {
+  background-color: rgba(81, 171, 187, 0.1) !important;
+  opacity: 1 !important;
+}
+
 .remove-tour-area {
   display: flex;
   border-radius: var(--radius);

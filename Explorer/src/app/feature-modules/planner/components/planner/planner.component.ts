@@ -22,6 +22,7 @@ export class PlannerComponent implements OnInit {
   view: CalendarView = 'month';
   date = new Date();
   planner: Planner;
+  selectedTabIndex: number = 0;
 
   private addAction$ = new Subject<{date: string, tourId: number, start: string, end: string, duration: number}>();
   private removeAction$ = new Subject<{date: string, blockId: number}>();
