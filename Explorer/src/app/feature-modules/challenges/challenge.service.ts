@@ -132,4 +132,12 @@ export class ChallengeService {
     return this.http.get<Challenge[]>(`${environment.apiHost}tourist/challenges/my`);
   }
 
+  getActiveExecution(): Observable<ChallengeExecution | null> {
+    return this.http.get<ChallengeExecution | null>(`${environment.apiHost}tourist/challenge-execution/active`);
+  }
+
+  getExecutionsByTourist(): Observable<ChallengeExecution[]> {
+    return this.http.get<ChallengeExecution[]>(`${environment.apiHost}tourist/challenge-execution`);
+  }
+
 }

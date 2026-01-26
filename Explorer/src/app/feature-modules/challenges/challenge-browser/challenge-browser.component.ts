@@ -2,6 +2,8 @@ import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Challenge } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
+import { ChallengeExecution } from '../challenge-execution.model';
+import { interval, Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-challenge-browser',
@@ -15,6 +17,10 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   showActivationModal = false;
   challengeToActivate?: Challenge;
   initialLocation?: { latitude: number; longitude: number };
+  activeExecution?: ChallengeExecution | null;
+  remainingTime: number = 0;
+  private timerSubscription?: Subscription;
+  private readonly ABANDON_TIME_MS = 15 * 60 * 1000; // 15 minutes
 
 
   constructor(
@@ -37,6 +43,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
         longitude: 20.4051
       };
       this.loadChallenges();
+      this.checkActiveExecution();
       this.cdr.detectChanges();
     }, 50);
   }
@@ -47,6 +54,93 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     this.selectedChallenge = undefined;
     this.userLocation = undefined;
     this.initialLocation = undefined;
+    this.stopTimer();
+  }
+
+  checkActiveExecution(): void {
+    this.challengeService.getActiveExecution().subscribe({
+      next: (execution) => {
+        if (execution && execution.status === 'InProgress') {
+          this.activeExecution = execution;
+          this.startTimer();
+        } else {
+          this.activeExecution = null;
+        }
+      },
+      error: (err) => {
+        this.activeExecution = null;
+      }
+    });
+  }
+
+  startTimer(): void {
+    if (!this.activeExecution?.startedAt) return;
+
+    this.stopTimer();
+
+    const startTime = new Date(this.activeExecution.startedAt).getTime();
+    
+    this.timerSubscription = interval(1000).subscribe(() => {
+      const now = Date.now();
+      const elapsed = now - startTime;
+      const remaining = this.ABANDON_TIME_MS - elapsed;
+
+      if (remaining <= 0) {
+        this.abandonExpiredChallenge();
+      } else {
+        this.remainingTime = Math.floor(remaining / 1000);
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  stopTimer(): void {
+    if (this.timerSubscription) {
+      this.timerSubscription.unsubscribe();
+      this.timerSubscription = undefined;
+    }
+  }
+
+  abandonExpiredChallenge(): void {
+    if (!this.activeExecution?.id) return;
+
+    this.challengeService.abandonChallenge(this.activeExecution.id).subscribe({
+      next: () => {
+        this.activeExecution = null;
+        this.remainingTime = 0;
+        this.stopTimer();
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Error abandoning expired challenge:', err);
+      }
+    });
+  }
+
+  continueChallenge(): void {
+    if (!this.activeExecution?.challengeId) return;
+
+    this.stopTimer();
+    this.router.navigate(['/challenge-execution', this.activeExecution.id]);
+  }
+
+  formatTime(seconds: number): string {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  getChallengeTypeIcon(type: string): string {
+    switch (type) {
+      case 'Social':
+        return 'people';
+      case 'Location':
+        return 'place';
+      case 'Misc':
+        return 'category';
+      default:
+        return 'star';
+    }
   }
 
   loadChallenges(): void {
