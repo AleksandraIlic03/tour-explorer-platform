@@ -72,6 +72,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
   @Input() nextKeypoint?: { latitude: number, longitude: number };
   @Output() userMoved = new EventEmitter<{ latitude: number, longitude: number }>();
   @Output() keypointClicked = new EventEmitter<KeypointInfo>();
+  @Output() challengeClicked = new EventEmitter<Challenge>();
   @Input() isTourExecution: boolean = false;
 
 
@@ -255,7 +256,9 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
       this.challenges.forEach(c => {
         const marker = L.marker([c.latitude, c.longitude], { icon: this.keyPointIcon })
           .addTo(this.map)
-          .bindPopup(`<b>${c.name}</b><br>XP: ${c.experiencePoints}`);
+          .on('click', () => {
+            this.challengeClicked.emit(c);
+          });
         this.displayedMarkers.push(marker);
         markerBounds.extend(marker.getLatLng());
         hasMarkers = true;

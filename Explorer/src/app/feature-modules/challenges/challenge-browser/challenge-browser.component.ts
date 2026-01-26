@@ -14,9 +14,11 @@ import { ProfileService } from '../../stakeholders/user-profile/profile.service'
 })
 export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   challenges: Challenge[] = [];
+  filteredChallenges: Challenge[] = [];
   selectedChallenge?: Challenge;
   userLocation?: { latitude: number; longitude: number };
   showActivationModal = false;
+  showSearchModal = false;
   challengeToActivate?: Challenge;
   initialLocation?: { latitude: number; longitude: number };
   activeExecution?: ChallengeExecution | null;
@@ -24,6 +26,14 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   private timerSubscription?: Subscription;
   private readonly ABANDON_TIME_MS = 15 * 60 * 1000; // 15 minutes
   userLevel: number = 0;
+  
+  // Search and filter properties
+  searchQuery: string = '';
+  selectedType: string | null = null;
+  selectedDistance: number | null = null;
+  selectedXP: number | null = null;
+  mapViewLocation?: { latitude: number; longitude: number };
+  panToMarkers: any[] = [];
 
 
   constructor(
@@ -168,13 +178,115 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     this.challengeService.getAllForTourist().subscribe({
       next: (challenges) => {
         this.challenges = challenges;
+        this.applyFilters();
       },
       error: (err) => {
       }
     });
   }
 
+  openSearchModal(): void {
+    this.showSearchModal = true;
+    this.applyFilters();
+  }
+
+  closeSearchModal(): void {
+    this.showSearchModal = false;
+    this.searchQuery = '';
+    this.selectedType = null;
+    this.selectedDistance = null;
+    this.selectedXP = null;
+  }
+
+  selectType(type: string | null): void {
+    this.selectedType = type;
+    this.applyFilters();
+  }
+
+  selectDistance(distance: number | null): void {
+    this.selectedDistance = distance;
+    this.applyFilters();
+  }
+
+  selectXP(xp: number | null): void {
+    this.selectedXP = xp;
+    this.applyFilters();
+  }
+
+  applyFilters(): void {
+    let filtered = [...this.challenges];
+
+    // Apply search query
+    if (this.searchQuery && this.searchQuery.trim() !== '') {
+      const query = this.searchQuery.toLowerCase();
+      filtered = filtered.filter(c => 
+        c.name.toLowerCase().includes(query) || 
+        (c.description && c.description.toLowerCase().includes(query))
+      );
+    }
+
+    // Apply type filter
+    if (this.selectedType !== null) {
+      filtered = filtered.filter(c => c.type === this.selectedType);
+    }
+
+    // Apply distance filter
+    if (this.selectedDistance !== null && this.initialLocation) {
+      filtered = filtered.filter(c => {
+        const distance = this.calculateDistance(
+          this.initialLocation!.latitude,
+          this.initialLocation!.longitude,
+          c.latitude,
+          c.longitude
+        );
+        return distance <= (this.selectedDistance! * 1000); // Convert km to meters
+      });
+    }
+
+    // Apply XP filter
+    if (this.selectedXP !== null) {
+      filtered = filtered.filter(c => c.experiencePoints < this.selectedXP!);
+    }
+
+    this.filteredChallenges = filtered;
+  }
+
+  getDistanceText(challenge: Challenge): string {
+    if (!this.initialLocation) return 'Unknown';
+    
+    const distance = this.calculateDistance(
+      this.initialLocation.latitude,
+      this.initialLocation.longitude,
+      challenge.latitude,
+      challenge.longitude
+    );
+    
+    const km = distance / 1000;
+    if (km < 1) {
+      return `${Math.round(distance)} m`;
+    } else {
+      return `${km.toFixed(1)} km`;
+    }
+  }
+
+  navigateToChallenge(challenge: Challenge): void {
+    this.closeSearchModal();
+    // Show the info panel for this challenge (same as clicking on map pin)
+    this.selectedChallenge = challenge;
+    this.cdr.detectChanges();
+  }
+
+  getMapCenter(): { latitude: number; longitude: number } {
+    // Always return the user's initial location, never change it
+    return this.initialLocation!;
+  }
+
   onMarkerClicked(challenge: Challenge): void {
+    this.selectedChallenge = challenge;
+  }
+
+  onChallengeClicked(challenge: Challenge): void {
+    // Same behavior as clicking from search - show the info panel
     this.selectedChallenge = challenge;
   }
 
