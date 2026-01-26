@@ -529,6 +529,12 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
     }
   }
 
+  // Method to pan and zoom to a specific location
+  public panToLocation(latitude: number, longitude: number, zoom: number = 18): void {
+    if (!this.map) return;
+    this.map.setView([latitude, longitude], zoom, { animate: true });
+  }
+
   ngOnDestroy(): void {
     // Clean up map instance and controls when component is destroyed
     if (this.routeControl) {

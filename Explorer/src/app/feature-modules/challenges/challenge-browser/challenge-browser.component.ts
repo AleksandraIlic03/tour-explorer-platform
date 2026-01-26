@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, OnDestroy, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { Challenge } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
@@ -6,6 +6,7 @@ import { ChallengeExecution } from '../challenge-execution.model';
 import { interval, Subscription } from 'rxjs';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ProfileService } from '../../stakeholders/user-profile/profile.service';
+import { MapComponent } from 'src/app/shared/map/map.component';
 
 @Component({
   selector: 'app-challenge-browser',
@@ -35,6 +36,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   mapViewLocation?: { latitude: number; longitude: number };
   panToMarkers: any[] = [];
 
+  @ViewChild(MapComponent) mapComponent?: MapComponent;
 
   constructor(
     private challengeService: ChallengeService,
@@ -273,6 +275,10 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     this.closeSearchModal();
     // Show the info panel for this challenge (same as clicking on map pin)
     this.selectedChallenge = challenge;
+    // Pan to challenge location at max zoom
+    if (this.mapComponent) {
+      this.mapComponent.panToLocation(challenge.latitude, challenge.longitude, 18);
+    }
     this.cdr.detectChanges();
   }
 
