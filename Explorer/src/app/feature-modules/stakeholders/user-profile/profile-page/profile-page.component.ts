@@ -151,7 +151,7 @@ ngOnInit(): void {
           this.loadFollowers(this.profile!.id);
           this.isFollowing = true;
         },
-        error: (err) => console.log(err)
+        error: (err) => console.error(err)
       })
   }
 
@@ -162,7 +162,7 @@ ngOnInit(): void {
         this.loadFollowers(this.profile!.id);
         this.isFollowing = false;
       },
-      error: (err) => console.log(err)
+      error: (err) => console.error(err)
     })
   }
 

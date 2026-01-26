@@ -76,7 +76,6 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
         longitude: 20.4051
       };
       this.loadChallenges();
-      this.checkActiveExecution();
       this.cdr.detectChanges();
     }, 50);
   }
@@ -90,21 +89,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     this.stopTimer();
   }
 
-  checkActiveExecution(): void {
-    this.challengeService.getActiveExecution().subscribe({
-      next: (execution) => {
-        if (execution && execution.status === 'InProgress') {
-          this.activeExecution = execution;
-          this.startTimer();
-        } else {
-          this.activeExecution = null;
-        }
-      },
-      error: (err) => {
-        this.activeExecution = null;
-      }
-    });
-  }
+  
 
   startTimer(): void {
     if (!this.activeExecution?.startedAt) return;
@@ -349,7 +334,6 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
 
     this.challengeService.startChallenge(challengeId).subscribe({
       next: (execution) => {
-        console.log('Challenge started successfully', execution);
         // Navigate with executionId and pass challengeId and userLocation in state
         this.router.navigate(['/challenges/execution', execution.id], {
           state: { 

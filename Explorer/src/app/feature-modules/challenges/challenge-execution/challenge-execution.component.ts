@@ -65,7 +65,6 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
         latitude: state.userStartLocation.latitude,
         longitude: state.userStartLocation.longitude
       };
-      console.log('Početna lokacija korisnika:', this.userStartLocation);
     }
     
     if (this.challengeId) {
@@ -107,13 +106,11 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
             latitude: challenge.latitude, 
             longitude: challenge.longitude 
           };
-          console.log('Automatsko slanje inicijalne lokacije za Social challenge...');
           this.startLocationTimer();
         }
         
         // Za Location challenge, pokreći tracking
         if (this.challenge.type === ChallengeType.Location || this.challenge.type.toString() === 'Location') {
-          console.log('Pokretanje Location challenge praćenja...');
           // Proveri da li imamo početnu lokaciju
           if (!this.userStartLocation) {
             console.warn('Početna lokacija nije prosleđena! Koristim podrazumevanu.');
@@ -131,7 +128,6 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
 
   onLocationSelected(location: { latitude: number, longitude: number }): void {
     this.selectedLocation = location;
-    console.log('Simulirana pozicija postavljena na:', location);
     // Ne šalji lokaciju za Location challenge, samo prati udaljenost
     if (this.challenge?.type === ChallengeType.Social || this.challenge?.type.toString() === 'Social') {
       this.sendLocation();
@@ -146,13 +142,10 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
         this.selectedLocation.longitude
       ).subscribe({
         next: () => {
-          console.log('API update-location uspeh!');
           this.checkStatus();
         },
         error: (err) => console.error('Greška pri slanju lokacije:', err)
       });
-    } else {
-      console.log('Lokacija još nije izabrana na mapi.');
     }
   }
 
@@ -160,7 +153,6 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
     this.sendLocation();
 
     this.timerSubscription = interval(10000).subscribe(() => {
-      console.log('10 sekundi prošlo, pozivam sendLocation()...');
       this.sendLocation();
     });
   }
@@ -184,12 +176,9 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
     const distance = this.calculateDistance(currentLat, currentLon, targetLat, targetLon);
     this.distanceToTarget = distance;
 
-    console.log(`Udaljenost od cilja: ${distance.toFixed(2)} metara`);
-
     if (distance <= 5) {
       // Korisnik je u krugu od 5 metara
       if (!this.isInTargetArea) {
-        console.log('Korisnik je ušao u ciljnu oblast!');
         this.isInTargetArea = true;
         this.secondsInArea = 0;
         this.startCompletionTimer();
@@ -197,7 +186,6 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
     } else {
       // Korisnik je napustio krug
       if (this.isInTargetArea) {
-        console.log('Korisnik je napustio ciljnu oblast!');
         this.isInTargetArea = false;
         this.secondsInArea = 0;
         this.stopCompletionTimer();
@@ -227,10 +215,8 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
   startCompletionTimer(): void {
     this.completionTimerSubscription = interval(1000).subscribe(() => {
       this.secondsInArea++;
-      console.log(`Vreme u ciljnoj oblasti: ${this.secondsInArea} sekundi`);
       
       if (this.secondsInArea >= 10) {
-        console.log('10 sekundi u ciljnoj oblasti! Automatsko završavanje izazova...');
         this.stopCompletionTimer();
         this.stopLocationTracking();
         this.completeChallenge();
@@ -300,7 +286,6 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
 
     this.challengeService.completeChallenge(this.executionId).subscribe({
       next: () => {
-        console.log('Challenge completed successfully');
         // Dodaj mali delay da se osigura da je sve očišćeno pre navigacije
         setTimeout(() => {
           this.router.navigate(['/challenges/browse']).then(() => {
@@ -328,7 +313,6 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
     
     this.challengeService.abandonChallenge(this.executionId).subscribe({
       next: () => {
-        console.log('Challenge abandoned');
         // Dodaj mali delay da se osigura da je sve očišćeno pre navigacije
         setTimeout(() => {
           this.router.navigate(['/challenges/browse']);
@@ -348,7 +332,6 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
     // Make synchronous call for abandon when leaving page
     this.challengeService.abandonChallenge(this.executionId).subscribe({
       next: () => {
-        console.log('Challenge abandoned on page leave');
       },
       error: (err) => {
         console.error('Error abandoning challenge on page leave:', err);
