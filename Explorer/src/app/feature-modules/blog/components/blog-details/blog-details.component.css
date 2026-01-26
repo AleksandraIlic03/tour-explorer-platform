@@ -1,43 +1,71 @@
 .blog-details {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px;
   font-family: var(--font);
   line-height: 1.6;
 }
 
-.back-button-container {
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 24px;
+  gap: 16px;
 }
 
-.back-button-container button {
-  color: var(--text-dark);
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--header-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-dark) !important;
   transition: all 0.2s ease;
-  text-transform: none;
 }
 
-.back-button-container button:hover {
-  color: var(--primary-color);
-  background: rgba(81, 171, 187, 0.1);
+.back-btn:hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
 }
 
-.back-button-container button mat-icon {
-  margin-right: 8px;
+.back-btn mat-icon {
+  font-size: 20px;
+}
+
+.blog-details-header {
+  margin-bottom: 24px;
 }
 
 .blog-details h2 {
   font-size: 2rem;
-  margin-bottom: 20px;
+  margin: 0 0 12px 0;
   font-weight: 600;
   color: var(--text-dark);
 }
 
-.edit-btn {
-  text-align: right;
-  margin-bottom: 20px;
+.header-actions {
   display: flex;
   gap: 12px;
-  justify-content: flex-end;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.header-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.header-actions mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.status-container {
+  margin-bottom: 12px;
 }
 
 .blog-details p {

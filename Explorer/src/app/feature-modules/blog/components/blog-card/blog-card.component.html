@@ -9,6 +9,9 @@
         <mat-icon>chevron_right</mat-icon>
       </button>
     </div>
+    <div class="dots" *ngIf="hasMultipleImages">
+      <span *ngFor="let _ of imageUrls; let j = index" [class.active]="currentImageIndex === j"></span>
+    </div>
   </div>
   
   <div class="blog-card-content">

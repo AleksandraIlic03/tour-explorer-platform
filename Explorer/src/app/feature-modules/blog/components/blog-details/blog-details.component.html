@@ -1,29 +1,32 @@
 <div *ngIf="blog" class="blog-details">
-  <div class="back-button-container">
-    <button mat-button (click)="goBack()">
+  <div class="header-row">
+    <button mat-button (click)="goBack()" class="back-btn">
       <mat-icon>arrow_back</mat-icon>
-      Back to Blogs
+      Back
     </button>
+    <div class="header-actions" *ngIf="isMyBlog && blog.status !== 'Archived'">
+      <button mat-raised-button color="primary" (click)="goToEdit()">
+        <mat-icon>edit</mat-icon>
+        Edit Blog
+      </button>
+      <button *ngIf="blog.status === 'Draft'" mat-raised-button color="accent" (click)="publishDraftBlog()" [disabled]="isPublishing">
+        {{ isPublishing ? 'Publishing...' : 'Publish' }}
+      </button>
+      <button *ngIf="blog.status === 'Published'" mat-raised-button color="warn" class="archive-btn" (click)="archiveBlog()" [disabled]="isArchiving">
+        {{ isArchiving ? 'Archiving...' : 'Archive' }}
+      </button>
+    </div>
   </div>
 
-  <div class="edit-btn" *ngIf="isMyBlog && blog.status !== 'Archived'">
-    <button mat-raised-button color="primary" (click)="goToEdit()">
-      <mat-icon>edit</mat-icon>
-      Edit Blog
-    </button>
-    <button *ngIf="blog.status === 'Draft'" mat-raised-button color="accent" (click)="publishDraftBlog()" [disabled]="isPublishing">
-      {{ isPublishing ? 'Publishing...' : 'Publish' }}
-    </button>
-    <button *ngIf="blog.status === 'Published'" mat-raised-button color="warn" class="archive-btn" (click)="archiveBlog()" [disabled]="isArchiving">
-      {{ isArchiving ? 'Archiving...' : 'Archive' }}
-    </button>
-  </div>
-  <h2>{{ blog.title }}</h2>
-  <div class="status-container" *ngIf="blog.status === 'Active' || blog.status === 'Famous'">
+  <div class="blog-details-header">
+    <h2>{{ blog.title }}</h2>
+    <div class="status-container" *ngIf="blog.status === 'Active' || blog.status === 'Famous'">
       <span class="status-badge" [ngClass]="blog.status.toLowerCase()">
         {{ blog.status }}
       </span>
+    </div>
   </div>
+
   <p>{{ blog.description }}</p>
 
   <div *ngIf="currentImageUrl" class="image-carousel">

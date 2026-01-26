@@ -1,7 +1,7 @@
 .blog-form-container {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px;
   font-family: var(--font);
 }
 
@@ -104,8 +104,14 @@ form {
   color: white !important;
   width: 28px !important;
   height: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
   transition: all 0.2s ease;
   z-index: 2;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
 }
 
 .delete-btn:hover:not(:disabled) {
@@ -117,6 +123,10 @@ form {
   font-size: 18px;
   width: 18px;
   height: 18px;
+  line-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .file-input-section {

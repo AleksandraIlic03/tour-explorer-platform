@@ -36,20 +36,18 @@
       </app-comment-form>
     </div>
 
-    <div class="comment-actions" *ngIf="comment.userId === currentUserId && editingComment?.id !== comment.id">
+    <div class="comment-actions" *ngIf="comment.userId === currentUserId && editingComment?.id !== comment.id && canEditOrDelete(comment)">
       <button 
         mat-icon-button
         (click)="startEdit(comment)"
-        [disabled]="!canEditOrDelete(comment)"
-        [matTooltip]="!canEditOrDelete(comment) ? getEditDisabledReason(comment) : 'Edit comment'">
+        matTooltip="Edit comment">
         <mat-icon>edit</mat-icon>
       </button>
       <button 
         mat-icon-button
         color="warn"
         (click)="deleteComment(comment.id!)"
-        [disabled]="!canEditOrDelete(comment)"
-        [matTooltip]="!canEditOrDelete(comment) ? getEditDisabledReason(comment) : 'Delete comment'">
+        matTooltip="Delete comment">
         <mat-icon>delete</mat-icon>
       </button>
     </div>

@@ -167,36 +167,51 @@
   font-size: 0.9rem;
 }
 
-.club-image .nav {
+.club-image .nav-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--text-dark);
-  border: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--text-dark) !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  padding: 0 !important;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  z-index: 3;
+  opacity: 0;
+}
+
+.club-image:hover .nav-btn {
+  opacity: 1;
+}
+
+.club-image .nav-btn:hover {
+  background: var(--primary-color) !important;
+  color: var(--text-light) !important;
+}
+
+.club-image .nav-btn mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease;
-  z-index: 3;
 }
 
-.club-image .nav:hover {
-  background: var(--primary-color);
-  color: var(--text-light);
+.club-image .nav-btn.prev {
+  left: 4px;
 }
 
-.club-image .nav.prev {
-  left: 8px;
-}
-
-.club-image .nav.next {
-  right: 8px;
+.club-image .nav-btn.next {
+  right: 4px;
 }
 
 .club-image .dots {
@@ -207,6 +222,12 @@
   display: flex;
   gap: 6px;
   z-index: 3;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.club-image:hover .dots {
+  opacity: 1;
 }
 
 .club-image .dots span {
