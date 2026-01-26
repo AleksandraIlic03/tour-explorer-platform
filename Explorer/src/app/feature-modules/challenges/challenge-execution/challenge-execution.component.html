@@ -1,26 +1,27 @@
-<div class="execution-container">
-  <div class="header">
-    <h2>Challenge In Progress</h2>
+<div class="challenge-execution-container">
+  <div class="back-button-container">
+    <button mat-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Challenges
+    </button>
   </div>
 
   <div class="challenge-card" *ngIf="challenge">
-    <div class="card-header">
-      <h3>{{ challenge.name }}</h3>
+    <div class="challenge-title">
+      <h2>{{ challenge.name }}</h2>
     </div>
 
-    <div *ngIf="challengeImageUrl && challenge.type === 'Location'" 
-         style="margin: 20px 0; text-align: center;">
-      <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; border: 2px solid #2196F3;">
-        <h4 style="margin: 0 0 10px 0; color: #2196F3;">
-          🎯 Challenge Image
-        </h4>
-        <img [src]="challengeImageUrl" 
-             alt="Challenge image" 
-             style="max-width: 100%; max-height: 300px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+    <div class="challenge-image-section" *ngIf="challengeImageUrl && challenge.type === 'Location'">
+      <div class="image-header">
+        <mat-icon>photo</mat-icon>
+        <h3>Challenge Image</h3>
+      </div>
+      <div class="image-wrapper">
+        <img [src]="challengeImageUrl" alt="Challenge image">
       </div>
     </div>
 
-    <div class="map-container" *ngIf="challenge.type === 'Social'">
+    <div class="map-container" *ngIf="challenge.type === 'Social' || challenge.type === 'Location'">
       <app-map 
         [isLocationPicker]="true"
         [initialLocation]="selectedLocation || userStartLocation" 
@@ -29,71 +30,58 @@
       </app-map>
     </div>
 
-    <div class="map-container" *ngIf="challenge.type === 'Location'">
-      <app-map 
-        [isLocationPicker]="true"
-        [initialLocation]="selectedLocation || userStartLocation" 
-        [markers]="targetMarker"
-        (locationSelected)="onLocationSelected($event)">
-      </app-map>
-    </div>
+    <div class="challenge-info">
+      <div class="status-hint social" *ngIf="challenge.type === 'Social'">
+        <mat-icon>group</mat-icon>
+        <p>This is your current location for the Social Encounter challenge. Wait for other participants to join you here.</p>
+      </div>
 
-    <div class="card-body">
-      <div class="info-section">
-        
-        <div class="social-status-box" 
-             *ngIf="challenge.type === 'Social'">
-          <p class="hint" style="margin: 0; font-size: 0.9em; text-align: center" >
-            This is your current location for the Social Encounter challenge. Wait for other participants to join you here.
-          </p>
-        </div>
+      <div class="status-hint location" *ngIf="challenge.type === 'Location'">
+        <mat-icon>location_on</mat-icon>
+        <p>Get within 5 meters of the target and stay there for 10 seconds.</p>
+      </div>
 
-        <div class="location-status-box" 
-             *ngIf="challenge.type === 'Location'">
-          <div style="text-align: center;">
-            <p class="hint" style="margin: 5px 0; font-size: 0.9em;">
-              Get within 5 meters of the target and stay there for 10 seconds.
-            </p>
-          </div>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">Type</span>
+          <span class="value">{{ getChallengeTypeLabel(challenge.type) }}</span>
         </div>
+        <div class="info-item">
+          <span class="label">Experience Points</span>
+          <span class="value xp">
+            <mat-icon>stars</mat-icon>
+            {{ challenge.experiencePoints }} XP
+          </span>
+        </div>
+      </div>
 
-        <div class="info-row">
-          <div class="info-item">
-            <span class="label">Type</span>
-            <span class="value">{{ getChallengeTypeLabel(challenge.type) }}</span>
-          </div>
-          <div class="info-item">
-            <span class="label">Experience Points</span>
-            <span class="value xp" style="font-weight: bold; color: #4caf50;">
-              {{ challenge.experiencePoints }} XP
-            </span>
-          </div>
-        </div>
-
-        <div class="info-item full-width" *ngIf="challenge.description" style="margin-top: 15px;">
-          <span class="label">Description</span>
-          <p class="description" style="line-height: 1.5; color: #333;">
-            {{ challenge.description }}
-          </p>
-        </div>
+      <div class="info-item full-width" *ngIf="challenge.description">
+        <span class="label">Description</span>
+        <p class="description">{{ challenge.description }}</p>
       </div>
     </div>
 
-    <div class="card-footer" style="display: flex; justify-content: space-between; padding: 20px;">
-      <button mat-raised-button color="warn" (click)="abandonChallenge()">
+    <div class="challenge-actions">
+      <button mat-raised-button color="warn" (click)="abandonChallenge()" matTooltip="Leave this challenge">
+        <mat-icon>close</mat-icon>
         Abandon Challenge
       </button>
       
-      <button mat-raised-button color="primary" 
-              *ngIf="challenge.type !== 'Social' && challenge.type !== 'Location'"
-              (click)="completeChallenge()">
+      <button 
+        mat-raised-button 
+        color="primary" 
+        *ngIf="challenge.type !== 'Social' && challenge.type !== 'Location'"
+        (click)="completeChallenge()"
+        matTooltip="Mark challenge as complete">
+        <mat-icon>check_circle</mat-icon>
         Complete Challenge
       </button>
     </div>
   </div>
 
-  <div class="no-data" *ngIf="!challenge" style="text-align: center; padding: 50px;">
-    <mat-spinner style="margin: 0 auto;"></mat-spinner>
-    <p>Loading challenge details...</p>
+  <div class="challenge-execution-empty" *ngIf="!challenge">
+    <mat-spinner></mat-spinner>
+    <h3>Loading Challenge</h3>
+    <p>Please wait while we load the challenge details...</p>
   </div>
 </div>

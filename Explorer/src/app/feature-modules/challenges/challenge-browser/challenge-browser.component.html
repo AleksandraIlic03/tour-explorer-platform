@@ -43,33 +43,40 @@
     </app-map>
 
     <div class="challenge-info-panel" *ngIf="selectedChallenge">
+      <button mat-icon-button class="close-button" (click)="closeInfo()" matTooltip="Close">
+        <mat-icon>close</mat-icon>
+      </button>
+      
       <div class="info-header">
-        <div class="info-title">
+        <div class="trophy-icon">
           <mat-icon>emoji_events</mat-icon>
-          <h3>{{ selectedChallenge.name }}</h3>
         </div>
-        <button mat-icon-button (click)="closeInfo()" matTooltip="Close">
-          <mat-icon>close</mat-icon>
-        </button>
+        <h3>{{ selectedChallenge.name }}</h3>
       </div>
+
       <div class="info-content">
-        <div class="info-item">
-          <span class="label">Experience Points</span>
-          <span class="value xp">
-            <mat-icon>stars</mat-icon>
-            {{ selectedChallenge.experiencePoints }} XP
-          </span>
+        <div class="xp-badge">
+          <mat-icon>stars</mat-icon>
+          <span class="xp-value">{{ selectedChallenge.experiencePoints }}</span>
+          <span class="xp-label">XP</span>
         </div>
-        <div class="info-item" *ngIf="selectedChallenge.description">
-          <span class="label">Description</span>
+
+        <div class="info-section" *ngIf="selectedChallenge.description">
+          <div class="section-header">
+            <mat-icon>description</mat-icon>
+            <span>Description</span>
+          </div>
           <p class="description">{{ selectedChallenge.description }}</p>
         </div>
-        <div class="info-item">
-          <span class="label">Type</span>
-          <span class="value type">
+
+        <div class="info-section">
+          <div class="section-header">
             <mat-icon>{{ getChallengeTypeIcon(selectedChallenge.type) }}</mat-icon>
+            <span>Challenge Type</span>
+          </div>
+          <div class="type-badge">
             {{ selectedChallenge.type }}
-          </span>
+          </div>
         </div>
       </div>
     </div>
