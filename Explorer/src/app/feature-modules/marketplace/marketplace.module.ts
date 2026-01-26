@@ -23,6 +23,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { BundlesComponent } from './bundles/bundles.component';
 import { BundleCardComponent } from './bundles/bundle-card/bundle-card.component';
 import { BundleFormComponent } from './bundles/bundle-form/bundle-form.component';
+import { GiftRecipientDialogComponent } from './gift-recipient-dialog/gift-recipient-dialog.component';
 
 @NgModule({
   declarations: [
@@ -33,7 +34,9 @@ import { BundleFormComponent } from './bundles/bundle-form/bundle-form.component
     CouponComponent,
     BundlesComponent,
     BundleCardComponent,
-    BundleFormComponent
+    BundleFormComponent,
+   
+    GiftRecipientDialogComponent
   ],
   exports: [
     ShoppingCartComponent,
