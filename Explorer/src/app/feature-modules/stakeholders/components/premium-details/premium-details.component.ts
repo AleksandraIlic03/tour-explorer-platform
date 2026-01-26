@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { PremiumService } from '../../services/premium.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
@@ -21,7 +22,8 @@ export class PremiumComponent implements OnInit {
   constructor(
     private premiumService: PremiumService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private snackBar: MatSnackBar
   ) {}
   onExplore(): void {
     this.router.navigate(['/home']);
@@ -55,8 +57,11 @@ export class PremiumComponent implements OnInit {
       next: () => {
         this.refreshStatus();
         localStorage.setItem('isPremiumUser', 'true');
-        // Full page reload to refresh wallet and all UI
         window.location.reload();
+      },
+      error: (err) => {
+        const msg = err?.error || 'Not enough coins for premium purchase.';
+        this.snackBar.open(msg, 'Close', { duration: 4000 });
       }
     });
   }

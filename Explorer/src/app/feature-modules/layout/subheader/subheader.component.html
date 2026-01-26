@@ -106,6 +106,11 @@
     <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['tours/search']">Tour Search</button>
 
+    <!-- All users-->
+  <button *ngIf="user && (user.role === 'author' || user.role === 'tourist' || user.role === 'administrator')" mat-raised-button color="primary" [routerLink]="['/send-message']">
+    Send Message
+  </button>
+
 <!-- removed stray closing button tag -->
   <!-- User profile/avatar section -->
   <!-- ...existing code... -->
