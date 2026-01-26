@@ -88,6 +88,7 @@
 
 .note-card .note-content {
     overflow: hidden;
+    white-space: pre-line;
     text-overflow: ellipsis;
     display: -webkit-box;
     -webkit-box-orient: vertical;
