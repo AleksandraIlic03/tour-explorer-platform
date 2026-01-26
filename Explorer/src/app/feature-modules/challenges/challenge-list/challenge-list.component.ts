@@ -30,6 +30,10 @@ export class ChallengeListComponent implements OnInit {
     private route: ActivatedRoute
   ) { }
 
+  goBack(): void {
+    this.router.navigate(['/challenges/browse']);
+  }
+
   ngOnInit(): void {
     this.authService.user$.subscribe(user => {
       if (!user) return;
@@ -65,14 +69,12 @@ export class ChallengeListComponent implements OnInit {
 }
 
   onCreateNew(): void {
-    if (this.isTourist && this.userLevel < 10) {
-      alert("You need to be level 10 or higher to create a challenge.");
-      return;
-    }
-
     const path = ['form']; 
     this.router.navigate(path, { relativeTo: this.route });
+  }
 
+  canCreateChallenge(): boolean {
+    return true;
   }
 
   onEdit(challenge: Challenge): void {

@@ -4,6 +4,8 @@ import { Challenge } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
 import { ChallengeExecution } from '../challenge-execution.model';
 import { interval, Subscription } from 'rxjs';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { ProfileService } from '../../stakeholders/user-profile/profile.service';
 
 @Component({
   selector: 'app-challenge-browser',
@@ -21,12 +23,15 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   remainingTime: number = 0;
   private timerSubscription?: Subscription;
   private readonly ABANDON_TIME_MS = 15 * 60 * 1000; // 15 minutes
+  userLevel: number = 0;
 
 
   constructor(
     private challengeService: ChallengeService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private authService: AuthService,
+    private profileService: ProfileService
   ) { }
 
   ngOnInit(): void {
@@ -36,6 +41,22 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     this.userLocation = undefined;
     this.showActivationModal = false;
     this.challengeToActivate = undefined;
+    
+    // Get user level from profile
+    this.authService.user$.subscribe(user => {
+      if (user) {
+        this.profileService.getProfile(user.id).subscribe({
+          next: (profile) => {
+            this.userLevel = profile.level || 0;
+            this.cdr.detectChanges();
+          },
+          error: (err) => {
+            console.error('Error loading user profile:', err);
+            this.userLevel = 0;
+          }
+        });
+      }
+    });
     
     setTimeout(() => {
       this.initialLocation = {
@@ -230,5 +251,13 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   closeActivationModal(): void {
     this.showActivationModal = false;
     this.challengeToActivate = undefined;
+  }
+
+  canCreateChallenge(): boolean {
+    return this.userLevel >= 10;
+  }
+
+  navigateToCreateChallenge(): void {
+    this.router.navigate(['/tourist/challenges']);
   }
 }

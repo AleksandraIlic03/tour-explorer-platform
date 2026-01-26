@@ -44,12 +44,6 @@
     Manage Facilities
   </button>
 
-  <button *ngIf="user && user.role === 'tourist'" 
-          color="primary" mat-raised-button 
-          [routerLink]="['/tourist/challenges']">
-    Challenges
-  </button>
-
   <button *ngIf="user && user.role === 'administrator'" 
           color="primary" mat-raised-button 
           [routerLink]="['/administration/challenges']">

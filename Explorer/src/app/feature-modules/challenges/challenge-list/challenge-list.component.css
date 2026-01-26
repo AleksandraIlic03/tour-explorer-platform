@@ -4,6 +4,29 @@
   padding: 24px;
 }
 
+.back-button-container {
+  margin-bottom: 24px;
+}
+
+.back-button-container button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--header-bg) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-dark) !important;
+  transition: all 0.2s ease;
+}
+
+.back-button-container button:hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+.back-button-container mat-icon {
+  font-size: 20px;
+}
+
 .challenges-header {
   display: flex;
   justify-content: space-between;

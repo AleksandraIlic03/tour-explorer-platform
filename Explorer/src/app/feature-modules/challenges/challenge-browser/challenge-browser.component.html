@@ -5,8 +5,23 @@
       <h1>Browse Challenges</h1>
       <p>Explore and complete challenges near you to earn experience points</p>
     </div>
-    <div class="header-actions" *ngIf="activeExecution">
-      <button mat-raised-button color="primary" (click)="continueChallenge()" class="continue-btn">
+    <div class="header-actions">
+      <span [matTooltip]="canCreateChallenge() ? 'View and manage your challenges' : 'You need level 10 to be able to create your own challenges!'">
+        <button 
+          mat-raised-button 
+          [color]="canCreateChallenge() ? 'primary' : ''"
+          [disabled]="!canCreateChallenge()"
+          (click)="navigateToCreateChallenge()">
+          <mat-icon>list</mat-icon>
+          My Challenges
+        </button>
+      </span>
+      <button 
+        *ngIf="activeExecution" 
+        mat-raised-button 
+        color="accent" 
+        (click)="continueChallenge()" 
+        class="continue-btn">
         <mat-icon>play_arrow</mat-icon>
         Continue Challenge
         <span class="timer" *ngIf="remainingTime > 0">
@@ -98,7 +113,13 @@
     </div>
   </div>
 
-  <div class="challenges-empty" *ngIf="challenges.length === 0 && !initialLocation">
+  <div class="challenges-empty" *ngIf="initialLocation && challenges.length === 0">
+    <mat-icon>emoji_events</mat-icon>
+    <h3>No Challenges Available</h3>
+    <p>There are no more challenges to be completed. More coming soon!</p>
+  </div>
+
+  <div class="challenges-empty" *ngIf="!initialLocation">
     <mat-icon>map</mat-icon>
     <h3>Loading Challenges...</h3>
     <p>Please wait while we load available challenges</p>

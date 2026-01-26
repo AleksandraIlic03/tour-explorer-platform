@@ -118,6 +118,14 @@ export class ChallengeFormComponent implements OnInit {
     });
   }
 
+  goBack(): void {
+    if (this.isTourist) {
+      this.router.navigate(['/tourist/challenges']);
+    } else {
+      this.router.navigate(['/administration/challenges']);
+    }
+  }
+
 
 
 

@@ -19,15 +19,15 @@
 }
 
 .header-content h1 {
-  font-size: 2.5rem;
+  font-size: 2rem;
   font-weight: 300;
   letter-spacing: 1px;
   color: var(--text-dark);
-  margin: 0 0 12px 0;
+  margin: 0 0 8px 0;
 }
 
 .header-content p {
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: var(--text-medium);
   margin: 0;
 }
@@ -357,6 +357,7 @@
   text-align: center;
   background: var(--background-color);
   border-radius: var(--radius);
+  flex: 1;
 }
 
 .challenges-empty mat-icon {
@@ -379,84 +380,4 @@
   font-size: 1rem;
   color: var(--text-medium);
   margin: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 2000;
-}
-
-.modal-content {
-  background: var(--card-bg);
-  border-radius: var(--radius);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  max-width: 500px;
-  width: 90%;
-  max-height: 90vh;
-  overflow: auto;
-}
-
-.modal-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.modal-header h3 {
-  margin: 0;
-  color: var(--text-dark);
-  font-weight: 600;
-  font-size: 1.5rem;
-}
-
-.modal-header button {
-  color: var(--text-light);
-}
-
-.modal-header button:hover {
-  color: var(--text-dark);
-}
-
-.modal-body {
-  padding: 24px;
-}
-
-.challenge-info {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.info-row {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.info-row .label {
-  font-size: 0.875rem;
-  color: var(--text-light);
-  font-weight: 500;
-}
-
-.info-row .value {
-  font-size: 1.125rem;
-  color: var(--text-dark);
-  font-weight: 600;
-}
-
-.info-row .value.xp {
-  color: var(--primary-color);
-  font-size: 1.25rem;
-}
-
-.modal-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-  padding: 16px 24px;
-  border-top: 1px solid var(--border-light);
 }
