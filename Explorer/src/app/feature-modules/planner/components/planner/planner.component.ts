@@ -26,6 +26,7 @@ export class PlannerComponent implements OnInit {
   showMonth = true; 
 
   transportType: 'Walking' | 'Bicycle' | 'Car' = 'Walking';
+  isOptimizing = false;
   private blockById = new Map<number, PlannerTimeBlock>();
 
   private addAction$ = new Subject<{date: string, tourId: number, start: string, end: string, duration: number}>();
@@ -291,6 +292,29 @@ export class PlannerComponent implements OnInit {
   private refreshMonth(): void {
     this.showMonth = false;
     Promise.resolve().then(() => this.showMonth = true);
+  }
+
+  get hasWarnings(): boolean {
+    return this.planner?.days?.some(d => d.warnings && d.warnings.length > 0) ?? false;
+  }
+
+  onOptimize(): void {
+    if (this.isOptimizing) return;
+
+    this.isOptimizing = true;
+    this.plannerService.optimizePlanner(this.touristId).pipe(
+      finalize(() => this.isOptimizing = false)
+    ).subscribe({
+      next: (result) => {
+        this.planner = this.mapToursIntoPlanner(result.planner, this.tours);
+        this.blockById.clear();
+        this.planner.days.forEach(d => d.timeBlocks.forEach(b => this.blockById.set(b.id, b)));
+        this.refreshMonth();
+      },
+      error: () => {
+        this.loadPlanner();
+      }
+    });
   }
 
 }

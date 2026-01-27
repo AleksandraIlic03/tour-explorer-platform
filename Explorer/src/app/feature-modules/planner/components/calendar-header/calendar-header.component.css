@@ -72,3 +72,34 @@
   border-color: var(--primary-color);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
+
+.optimize-btn {
+  font-weight: 500;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  border: 1px solid #f59e0b;
+  background: #fef3c7;
+  color: #92400e;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.optimize-btn:hover:not(:disabled) {
+  background: #fde68a;
+  border-color: #d97706;
+}
+
+.optimize-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.optimize-btn.optimizing {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}

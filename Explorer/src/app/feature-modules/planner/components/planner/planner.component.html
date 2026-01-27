@@ -28,7 +28,17 @@
   </div>
 
   <div class="planner-track">
-    <app-calendar-header [view]="view" [date]="date" (prev)="prev()" (next)="next()" (today)="today()" (viewChange)="setView($event)"></app-calendar-header>
+    <app-calendar-header
+      [view]="view"
+      [date]="date"
+      [hasWarnings]="hasWarnings"
+      [isOptimizing]="isOptimizing"
+      (prev)="prev()"
+      (next)="next()"
+      (today)="today()"
+      (viewChange)="setView($event)"
+      (optimize)="onOptimize()">
+    </app-calendar-header>
   </div>
 
   <div cdkDropListGroup class="planner-body">
