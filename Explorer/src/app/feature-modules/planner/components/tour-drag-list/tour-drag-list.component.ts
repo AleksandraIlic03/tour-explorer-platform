@@ -1,4 +1,4 @@
-import { Component, Input, OnChanges } from '@angular/core';
+import { Component, Input, OnChanges, Output, EventEmitter } from '@angular/core';
 import { Tour } from 'src/app/feature-modules/tour-authoring/models/tour.model';
 
 @Component({
@@ -8,12 +8,25 @@ import { Tour } from 'src/app/feature-modules/tour-authoring/models/tour.model';
 })
 export class TourDragListComponent implements OnChanges {
   @Input() tours: Tour[] = [];
+  @Input() currentTransportMap: Map<number, 'Walking' | 'Bicycle' | 'Car'> = new Map();
+  @Output() transportSelected = new EventEmitter<{tour: Tour, type: 'Walking' | 'Bicycle' | 'Car'}>();
   
   searchText = '';
   filteredTours: Tour[] = [];
+  transportMenuMap = new Map<number, any>();
+  menuMap: { [key: number]: any } = {};
 
   ngOnChanges() {
     this.filterTours();
+    this.filteredTours.forEach(tour => {
+      if (tour.id != null) {
+        if (this.currentTransportMap.has(tour.id)) {
+          this.transportMenuMap.set(tour.id, this.currentTransportMap.get(tour.id)!);
+        } else if (!this.transportMenuMap.has(tour.id)) {
+          this.transportMenuMap.set(tour.id, 'Walking');
+        }
+      }
+    });
   }
 
   onSearchChange() {
@@ -28,5 +41,10 @@ export class TourDragListComponent implements OnChanges {
       const search = this.searchText.toLowerCase();
       this.filteredTours = this.tours.filter(tour => tour.name.toLowerCase().includes(search));
     }
+  }
+
+  selectTransport(tour: Tour, type: 'Walking' | 'Bicycle' | 'Car') {
+    this.transportMenuMap.set(tour.id!, type);
+    this.transportSelected.emit({ tour, type });
   }
 }

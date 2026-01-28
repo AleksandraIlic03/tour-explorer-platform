@@ -7,7 +7,26 @@
   <div class="tour-drag-list" id="tourList" cdkDropList>
     <div class="tour-drag-pill" *ngFor="let tour of filteredTours" cdkDrag [cdkDragData]="tour">
       <mat-icon class="tour-icon"> tour </mat-icon>
-      {{ tour.name }}
+      <span class="tour-name" [title]="tour.name">{{ tour.name }}</span>
+
+        <button mat-icon-button [matMenuTriggerFor]="tourMenu">
+         <mat-icon>more_vert</mat-icon>
+        </button>
+
+      <mat-menu #tourMenu="matMenu">
+        <button mat-menu-item (click)="selectTransport(tour, 'Walking')" [ngClass]="{'selected-transport': transportMenuMap.get(tour.id!) === 'Walking'}">
+          <mat-icon>directions_walk</mat-icon>
+             Walking
+        </button>
+        <button mat-menu-item (click)="selectTransport(tour, 'Bicycle')" [ngClass]="{'selected-transport': transportMenuMap.get(tour.id!) === 'Bicycle'}">
+          <mat-icon>directions_bike</mat-icon>
+           Bicycle
+        </button>
+         <button mat-menu-item (click)="selectTransport(tour, 'Car')" [ngClass]="{'selected-transport': transportMenuMap.get(tour.id!) === 'Car'}">
+          <mat-icon>directions_car</mat-icon>
+          Car
+        </button>
+      </mat-menu>
     </div>
   </div>
 </div>

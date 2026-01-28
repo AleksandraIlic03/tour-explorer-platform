@@ -10,6 +10,7 @@ import { catchError, combineLatest, concatMap, EMPTY, Subject, tap, finalize, of
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { addMinutesToTime } from 'src/app/shared/utils/time';
 import { PlannerDay } from '../../model/planner-day.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-planner',
@@ -26,16 +27,17 @@ export class PlannerComponent implements OnInit {
   selectedTabIndex: number = 0;
   showMonth = true; 
 
-  transportType: 'Walking' | 'Bicycle' | 'Car' = 'Walking';
   isOptimizing = false;
   private blockById = new Map<number, PlannerTimeBlock>();
+  private plannerSnapshot?: Planner;
+  tourTransportMap = new Map<number, 'Walking' | 'Bicycle' | 'Car'>();
 
-  private addAction$ = new Subject<{date: string, tourId: number, start: string, end: string, duration: number}>();
+  private addAction$ = new Subject<{date: string, tourId: number, start: string, end: string, duration: number, transportType: 'Walking' | 'Bicycle' | 'Car'}>();
   private removeAction$ = new Subject<{date: string, blockId: number}>();
-  private moveAction$ = new Subject<{date: string, tourId: number, start: string, end: string, duration: number, prevDate: string, blockId: number}>();
-  private rescheduleAction$ = new Subject<{date: string, blockId: number, start: string, end: string}>();
+  private moveAction$ = new Subject<{date: string, tourId: number, start: string, end: string, duration: number, prevDate: string, blockId: number, transportType: 'Walking' | 'Bicycle' | 'Car'}>();
+  private rescheduleAction$ = new Subject<{date: string, blockId: number, start: string, end: string, transportType: 'Walking' | 'Bicycle' | 'Car'}>();
 
-  constructor(private plannerService: PlannerService, private tourService: TourDisplayService, private authService: AuthService) {}
+  constructor(private plannerService: PlannerService, private tourService: TourDisplayService, private authService: AuthService, private toastService: ToastService) {}
 
   ngOnInit(): void {
     this.touristId = this.authService.user$.value.id;
@@ -47,67 +49,98 @@ export class PlannerComponent implements OnInit {
           startTime: data.start, 
           endTime: data.end, 
           duration: data.duration, 
-          transportType: this.transportType 
+          transportType: data.transportType 
         }).pipe(
-          tap(),
-          catchError(() => EMPTY)
+          catchError((error) => {
+            this.restoreSnapshot();
+            const errorMessage = error.error?.message || error.error || 'Failed to add tour to planner';
+            this.toastService.error(errorMessage);
+            return of(null);
+          }),
+          finalize(() => this.loadPlanner())
         )
       )
     ).subscribe({
       next: (updatedDay) => {
+        if (!updatedDay) return;
+        this.plannerSnapshot = undefined;
         this.updateDayInPlanner(updatedDay);
+        this.toastService.success('Tour added successfully');
       }
     });
   
     this.removeAction$.pipe(
-      concatMap(data => 
-        this.plannerService.removeBlock(this.touristId, data.date, data.blockId).pipe(
-          catchError(() => EMPTY),
+      concatMap(data => {
+        this.createSnapshot();
+        return this.plannerService.removeBlock(this.touristId, data.date, data.blockId).pipe(
+          catchError((error) => {
+              this.restoreSnapshot(); 
+              const errorMessage = error.error?.message || error.error || 'Failed to remove tour';
+              this.toastService.error(errorMessage);
+             return EMPTY;
+           }),
           finalize(() => this.loadPlanner())
         )
-      )
+       })
     ).subscribe({
       next: (updatedDay) => {
+        this.plannerSnapshot = undefined;
         this.updateDayInPlanner(updatedDay);
+        this.toastService.success('Tour removed successfully');
       }
     });
 
     this.moveAction$.pipe(
-      concatMap(data =>
-        this.plannerService.addBlock(this.touristId, data.date, { 
+      concatMap(data => {
+        this.createSnapshot();
+        return this.plannerService.addBlock(this.touristId, data.date, { 
           tourId: data.tourId, 
           startTime: data.start, 
           endTime: data.end, 
           duration: data.duration, 
-          transportType: this.transportType
-        }).pipe(
-          concatMap(() => 
-            this.plannerService.removeBlock(this.touristId, data.prevDate, data.blockId)
+          transportType: data.transportType
+         }).pipe(
+          concatMap((addedDay) => 
+            this.plannerService.removeBlock(this.touristId, data.prevDate, data.blockId).pipe(concatMap(() => of(addedDay)))
           ),
-          catchError(() => EMPTY),
+          catchError((error) => {
+            this.restoreSnapshot();
+            const errorMessage = error.error?.message || error.error || 'Failed to move tour';
+            this.toastService.error(errorMessage);
+            return EMPTY;
+           }),
           finalize(() => this.loadPlanner())
         )
-      )
+      })
     ).subscribe({
-      next: () => {
+      next: (updatedDay) => {
+        this.plannerSnapshot = undefined;
+        this.updateDayInPlanner(updatedDay);
         this.loadPlanner();
+        this.toastService.success('Tour moved successfully');
       }
     });
     
     this.rescheduleAction$.pipe(
-      concatMap(data =>
-        this.plannerService.rescheduleBlock(this.touristId, data.date, data.blockId, { 
+      concatMap(data => {
+        this.createSnapshot();
+        return this.plannerService.rescheduleBlock(this.touristId, data.date, data.blockId, { 
           startTime: data.start, 
           endTime: data.end, 
-          transportType: this.blockById.get(data.blockId)?.transportType ?? this.transportType 
+          transportType: this.blockById.get(data.blockId)?.transportType ?? data.transportType 
         }).pipe(
           catchError((error) => {
+            this.restoreSnapshot();
+            const errorMessage = error.error?.message || error.error || 'Failed to reschedule tour';
+            this.toastService.error(errorMessage);
             return EMPTY;
-          })
+          }),
+          finalize(() => this.loadPlanner())
         )
-      )
+      })
     ).subscribe({
       next: (updatedDay) => {
+        this.plannerSnapshot = undefined;
         this.updateDayInPlanner(updatedDay);
       }
     });
@@ -177,6 +210,14 @@ export class PlannerComponent implements OnInit {
   }
 
   loadPlanner(): void {
+    const warningsCache = new Map<string, any[]>();
+    if (this.planner?.days) {
+      this.planner.days.forEach(day => {
+        if (day.warnings && day.warnings.length > 0) {
+          warningsCache.set(day.date, day.warnings);
+        }
+      });
+    }
     combineLatest([
       this.tourService.getPurchasedTours(this.touristId),
       this.plannerService.getPlanner(this.touristId)
@@ -185,6 +226,22 @@ export class PlannerComponent implements OnInit {
         
         this.tours = tours;
         this.planner = this.mapToursIntoPlanner(planner, tours);
+
+        this.tourTransportMap.clear();
+        this.planner.days.forEach(day => {
+              day.timeBlocks.forEach(block => {
+               if (block.tour?.id != null) {
+                this.tourTransportMap.set(block.tour.id, block.transportType ?? 'Walking');
+               }
+             });
+        });
+
+        this.planner.days.forEach(day => {
+          const cachedWarnings = warningsCache.get(day.date);
+          if (cachedWarnings) {
+            day.warnings = cachedWarnings;
+          }
+        });
 
         this.blockById.clear();
         this.planner.days.forEach(d => d.timeBlocks.forEach(b => this.blockById.set(b.id, b)));
@@ -197,8 +254,10 @@ export class PlannerComponent implements OnInit {
   }
 
   onAddDrop(event: { prevContainer: string, date: string, tour: Tour, block: PlannerTimeBlock }) {
+    this.createSnapshot();
     let start, end;
     const duration = event.tour.durations ? event.tour.durations[0].durationMinutes : 0;
+    const transportType = this.tourTransportMap.get(event.tour.id ?? 0) ?? 'Walking';
 
     start = event.block.startTime == '' ? "00:00:00" : event.block.startTime;
 
@@ -210,9 +269,9 @@ export class PlannerComponent implements OnInit {
     if(event.prevContainer == 'day-' + event.date) return;
     
     if(event.prevContainer != 'tourList')
-      this.moveAction$.next({ date: event.date, tourId: event.tour.id ?? 0, start, end, duration, blockId: event.block.id, prevDate: event.prevContainer.replace('day-', "") })
+      this.moveAction$.next({ date: event.date, tourId: event.tour.id ?? 0, start, end, duration, blockId: event.block.id, prevDate: event.prevContainer.replace('day-', ""), transportType })
     else
-      this.addAction$.next({ date: event.date, tourId: event.tour.id ?? 0, start, end, duration });
+      this.addAction$.next({ date: event.date, tourId: event.tour.id ?? 0, start, end, duration, transportType });
   }
 
   onRemoveDrop(event: CdkDragDrop<any>) {
@@ -225,7 +284,8 @@ export class PlannerComponent implements OnInit {
 
   onRescheduleDrop(data: { block: PlannerTimeBlock, date: string }) {
     if (!data.block.id) return;
-    this.rescheduleAction$.next({ date: data.date, blockId: data.block.id, start: data.block.startTime, end: data.block.endTime })
+    const transportType = data.block.transportType ?? 'Walking';
+    this.rescheduleAction$.next({ date: data.date, blockId: data.block.id, start: data.block.startTime, end: data.block.endTime, transportType })
   }
 
   setView(view: CalendarView) {
@@ -250,39 +310,6 @@ export class PlannerComponent implements OnInit {
     else if (this.view === 'week') d.setDate(d.getDate() + 7);
     else d.setDate(d.getDate() + 1);
     this.date = d;
-  }
-
-  setTransport(type: 'Walking' | 'Bicycle' | 'Car') {
-    this.transportType = type;
-    
-    const daysWithBlocks = this.planner.days.filter(d => d.timeBlocks.length > 0);
-    
-    if (daysWithBlocks.length === 0) return;
-
-    const updateRequests = daysWithBlocks.flatMap(day => 
-      day.timeBlocks.map(block => 
-        this.plannerService.rescheduleBlock(
-          this.touristId, 
-          day.date, 
-          block.id, 
-          {
-            startTime: block.startTime,
-            endTime: block.endTime,
-            transportType: type
-          }
-        ).pipe(
-          catchError(() => of(null))
-        )
-      )
-    );
-
-    if (updateRequests.length > 0) {
-      forkJoin(updateRequests).subscribe({
-        next: (results) => {
-          this.loadPlanner();
-        }
-      });
-    }
   }
 
   private refreshMonth(): void {
@@ -312,5 +339,48 @@ export class PlannerComponent implements OnInit {
       }
     });
   }
+
+  private createSnapshot(): void {
+    if (!this.planner) return;
+  
+    this.plannerSnapshot = {
+      ...this.planner,
+      days: this.planner.days.map(day => ({
+        ...day,
+        timeBlocks: day.timeBlocks.map(block => ({ ...block })),
+        warnings: day.warnings ? [...day.warnings] : []
+      }))
+    };
+  }
+
+  private restoreSnapshot(): void {
+    if (!this.plannerSnapshot) return;
+  
+    this.planner = this.plannerSnapshot;
+    this.plannerSnapshot = undefined;
+    this.refreshMonth();
+  }
+
+  onTourTransportSelected(event: {tour: Tour, type: 'Walking' | 'Bicycle' | 'Car'}) {
+    this.tourTransportMap.set(event.tour.id!, event.type);
+    this.planner.days.forEach(day => {
+    day.timeBlocks
+      .filter(block => block.tour?.id === event.tour.id)
+      .forEach(block => {
+        this.updateBlockTransport(block.id, day.date, event.type);
+      });
+  });
+  }
+
+  updateBlockTransport(blockId: number, date: string, type: 'Walking' | 'Bicycle' | 'Car') {
+    this.plannerService.rescheduleBlock(this.touristId, date, blockId, {
+      startTime: this.blockById.get(blockId)?.startTime ?? '00:00:00',
+      endTime: this.blockById.get(blockId)?.endTime ?? '00:00:00',
+      transportType: type
+    }).subscribe({
+      next: (updatedDay) => this.updateDayInPlanner(updatedDay)
+    });
+  }
+
 
 }

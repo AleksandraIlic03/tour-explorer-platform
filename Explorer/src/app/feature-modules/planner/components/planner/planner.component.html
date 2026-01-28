@@ -1,31 +1,4 @@
 <div class="planner-display">
-   <div class="transport-tabs">
-    <div class="tab-container">
-      <div 
-        class="tab" 
-        [class.active]="transportType === 'Walking'"
-        (click)="setTransport('Walking')">
-        <span class="tab-icon">🚶</span>
-        <span class="tab-label">Walking</span>
-      </div>
-
-      <div 
-        class="tab" 
-        [class.active]="transportType === 'Bicycle'"
-        (click)="setTransport('Bicycle')">
-        <span class="tab-icon">🚴</span>
-        <span class="tab-label">Bicycle</span>
-      </div>
-
-      <div 
-        class="tab" 
-        [class.active]="transportType === 'Car'"
-        (click)="setTransport('Car')">
-        <span class="tab-icon">🚗</span>
-        <span class="tab-label">Car</span>
-      </div>
-    </div>
-  </div>
 
   <div class="planner-track">
     <app-calendar-header
@@ -45,7 +18,7 @@
     <aside class="left-column">
       <mat-tab-group [(selectedIndex)]="selectedTabIndex" class="action-tabs">
         <mat-tab label="Tours">
-          <app-tour-drag-list class="purchased-tour-area" [tours]="tours"></app-tour-drag-list>
+          <app-tour-drag-list class="purchased-tour-area" [tours]="tours" [currentTransportMap]="tourTransportMap" (transportSelected)="onTourTransportSelected($event)"></app-tour-drag-list>
         </mat-tab>
         <mat-tab label="Notes">
           <app-notes></app-notes>
