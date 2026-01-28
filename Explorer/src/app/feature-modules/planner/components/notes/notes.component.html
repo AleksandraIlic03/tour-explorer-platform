@@ -1,0 +1,52 @@
+<div class="notes-container">
+    <button mat-icon-button class="add-button" (click)="addNote()" *ngIf="!isExpanded" matTooltip="New Note">
+        <mat-icon>post_add</mat-icon>
+    </button>
+
+    <div class="notes-list" [class.hidden]="isExpanded">
+        <div class="note-card" *ngFor="let note of notes" (click)="selectNote(note)">
+            <div class="note-title" [ngClass]="{'untitled': note.name == ''}">{{ note.name ? note.name : 'Untitled' }}</div>
+            <div class="note-content">{{ note.content }}</div>
+        </div>
+    </div>
+
+    <div class="note-editor" [class.expanded]="isExpanded">
+        <div class="editor-header">
+            <button mat-icon-button (click)="saveNote()" matTooltip="Back">
+                <mat-icon>keyboard_arrow_left</mat-icon>
+            </button>
+            <div class="editor-actions">
+                <button mat-icon-button (click)="deleteNote()" *ngIf="selectedNote?.id" matTooltip="Delete Note">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+        </div>
+
+        <div class="editor-content" *ngIf="selectedNote">
+            <mat-form-field appearance="outline" class="title-field">
+                <input matInput maxlength="300" [(ngModel)]="selectedNote.name" placeholder="Title">
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="content-field">
+                <textarea matInput maxlength="3000" [(ngModel)]="selectedNote.content" placeholder="Write your note here" rows="10"></textarea>
+            </mat-form-field>
+
+            <div class="timestamp">{{ selectedNote.date }}</div>
+
+            <div class="location-container">
+                <button class="location-button" (click)="toggleLocationInput()">
+                    <mat-icon>location_on</mat-icon>
+                </button>
+                
+                <div class="location-display" *ngIf="hasLocation() && !showLocationInput">
+                    {{ selectedNote.city }}{{ selectedNote.city && selectedNote.country ? ', ' : '' }}{{ selectedNote.country }}
+                </div>
+
+                <div class="location-inputs" *ngIf="showLocationInput">
+                    <input type="text" maxlength="100" [(ngModel)]="selectedNote.city" placeholder="City" class="location-input">
+                    <input type="text" maxlength="100" [(ngModel)]="selectedNote.country" placeholder="Country" class="location-input">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

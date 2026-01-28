@@ -36,7 +36,7 @@
             <!-- Notification Bell (prikazuje se za turistu, autora i admina) -->
             <xp-notification-bell *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')"></xp-notification-bell>
 
-            <button *ngIf="user && user.role == 'tourist'" mat-icon-button class="planner-button" [routerLink]="['planner']">
+            <button *ngIf="user && user.role == 'tourist'" mat-icon-button class="planner-button" [routerLink]="['planner']" matTooltip="My Planner">
                 <mat-icon>date_range</mat-icon>
             </button>
             

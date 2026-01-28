@@ -9,6 +9,8 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { MatButtonModule } from '@angular/material/button';
 import { CalendarHeaderComponent } from './components/calendar-header/calendar-header.component';
 import { WeekCalendarComponent } from './components/week-calendar/week-calendar.component';
+import { NotesComponent } from './components/notes/notes.component';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 @NgModule({
   declarations: [
@@ -17,13 +19,15 @@ import { WeekCalendarComponent } from './components/week-calendar/week-calendar.
     MonthCalendarComponent,
     WeekCalendarComponent,
     DayCalendarComponent,
-    TourDragListComponent
+    TourDragListComponent,
+    NotesComponent
   ],
   imports: [
     CommonModule,
     SharedModule,
     DragDropModule,
-    MatButtonModule
+    MatButtonModule,
+    MatFormFieldModule
   ]
 })
 export class PlannerModule { }

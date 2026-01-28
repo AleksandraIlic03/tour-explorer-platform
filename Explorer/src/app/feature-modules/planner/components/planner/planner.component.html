@@ -43,7 +43,15 @@
 
   <div cdkDropListGroup class="planner-body">
     <aside class="left-column">
-      <app-tour-drag-list class="purchased-tour-area" [tours]="tours"></app-tour-drag-list>
+      <mat-tab-group [(selectedIndex)]="selectedTabIndex" class="action-tabs">
+        <mat-tab label="Tours">
+          <app-tour-drag-list class="purchased-tour-area" [tours]="tours"></app-tour-drag-list>
+        </mat-tab>
+        <mat-tab label="Notes">
+          <app-notes></app-notes>
+        </mat-tab>
+      </mat-tab-group>
+
       <div class="remove-tour-area" cdkDropList id="remove-area" (cdkDropListDropped)="onRemoveDrop($event)">
         <mat-icon>delete</mat-icon>
         Remove tour
