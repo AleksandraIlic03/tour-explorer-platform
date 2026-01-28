@@ -23,6 +23,7 @@ export class PlannerComponent implements OnInit {
   view: CalendarView = 'month';
   date = new Date();
   planner: Planner;
+  selectedTabIndex: number = 0;
   showMonth = true; 
 
   transportType: 'Walking' | 'Bicycle' | 'Car' = 'Walking';

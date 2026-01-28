@@ -11,6 +11,8 @@ import { CalendarHeaderComponent } from './components/calendar-header/calendar-h
 import { WeekCalendarComponent } from './components/week-calendar/week-calendar.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
+import { NotesComponent } from './components/notes/notes.component';
+import { MatFormFieldModule } from '@angular/material/form-field';
 
 @NgModule({
   declarations: [
@@ -19,7 +21,8 @@ import { MatIconModule } from '@angular/material/icon';
     MonthCalendarComponent,
     WeekCalendarComponent,
     DayCalendarComponent,
-    TourDragListComponent
+    TourDragListComponent,
+    NotesComponent
   ],
   imports: [
     CommonModule,
@@ -27,7 +30,8 @@ import { MatIconModule } from '@angular/material/icon';
     DragDropModule,
     MatButtonModule,
     MatIconModule,
-    MatTooltipModule
+    MatTooltipModule,
+    MatFormFieldModule
   ]
 })
 export class PlannerModule { }
