@@ -5,7 +5,9 @@
         class="tab" 
         [class.active]="transportType === 'Walking'"
         (click)="setTransport('Walking')">
-        <span class="tab-icon">🚶</span>
+        <span class="tab-icon">
+          <mat-icon>directions_walk</mat-icon>
+        </span>
         <span class="tab-label">Walking</span>
       </div>
 
@@ -13,7 +15,9 @@
         class="tab" 
         [class.active]="transportType === 'Bicycle'"
         (click)="setTransport('Bicycle')">
-        <span class="tab-icon">🚴</span>
+        <span class="tab-icon">
+          <mat-icon>directions_bike</mat-icon>
+        </span>
         <span class="tab-label">Bicycle</span>
       </div>
 
@@ -21,7 +25,9 @@
         class="tab" 
         [class.active]="transportType === 'Car'"
         (click)="setTransport('Car')">
-        <span class="tab-icon">🚗</span>
+         <span class="tab-icon">
+          <mat-icon>directions_car</mat-icon>
+        </span>
         <span class="tab-label">Car</span>
       </div>
     </div>

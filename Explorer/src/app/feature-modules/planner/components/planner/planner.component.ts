@@ -55,7 +55,7 @@ export class PlannerComponent implements OnInit {
             this.restoreSnapshot();
             const errorMessage = error.error?.message || error.error || 'Failed to add tour to planner';
             this.toastService.error(errorMessage);
-            return EMPTY;
+            return of(null);
           }),
           finalize(() => this.loadPlanner())
         )
@@ -107,7 +107,6 @@ export class PlannerComponent implements OnInit {
             this.restoreSnapshot();
             const errorMessage = error.error?.message || error.error || 'Failed to move tour';
             this.toastService.error(errorMessage);
-        
             return EMPTY;
            }),
           finalize(() => this.loadPlanner())
