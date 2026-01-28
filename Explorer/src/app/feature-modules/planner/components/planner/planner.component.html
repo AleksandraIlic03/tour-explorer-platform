@@ -1,6 +1,44 @@
 <div class="planner-display">
+   <div class="transport-tabs">
+    <div class="tab-container">
+      <div 
+        class="tab" 
+        [class.active]="transportType === 'Walking'"
+        (click)="setTransport('Walking')">
+        <span class="tab-icon">🚶</span>
+        <span class="tab-label">Walking</span>
+      </div>
+
+      <div 
+        class="tab" 
+        [class.active]="transportType === 'Bicycle'"
+        (click)="setTransport('Bicycle')">
+        <span class="tab-icon">🚴</span>
+        <span class="tab-label">Bicycle</span>
+      </div>
+
+      <div 
+        class="tab" 
+        [class.active]="transportType === 'Car'"
+        (click)="setTransport('Car')">
+        <span class="tab-icon">🚗</span>
+        <span class="tab-label">Car</span>
+      </div>
+    </div>
+  </div>
+
   <div class="planner-track">
-    <app-calendar-header [view]="view" [date]="date" (prev)="prev()" (next)="next()" (today)="today()" (viewChange)="setView($event)"></app-calendar-header>
+    <app-calendar-header
+      [view]="view"
+      [date]="date"
+      [hasWarnings]="hasWarnings"
+      [isOptimizing]="isOptimizing"
+      (prev)="prev()"
+      (next)="next()"
+      (today)="today()"
+      (viewChange)="setView($event)"
+      (optimize)="onOptimize()">
+    </app-calendar-header>
   </div>
 
   <div cdkDropListGroup class="planner-body">
@@ -13,7 +51,7 @@
     </aside>
 
     <main class="right-column">
-      <app-month-calendar *ngIf="view === 'month' && planner" [date]="date" [plannerDays]="planner.days" (tourDropped)="onAddDrop($event)"></app-month-calendar>
+      <app-month-calendar *ngIf="view === 'month' && planner && showMonth" [date]="date" [plannerDays]="planner.days" (tourDropped)="onAddDrop($event)"></app-month-calendar>
       <app-week-calendar *ngIf="view === 'week'" [date]="date" [plannerDays]="planner.days" (tourDropped)="onAddDrop($event)" (tourRescheduled)="onRescheduleDrop($event)"></app-week-calendar>
       <app-day-calendar *ngIf="view === 'day'" [date]="date" [plannerDays]="planner.days" (tourDropped)="onAddDrop($event)" (tourRescheduled)="onRescheduleDrop($event)"></app-day-calendar>
     </main>

@@ -3,6 +3,8 @@ import { AfterViewInit, Component, ElementRef, EventEmitter, Input, NgZone, OnCh
 import { Tour } from 'src/app/feature-modules/tour-authoring/models/tour.model';
 import { PlannerDay } from '../../model/planner-day.model';
 import { PlannerTimeBlock } from '../../model/planner-time-block.model';
+import { PlannerWarning } from '../../model/planner-warning.model';
+import { SimpleChanges } from '@angular/core';
 
 @Component({
   selector: 'app-month-calendar',
@@ -21,8 +23,8 @@ export class MonthCalendarComponent implements OnChanges, AfterViewInit, OnDestr
 
   constructor(private zone: NgZone) {}
 
-  ngOnChanges(): void {
-    if (this.date) {
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['plannerDays'] || changes['date']) {
       this.buildMonth();
       this.loadDays();
     }
@@ -49,7 +51,7 @@ export class MonthCalendarComponent implements OnChanges, AfterViewInit, OnDestr
   private loadDays(): void {
     this.days = this.days.map(day => {
       const plannerDay = this.plannerDays.find(d => d.date === day.date);
-      return plannerDay ? { ...plannerDay, timeBlocks: [...plannerDay.timeBlocks] } : day;
+      return plannerDay ? { ...plannerDay, timeBlocks: [...plannerDay.timeBlocks], warnings: [...(plannerDay.warnings ?? [])] } : day;
     });
   }
 
@@ -94,4 +96,10 @@ export class MonthCalendarComponent implements OnChanges, AfterViewInit, OnDestr
     const dayDate = new Date(day.date);
     return dayDate.getMonth() === this.date.getMonth() && dayDate.getFullYear() === this.date.getFullYear();
   }
+
+  getWarnings(day: PlannerDay): PlannerWarning[] {
+    const plannerDay = this.plannerDays.find(d => d.date === day.date);
+    return plannerDay?.warnings || [];
+  }
+
 }

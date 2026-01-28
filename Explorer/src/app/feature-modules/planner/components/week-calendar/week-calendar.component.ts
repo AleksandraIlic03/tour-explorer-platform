@@ -4,6 +4,7 @@ import { Tour } from 'src/app/feature-modules/tour-authoring/models/tour.model';
 import { PlannerDay } from '../../model/planner-day.model';
 import { PlannerTimeBlock } from '../../model/planner-time-block.model';
 import { addMinutesToTime, formatSlot, minutesToTime, timeToMinutes } from 'src/app/shared/utils/time';
+import { PlannerWarning } from '../../model/planner-warning.model';
 
 @Component({
   selector: 'app-week-calendar',
@@ -76,7 +77,7 @@ export class WeekCalendarComponent implements OnChanges {
 
     if (prevContainer === 'tourList') {
       tour = event.item.data;
-      block = { id: blockId, tourId: tour.id, startTime: `${hour.toString().padStart(2, '0')}:00`, endTime: '' };
+      block = { id: blockId, tourId: tour.id, startTime: `${hour.toString().padStart(2, '0')}:00`, endTime: ''};
     }
     else {
       tour = event.item.data.tour;
@@ -170,4 +171,10 @@ export class WeekCalendarComponent implements OnChanges {
   onDragEnded() {
     this.draggingBlockId = undefined;
   }
+
+  getWarnings(day: PlannerDay): PlannerWarning[] {
+    const plannerDay = this.plannerDays.find(d => d.date === day.date);
+    return plannerDay?.warnings || [];
+  }
+
 }

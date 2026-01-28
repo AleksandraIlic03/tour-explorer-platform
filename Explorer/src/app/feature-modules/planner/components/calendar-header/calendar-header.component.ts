@@ -10,11 +10,14 @@ export type CalendarView = 'month' | 'week' | 'day';
 export class CalendarHeaderComponent {
   @Input() view!: CalendarView;
   @Input() date!: Date;
+  @Input() hasWarnings: boolean = false;
+  @Input() isOptimizing: boolean = false;
 
   @Output() prev = new EventEmitter<void>();
   @Output() next = new EventEmitter<void>();
   @Output() today = new EventEmitter<void>();
   @Output() viewChange = new EventEmitter<CalendarView>();
+  @Output() optimize = new EventEmitter<void>();
 
   get title(): string {
     if (this.view === 'month')

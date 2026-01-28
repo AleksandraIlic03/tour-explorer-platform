@@ -13,6 +13,10 @@
         <span class="month-label" *ngIf="(day.date | date:'d') === '1'"> {{ day.date | date:'MMM' }} </span>
       </div>
 
+      <div class="warning-icon-only" *ngIf="getWarnings(day).length" [matTooltip]="getWarnings(day)[0].message" matTooltipPosition="above">
+        <mat-icon>warning</mat-icon>
+      </div>
+
       <div class="pill-container" *ngIf="day.timeBlocks.length">
         <div class="tour-pill" cdkDrag [cdkDragData]="block" *ngFor="let block of day.timeBlocks.slice(0, maxPills)">
           <mat-icon class="tour-icon"> tour </mat-icon>
