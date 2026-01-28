@@ -11,6 +11,8 @@
   font-family: var(--font);
   overflow: hidden;
   position: relative;
+  height: 426.5px;
+  box-sizing: border-box;
 }
 
 .tour-card:hover {
@@ -79,7 +81,7 @@
 }
 
 .tour-card .tour-description {
-  margin: 0 0 12px 0;
+  margin-bottom: 12px;
   color: var(--text-medium);
   font-size: 0.9rem;
   line-height: 1.5;
@@ -90,7 +92,6 @@
   -webkit-line-clamp: 3;
   text-overflow: ellipsis;
 
-  flex: 1;
   height: 66px;
 }
 
