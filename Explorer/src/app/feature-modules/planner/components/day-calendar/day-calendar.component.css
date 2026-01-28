@@ -1,3 +1,24 @@
+.day-warning-badge {
+  opacity: 0;
+  color: #92400e;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.day-warning-badge.show-badge {
+  opacity: 1;
+}
+
+.day-warning-badge mat-icon {
+  height: 20px;
+  width: 20px;
+  font-size: 20px;
+  color: #f59e0b;
+}
+
 .day-view {
   overflow-y: auto;
   height: 100%;
@@ -12,6 +33,7 @@
   line-height: 60px;
   border-bottom: 1px solid var(--border-light);
   box-sizing: border-box;
+  color: #5f6368;
 }
 
 ::ng-deep .hour-row.cdk-drop-list-dragging {
@@ -27,7 +49,6 @@
   position: absolute;
   left: 60px;
   right: 0;
-  /* ako se budu dodavale neke beleske, ili jos nesto pored: width: 160px; */
 
   display: flex;
   flex-direction: column;
@@ -53,6 +74,19 @@
 
 .tour-pill:active {
   cursor: grabbing;
+}
+
+.tour-pill.has-warning {
+  border: 1px solid #f59e0b;
+}
+
+.tour-pill.has-warning:hover,
+.tour-pill.has-warning:active {
+  border: 1px solid #b35305;
+}
+
+::ng-deep .mat-mdc-tooltip .mdc-tooltip__surface {
+  white-space: pre-line;
 }
 
 .pill-content {
@@ -110,17 +144,3 @@
   flex: 0 0 auto;
   padding-top: 4px;
 }
-
-.warnings {
-  margin-bottom: 10px;
-  padding: 5px;
-  z-index: 1000;
-}
-.warning {
-  color: #b71c1c;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-

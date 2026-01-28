@@ -1,10 +1,9 @@
-<div class="day-view">
-  <div class="warnings" *ngIf="getWarnings().length > 0">
-    <div class="warning" *ngFor="let warning of cachedWarnings">
-      <mat-icon>warning</mat-icon> {{ warning.message }}
-    </div>
-  </div>
+<div class="day-warning-badge" [class.show-badge]="getWarnings().length">
+    <mat-icon [matTooltip]="getWarningMessage()">warning</mat-icon>
+    Review recommended
+</div>
 
+<div class="day-view">
   <div class="hour-row" *ngFor="let slot of slots" 
     cdkDropList [id]="'day-' + getDate()" [cdkDropListConnectedTo]="['tourList', 'remove-area']" (cdkDropListDropped)="onDrop($event, slot)">
     
@@ -12,7 +11,9 @@
     
     <div class="tour-pill" *ngFor="let block of getBlocksForSlot(slot)"
       cdkDrag [cdkDragData]="block" [style.top.px]="getBlockTop(block)" [style.height.px]="getBlockHeight(block)"
-      [class.is-dragging]="isDragging(block)" (cdkDragStarted)="onDragStarted(block)" (cdkDragEnded)="onDragEnded()">
+      [class.is-dragging]="isDragging(block)" [class.has-warning]="hasWarning(block)"
+      [matTooltip]="getWarningMessage(block)" [matTooltipDisabled]="!hasWarning(block)"
+      (cdkDragStarted)="onDragStarted(block)" (cdkDragEnded)="onDragEnded()">
       
       <div class="resize-handle resize-handle-top" (mousedown)="startResize($event, block, 'top')"></div>
       

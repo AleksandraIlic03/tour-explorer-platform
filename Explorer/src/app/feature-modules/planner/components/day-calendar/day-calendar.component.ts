@@ -163,7 +163,45 @@ export class DayCalendarComponent implements OnChanges {
      return this.currentDay?.warnings || [];
   }
 
+  hasWarning(block: PlannerTimeBlock): boolean {
+    const warnings = this.getWarnings();
+    return warnings.some(warning => warning.affectedBlockIds.includes(block.id));
+  }
+
+  getWarningMessage(block?: PlannerTimeBlock): string {
+    const warnings = this.getWarnings();
+
+    if (block) {
+      const blockWarnings = warnings.filter(warning => warning.affectedBlockIds.includes(block.id));
+
+      return blockWarnings.map(w => {
+        let message = '';
+        
+        switch(w.type) {
+          case 'NoBreaks':
+            message = "The break between this tour and the others is too short";
+            break;
+          case 'LateNightActivity':
+            message = "This tour is planned for very late at night (after 22:00)"
+            break;
+          default:
+            message = w.message;
+        }
+        
+        return `⚠ ${message}`;
+      }).join('\n');
+    }
+
+    const messageCounts = warnings.reduce((acc, w) => {
+      acc[w.message] = (acc[w.message] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+  
+    return Object.entries(messageCounts)
+      .map(([message, count]) => {
+        const countText = count > 1 && message == "Planned duration is much shorter than recommended" ? ` (x${count})` : '';
+        return `⚠ ${message}${countText}`;
+      })
+      .join('\n');
+  }
 }
-
-
-
