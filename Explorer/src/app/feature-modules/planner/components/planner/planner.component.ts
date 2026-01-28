@@ -6,9 +6,10 @@ import { TourDisplayService } from 'src/app/feature-modules/tour-display/service
 import { PlannerTimeBlock } from '../../model/planner-time-block.model';
 import { CalendarView } from '../calendar-header/calendar-header.component';
 import { Planner } from '../../model/planner.model';
-import { catchError, combineLatest, concatMap, EMPTY, finalize, Subject } from 'rxjs';
+import { catchError, combineLatest, concatMap, EMPTY, Subject, tap, finalize, of, forkJoin } from 'rxjs';
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { addMinutesToTime } from 'src/app/shared/utils/time';
+import { PlannerDay } from '../../model/planner-day.model';
 
 @Component({
   selector: 'app-planner',
@@ -23,6 +24,11 @@ export class PlannerComponent implements OnInit {
   date = new Date();
   planner: Planner;
   selectedTabIndex: number = 0;
+  showMonth = true; 
+
+  transportType: 'Walking' | 'Bicycle' | 'Car' = 'Walking';
+  isOptimizing = false;
+  private blockById = new Map<number, PlannerTimeBlock>();
 
   private addAction$ = new Subject<{date: string, tourId: number, start: string, end: string, duration: number}>();
   private removeAction$ = new Subject<{date: string, blockId: number}>();
@@ -36,51 +42,141 @@ export class PlannerComponent implements OnInit {
 
     this.addAction$.pipe(
       concatMap(data =>
-        this.plannerService.addBlock(this.touristId, data.date, { tourId: data.tourId, startTime: data.start, endTime: data.end, duration: data.duration })
-          .pipe(
-            catchError(() => EMPTY),
-            finalize(() => this.loadPlanner())
-          )
+        this.plannerService.addBlock(this.touristId, data.date, { 
+          tourId: data.tourId, 
+          startTime: data.start, 
+          endTime: data.end, 
+          duration: data.duration, 
+          transportType: this.transportType 
+        }).pipe(
+          tap(response => {
+          }),
+          catchError((error) => {
+            return EMPTY;
+          })
+        )
       )
-    ).subscribe();
+    ).subscribe({
+      next: (updatedDay) => {
+        this.updateDayInPlanner(updatedDay);
+      }
+    });
   
     this.removeAction$.pipe(
       concatMap(data => 
-        this.plannerService.removeBlock(this.touristId, data.date, data.blockId)
-          .pipe(
-            catchError(() => EMPTY),
-            finalize(() => this.loadPlanner())
-          )
+        this.plannerService.removeBlock(this.touristId, data.date, data.blockId).pipe(
+          catchError(() => EMPTY),
+          finalize(() => this.loadPlanner())
+        )
       )
-    ).subscribe();
+    ).subscribe({
+      next: (updatedDay) => {
+        this.updateDayInPlanner(updatedDay);
+      }
+    });
 
     this.moveAction$.pipe(
       concatMap(data =>
-        this.plannerService.addBlock(this.touristId, data.date, { tourId: data.tourId, startTime: data.start, endTime: data.end, duration: data.duration })
-          .pipe(
-            concatMap(() => this.plannerService.removeBlock(this.touristId, data.prevDate, data.blockId)),
-            catchError(() => EMPTY),
-            finalize(() => this.loadPlanner())
-          )
+        this.plannerService.addBlock(this.touristId, data.date, { 
+          tourId: data.tourId, 
+          startTime: data.start, 
+          endTime: data.end, 
+          duration: data.duration, 
+          transportType: this.transportType
+        }).pipe(
+          concatMap(() => 
+            this.plannerService.removeBlock(this.touristId, data.prevDate, data.blockId)
+          ),
+          catchError(() => EMPTY),
+          finalize(() => this.loadPlanner())
+        )
       )
-    ).subscribe();
+    ).subscribe({
+      next: () => {
+        this.loadPlanner();
+      }
+    });
     
     this.rescheduleAction$.pipe(
       concatMap(data =>
-        this.plannerService.rescheduleBlock(this.touristId, data.date, data.blockId, { startTime: data.start, endTime: data.end })
-          .pipe(
-            catchError(() => EMPTY),
-            finalize(() => this.loadPlanner())
-          )
+        this.plannerService.rescheduleBlock(this.touristId, data.date, data.blockId, { 
+          startTime: data.start, 
+          endTime: data.end, 
+          transportType: this.blockById.get(data.blockId)?.transportType ?? this.transportType 
+        }).pipe(
+          catchError((error) => {
+            return EMPTY;
+          })
+        )
       )
-    ).subscribe();
+    ).subscribe({
+      next: (updatedDay) => {
+        this.updateDayInPlanner(updatedDay);
+      }
+    });
 
     this.loadPlanner();
   }
 
+  private updateDayInPlanner(updatedDay: PlannerDay): void {
+    
+    if (!this.planner) {
+      return;
+    }
+
+    const dayIndex = this.planner.days.findIndex(d => d.date === updatedDay.date);
+    
+    if (dayIndex >= 0) {
+      const tourMap = new Map<number, Tour>(this.tours.filter(t => t.id != null).map(t => [t.id!, t]));
+      const mappedDay = {
+        ...updatedDay,
+        warnings: updatedDay.warnings ?? [],
+        timeBlocks: updatedDay.timeBlocks.map(block => ({
+          ...block,
+          tour: tourMap.get(block.tourId)
+        }))
+      };
+      
+      this.planner.days[dayIndex] = mappedDay;
+      
+      this.planner = {
+         ...this.planner,
+         days: [...this.planner.days]
+      };
+      
+      mappedDay.timeBlocks.forEach(b => this.blockById.set(b.id, b));
+    } else {
+      const tourMap = new Map<number, Tour>(this.tours.filter(t => t.id != null).map(t => [t.id!, t]));
+      const mappedDay = {
+        ...updatedDay,
+        warnings: updatedDay.warnings ?? [],
+        timeBlocks: updatedDay.timeBlocks.map(block => ({
+          ...block,
+          tour: tourMap.get(block.tourId)
+        }))
+      };
+      
+      this.planner.days.push(mappedDay);
+      this.planner.days = [...this.planner.days];
+      
+      mappedDay.timeBlocks.forEach(b => this.blockById.set(b.id, b));
+    }
+    this.refreshMonth();
+  }
+
   private mapToursIntoPlanner(planner: Planner, tours: Tour[]): Planner {
     const tourMap = new Map<number, Tour>(tours.filter(t => t.id != null).map(t => [t.id!, t]));
-    return { ...planner, days: planner.days.map(day => ({ ...day, timeBlocks: day.timeBlocks.map(block => ({ ...block, tour: tourMap.get(block.tourId) })) })) };
+    return { 
+      ...planner, 
+      days: planner.days.map(day => ({ 
+        ...day,  
+        warnings: day.warnings ?? [], 
+        timeBlocks: day.timeBlocks.map(block => ({ 
+          ...block, 
+          tour: tourMap.get(block.tourId) 
+        })) 
+      })) 
+    };
   }
 
   loadPlanner(): void {
@@ -89,8 +185,12 @@ export class PlannerComponent implements OnInit {
       this.plannerService.getPlanner(this.touristId)
     ]).subscribe({
       next: ([tours, planner]) => {
+        
         this.tours = tours;
         this.planner = this.mapToursIntoPlanner(planner, tours);
+
+        this.blockById.clear();
+        this.planner.days.forEach(d => d.timeBlocks.forEach(b => this.blockById.set(b.id, b)));
       }
     });
   }
@@ -156,4 +256,66 @@ export class PlannerComponent implements OnInit {
     else d.setDate(d.getDate() + 1);
     this.date = d;
   }
+
+  setTransport(type: 'Walking' | 'Bicycle' | 'Car') {
+    this.transportType = type;
+    
+    const daysWithBlocks = this.planner.days.filter(d => d.timeBlocks.length > 0);
+    
+    if (daysWithBlocks.length === 0) return;
+
+    const updateRequests = daysWithBlocks.flatMap(day => 
+      day.timeBlocks.map(block => 
+        this.plannerService.rescheduleBlock(
+          this.touristId, 
+          day.date, 
+          block.id, 
+          {
+            startTime: block.startTime,
+            endTime: block.endTime,
+            transportType: type
+          }
+        ).pipe(
+          catchError(() => of(null))
+        )
+      )
+    );
+
+    if (updateRequests.length > 0) {
+      forkJoin(updateRequests).subscribe({
+        next: (results) => {
+          this.loadPlanner();
+        }
+      });
+    }
+  }
+
+  private refreshMonth(): void {
+    this.showMonth = false;
+    Promise.resolve().then(() => this.showMonth = true);
+  }
+
+  get hasWarnings(): boolean {
+    return this.planner?.days?.some(d => d.warnings && d.warnings.length > 0) ?? false;
+  }
+
+  onOptimize(): void {
+    if (this.isOptimizing) return;
+
+    this.isOptimizing = true;
+    this.plannerService.optimizePlanner(this.touristId).pipe(
+      finalize(() => this.isOptimizing = false)
+    ).subscribe({
+      next: (result) => {
+        this.planner = this.mapToursIntoPlanner(result.planner, this.tours);
+        this.blockById.clear();
+        this.planner.days.forEach(d => d.timeBlocks.forEach(b => this.blockById.set(b.id, b)));
+        this.refreshMonth();
+      },
+      error: () => {
+        this.loadPlanner();
+      }
+    });
+  }
+
 }

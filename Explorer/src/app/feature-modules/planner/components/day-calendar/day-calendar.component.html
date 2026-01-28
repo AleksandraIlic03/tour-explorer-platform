@@ -1,4 +1,10 @@
 <div class="day-view">
+  <div class="warnings" *ngIf="getWarnings().length > 0">
+    <div class="warning" *ngFor="let warning of cachedWarnings">
+      <mat-icon>warning</mat-icon> {{ warning.message }}
+    </div>
+  </div>
+
   <div class="hour-row" *ngFor="let slot of slots" 
     cdkDropList [id]="'day-' + getDate()" [cdkDropListConnectedTo]="['tourList', 'remove-area']" (cdkDropListDropped)="onDrop($event, slot)">
     

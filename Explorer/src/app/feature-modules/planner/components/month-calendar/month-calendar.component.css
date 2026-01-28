@@ -32,6 +32,7 @@
   padding: 8px;
   min-height: 0;
   overflow: hidden;
+  position: relative;
 }
 
 ::ng-deep .day-cell.cdk-drop-list-dragging {
@@ -43,7 +44,11 @@
   display: none !important;
 }
 
-.day-number,
+.day-number {
+  font-size: 12px;
+  margin-bottom: 4px; 
+}
+
 .month-label {
   font-size: 12px;
 }
@@ -52,6 +57,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
+  margin-top: 20px;
 }
 
 .tour-pill {
@@ -106,3 +112,57 @@
 .day-cell.other-month .day-number {
   opacity: 70%;
 }
+
+.warnings {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  gap: 2px;
+  z-index: 10;
+}
+
+.warning {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: #ffebee;
+  border: 1px solid #ef5350;
+  border-radius: 4px;
+  padding: 2px 4px;
+  font-size: 10px;
+  color: #b71c1c;
+  cursor: help;
+  white-space: nowrap;
+}
+
+.warning mat-icon {
+  font-size: 12px;
+  width: 12px;
+  height: 12px;
+  color: #ef5350;
+}
+
+.warning-icon-only {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  background: #ffebee;
+  border: 1px solid #ef5350;
+  border-radius: 50%;
+  cursor: help;
+  z-index: 10;
+}
+
+.warning-icon-only mat-icon {
+  font-size: 14px;
+  width: 14px;
+  height: 14px;
+  color: #ef5350;
+}
+

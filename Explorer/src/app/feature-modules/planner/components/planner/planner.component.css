@@ -15,6 +15,7 @@
   gap: 20px;
   flex: 1;
   min-height: 0;
+  font-family: var(--font);
 }
 
 .planner-track {
@@ -48,7 +49,7 @@
   min-height: 0;
 }
 
-.tabs {
+.action-tabs {
   width: 260px;
   flex: 1;
   min-height: 0;
@@ -57,39 +58,39 @@
   gap: 10px;
 }
 
-::ng-deep .tabs .mat-mdc-tab-body-wrapper {
+::ng-deep .action-tabs .mat-mdc-tab-body-wrapper {
   flex: 1;
   min-height: 0;
 }
 
-::ng-deep .tabs .mat-mdc-tab-body {
+::ng-deep .action-tabs .mat-mdc-tab-body {
   flex: 1;
   min-height: 0;
 }
 
-::ng-deep .tabs .mat-mdc-tab-body-content {
+::ng-deep .action-tabs .mat-mdc-tab-body-content {
   height: 100%;
   display: flex;
   flex-direction: column;
 }
 
-::ng-deep .tabs .mat-mdc-tab-labels {
+::ng-deep .action-tabs .mat-mdc-tab-labels {
   height: 40px;
 }
 
-::ng-deep .tabs .mat-mdc-tab {
+::ng-deep .action-tabs .mat-mdc-tab {
   height: 40px !important;
   min-height: 40px;
   font-family: var(--font) !important;
 }
 
-::ng-deep .tabs .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
-::ng-deep .tabs .mdc-tab-indicator__content.mdc-tab-indicator__content--underline {
+::ng-deep .action-tabs .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
+::ng-deep .action-tabs .mdc-tab-indicator__content.mdc-tab-indicator__content--underline {
   color: var(--primary-color) !important;
   border-color: var(--primary-color) !important;
 }
 
-::ng-deep .tabs .mat-mdc-tab:hover .mdc-tab__ripple::before {
+::ng-deep .action-tabs .mat-mdc-tab:hover .mdc-tab__ripple::before {
   background-color: rgba(81, 171, 187, 0.1) !important;
   opacity: 1 !important;
 }
@@ -119,4 +120,50 @@
 
 ::ng-deep .cdk-drag-placeholder {
   display: none !important;
+}
+
+.transport-tabs {
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 16px 24px 0;
+}
+
+.tab-container {
+  display: flex;
+  gap: 4px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+}
+
+.tab:hover {
+  background: rgba(81, 171, 187, 0.1);
+}
+
+.tab.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+  background: #e3f2fd;
+}
+
+.tab-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.tab-label {
+  user-select: none;
 }
