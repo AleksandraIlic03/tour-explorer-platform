@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { TourProblemService } from '../../services/tour-problem.service';
 import { TourProblem, CreateCommentDto, ProblemCategory, ProblemPriority } from '../../models/tour-problem.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-tour-problem-comments',
@@ -30,7 +31,8 @@ export class TourProblemCommentsComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private service: TourProblemService,
-    private authService: AuthService
+    private authService: AuthService,
+    private toastService: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -188,7 +190,7 @@ export class TourProblemCommentsComponent implements OnInit {
 
     this.service.closeTour(this.problem.tourId).subscribe({
       next: () => {
-        alert('Tour successfully closed');
+        this.toastService.success('Tour successfully closed');
         // Osvežavanje statusa ture da bi dugme bilo disabled (samo za admin-e)
         if (this.user?.role === 'administrator') {
           this.loadTourStatus();

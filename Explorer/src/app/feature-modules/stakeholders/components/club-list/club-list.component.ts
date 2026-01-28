@@ -2,6 +2,7 @@ import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChange
 import { ClubService } from '../../services/club.service';
 import { Router } from '@angular/router';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-club-list',
@@ -27,7 +28,7 @@ export class ClubListComponent implements OnInit, OnChanges {
   searchTerm: string = '';
   showFilters: boolean = false;
 
-  constructor(private clubService: ClubService, private router: Router, private auth: AuthService) { }
+  constructor(private clubService: ClubService, private router: Router, private auth: AuthService, private toastService: ToastService) { }
 
   ngOnInit(): void {
     if (this.clubsInput && this.clubsInput.length) {
@@ -147,7 +148,7 @@ export class ClubListComponent implements OnInit, OnChanges {
       next: () => {
         this.loadClubs();
       },
-      error: (err) => {
+      error: () => {
         this.error = 'Error deleting club';
       }
     });
@@ -216,14 +217,14 @@ export class ClubListComponent implements OnInit, OnChanges {
   requestToJoin(club: any): void {
     club.requestingJoin = true;
     this.clubService.requestToJoin(club.id).subscribe({
-      next: (response) => {
+      next: () => {
         club.membershipStatus = 'Pending';
         club.requestingJoin = false;
-        alert(response.message || 'Join request sent successfully!');
+        this.toastService.success('Join request sent successfully');
       },
-      error: (err) => {
+      error: () => {
         club.requestingJoin = false;
-        alert(err?.error?.message || 'Failed to send join request');
+        this.toastService.error('Failed to send join request');
       }
     });
   }
@@ -231,14 +232,14 @@ export class ClubListComponent implements OnInit, OnChanges {
   cancelJoinRequest(club: any): void {
     club.cancellingRequest = true;
     this.clubService.cancelJoinRequest(club.id).subscribe({
-      next: (response) => {
+      next: () => {
         club.membershipStatus = 'None';
         club.cancellingRequest = false;
-        alert(response.message || 'Join request cancelled successfully!');
+        this.toastService.success('Join request cancelled successfully');
       },
-      error: (err) => {
+      error: () => {
         club.cancellingRequest = false;
-        alert(err?.error?.message || 'Failed to cancel join request');
+        this.toastService.error('Failed to cancel join request');
       }
     });
   }

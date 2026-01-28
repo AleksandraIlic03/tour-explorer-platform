@@ -290,7 +290,7 @@ onReject(): void {
 
     // Check if image is required but missing
     if (this.isImageRequired() && !this.selectedFile && !this.existingImageUrl) {
-      alert('Image is required for Location type challenges');
+      this.toastService.error('Image is required for Location type challenges');
       return;
     }
 

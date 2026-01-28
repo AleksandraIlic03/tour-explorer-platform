@@ -1,15 +1,12 @@
-import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { Component, Input, OnInit, AfterViewChecked, ViewChild, ElementRef, ChangeDetectorRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ClubMessageService } from '../../services/club-message.service';
 import { ClubMessageModel, CreateClubMessageDto, UpdateClubMessageDto, ResourceType } from '../../models/club-message.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { HttpClient } from '@angular/common/http';
 import { environment } from 'src/env/environment';
-import { Observable, of } from 'rxjs';
-import { debounceTime, distinctUntilChanged, switchMap, map } from 'rxjs/operators';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-club-messages',
@@ -55,11 +52,11 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
     private clubMessageService: ClubMessageService,
     private authService: AuthService,
     private fb: FormBuilder,
-    private snackBar: MatSnackBar,
     private http: HttpClient,
     private route: ActivatedRoute,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private toastService: ToastService
   ) {
     this.messageForm = this.fb.group({
       content: ['', [Validators.required, Validators.maxLength(280)]],
@@ -277,8 +274,8 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
         this.isLoading = false;
         this.needsScroll = true; // Trigger scroll to bottom
       },
-      error: (err) => {
-        this.snackBar.open('Failed to load messages', 'Close', { duration: 3000 });
+      error: () => {
+        this.toastService.error('Failed to load messages');
         this.isLoading = false;
       }
     });
@@ -385,10 +382,10 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
         
         this.loadResourceInfo();
         this.needsScroll = true; // Scroll to new message
-        this.snackBar.open('Message posted successfully', 'Close', { duration: 3000 });
+        this.toastService.success('Message posted successfully');
       },
-      error: (err) => {
-        this.snackBar.open('Failed to post message', 'Close', { duration: 3000 });
+      error: () => {
+        this.toastService.error('Failed to post message');
       }
     });
   }
@@ -409,10 +406,10 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
           this.messages[index] = updatedMessage;
         }
         this.cancelEdit();
-        this.snackBar.open('Message updated successfully', 'Close', { duration: 3000 });
+        this.toastService.success('Message updated successfully');
       },
-      error: (err) => {
-        this.snackBar.open('Failed to update message', 'Close', { duration: 3000 });
+      error: () => {
+        this.toastService.error('Failed to update message');
       }
     });
   }
@@ -481,10 +478,10 @@ export class ClubMessagesComponent implements OnInit, AfterViewChecked {
     deleteObservable.subscribe({
       next: () => {
         this.messages = this.messages.filter(m => m.id !== message.id);
-        this.snackBar.open('Message deleted successfully', 'Close', { duration: 3000 });
+        this.toastService.success('Message deleted successfully');
       },
-      error: (err) => {
-        this.snackBar.open('Failed to delete message', 'Close', { duration: 3000 });
+      error: () => {
+        this.toastService.error('Failed to delete message');
       }
     });
   }

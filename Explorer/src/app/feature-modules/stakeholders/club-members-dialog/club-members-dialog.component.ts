@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ClubService } from '../services/club.service';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-club-members-dialog',
@@ -16,7 +17,8 @@ export class ClubMembersDialogComponent implements OnInit {
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: { clubId: number },
     private dialogRef: MatDialogRef<ClubMembersDialogComponent>,
-    private clubService: ClubService
+    private clubService: ClubService,
+    private toastService: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -32,7 +34,7 @@ export class ClubMembersDialogComponent implements OnInit {
         this.members = members || [];
         this.loading = false;
       },
-      error: (err) => {
+      error: () => {
         this.error = 'Failed to load members';
         this.loading = false;
       }
@@ -41,7 +43,7 @@ export class ClubMembersDialogComponent implements OnInit {
 
   removeMember(member: any): void {
     if (this.clubClosed) {
-      alert('Cannot remove members while the club is closed.');
+      this.toastService.error('Cannot remove members while the club is closed');
       return;
     }
     const confirmed = window.confirm(`Are you sure you want to remove ${member.name} ${member.surname} from the club?`);
@@ -50,10 +52,10 @@ export class ClubMembersDialogComponent implements OnInit {
     this.clubService.removeMember(this.data.clubId, member.id).subscribe({
       next: () => {
         this.members = this.members.filter(m => m.id !== member.id);
-        alert('Member removed successfully');
+        this.toastService.success('Member removed successfully');
       },
       error: (err) => {
-        alert('Failed to remove member');
+        this.toastService.error('Failed to remove member');
       }
     });
   }
