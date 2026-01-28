@@ -250,14 +250,12 @@ export class PlannerComponent implements OnInit {
     let start, end;
     const duration = event.tour.durations ? event.tour.durations[0].durationMinutes : 0;
 
-    if(event.block.endTime == '') {
-      start = event.block.startTime == '' ? "00:00:00" : event.block.startTime;
-      end = addMinutesToTime(start, duration);
-    }
-    else {
-      start = event.block.startTime;
+    start = event.block.startTime == '' ? "00:00:00" : event.block.startTime;
+
+    if(event.block.endTime == '')
+      end = event.prevContainer != 'tourList' ? addMinutesToTime(start, duration) : "00:00:00";
+    else
       end = event.block.endTime;
-    }
 
     if(event.prevContainer == 'day-' + event.date) return;
     
