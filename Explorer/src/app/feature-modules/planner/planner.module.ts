@@ -9,6 +9,8 @@ import { DragDropModule } from '@angular/cdk/drag-drop';
 import { MatButtonModule } from '@angular/material/button';
 import { CalendarHeaderComponent } from './components/calendar-header/calendar-header.component';
 import { WeekCalendarComponent } from './components/week-calendar/week-calendar.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatIconModule } from '@angular/material/icon';
 import { NotesComponent } from './components/notes/notes.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
 
@@ -27,6 +29,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     SharedModule,
     DragDropModule,
     MatButtonModule,
+    MatIconModule,
+    MatTooltipModule,
     MatFormFieldModule
   ]
 })

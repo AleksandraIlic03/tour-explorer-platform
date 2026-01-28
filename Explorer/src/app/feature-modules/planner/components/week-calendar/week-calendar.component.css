@@ -18,9 +18,14 @@
 }
 
 .day-header {
+    position: relative;
     text-align: center;
     border-right: 1px solid #e0e0e0;
     padding-top: 6px;
+}
+
+.day-header.has-warning {
+    background-color: #fffbeb;
 }
 
 .day-name {
@@ -32,6 +37,19 @@
     font-size: 14px;
     font-weight: 500;
     color: var(--text-dark);
+}
+
+.day-warning-badge {
+    position: absolute;
+    left: 10%;
+    top: 30%;
+    color: #f59e0b;
+}
+
+.day-warning-badge mat-icon {
+    height: 20px;
+    width: 20px;
+    font-size: 20px;
 }
 
 .week-body {
@@ -111,6 +129,19 @@
     cursor: grabbing;
 }
 
+.tour-pill.has-warning {
+    border: 1px solid #f59e0b;
+}
+
+.tour-pill.has-warning:hover,
+.tour-pill.has-warning:active {
+    border: 1px solid #b35305;
+}
+
+::ng-deep .mat-mdc-tooltip .mdc-tooltip__surface {
+  white-space: pre-line;
+}
+
 .pill-content {
     display: flex;
     gap: 4px;
@@ -164,16 +195,3 @@
     flex: 0 0 auto;
     padding-top: 4px;
 }
-
-.warnings {
-  margin-bottom: 10px;
-  padding: 5px;
-}
-.warning {
-  color: #b71c1c;
-  font-weight: bold;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-

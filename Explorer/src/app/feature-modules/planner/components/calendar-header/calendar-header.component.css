@@ -86,12 +86,12 @@
 }
 
 .optimize-btn:hover:not(:disabled) {
-  background: #fde68a;
-  border-color: #d97706;
+  background: #f8e8a6;
+  border-color: #ec8f24;
 }
 
 .optimize-btn:disabled {
-  opacity: 0.7;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 

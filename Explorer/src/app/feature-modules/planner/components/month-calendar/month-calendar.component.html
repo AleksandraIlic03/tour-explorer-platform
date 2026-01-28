@@ -13,8 +13,8 @@
         <span class="month-label" *ngIf="(day.date | date:'d') === '1'"> {{ day.date | date:'MMM' }} </span>
       </div>
 
-      <div class="warning-icon-only" *ngIf="getWarnings(day).length" [matTooltip]="getWarnings(day)[0].message" matTooltipPosition="above">
-        <mat-icon>warning</mat-icon>
+      <div class="warning-icon-only" *ngIf="getWarnings(day).length">
+        <mat-icon [matTooltip]="getWarningMessage(day)">warning</mat-icon>
       </div>
 
       <div class="pill-container" *ngIf="day.timeBlocks.length">

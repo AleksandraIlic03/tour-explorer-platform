@@ -2,22 +2,21 @@
   <div class="left-part">
     <button mat-mdc-button class="today" (click)="today.emit()">Today</button>
 
-    <button
-      *ngIf="hasWarnings"
-      mat-mdc-button
-      class="optimize-btn"
-      [class.optimizing]="isOptimizing"
-      [disabled]="isOptimizing"
-      (click)="optimize.emit()">
-      <span *ngIf="!isOptimizing">Optimize</span>
-      <span *ngIf="isOptimizing">Optimizing...</span>
-    </button>
-
     <div class="date-picker">
       <button mat-mdc-button class="nav-btn" (click)="prev.emit()"> < </button>
       <div class="title">{{ title }}</div>
       <button mat-mdc-button class="nav-btn" (click)="next.emit()"> > </button>
     </div>
+
+    <button
+      mat-mdc-button
+      class="optimize-btn"
+      [class.optimizing]="isOptimizing"
+      [disabled]="isOptimizing || !hasWarnings"
+      (click)="optimize.emit()">
+      <span *ngIf="!isOptimizing">Optimize</span>
+      <span *ngIf="isOptimizing">Optimizing...</span>
+    </button>
   </div>
 
   <div class="view-switch">
