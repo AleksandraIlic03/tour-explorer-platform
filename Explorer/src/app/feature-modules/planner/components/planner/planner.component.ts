@@ -51,14 +51,13 @@ export class PlannerComponent implements OnInit {
           duration: data.duration, 
           transportType: this.transportType 
         }).pipe(
-          tap(response => {
-          }),
           catchError((error) => {
             this.restoreSnapshot();
             const errorMessage = error.error?.message || error.error || 'Failed to add tour to planner';
             this.toastService.error(errorMessage);
             return EMPTY;
-          })
+          }),
+          finalize(() => this.loadPlanner())
         )
       )
     ).subscribe({
@@ -78,7 +77,6 @@ export class PlannerComponent implements OnInit {
               this.restoreSnapshot(); 
               const errorMessage = error.error?.message || error.error || 'Failed to remove tour';
               this.toastService.error(errorMessage);
-        
              return EMPTY;
            }),
           finalize(() => this.loadPlanner())
@@ -137,7 +135,8 @@ export class PlannerComponent implements OnInit {
             const errorMessage = error.error?.message || error.error || 'Failed to reschedule tour';
             this.toastService.error(errorMessage);
             return EMPTY;
-          })
+          }),
+          finalize(() => this.loadPlanner())
         )
       })
     ).subscribe({
@@ -212,6 +211,14 @@ export class PlannerComponent implements OnInit {
   }
 
   loadPlanner(): void {
+    const warningsCache = new Map<string, any[]>();
+    if (this.planner?.days) {
+      this.planner.days.forEach(day => {
+        if (day.warnings && day.warnings.length > 0) {
+          warningsCache.set(day.date, day.warnings);
+        }
+      });
+    }
     combineLatest([
       this.tourService.getPurchasedTours(this.touristId),
       this.plannerService.getPlanner(this.touristId)
@@ -220,6 +227,13 @@ export class PlannerComponent implements OnInit {
         
         this.tours = tours;
         this.planner = this.mapToursIntoPlanner(planner, tours);
+
+        this.planner.days.forEach(day => {
+          const cachedWarnings = warningsCache.get(day.date);
+          if (cachedWarnings) {
+            day.warnings = cachedWarnings;
+          }
+        });
 
         this.blockById.clear();
         this.planner.days.forEach(d => d.timeBlocks.forEach(b => this.blockById.set(b.id, b)));
