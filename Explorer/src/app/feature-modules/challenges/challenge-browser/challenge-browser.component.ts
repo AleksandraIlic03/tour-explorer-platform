@@ -2,6 +2,8 @@ import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Challenge } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
+
 
 @Component({
   selector: 'app-challenge-browser',
@@ -15,15 +17,21 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   showActivationModal = false;
   challengeToActivate?: Challenge;
   initialLocation?: { latitude: number; longitude: number };
+  isPremium = false;
 
 
   constructor(
     private challengeService: ChallengeService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private premiumService: PremiumService
   ) { }
 
   ngOnInit(): void {
+    this.premiumService.getStatus().subscribe({
+      next: s => this.isPremium = s,
+      error: () => this.isPremium = false
+    });
     console.log('ChallengeBrowserComponent ngOnInit');
     // Reset state when component initializes
     this.challenges = [];

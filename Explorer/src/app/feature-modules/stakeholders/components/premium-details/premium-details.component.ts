@@ -46,7 +46,6 @@ export class PremiumComponent implements OnInit {
         } else {
           localStorage.removeItem('isPremiumUser');
         }
-        console.log('premium', status);
       },
       error: err => console.error('Failed to get premium status', err)
     });
@@ -70,9 +69,9 @@ export class PremiumComponent implements OnInit {
     this.premiumService.extend().subscribe({
       next: () => this.refreshStatus(),
       error: (err) => {
-        console.error('Extend failed:', err);
-        console.error('Server message:', err.error);
-    }
+        const msg = err?.error || 'Not enough coins for premium extension.';
+        this.snackBar.open(msg, 'Close', { duration: 4000 });
+      }
     });
   }
 

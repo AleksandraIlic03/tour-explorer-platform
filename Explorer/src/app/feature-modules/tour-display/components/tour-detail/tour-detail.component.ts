@@ -16,6 +16,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { GiftRecipientDialogComponent } from 'src/app/feature-modules/marketplace/gift-recipient-dialog/gift-recipient-dialog.component';
 import { GiftsService } from 'src/app/feature-modules/marketplace/gifts.service';
 
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
+
 
 @Component({
   selector: 'app-tour-detail',
@@ -31,6 +33,7 @@ export class TourDetailComponent implements OnInit {
   isPurchased = false;
   backUrl = '/public/tours';
   backLabel = 'Back to All Tours';
+  isPremium = false;
 
   reviewButtonState: number = 0; // 0 - hidden, 1 - add, 2 - edit
   existingReview?: ReviewEdit;
@@ -56,8 +59,9 @@ export class TourDetailComponent implements OnInit {
 
     private saleService: TourSaleService,
 
-    private tourAuthoringService: TourAuthoringService
-    ,
+    private premiumService: PremiumService,
+    private tourAuthoringService: TourAuthoringService,
+    
     private dialog: MatDialog,
     private giftsService: GiftsService
 
@@ -77,6 +81,11 @@ export class TourDetailComponent implements OnInit {
 
     this.loadTour();
 
+    this.premiumService.getStatus().subscribe({
+      next: status => this.isPremium = status,
+      error: () => this.isPremium = false
+    });
+
     this.cartService.purchasedTours$.subscribe(purchasedIds => {
       if (this.tour && purchasedIds.includes(this.tour.id)) {
         this.isPurchased = true;
@@ -88,6 +97,8 @@ export class TourDetailComponent implements OnInit {
         this.checkIfPurchased(this.tour.id);
       }
     });
+
+    
   }
 
   goBack(): void {
@@ -130,7 +141,10 @@ export class TourDetailComponent implements OnInit {
   }
 
   get visibleKeyPoints() {
-    return this.isPurchased ? this.tour?.keyPoints : this.tour?.keyPoints?.slice(0, 1);
+    const kps = this.tour?.keyPoints ?? [];
+    if (this.isPurchased) return kps;
+    if (this.isPremium) return kps.slice(0, 2);
+    return kps.slice(0, 1);
   }
 
   getImageWithPrefix(imageData: string | undefined): string {
