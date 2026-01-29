@@ -95,7 +95,8 @@ export class PlannerComponent implements OnInit {
           transportType: data.transportType
          }).pipe(
           concatMap((addedDay) => 
-            this.plannerService.removeBlock(this.touristId, data.prevDate, data.blockId).pipe(concatMap(() => of(addedDay)))
+            this.plannerService.removeBlock(this.touristId, data.prevDate, data.blockId).pipe(concatMap((removedDay) => of({ addedDay, removedDay }))
+            )
           ),
           catchError((error) => {
             this.restoreSnapshot();
@@ -107,9 +108,10 @@ export class PlannerComponent implements OnInit {
         )
       })
     ).subscribe({
-      next: (updatedDay) => {
+      next: (result) => {
         this.plannerSnapshot = undefined;
-        this.updateDayInPlanner(updatedDay);
+        this.updateDayInPlanner(result.addedDay);
+        this.updateDayInPlanner(result.removedDay);
         this.loadPlanner();
       }
     });
@@ -203,14 +205,6 @@ export class PlannerComponent implements OnInit {
   }
 
   loadPlanner(): void {
-    const warningsCache = new Map<string, any[]>();
-    if (this.planner?.days) {
-      this.planner.days.forEach(day => {
-        if (day.warnings && day.warnings.length > 0) {
-          warningsCache.set(day.date, day.warnings);
-        }
-      });
-    }
     combineLatest([
       this.tourService.getPurchasedTours(this.touristId),
       this.plannerService.getPlanner(this.touristId)
@@ -227,13 +221,6 @@ export class PlannerComponent implements OnInit {
                 this.tourTransportMap.set(block.tour.id, block.transportType ?? 'Walking');
                }
              });
-        });
-
-        this.planner.days.forEach(day => {
-          const cachedWarnings = warningsCache.get(day.date);
-          if (cachedWarnings) {
-            day.warnings = cachedWarnings;
-          }
         });
 
         this.blockById.clear();
