@@ -56,10 +56,6 @@
   display: none !important;
 }
 
-.day-number {
-  margin-bottom: 2px;
-}
-
 .day-number, .month-label {
   font-size: 12px;
 }

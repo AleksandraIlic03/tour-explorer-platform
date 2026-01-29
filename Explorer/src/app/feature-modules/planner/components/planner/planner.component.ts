@@ -18,7 +18,6 @@ import { ToastService } from 'src/app/shared/toasts/toast.service';
   styleUrls: ['./planner.component.css']
 })
 export class PlannerComponent implements OnInit {
-  viewMode: 'month' | 'day' = 'month';
   touristId: number;
   tours: Tour[];
   view: CalendarView = 'month';
@@ -65,7 +64,6 @@ export class PlannerComponent implements OnInit {
         if (!updatedDay) return;
         this.plannerSnapshot = undefined;
         this.updateDayInPlanner(updatedDay);
-        this.toastService.success('Tour added successfully');
       }
     });
   
@@ -83,11 +81,7 @@ export class PlannerComponent implements OnInit {
         )
        })
     ).subscribe({
-      next: (updatedDay) => {
-        this.plannerSnapshot = undefined;
-        this.updateDayInPlanner(updatedDay);
-        this.toastService.success('Tour removed successfully');
-      }
+      next: () => this.plannerSnapshot = undefined
     });
 
     this.moveAction$.pipe(
@@ -117,7 +111,6 @@ export class PlannerComponent implements OnInit {
         this.plannerSnapshot = undefined;
         this.updateDayInPlanner(updatedDay);
         this.loadPlanner();
-        this.toastService.success('Tour moved successfully');
       }
     });
     
@@ -262,7 +255,7 @@ export class PlannerComponent implements OnInit {
     start = event.block.startTime == '' ? "00:00:00" : event.block.startTime;
 
     if(event.block.endTime == '')
-      end = event.prevContainer != 'tourList' ? addMinutesToTime(start, duration) : "00:00:00";
+      end = event.prevContainer != 'tourList' || this.view != 'month' ? addMinutesToTime(start, duration) : "00:00:00";
     else
       end = event.block.endTime;
 
@@ -381,6 +374,4 @@ export class PlannerComponent implements OnInit {
       next: (updatedDay) => this.updateDayInPlanner(updatedDay)
     });
   }
-
-
 }
