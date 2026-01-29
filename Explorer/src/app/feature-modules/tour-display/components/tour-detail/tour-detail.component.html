@@ -47,6 +47,9 @@
                         <button class="action-button" (click)="onActionButtonClick()">
                             {{ isPurchased ? 'Start Tour' : 'Buy Tour' }}
                         </button>
+                        <button *ngIf="tour.authorId !== touristId" class="action-button" (click)="buyAsGift()">
+                            Buy as a gift
+                        </button>
                         <button *ngIf="reviewButtonState === 1" class="action-button"
                             [routerLink]="['/tours', tour.id, 'review']">
                             Add Review

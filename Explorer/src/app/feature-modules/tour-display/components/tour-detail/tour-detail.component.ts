@@ -12,6 +12,9 @@ import { switchMap } from 'rxjs';
 import { TourSaleService } from 'src/app/feature-modules/tour-authoring/services/tour-sales.service';
 
 import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
+import { MatDialog } from '@angular/material/dialog';
+import { GiftRecipientDialogComponent } from 'src/app/feature-modules/marketplace/gift-recipient-dialog/gift-recipient-dialog.component';
+import { GiftsService } from 'src/app/feature-modules/marketplace/gifts.service';
 
 import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
@@ -56,9 +59,11 @@ export class TourDetailComponent implements OnInit {
 
     private saleService: TourSaleService,
 
+    private premiumService: PremiumService,
     private tourAuthoringService: TourAuthoringService,
-
-    private premiumService: PremiumService
+    
+    private dialog: MatDialog,
+    private giftsService: GiftsService
 
   ) { }
 
@@ -117,29 +122,29 @@ export class TourDetailComponent implements OnInit {
       switchMap(tour => {
         this.tour = tour;
         return this.saleService.getFinalPrice(tour.id);
-      }))
-      .subscribe({
-        next: (price) => {
-          this.price = price;
-          this.loading = false;
-         
-          this.checkIfPurchased(this.tour!.id);
-          this.checkReviewButtonState(this.tour!.id);
-         
-          this.loadRequiredEquipment(this.tour!.id);
-        },
-        error: () => {
-          this.error = 'Error loading tour';
-          this.loading = false;
-        }
+      })
+    ).subscribe({
+      next: (price) => {
+        this.price = price;
+        this.loading = false;
+
+        this.checkIfPurchased(this.tour!.id);
+        this.checkReviewButtonState(this.tour!.id);
+
+        this.loadRequiredEquipment(this.tour!.id);
+      },
+      error: () => {
+        this.error = 'Error loading tour';
+        this.loading = false;
+      }
     });
   }
 
   get visibleKeyPoints() {
-    if (!this.tour) return [];
-    if (this.isPurchased) return this.tour.keyPoints;
-    if (this.isPremium) return this.tour.keyPoints.slice(0, 2);
-    return this.tour.keyPoints.slice(0, 1);
+    const kps = this.tour?.keyPoints ?? [];
+    if (this.isPurchased) return kps;
+    if (this.isPremium) return kps.slice(0, 2);
+    return kps.slice(0, 1);
   }
 
   getImageWithPrefix(imageData: string | undefined): string {
@@ -243,7 +248,7 @@ export class TourDetailComponent implements OnInit {
     if (this.isPurchased) this.router.navigate(['/tour-session', this.tour.id]);
 
     else {
-      this.cartService.addToCart(this.touristId, this.tour.id).subscribe({
+      this.cartService.addToCart(this.touristId, this.tour!.id).subscribe({
         next: () => this.toastService.info("Tour added to cart. Please proceed to checkout so you may start the tour."),
         error: err => {
           if (err.status === 409) this.toastService.info('Tour is already in your cart');
@@ -253,6 +258,32 @@ export class TourDetailComponent implements OnInit {
         }
       });
     }
+  }
+
+  buyAsGift(): void {
+    if (!this.tour) return;
+
+    const ref = this.dialog.open(GiftRecipientDialogComponent, { width: '420px', data: { tourId: this.tour?.id } });
+    ref.afterClosed().subscribe(result => {
+     
+      if (!result || !result.recipientId) return;
+
+     
+      this.cartService.addGiftToCart(this.touristId, result.recipientId, this.tour!.id, result.message).subscribe({
+        next: () => {
+          this.toastService.info('Gift added to cart. Go to your cart and checkout to complete purchase.');
+          this.cartService.toggleCart();
+        },
+        error: err => {
+          if (err && err.status === 409) {
+            this.toastService.info('This tour is already in your cart as a gift for the selected recipient.');
+            this.cartService.toggleCart();
+          } else {
+            this.toastService.error('Failed to add gift to cart.');
+          }
+        }
+      });
+    });
   }
 
   private checkReviewButtonState(tourId: number): void {

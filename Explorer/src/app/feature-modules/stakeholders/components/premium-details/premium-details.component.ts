@@ -1,8 +1,9 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { PremiumService } from '../../services/premium.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
-import { ToastService } from 'src/app/shared/toasts/toast.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-premium',
@@ -19,10 +20,14 @@ export class PremiumComponent implements OnInit {
   user: User | undefined;
 
   constructor(
-    private toastService: ToastService,
     private premiumService: PremiumService,
-    private authService: AuthService
+    private authService: AuthService,
+    private router: Router,
+    private snackBar: MatSnackBar
   ) {}
+  onExplore(): void {
+    this.router.navigate(['/home']);
+  }
 
   ngOnInit(): void {
     this.authService.user$.subscribe(user => {
@@ -36,45 +41,46 @@ export class PremiumComponent implements OnInit {
     this.premiumService.getStatus().subscribe({
       next: status => {
         this.isPremium = status;
-        console.log('premium', status);
+        if (status) {
+          localStorage.setItem('isPremiumUser', 'true');
+        } else {
+          localStorage.removeItem('isPremiumUser');
+        }
       },
       error: err => console.error('Failed to get premium status', err)
     });
   }
 
   onPurchase(): void {
-  this.premiumService.purchase().subscribe({
-    next: () => {
-      this.isPremium = true;
-      this.toastService.success('Premium purchased successfully.');
-    },
-    error: (err) => {
-      this.toastService.error(err?.error?.text ?? 'Failed to purchase Premium. Please try again.');
-    }
-  });
-}
+    this.premiumService.purchase().subscribe({
+      next: () => {
+        this.refreshStatus();
+        localStorage.setItem('isPremiumUser', 'true');
+        window.location.reload();
+      },
+      error: (err) => {
+        const msg = err?.error || 'Not enough coins for premium purchase.';
+        this.snackBar.open(msg, 'Close', { duration: 4000 });
+      }
+    });
+  }
 
-onExtend(): void {
-  this.premiumService.extend().subscribe({
-    next: () => {
-      this.toastService.info('Premium extended for 30 days.');
-    },
-    error: (err) => {
-      this.toastService.error(err?.error?.text ?? 'Failed to extend Premium. Please try again.');
-    }
-  });
-}
+  onExtend(): void {
+    this.premiumService.extend().subscribe({
+      next: () => this.refreshStatus(),
+      error: (err) => {
+        const msg = err?.error || 'Not enough coins for premium extension.';
+        this.snackBar.open(msg, 'Close', { duration: 4000 });
+      }
+    });
+  }
 
-onCancel(): void {
-  this.premiumService.cancel().subscribe({
-    next: () => {
-      this.isPremium = false;
-      this.toastService.info('Premium cancelled.');
-    },
-    error: (err) => {
-      this.toastService.error(err?.error?.text ?? 'Failed to cancel Premium. Please try again.');
-    }
-  });
-}
-
+  onCancel(): void {
+    this.premiumService.cancel().subscribe({
+      next: () => {
+        this.refreshStatus();
+        window.location.reload();
+      }
+    });
+  }
 }
