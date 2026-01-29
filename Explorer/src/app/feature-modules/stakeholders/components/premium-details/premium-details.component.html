@@ -24,11 +24,13 @@
       <button *ngIf="!isPremium" class="card-btn premium-btn" (click)="onPurchase()">Upgrade now</button>
       <div *ngIf="isPremium" class="premium-active">Active</div>
     <ul class="card-features">
-  <li><mat-icon>check_circle</mat-icon> Unlimited AI generation</li>
-  <li><mat-icon>check_circle</mat-icon> One free tour every month</li>
-  <li *ngIf="user?.role === 'tourist'"><mat-icon>check_circle</mat-icon> Set your preferences</li>
-  <li *ngIf="user?.role === 'author'"><mat-icon>check_circle</mat-icon> Get analytics & statistics</li>
-  <li><mat-icon>check_circle</mat-icon> More tokens for chatbot</li>
+      <li><mat-icon>check_circle</mat-icon> Unlimited AI generation</li>
+      <li><mat-icon>check_circle</mat-icon> One free tour every month</li>
+      <li *ngIf="user?.role === 'tourist'"><mat-icon>check_circle</mat-icon> Set your preferences</li>
+      <li *ngIf="user?.role === 'author'"><mat-icon>check_circle</mat-icon> Get analytics & statistics</li>
+      <li><mat-icon>check_circle</mat-icon> More tokens for chatbot</li>
+      <li *ngIf="user?.role === 'tourist'"><mat-icon>check_circle</mat-icon> Explore 2 key points before purchasing the full tour</li>
+      <li *ngIf="user?.role === 'tourist'"><mat-icon>check_circle</mat-icon> Double XP on challenges</li>
       </ul>
       <div *ngIf="isPremium" class="premium-actions">
         <button class="card-btn cancel-btn" (click)="onCancel()">Cancel</button>

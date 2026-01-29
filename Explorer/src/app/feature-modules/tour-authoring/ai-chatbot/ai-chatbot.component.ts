@@ -4,6 +4,8 @@ import { Tour } from '../models/tour.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { KeyPoint } from '../models/key-point.model';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
+
 
 @Component({
   selector: 'app-ai-chatbot',
@@ -28,14 +30,27 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
   private readonly QUOTA_KEY = 'ai_chat_quota_v1';
   isRateLimited = false;
   remainingMessages = this.FREE_LIMIT;
+  isPremium = false;
+
+  private readonly PREMIUM_LIMIT = 200;
 
   constructor(
     private aiService: AiChatbotService,
-    private authService: AuthService
+    private authService: AuthService,
+    private premiumService: PremiumService
   ) { }
 
   ngOnInit(): void {
-    this.refreshQuota();
+    this.premiumService.getStatus().subscribe({
+      next: status => {
+        this.isPremium = status;
+        this.refreshQuota();
+      },
+      error: () => {
+        this.isPremium = false;
+        this.refreshQuota();
+      }
+    });
     this.authService.user$.subscribe(user => {
       if (user) {
         this.username = user.username;
@@ -47,6 +62,14 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
       content: 'Hello! I\'m your tour guide assistant. Feel free to ask me for recommendations for some of the most popular places for tours to take place!',
       timestamp: new Date()
     });
+  }
+
+  private get activeLimit() {
+    return this.isPremium ? this.PREMIUM_LIMIT : this.FREE_LIMIT;
+  }
+
+  private get activeQuotaKey() {
+    return this.isPremium ? 'ai_chat_quota_premium_v1' : this.QUOTA_KEY;
   }
 
   ngAfterViewChecked(): void {
@@ -70,7 +93,7 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
     if (this.isRateLimited) {
       this.messages.push({
         role: 'assistant',
-        content: `Daily limit reached (${this.FREE_LIMIT} messages).`,
+        content: `Daily limit reached (${this.activeLimit} messages).`,
         timestamp: new Date()
       });
       this.shouldScroll = true;
@@ -130,7 +153,7 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
   }
 
   private getQuota() {
-    const raw = localStorage.getItem(this.QUOTA_KEY);
+    const raw = localStorage.getItem(this.activeQuotaKey);
     const now = Date.now();
     const dayMs = 24 * 60 * 60 * 1000;
 
@@ -146,12 +169,14 @@ export class AiChatbotComponent implements OnInit, AfterViewChecked {
   }
 
   private saveQuota(used: number, resetAt: number) {
-    localStorage.setItem(this.QUOTA_KEY, JSON.stringify({ used, resetAt }));
+    localStorage.setItem(this.activeQuotaKey, JSON.stringify({ used, resetAt }));
   }
+
 
   private refreshQuota() {
     const q = this.getQuota();
-    this.remainingMessages = Math.max(0, this.FREE_LIMIT - q.used);
+    const limit = this.activeLimit;
+    this.remainingMessages = Math.max(0, limit - q.used);
     this.isRateLimited = this.remainingMessages <= 0;
   }
 

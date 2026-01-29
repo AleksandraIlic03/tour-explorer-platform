@@ -31,7 +31,8 @@
       <div class="info-content">
         <div class="info-item">
           <span class="label">Experience Points:</span>
-          <span class="value">{{ selectedChallenge.experiencePoints }} XP</span>
+          <span class="value">{{ selectedChallenge.experiencePoints }} XP <span *ngIf="isPremium" class="xp-multiplier">x2</span>
+</span>
         </div>
         <div class="info-item" *ngIf="selectedChallenge.description">
           <span class="label">Description:</span>
@@ -60,7 +61,7 @@
             </div>
             <div class="info-row">
               <span class="label">Experience Points:</span>
-              <span class="value xp">{{ challengeToActivate.experiencePoints }} XP</span>
+              <span class="value xp">{{ challengeToActivate.experiencePoints }} XP <span *ngIf="isPremium" class="xp-multiplier">x2</span></span>
             </div>
           </div>
         </div>
