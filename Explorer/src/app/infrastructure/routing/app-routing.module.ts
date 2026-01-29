@@ -18,11 +18,7 @@ import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/user-
 import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/user-profile/edit-profile-page/edit-profile-page.component';
 import { RatingsComponent } from 'src/app/feature-modules/stakeholders/components/ratings/ratings.component';
 import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholders/components/tourist-preferences/tourist-preferences.component';
-import { DiaryListComponent } from 'src/app/feature-modules/stakeholders/components/diary-list/diary-list.component';
-import { DiaryFormComponent } from 'src/app/feature-modules/stakeholders/components/diary-form/diary-form.component';
-import { DiaryDetailsComponent } from 'src/app/feature-modules/stakeholders/components/diary-details/diary-details.component';
 import { PremiumComponent } from 'src/app/feature-modules/stakeholders/components/premium-details/premium-details.component';
-
 
 // Tours
 import { ToursComponent } from 'src/app/feature-modules/tour-authoring/components/tours/tours.component';
@@ -40,11 +36,13 @@ import { TourSaleComponent } from 'src/app/feature-modules/tour-authoring/compon
 import { TourSaleCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sale-create/tour-sale-create.component';
 import { TourSaleEditComponent } from 'src/app/feature-modules/tour-authoring/components/tour-sale-edit/tour-sale-edit.component';
 
-
 import { CouponComponent } from 'src/app/feature-modules/marketplace/coupon/components/coupon.component';
 // Marketplace
 import { BundlesComponent } from 'src/app/feature-modules/marketplace/bundles/bundles.component';
 import { WalletTransactionsComponent } from 'src/app/feature-modules/marketplace/wallet/wallet-transactions.component';
+
+// Planner
+import { PlannerComponent } from 'src/app/feature-modules/planner/components/planner/planner.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -125,12 +123,6 @@ const routes: Routes = [
   // Tourist preferences
   {path: 'tourist/preferences', component: TouristPreferencesComponent, canActivate: [AuthGuard]},
 
-  // Diaries
-  { path: 'diaries', component: DiaryListComponent, canActivate: [AuthGuard] },
-  { path: 'diaries/new', component: DiaryFormComponent, canActivate: [AuthGuard] },
-  { path: 'diaries/:id', component: DiaryDetailsComponent, canActivate: [AuthGuard] },
-  { path: 'diaries/edit/:id', component: DiaryFormComponent, canActivate: [AuthGuard] },
-
   // Tour Problem Module
   { path: 'tour-problem', loadChildren: () => import('src/app/feature-modules/tour-execution/tour-problem.module').then(m => m.TourProblemModule), canActivate: [AuthGuard] },
 
@@ -148,8 +140,10 @@ const routes: Routes = [
 
   // Marketplace
   { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { role: 'author' }},
-  { path: 'wallet/transactions', component: WalletTransactionsComponent, canActivate: [AuthGuard] }
+  { path: 'wallet/transactions', component: WalletTransactionsComponent, canActivate: [AuthGuard] },
 
+  // Planner
+  { path: 'planner', component: PlannerComponent, canActivate: [AuthGuard]}
 ];
 
 
