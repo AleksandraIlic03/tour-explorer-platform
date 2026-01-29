@@ -13,6 +13,8 @@ import { TourSaleService } from 'src/app/feature-modules/tour-authoring/services
 
 import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
 
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
+
 
 @Component({
   selector: 'app-tour-detail',
@@ -28,6 +30,7 @@ export class TourDetailComponent implements OnInit {
   isPurchased = false;
   backUrl = '/public/tours';
   backLabel = 'Back to All Tours';
+  isPremium = false;
 
   reviewButtonState: number = 0; // 0 - hidden, 1 - add, 2 - edit
   existingReview?: ReviewEdit;
@@ -53,7 +56,9 @@ export class TourDetailComponent implements OnInit {
 
     private saleService: TourSaleService,
 
-    private tourAuthoringService: TourAuthoringService
+    private tourAuthoringService: TourAuthoringService,
+
+    private premiumService: PremiumService
 
   ) { }
 
@@ -71,6 +76,11 @@ export class TourDetailComponent implements OnInit {
 
     this.loadTour();
 
+    this.premiumService.getStatus().subscribe({
+      next: status => this.isPremium = status,
+      error: () => this.isPremium = false
+    });
+
     this.cartService.purchasedTours$.subscribe(purchasedIds => {
       if (this.tour && purchasedIds.includes(this.tour.id)) {
         this.isPurchased = true;
@@ -82,6 +92,8 @@ export class TourDetailComponent implements OnInit {
         this.checkIfPurchased(this.tour.id);
       }
     });
+
+    
   }
 
   goBack(): void {
@@ -124,7 +136,10 @@ export class TourDetailComponent implements OnInit {
   }
 
   get visibleKeyPoints() {
-    return this.isPurchased ? this.tour?.keyPoints : this.tour?.keyPoints?.slice(0, 1);
+    if (!this.tour) return [];
+    if (this.isPurchased) return this.tour.keyPoints;
+    if (this.isPremium) return this.tour.keyPoints.slice(0, 2);
+    return this.tour.keyPoints.slice(0, 1);
   }
 
   getImageWithPrefix(imageData: string | undefined): string {
