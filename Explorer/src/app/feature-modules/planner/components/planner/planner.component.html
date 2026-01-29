@@ -1,0 +1,39 @@
+<div class="planner-display">
+  <div class="planner-track">
+    <app-calendar-header
+      [view]="view"
+      [date]="date"
+      [hasWarnings]="hasWarnings"
+      [isOptimizing]="isOptimizing"
+      (prev)="prev()"
+      (next)="next()"
+      (today)="today()"
+      (viewChange)="setView($event)"
+      (optimize)="onOptimize()">
+    </app-calendar-header>
+  </div>
+
+  <div cdkDropListGroup class="planner-body">
+    <aside class="left-column">
+      <mat-tab-group [(selectedIndex)]="selectedTabIndex" class="action-tabs">
+        <mat-tab label="Tours">
+          <app-tour-drag-list class="purchased-tour-area" [tours]="tours" [currentTransportMap]="tourTransportMap" (transportSelected)="onTourTransportSelected($event)"></app-tour-drag-list>
+        </mat-tab>
+        <mat-tab label="Notes">
+          <app-notes></app-notes>
+        </mat-tab>
+      </mat-tab-group>
+
+      <div class="remove-tour-area" cdkDropList id="remove-area" (cdkDropListDropped)="onRemoveDrop($event)">
+        <mat-icon>delete</mat-icon>
+        Remove tour
+      </div>
+    </aside>
+
+    <main class="right-column">
+      <app-month-calendar *ngIf="view === 'month' && planner && showMonth" [date]="date" [plannerDays]="planner.days" (tourDropped)="onAddDrop($event)"></app-month-calendar>
+      <app-week-calendar *ngIf="view === 'week'" [date]="date" [plannerDays]="planner.days" (tourDropped)="onAddDrop($event)" (tourRescheduled)="onRescheduleDrop($event)"></app-week-calendar>
+      <app-day-calendar *ngIf="view === 'day'" [date]="date" [plannerDays]="planner.days" (tourDropped)="onAddDrop($event)" (tourRescheduled)="onRescheduleDrop($event)"></app-day-calendar>
+    </main>
+  </div>
+</div>
