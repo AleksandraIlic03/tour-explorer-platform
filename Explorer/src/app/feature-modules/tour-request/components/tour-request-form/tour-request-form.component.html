@@ -44,16 +44,24 @@
       </div>
 
       <div class="location-section">
-        <h3>Location</h3>
+        <h3>Click on the map to select location:</h3>
+        
+        <div class="map-container">
+            <app-map 
+                [isLocationPicker]="true"
+                (locationSelected)="onLocationSelected($event)">
+            </app-map>
+        </div>
+
         <div class="row">
           <mat-form-field appearance="outline">
             <mat-label>Latitude</mat-label>
-            <input matInput type="number" formControlName="latitude">
+            <input matInput type="number" formControlName="latitude" readonly>
           </mat-form-field>
 
           <mat-form-field appearance="outline">
             <mat-label>Longitude</mat-label>
-            <input matInput type="number" formControlName="longitude">
+            <input matInput type="number" formControlName="longitude" readonly>
           </mat-form-field>
         </div>
       </div>

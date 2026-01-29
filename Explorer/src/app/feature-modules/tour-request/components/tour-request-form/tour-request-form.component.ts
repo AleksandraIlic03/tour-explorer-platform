@@ -36,6 +36,13 @@ export class TourRequestFormComponent implements OnInit {
     });
   }
 
+  onLocationSelected(location: {latitude: number, longitude: number}): void {
+    this.requestForm.patchValue({
+      latitude: location.latitude,
+      longitude: location.longitude
+    });
+  }
+
   onCancel(): void {
     this.router.navigate(['/tour-request']);
   }
