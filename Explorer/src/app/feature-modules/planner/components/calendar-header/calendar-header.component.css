@@ -40,7 +40,6 @@
 .today,
 .nav-btn {
   font-weight: 500;
-  text-transform: uppercase;
   padding: 6px 14px;
   border-radius: var(--radius);
   border: 1px solid var(--border-light);
@@ -48,13 +47,23 @@
   color: var(--text-dark);
   cursor: pointer;
   transition: all 0.2s ease;
+  font-family: var(--font);
 }
 
 .nav-btn {
+  display: flex;
   padding: 0;
   height: 29px;
   aspect-ratio: 1;
   width: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
 }
 
 .view-switch button:hover,
@@ -75,7 +84,6 @@
 
 .optimize-btn {
   font-weight: 500;
-  text-transform: uppercase;
   padding: 6px 14px;
   border-radius: var(--radius);
   border: 1px solid #f59e0b;
@@ -83,6 +91,7 @@
   color: #92400e;
   cursor: pointer;
   transition: all 0.2s ease;
+  font-family: var(--font);
 }
 
 .optimize-btn:hover:not(:disabled) {

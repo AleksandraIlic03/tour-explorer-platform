@@ -31,6 +31,8 @@ import { TouristPreferencesComponent } from './components/tourist-preferences/to
 import { TouristPreferencesFormComponent } from './components/tourist-preferences-form/tourist-preferences-form.component';
 import { TourAuthoringModule } from '../tour-authoring/tour-authoring.module';
 import { FollowModalComponent } from './user-profile/follow-modal/follow-modal.component';
+import { PremiumComponent } from './components/premium-details/premium-details.component';
+import { BadgeBrowserComponent } from './components/badge-browser/badge-browser.component';
 
 @NgModule({
   declarations: [    
@@ -49,7 +51,10 @@ import { FollowModalComponent } from './user-profile/follow-modal/follow-modal.c
     RatingFormComponent,
     TouristPreferencesComponent,
     TouristPreferencesFormComponent,
-    FollowModalComponent
+    FollowModalComponent,
+    FollowModalComponent,
+    PremiumComponent,
+    BadgeBrowserComponent
   ],
   imports: [
     CommonModule,
@@ -73,7 +78,9 @@ import { FollowModalComponent } from './user-profile/follow-modal/follow-modal.c
     ProfilePageComponent,
     EditProfilePageComponent,
     RatingsComponent,
-    RatingFormComponent
+    RatingFormComponent,
+    RatingFormComponent,
+    PremiumComponent
   ]
 })
 export class StakeholdersModule { }

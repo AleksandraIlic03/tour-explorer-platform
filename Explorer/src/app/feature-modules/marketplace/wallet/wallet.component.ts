@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { WalletService, Wallet } from '../../marketplace/wallet.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'xp-wallet',
@@ -16,16 +17,28 @@ export class WalletComponent implements OnInit {
 
   constructor(
     private walletService: WalletService,
-    private authService: AuthService
+    private authService: AuthService,
+    private router: Router
   ) {}
+
 
   ngOnInit(): void {
     this.authService.user$.subscribe(user => {
       if (user && user.id) {
-        this.touristId = user.id;
-        
-        this.loadWallet();
-      }
+          this.touristId = user.id;
+          if (user.role) {
+            const role = user.role.toLowerCase();
+            if (role === 'tourist') {
+              this.loadWallet();
+            } else if (role === 'author') {
+              this.loadAuthorWallet();
+            } else {
+              // Do not call wallet for other roles to avoid 403 errors in console.
+              this.loading = false;
+              this.error = 'Wallet is available only for tourist/author users.';
+            }
+          }
+        }
     });
 
     // Subscribe to wallet updates
@@ -60,11 +73,42 @@ export class WalletComponent implements OnInit {
     });
   }
 
+  loadAuthorWallet(): void {
+    if (!this.touristId) return;
+
+    this.loading = true;
+    this.error = null;
+
+    this.walletService.getAuthorWallet(this.touristId).subscribe({
+      next: (wallet: Wallet) => {
+        this.balance = wallet.balance;
+        this.loading = false;
+      },
+      error: (err: any) => {
+        if (err.status === 404) {
+          this.balance = 0;
+          this.error = null;
+        } else {
+          this.error = 'Failed to load wallet';
+        }
+        this.loading = false;
+      }
+    });
+  }
+
   toggleWallet(): void {
     this.isOpen = !this.isOpen;
   }
 
   closeWallet(): void {
     this.isOpen = false;
+  }
+
+  openTransactions(event: Event): void {
+    // prevent routerLink default behavior and close the wallet UI first
+    event.preventDefault();
+    event.stopPropagation();
+    this.closeWallet();
+    this.router.navigate(['/wallet/transactions']);
   }
 }

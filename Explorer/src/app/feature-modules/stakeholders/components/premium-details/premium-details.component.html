@@ -1,0 +1,38 @@
+<div class="premium-modern">
+  <h1 class="premium-title">Premium Membership</h1>
+  <div class="premium-cards">
+    <!-- Basic Card -->
+    <div *ngIf="!isPremium" class="premium-card basic-card">
+      <div class="card-icon"><mat-icon>explore</mat-icon></div>
+      <div class="card-header">Explore</div>
+      <div class="card-desc">For all users</div>
+      <div class="card-price"><span class="price-main">Free</span> </div>
+      <button class="card-btn basic-btn" (click)="$event.preventDefault(); onExplore()">Get Started</button>
+      <ul class="card-features">
+        <li><mat-icon>check_circle</mat-icon> Free trial features access</li>
+        <li><mat-icon>check_circle</mat-icon> Limited tokens for chatbot</li>
+      </ul>
+    </div>
+    
+    <!-- Premium Card -->
+    <div class="premium-card premium-card-main">
+      <div class="card-popular">Popular</div>
+      <div class="card-icon premium"><mat-icon>workspace_premium</mat-icon></div>
+      <div class="card-header">Premium</div>
+      <div class="card-desc">For power users</div>
+      <div class="card-price"><span class="price-main">50 AC</span> <span class="price-sub">/ 30 days</span></div>
+      <button *ngIf="!isPremium" class="card-btn premium-btn" (click)="onPurchase()">Upgrade now</button>
+      <div *ngIf="isPremium" class="premium-active">Active</div>
+    <ul class="card-features">
+  <li><mat-icon>check_circle</mat-icon> Unlimited AI generation</li>
+  <li><mat-icon>check_circle</mat-icon> One free tour every month</li>
+  <li *ngIf="user?.role === 'tourist'"><mat-icon>check_circle</mat-icon> Set your preferences</li>
+  <li *ngIf="user?.role === 'author'"><mat-icon>check_circle</mat-icon> Get analytics & statistics</li>
+  <li><mat-icon>check_circle</mat-icon> More tokens for chatbot</li>
+      </ul>
+      <div *ngIf="isPremium" class="premium-actions">
+        <button class="card-btn cancel-btn" (click)="onCancel()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

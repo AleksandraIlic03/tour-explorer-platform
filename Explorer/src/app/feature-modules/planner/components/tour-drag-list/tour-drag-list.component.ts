@@ -17,7 +17,13 @@ export class TourDragListComponent implements OnChanges {
   menuMap: { [key: number]: any } = {};
 
   ngOnChanges() {
+    if (!this.tours || this.tours.length === 0) {
+      this.filteredTours = [];
+      return;
+    }
+
     this.filterTours();
+    
     this.filteredTours.forEach(tour => {
       if (tour.id != null) {
         if (this.currentTransportMap.has(tour.id)) {

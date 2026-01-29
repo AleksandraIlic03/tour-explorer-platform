@@ -47,6 +47,9 @@
                         <button class="action-button" (click)="onActionButtonClick()">
                             {{ isPurchased ? 'Start Tour' : 'Buy Tour' }}
                         </button>
+                        <button *ngIf="tour.authorId !== touristId" class="action-button" (click)="buyAsGift()">
+                            Buy as a gift
+                        </button>
                         <button *ngIf="reviewButtonState === 1" class="action-button"
                             [routerLink]="['/tours', tour.id, 'review']">
                             Add Review
@@ -61,6 +64,25 @@
 
             <div class="tour-content">
                 <p *ngIf="tour.description">{{ tour.description }}</p>
+                
+                    <div class="equipment-block">
+                        <h3>Required equipment</h3>
+                        <div *ngIf="loadingEquipment">Loading equipment...</div>
+                        <div *ngIf="!loadingEquipment">
+                            <div *ngIf="requiredEquipment && requiredEquipment.length > 0">
+                                <div class="equipment-list">
+                                    <div *ngFor="let eq of requiredEquipment" class="equipment-item" [ngClass]="{ 'required': eq.isRequired, 'optional': !eq.isRequired }">
+                                        <span class="equipment-name">{{ eq.name }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="!requiredEquipment || requiredEquipment.length === 0" class="equipment-empty-block">
+                                No required equipment specified for this tour.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="equipment-divider" aria-hidden="true"></div>
 
                 <div class="tour-tags">
                     <span class="tag difficulty-{{tour.difficulty.toLowerCase()}}">

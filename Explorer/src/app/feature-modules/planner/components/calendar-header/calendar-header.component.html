@@ -3,9 +3,13 @@
     <button mat-mdc-button class="today" (click)="today.emit()">Today</button>
 
     <div class="date-picker">
-      <button mat-mdc-button class="nav-btn" (click)="prev.emit()"> < </button>
+      <button mat-mdc-button class="nav-btn" (click)="prev.emit()">
+        <mat-icon>keyboard_arrow_left</mat-icon>
+      </button>
       <div class="title">{{ title }}</div>
-      <button mat-mdc-button class="nav-btn" (click)="next.emit()"> > </button>
+      <button mat-mdc-button class="nav-btn" (click)="next.emit()">
+        <mat-icon>keyboard_arrow_right</mat-icon>
+      </button>
     </div>
 
     <button

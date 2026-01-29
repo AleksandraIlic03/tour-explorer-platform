@@ -86,9 +86,10 @@ export class AdministrationService {
     return this.http.get<WalletUser[]>(`${environment.apiHost}tourist/wallet/all-tourists`);
   }
 
-  creditToTourist(touristId: number, amount: number): Observable<any> {
+  // Updated to match backend WalletDto which expects `UserId` instead of `touristId`
+  creditToTourist(userId: number, amount: number): Observable<any> {
     return this.http.post(`${environment.apiHost}tourist/wallet/credit`, {
-      touristId: touristId,
+      userId: userId,
       balance: amount
     });
   }

@@ -26,6 +26,16 @@
   flex-direction: column;
   overflow-y: auto;
   position: relative;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.day-view::-webkit-scrollbar {
+  width: 6px;
+}
+
+.day-view::-webkit-scrollbar-track {
+    background: transparent;
 }
 
 .hour-row {

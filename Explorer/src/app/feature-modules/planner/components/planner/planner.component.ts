@@ -6,7 +6,7 @@ import { TourDisplayService } from 'src/app/feature-modules/tour-display/service
 import { PlannerTimeBlock } from '../../model/planner-time-block.model';
 import { CalendarView } from '../calendar-header/calendar-header.component';
 import { Planner } from '../../model/planner.model';
-import { catchError, combineLatest, concatMap, EMPTY, Subject, tap, finalize, of, forkJoin } from 'rxjs';
+import { catchError, combineLatest, concatMap, EMPTY, Subject, finalize, of } from 'rxjs';
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { addMinutesToTime } from 'src/app/shared/utils/time';
 import { PlannerDay } from '../../model/planner-day.model';

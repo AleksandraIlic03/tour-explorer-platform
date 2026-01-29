@@ -9,11 +9,8 @@
       <mat-icon class="tour-icon"> tour </mat-icon>
       <span class="tour-name" [title]="tour.name">{{ tour.name }}</span>
 
-        <button mat-icon-button [matMenuTriggerFor]="tourMenu">
-         <mat-icon>more_vert</mat-icon>
-        </button>
-
-      <mat-menu #tourMenu="matMenu">
+      <mat-icon class="transport-menu-icon" [matMenuTriggerFor]="tourMenu" [matTooltip]="'Transport Mode Menu'">more_vert</mat-icon>
+      <mat-menu class="transport-menu" #tourMenu="matMenu">
         <button mat-menu-item (click)="selectTransport(tour, 'Walking')" [ngClass]="{'selected-transport': transportMenuMap.get(tour.id!) === 'Walking'}">
           <mat-icon>directions_walk</mat-icon>
              Walking

@@ -57,8 +57,10 @@ export class NotesComponent implements OnInit {
         }
         this.noteService.createNote(this.selectedNote).subscribe(() => this.closeNote());
     }
+    else if (!this.selectedNote.content && !this.selectedNote.name)
+      this.deleteNote();
     else
-        this.noteService.updateNote(this.selectedNote.id, this.selectedNote).subscribe(() => this.closeNote());
+      this.noteService.updateNote(this.selectedNote.id, this.selectedNote).subscribe(() => this.closeNote());    
   }
 
   deleteNote(): void {

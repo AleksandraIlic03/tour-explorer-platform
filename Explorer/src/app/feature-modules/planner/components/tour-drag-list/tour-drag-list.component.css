@@ -29,6 +29,7 @@
   border: 1px solid #e0e0e0;
   background: var(--text-light);
   box-shadow: var(--shadow);
+  font-family: var(--font);
 }
 
 .search-icon {
@@ -47,6 +48,7 @@
   color: var(--text-dark);
   font-size: 14px;
   padding: 0;
+  font-family: var(--font);
 }
 
 .search-input::placeholder {
@@ -80,10 +82,13 @@
   cursor: grab;
   background: var(--subheader-bg);
   color: var(--text-dark);
+  justify-content: flex-start;
   height: 38px;
   min-height: 38px;
   flex-shrink: 0;
   width: 224px;
+  overflow: hidden;
+  white-space: nowrap;
 }
 
 .tour-drag-pill:hover,
@@ -112,11 +117,20 @@
   min-width: 0;
 }
 
-.tour-icon {
+.tour-icon, .transport-menu-icon {
   font-size: 18px;
   width: 18px;
   height: 18px;
   flex-shrink: 0;
+}
+
+.transport-menu-icon { 
+  margin-left: auto;
+  cursor: pointer;
+}
+
+.transport-menu-icon:hover, .transport-menu-icon:active { 
+  color: var(--primary-color);
 }
 
 .tour-name {
@@ -126,11 +140,36 @@
   flex: 1; 
 }
 
-.tour-drag-pill button[mat-icon-button] {
-  margin-left: auto; 
-  flex-shrink: 0;
+.selected-transport {
+  background-color: rgba(81, 171, 187, 0.1); 
 }
 
-.selected-transport {
-  background-color: #e0e0e0; 
+::ng-deep .transport-menu {
+  margin-top: 4px !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+::ng-deep .transport-menu .mat-mdc-menu-item {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 6px 16px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  line-height: 1 !important;
+  color: var(--text-dark) !important;
+}
+
+::ng-deep .transport-menu .mat-mdc-menu-item span.mat-mdc-menu-item-text {
+  font-size: 14px !important;
+  font-family: var(--font);
+}
+
+::ng-deep .transport-menu .mat-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: var(--text-dark) !important;
+  margin: 0 !important;
 }

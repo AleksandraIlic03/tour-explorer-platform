@@ -18,6 +18,7 @@ import { ProfilePageComponent } from 'src/app/feature-modules/stakeholders/user-
 import { EditProfilePageComponent } from 'src/app/feature-modules/stakeholders/user-profile/edit-profile-page/edit-profile-page.component';
 import { RatingsComponent } from 'src/app/feature-modules/stakeholders/components/ratings/ratings.component';
 import { TouristPreferencesComponent } from 'src/app/feature-modules/stakeholders/components/tourist-preferences/tourist-preferences.component';
+import { PremiumComponent } from 'src/app/feature-modules/stakeholders/components/premium-details/premium-details.component';
 
 // Tours
 import { ToursComponent } from 'src/app/feature-modules/tour-authoring/components/tours/tours.component';
@@ -38,6 +39,7 @@ import { TourSaleEditComponent } from 'src/app/feature-modules/tour-authoring/co
 import { CouponComponent } from 'src/app/feature-modules/marketplace/coupon/components/coupon.component';
 // Marketplace
 import { BundlesComponent } from 'src/app/feature-modules/marketplace/bundles/bundles.component';
+import { WalletTransactionsComponent } from 'src/app/feature-modules/marketplace/wallet/wallet-transactions.component';
 
 // Planner
 import { PlannerComponent } from 'src/app/feature-modules/planner/components/planner/planner.component';
@@ -57,7 +59,9 @@ const routes: Routes = [
   { path: 'stakeholders', loadChildren: () => import('src/app/feature-modules/stakeholders/stakeholders-module').then(m => m.StakeholdersModule), canActivate: [AuthGuard] },
   { path: 'profile/:id', component: ProfilePageComponent, data: { publicView: true}},
   { path: 'send-message', component: AllProfilesComponent, canActivate: [AuthGuard] },
-  
+  { path: 'premium', component: PremiumComponent, canActivate: [AuthGuard], data: { roles: ['tourist', 'author'] }},
+
+
   // Notifications
   { path: 'notifications', component: NotificationsPageComponent, canActivate: [AuthGuard] },
 
@@ -136,6 +140,7 @@ const routes: Routes = [
 
   // Marketplace
   { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { role: 'author' }},
+  { path: 'wallet/transactions', component: WalletTransactionsComponent, canActivate: [AuthGuard] },
 
   // Planner
   { path: 'planner', component: PlannerComponent, canActivate: [AuthGuard]}
