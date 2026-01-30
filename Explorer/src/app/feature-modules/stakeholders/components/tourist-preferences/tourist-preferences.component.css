@@ -1,7 +1,7 @@
 .preferences-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px;
 }
 
 .preferences-header {
@@ -28,6 +28,7 @@
   color: var(--text-medium);
   margin: 0;
   font-size: 1rem;
+  font-family: var(--font);
 }
 
 .loading-message,

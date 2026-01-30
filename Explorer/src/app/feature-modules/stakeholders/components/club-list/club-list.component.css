@@ -20,6 +20,7 @@
   color: var(--text-medium);
   margin: 0;
   font-size: 1rem;
+  font-family: var(--font);
 }
 
 .club-actions {
