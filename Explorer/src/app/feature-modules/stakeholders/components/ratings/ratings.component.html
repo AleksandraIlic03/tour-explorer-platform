@@ -1,8 +1,9 @@
 <div class="ratings-container">
-  <div class="header">
-    <h2>
-      Application Ratings
-    </h2>
+  <div class="ratings-header">
+    <div>
+      <h1>Application Ratings</h1>
+      <p>Rate your overall experience with Explorer and help us improve the application.</p>
+    </div>
   </div>
 
   <div *ngIf="message" [class]="isError ? 'message error' : 'message success'">
@@ -19,10 +20,10 @@
         Your Rating
       </h3>
       <div class="header-actions">
-        <button mat-icon-button color="primary" (click)="startEdit(userRating)" matTooltip="Edit Rating">
+        <button mat-icon-button (click)="startEdit(userRating)" matTooltip="Edit Rating">
           <mat-icon>edit</mat-icon>
         </button>
-        <button mat-icon-button color="warn" (click)="deleteRating(userRating.id)" matTooltip="Delete Rating">
+        <button mat-icon-button (click)="deleteRating(userRating.id)" matTooltip="Delete Rating">
           <mat-icon>delete</mat-icon>
         </button>
       </div>
@@ -81,22 +82,22 @@
 
     <!-- Action buttons -->
     <div class="form-actions">
-      <button 
-        mat-mdc-button
-        *ngIf="!userRating || editingRating" 
-        (click)="onSubmit()"
-        class="submit-button">
+      <button
+        mat-raised-button
+        color="primary"
+        *ngIf="!userRating || editingRating"
+        (click)="onSubmit()">
         {{ editingRating ? 'Save Changes' : 'Submit Rating' }}
       </button>
-      <button 
-        mat-mdc-button
-        *ngIf="editingRating" 
-        (click)="onCancel()"
-        class="cancel-button">
+
+      <button
+        mat-stroked-button
+        color="primary"
+        *ngIf="editingRating"
+        (click)="onCancel()">
         Cancel
       </button>
     </div>
-  </div>
 
   <!-- Other users' ratings -->
   <div class="other-ratings-section" *ngIf="otherRatings.length > 0">

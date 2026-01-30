@@ -1,7 +1,29 @@
 .ratings-container {
-  max-width: 900px;
-  margin: 24px auto;
-  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: var(--font);
+}
+
+.ratings-header {
+  margin-bottom: 32px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.ratings-header h1 {
+  color: var(--text-dark);
+  font-size: 2rem;
+  font-weight: 300;
+  margin: 0 0 8px 0;
+}
+
+.ratings-header p {
+  color: var(--text-medium);
+  margin: 0;
+  font-size: 1rem;
 }
 
 .header {
@@ -82,7 +104,7 @@
   margin: 0;
   color: var(--text-dark);
   font-size: 1.25rem;
-  font-weight: 600;
+  font-weight: normal;
 }
 
 .card-header h3 mat-icon {
@@ -134,7 +156,7 @@
 .stars-label {
   display: block;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: normal;
   color: var(--text-dark);
   margin-bottom: 16px;
 }
@@ -369,4 +391,9 @@
   padding: 40px;
   color: var(--text-muted);
   font-size: 1rem;
+}
+
+.header-actions button[mat-icon-button] .mat-icon {
+  color: rgb(13, 35, 71) !important;
+  transition: color 0.2s ease;
 }
