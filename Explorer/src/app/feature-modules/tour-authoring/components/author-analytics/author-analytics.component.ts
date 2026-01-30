@@ -3,6 +3,7 @@ import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/ser
 import { ToastService } from 'src/app/shared/toasts/toast.service';
 //import { ToursByPrice, TourReviewStatistics } from '../model/author-analytics.model';
 import { ToursByPrice, TourReviewStatistics } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
+import { TourReviewStatsItem } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
 
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
@@ -20,6 +21,7 @@ export class AuthorAnalyticsComponent implements OnInit {
 
   private authorId: number = 0;
   isLoading = false;
+  reviewsList: TourReviewStatsItem[] = [];
 
   // Chart.js konfiguracija
   public barChartType: ChartType = 'bar';
@@ -182,6 +184,12 @@ export class AuthorAnalyticsComponent implements OnInit {
         console.error(err);
         this.toastService.error('Failed to load review statistics.');
       }
+    });
+    this.tourAuthoringService.getAuthorReviews(this.authorId, this.selectedPeriod).subscribe({
+        next: (data) => {
+            this.reviewsList = data;
+        },
+        error: (err) => console.error('Error loading reviews list', err)
     });
   }
 
