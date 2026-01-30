@@ -4,8 +4,12 @@
       <h1>Reported Problems</h1>
       <p>View and manage reported tour issues</p>
     </div>
-    <button *ngIf="user && user.role === 'tourist'" mat-icon-button color="primary" (click)="onCreateNew()" matTooltip="Report new problem">
+    <button *ngIf="user && user.role === 'tourist'"
+      mat-raised-button
+      color="primary"
+      (click)="onCreateNew()">
       <mat-icon>add</mat-icon>
+      Report problem
     </button>
   </div>
 
@@ -32,10 +36,12 @@
             <button *ngIf="user && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')" mat-icon-button (click)="onViewComments(problem)" matTooltip="View details">
               <mat-icon>visibility</mat-icon>
             </button>
-            <button *ngIf="user && user.role === 'tourist'" mat-icon-button color="primary" (click)="onEdit(problem)" matTooltip="Edit problem">
+
+            <button *ngIf="user && user.role === 'tourist'" mat-icon-button class="edit-btn" (click)="onEdit(problem)" matTooltip="Edit problem">
               <mat-icon>edit</mat-icon>
             </button>
-            <button *ngIf="user && user.role === 'tourist'" mat-icon-button color="warn" (click)="onDelete(problem.id!)" matTooltip="Delete problem">
+
+            <button *ngIf="user && user.role === 'tourist'" mat-icon-button class="delete-btn" (click)="onDelete(problem.id!)" matTooltip="Delete problem">
               <mat-icon>delete</mat-icon>
             </button>
           </td>

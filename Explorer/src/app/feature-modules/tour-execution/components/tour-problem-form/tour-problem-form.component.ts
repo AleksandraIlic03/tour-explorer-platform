@@ -57,8 +57,7 @@ export class TourProblemFormComponent implements OnInit {
       priority: [ProblemPriority.Medium, Validators.required],
       description: ['', [Validators.required, Validators.maxLength(2000)]],
       occurredDate: [null, Validators.required],
-      occurredHour: ['', Validators.required],
-      occurredMinute: ['', Validators.required]
+      occurredTime: ['', Validators.required]
     });
   }
 
@@ -81,7 +80,12 @@ export class TourProblemFormComponent implements OnInit {
   loadUserTours(): void {
     this.tourProblemService.getUserCompletedTours(this.currentUserId).subscribe({
       next: (tours) => {
-        this.userTours = tours;
+        // Ukloni duplikate po tourId
+        this.userTours = tours.filter(
+          (t: any, index: number, self: any[]) =>
+            self.findIndex(x => x.tourId === t.tourId) === index
+        );
+
         if (this.userTours.length === 0 && !this.isEditMode) {
           this.toastService.info("You haven't been on any tours");
           this.router.navigate(['/tour-problem']);
@@ -93,7 +97,7 @@ export class TourProblemFormComponent implements OnInit {
     });
   }
 
-  loadProblem(id: number): void {
+  /* loadProblem(id: number): void {
     this.tourProblemService.getProblems(0, 100).subscribe({
       next: (result) => {
         const problem = result.results.find(p => p.id === id);
@@ -120,6 +124,31 @@ export class TourProblemFormComponent implements OnInit {
       error: (err) => {
       }
     });
+  } */
+
+  loadProblem(id: number): void {
+    this.tourProblemService.getProblems(0, 100).subscribe({
+      next: (result) => {
+        const problem = result.results.find(p => p.id === id);
+        if (problem) {
+          this.problem = problem;
+          this.originalCreatedAt = problem.createdAt;
+
+          const date = new Date(problem.occurredAt);
+          const timeStr = `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`;
+
+          this.problemForm.patchValue({
+            tourId: problem.tourId,
+            category: problem.category,
+            priority: problem.priority,
+            description: problem.description,
+            occurredDate: date,
+            occurredTime: timeStr
+          });
+        }
+      },
+      error: () => {}
+    });
   }
 
   onSubmit(): void {
@@ -131,7 +160,8 @@ export class TourProblemFormComponent implements OnInit {
     
     // Combine date, hour and minute into a single Date object
     const dateObj = new Date(formValue.occurredDate);
-    dateObj.setHours(+formValue.occurredHour, +formValue.occurredMinute, 0, 0);
+    const [h, m] = (formValue.occurredTime as string).split(':').map(Number);
+    dateObj.setHours(h, m, 0, 0);
     
     const problem: TourProblem = {
       id: this.problemId,
