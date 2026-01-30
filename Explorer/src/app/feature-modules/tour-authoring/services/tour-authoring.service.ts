@@ -8,6 +8,7 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Equipment } from 'src/app/feature-modules/administration/models/equipment.model';
 import { ToursByPrice } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
 import { TourReviewStatistics } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
+import { TourReviewStatsItem } from '../models/author-analytics.model';
 
 @Injectable({
   providedIn: 'root'
@@ -172,6 +173,12 @@ export class TourAuthoringService {
   }
 
   getReviewStatistics(authorId: number, period: string): Observable<TourReviewStatistics> {
-  return this.http.get<TourReviewStatistics>(environment.apiHost + `tours/analytics/reviews?userId=${authorId}&period=${period}`);
+    return this.http.get<TourReviewStatistics>(environment.apiHost + `tours/analytics/reviews?userId=${authorId}&period=${period}`);
+  }
+
+  getAuthorReviews(authorId: number, period: string = 'all'): Observable<TourReviewStatsItem[]> {
+    return this.http.get<TourReviewStatsItem[]>(
+      environment.apiHost + `tours/analytics/reviews-list?userId=${authorId}&period=${period}`
+    );
   }
 }
