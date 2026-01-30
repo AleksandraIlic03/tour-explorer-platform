@@ -218,16 +218,19 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     }
 
     // Apply distance filter
-    if (this.selectedDistance !== null && this.initialLocation) {
-      filtered = filtered.filter(c => {
-        const distance = this.calculateDistance(
-          this.initialLocation!.latitude,
-          this.initialLocation!.longitude,
-          c.latitude,
-          c.longitude
-        );
-        return distance <= (this.selectedDistance! * 1000); // Convert km to meters
-      });
+    if (this.selectedDistance !== null) {
+      const referenceLocation = this.userLocation || this.initialLocation;
+      if (referenceLocation) {
+        filtered = filtered.filter(c => {
+          const distance = this.calculateDistance(
+            referenceLocation.latitude,
+            referenceLocation.longitude,
+            c.latitude,
+            c.longitude
+          );
+          return distance <= (this.selectedDistance! * 1000); // Convert km to meters
+        });
+      }
     }
 
     // Apply XP filter
@@ -239,11 +242,12 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   }
 
   getDistanceText(challenge: Challenge): string {
-    if (!this.initialLocation) return 'Unknown';
+    const referenceLocation = this.userLocation || this.initialLocation;
+    if (!referenceLocation) return 'Unknown';
     
     const distance = this.calculateDistance(
-      this.initialLocation.latitude,
-      this.initialLocation.longitude,
+      referenceLocation.latitude,
+      referenceLocation.longitude,
       challenge.latitude,
       challenge.longitude
     );
@@ -287,6 +291,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
 
   onLocationSelected(location: { latitude: number; longitude: number }): void {
     this.userLocation = location;
+    this.applyFilters(); // Reapply filters with new location
     this.checkNearbyActivatableChallenges();
   }
 
