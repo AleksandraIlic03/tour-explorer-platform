@@ -32,6 +32,10 @@
                 <mat-icon>person</mat-icon>
                 Profile
             </button>
+            <button mat-menu-item [routerLink]="['tourist/preferences']" *ngIf="user && user.role === 'tourist'">
+                <mat-icon>style</mat-icon>
+                Preferences
+            </button>
             <button mat-menu-item [class]="'logout'" (click)="onLogout()">
                 <mat-icon>logout</mat-icon>
                 Logout
