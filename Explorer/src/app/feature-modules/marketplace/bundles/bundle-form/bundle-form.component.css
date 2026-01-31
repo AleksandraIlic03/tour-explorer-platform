@@ -6,6 +6,7 @@
     max-width: 800px;
     margin: 0 auto;
     box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    color: var(--text-dark);
 }
 
 .form-header h2 {
@@ -35,6 +36,28 @@
     display: flex;
     justify-content: space-between;
     width: 100%;
+    color: var(--text-dark);
+}
+
+.tour-price {
+    color: var(--text-dark);
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+}
+
+.tour-price mat-icon, .form-container span mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    margin-bottom: -3px;
+}
+
+mat-hint mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    margin-bottom: -3.5px;
 }
 
 .form-actions {
