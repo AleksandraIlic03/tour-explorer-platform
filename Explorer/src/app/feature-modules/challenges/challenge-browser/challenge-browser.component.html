@@ -3,7 +3,7 @@
     <h2>Browse Challenges</h2>
   </div>
 
-  <div class="map-wrapper" *ngIf="initialLocation && challenges.length > 0">
+  <div class="map-wrapper" *ngIf="initialLocation">
     <app-map 
       [markers]="[]"
       [facilities]="[]"
@@ -13,6 +13,10 @@
       [initialLocation]="initialLocation"
       (locationSelected)="onLocationSelected($event)">
     </app-map>
+
+    <div class="no-challenges-message" *ngIf="challenges.length === 0">
+      <p>No challenges available at the moment. Please check back later!</p>
+    </div>
 
     <div class="challenge-info-panel" *ngIf="selectedChallenge">
       <div class="info-header">
@@ -27,7 +31,8 @@
       <div class="info-content">
         <div class="info-item">
           <span class="label">Experience Points:</span>
-          <span class="value">{{ selectedChallenge.experiencePoints }} XP</span>
+          <span class="value">{{ selectedChallenge.experiencePoints }} XP <span *ngIf="isPremium" class="xp-multiplier">x2</span>
+</span>
         </div>
         <div class="info-item" *ngIf="selectedChallenge.description">
           <span class="label">Description:</span>
@@ -56,7 +61,7 @@
             </div>
             <div class="info-row">
               <span class="label">Experience Points:</span>
-              <span class="value xp">{{ challengeToActivate.experiencePoints }} XP</span>
+              <span class="value xp">{{ challengeToActivate.experiencePoints }} XP <span *ngIf="isPremium" class="xp-multiplier">x2</span></span>
             </div>
           </div>
         </div>

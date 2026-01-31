@@ -7,6 +7,9 @@ import { SortOption } from '../sorter/sorter.component';
 import { TourManualSlide } from '../../models/tour-manual.model';
 import { MatDialog } from '@angular/material/dialog';
 import { TourManualModalComponent } from 'src/app/feature-modules/tour-manual/tour-manual-modal/tour-manual-modal.component';
+import { SpinWheelModalComponent } from '../spin-wheel-modal/spin-wheel-modal.component';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { User } from 'src/app/infrastructure/auth/model/user.model';
 
 
 @Component({
@@ -22,11 +25,28 @@ export class TourListComponent implements OnInit {
   saleMap = new Map<number, number>();
 
   showBuyManual = false;
+  isPremiumUser = false;
+  user: User | undefined;
+  canSpinWheel = true;
+
+    // Always show button, but check backend each time modal opens
+    wheelAvailabilityChecked = false;
 
 
-  constructor(private tourService: TourDisplayService, private dialog: MatDialog) {}
+  constructor(
+    private tourService: TourDisplayService, 
+    private dialog: MatDialog,
+    private authService: AuthService
+  ) {}
 
   ngOnInit(): void {
+    this.authService.user$.subscribe(user => {
+      this.user = user;
+    });
+    
+    const isPremium = localStorage.getItem('isPremiumUser');
+    this.isPremiumUser = isPremium === 'true';
+    
     this.tourService.getAllTours().subscribe(data => {
       this.tours = data.results;
     });
@@ -91,7 +111,38 @@ export class TourListComponent implements OnInit {
     }); 
   }
 
+  openSpinWheel(): void {
+      // Check backend for wheel availability before opening modal
+      this.tourService.checkPremiumWheelAvailability().subscribe({
+        next: (res: { canSpin: boolean }) => {
+          this.canSpinWheel = res.canSpin;
+          this.wheelAvailabilityChecked = true;
+          const dialogRef = this.dialog.open(SpinWheelModalComponent, {
+            width: '90%',
+            maxWidth: '1000px',
+            panelClass: 'spin-wheel-dialog',
+            data: { canSpin: res.canSpin }
+          });
+          dialogRef.afterClosed().subscribe(() => {
+            // No need to hide button after closing
+          });
+        },
+        error: () => {
+          this.canSpinWheel = false;
+          this.wheelAvailabilityChecked = true;
+          const dialogRef = this.dialog.open(SpinWheelModalComponent, {
+            width: '90%',
+            maxWidth: '1000px',
+            panelClass: 'spin-wheel-dialog',
+            data: { canSpin: false }
+          });
+          dialogRef.afterClosed().subscribe(() => {});
+        }
+      });
+  }
 
 }
+
+
 
 

@@ -2,6 +2,8 @@ import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Challenge } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
+
 
 @Component({
   selector: 'app-challenge-browser',
@@ -15,15 +17,22 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   showActivationModal = false;
   challengeToActivate?: Challenge;
   initialLocation?: { latitude: number; longitude: number };
+  isPremium = false;
 
 
   constructor(
     private challengeService: ChallengeService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private premiumService: PremiumService
   ) { }
 
   ngOnInit(): void {
+    this.premiumService.getStatus().subscribe({
+      next: s => this.isPremium = s,
+      error: () => this.isPremium = false
+    });
+    console.log('ChallengeBrowserComponent ngOnInit');
     // Reset state when component initializes
     this.challenges = [];
     this.selectedChallenge = undefined;
@@ -36,6 +45,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
         latitude: 44.8178,
         longitude: 20.4051
       };
+      console.log('Initial location set:', this.initialLocation);
       this.loadChallenges();
       this.cdr.detectChanges();
     }, 50);
@@ -50,11 +60,15 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   }
 
   loadChallenges(): void {
+    console.log('Loading challenges...');
     this.challengeService.getAllForTourist().subscribe({
       next: (challenges) => {
+        console.log('Challenges loaded:', challenges);
         this.challenges = challenges;
+        this.cdr.detectChanges();
       },
       error: (err) => {
+        console.error('Error loading challenges:', err);
       }
     });
   }

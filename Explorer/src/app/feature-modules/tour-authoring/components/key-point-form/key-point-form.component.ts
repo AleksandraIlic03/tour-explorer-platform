@@ -111,6 +111,7 @@ export class KeyPointFormComponent implements OnChanges {
             latitude: formValue.latitude!,
             longitude: formValue.longitude!
           };
+          console.log('Latitude:', formValue.latitude, 'Longitude:', formValue.longitude);
           tourLength = await this.mapComponent.getTourLength(newLocation);
         } catch (error) {
           // Silently ignore routing errors - tour length will be null
@@ -148,8 +149,8 @@ export class KeyPointFormComponent implements OnChanges {
   onMapLocationSelected(location: {latitude: number, longitude: number}): void {
     this.isUpdatingFromMap = true;
     this.keyPointForm.patchValue({
-      latitude: location.latitude,
-      longitude: location.longitude
+      latitude: Number(location.latitude),
+      longitude: Number(location.longitude)
     });
     // Use setTimeout to reset flag after Angular's change detection cycle
     setTimeout(() => {
@@ -158,12 +159,10 @@ export class KeyPointFormComponent implements OnChanges {
   }
 
   updateMapMarkerFromForm(): void {
-    const lat = this.keyPointForm.get('latitude')?.value;
-    const lng = this.keyPointForm.get('longitude')?.value;
-    
-    if (lat !== null && lat !== undefined && lng !== null && lng !== undefined && 
-        !isNaN(lat) && !isNaN(lng) && 
-        lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
+    const lat = Number(this.keyPointForm.get('latitude')?.value);
+    const lng = Number(this.keyPointForm.get('longitude')?.value);
+
+    if (!isNaN(lat) && !isNaN(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) {
       this.mapComponent?.updateMarkerPosition({ latitude: lat, longitude: lng });
     }
   }

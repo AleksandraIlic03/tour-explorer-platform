@@ -75,3 +75,119 @@
   height: 50px;
   background-color: var(--border-color);
 }
+
+.reviews-list-section {
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 2px solid var(--border-light);
+}
+
+.reviews-list-section h3 {
+  color: var(--text-dark);
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0 0 24px 0;
+}
+
+.review-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.review-card {
+  background: var(--subheader-bg);
+  border-radius: var(--radius);
+  padding: 20px;
+  border: 1px solid var(--border-light);
+  transition: all 0.2s ease;
+}
+
+.review-card:hover {
+  border-color: var(--primary-color);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.review-author-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.username {
+  color: var(--text-dark);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.review-date {
+  color: var(--text-medium);
+  font-size: 13px;
+}
+
+.tour-ref {
+  color: var(--text-medium);
+  opacity: 0.8;
+}
+
+.review-rating-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.star-rating {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 16px;
+}
+
+.star-rating span {
+  color: #ddd;
+}
+
+.star-rating span.filled {
+  color: #ffd700;
+  text-shadow: 0 0 2px rgba(255, 215, 0, 0.5);
+}
+
+.rating-number {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.review-comment {
+  color: var(--text-medium);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.no-reviews {
+  padding: 32px;
+  text-align: center;
+  background: var(--subheader-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+}
+
+.no-reviews p {
+  margin: 0;
+  color: var(--text-medium);
+  font-size: 15px;
+  font-style: italic;
+}

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TourDisplayService } from '../../services/tour-display.service';
+import { TourDisplayService, RequiredEquipment } from '../../services/tour-display.service';
 import { TourDisplay } from '../../models/tour-display.model';
 import { ShoppingCartService } from 'src/app/feature-modules/marketplace/shopping-cart/shopping-cart.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -12,6 +12,11 @@ import { switchMap } from 'rxjs';
 import { TourSaleService } from 'src/app/feature-modules/tour-authoring/services/tour-sales.service';
 
 import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
+import { MatDialog } from '@angular/material/dialog';
+import { GiftRecipientDialogComponent } from 'src/app/feature-modules/marketplace/gift-recipient-dialog/gift-recipient-dialog.component';
+import { GiftsService } from 'src/app/feature-modules/marketplace/gifts.service';
+
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
 
 @Component({
@@ -28,6 +33,7 @@ export class TourDetailComponent implements OnInit {
   isPurchased = false;
   backUrl = '/public/tours';
   backLabel = 'Back to All Tours';
+  isPremium = false;
 
   reviewButtonState: number = 0; // 0 - hidden, 1 - add, 2 - edit
   existingReview?: ReviewEdit;
@@ -37,6 +43,11 @@ export class TourDetailComponent implements OnInit {
   lightboxImages: string[] = [];
   lightboxCurrentIndex = 0;
   lightboxCurrentImage = '';
+
+  requiredEquipment: RequiredEquipment[] = [];
+  showEquipment = false;
+  loadingEquipment = false;
+  hasRequiredEquipment = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -48,7 +59,11 @@ export class TourDetailComponent implements OnInit {
 
     private saleService: TourSaleService,
 
-    private tourAuthoringService: TourAuthoringService
+    private premiumService: PremiumService,
+    private tourAuthoringService: TourAuthoringService,
+    
+    private dialog: MatDialog,
+    private giftsService: GiftsService
 
   ) { }
 
@@ -66,6 +81,11 @@ export class TourDetailComponent implements OnInit {
 
     this.loadTour();
 
+    this.premiumService.getStatus().subscribe({
+      next: status => this.isPremium = status,
+      error: () => this.isPremium = false
+    });
+
     this.cartService.purchasedTours$.subscribe(purchasedIds => {
       if (this.tour && purchasedIds.includes(this.tour.id)) {
         this.isPurchased = true;
@@ -77,6 +97,8 @@ export class TourDetailComponent implements OnInit {
         this.checkIfPurchased(this.tour.id);
       }
     });
+
+    
   }
 
   goBack(): void {
@@ -100,24 +122,29 @@ export class TourDetailComponent implements OnInit {
       switchMap(tour => {
         this.tour = tour;
         return this.saleService.getFinalPrice(tour.id);
-      }))
-      .subscribe({
-        next: (price) => {
-          this.price = price;
-          this.loading = false;
-          // Check if purchased and review button state
-          this.checkIfPurchased(this.tour!.id);
-          this.checkReviewButtonState(this.tour!.id);
-        },
-        error: () => {
-          this.error = 'Error loading tour';
-          this.loading = false;
-        }
+      })
+    ).subscribe({
+      next: (price) => {
+        this.price = price;
+        this.loading = false;
+
+        this.checkIfPurchased(this.tour!.id);
+        this.checkReviewButtonState(this.tour!.id);
+
+        this.loadRequiredEquipment(this.tour!.id);
+      },
+      error: () => {
+        this.error = 'Error loading tour';
+        this.loading = false;
+      }
     });
   }
 
   get visibleKeyPoints() {
-    return this.isPurchased ? this.tour?.keyPoints : this.tour?.keyPoints?.slice(0, 1);
+    const kps = this.tour?.keyPoints ?? [];
+    if (this.isPurchased) return kps;
+    if (this.isPremium) return kps.slice(0, 2);
+    return kps.slice(0, 1);
   }
 
   getImageWithPrefix(imageData: string | undefined): string {
@@ -221,7 +248,7 @@ export class TourDetailComponent implements OnInit {
     if (this.isPurchased) this.router.navigate(['/tour-session', this.tour.id]);
 
     else {
-      this.cartService.addToCart(this.touristId, this.tour.id).subscribe({
+      this.cartService.addToCart(this.touristId, this.tour!.id).subscribe({
         next: () => this.toastService.info("Tour added to cart. Please proceed to checkout so you may start the tour."),
         error: err => {
           if (err.status === 409) this.toastService.info('Tour is already in your cart');
@@ -231,6 +258,32 @@ export class TourDetailComponent implements OnInit {
         }
       });
     }
+  }
+
+  buyAsGift(): void {
+    if (!this.tour) return;
+
+    const ref = this.dialog.open(GiftRecipientDialogComponent, { width: '420px', data: { tourId: this.tour?.id } });
+    ref.afterClosed().subscribe(result => {
+     
+      if (!result || !result.recipientId) return;
+
+     
+      this.cartService.addGiftToCart(this.touristId, result.recipientId, this.tour!.id, result.message).subscribe({
+        next: () => {
+          this.toastService.info('Gift added to cart. Go to your cart and checkout to complete purchase.');
+          this.cartService.toggleCart();
+        },
+        error: err => {
+          if (err && err.status === 409) {
+            this.toastService.info('This tour is already in your cart as a gift for the selected recipient.');
+            this.cartService.toggleCart();
+          } else {
+            this.toastService.error('Failed to add gift to cart.');
+          }
+        }
+      });
+    });
   }
 
   private checkReviewButtonState(tourId: number): void {
@@ -265,6 +318,25 @@ export class TourDetailComponent implements OnInit {
       error: () => {
       }
 
+    });
+  }
+
+  private loadRequiredEquipment(tourId: number): void {
+    this.loadingEquipment = true;
+    this.tourService.getRequiredEquipment(tourId).subscribe({
+      next: (r) => {
+        this.requiredEquipment = r || [];
+        console.log('Required equipment loaded for tour', tourId, this.requiredEquipment);
+        this.showEquipment = this.requiredEquipment.length > 0;
+        this.hasRequiredEquipment = this.requiredEquipment.some(e => e.isRequired);
+        this.loadingEquipment = false;
+      },
+      error: (err) => {
+        console.error('Failed to load required equipment', err);
+        this.requiredEquipment = [];
+        this.hasRequiredEquipment = false;
+        this.loadingEquipment = false;
+      }
     });
   }
 
