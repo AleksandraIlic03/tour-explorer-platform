@@ -95,28 +95,39 @@
 }
 
 .club-empty {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
   text-align: center;
-  padding: 60px 20px;
-  color: var(--text-medium);
+  padding: 80px 20px;
+  background: var(--header-bg);
+  border-radius: var(--radius);
+  border: 2px dashed var(--border-light);
 }
 
 .club-empty mat-icon {
   font-size: 64px;
   width: 64px;
   height: 64px;
+  color: var(--text-medium);
   opacity: 0.5;
   margin-bottom: 16px;
 }
 
 .club-empty h3 {
-  margin: 0 0 8px 0;
   color: var(--text-dark);
-  font-weight: 500;
+  font-size: 1.5rem;
+  margin: 0 0 8px 0;
+  font-weight: 400;
 }
 
 .club-empty p {
+  color: var(--text-medium);
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
 .club-item { 
@@ -132,7 +143,7 @@
 .club-item:hover {
   border-color: var(--primary-color);
   box-shadow: 0 2px 8px rgba(81, 171, 187, 0.15);
-  transform: translateX(4px);
+  transform: scale(1.008);
 }
 
 .club-content {

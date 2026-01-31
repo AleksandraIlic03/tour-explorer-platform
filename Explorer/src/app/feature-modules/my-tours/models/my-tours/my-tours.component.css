@@ -66,6 +66,12 @@
   background: var(--header-bg);
   border-radius: var(--radius);
   border: 2px dashed var(--border-light);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
 }
 
 .tour-list-empty mat-icon {

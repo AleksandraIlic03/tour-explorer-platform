@@ -3,7 +3,6 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 24px;
-  height: calc(100vh - 120px);
   display: flex;
   flex-direction: column;
 }
@@ -13,9 +12,7 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 24px;
 }
 
 .header-content h1 {
@@ -424,37 +421,39 @@
 
 /* Empty State */
 .challenges-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--header-bg);
+  border-radius: var(--radius);
+  border: 2px dashed var(--border-light);
   display: flex;
   flex-direction: column;
+  flex: 1;
+  height: 100%;
   align-items: center;
   justify-content: center;
-  padding: 80px 20px;
-  text-align: center;
-  background: var(--background-color);
-  border-radius: var(--radius);
-  flex: 1;
 }
 
 .challenges-empty mat-icon {
   font-size: 64px;
   width: 64px;
   height: 64px;
-  opacity: 0.5;
   color: var(--text-medium);
+  opacity: 0.5;
   margin-bottom: 16px;
 }
 
 .challenges-empty h3 {
-  font-size: 1.4rem;
-  font-weight: 500;
   color: var(--text-dark);
+  font-size: 1.5rem;
   margin: 0 0 8px 0;
+  font-weight: 400;
 }
 
 .challenges-empty p {
-  font-size: 1rem;
   color: var(--text-medium);
   margin: 0;
+  font-size: 1rem;
 }
 
 /* Search Modal */

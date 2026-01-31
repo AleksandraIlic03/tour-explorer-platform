@@ -17,7 +17,7 @@
     <app-tour-card *ngFor="let tour of filteredTours" [tour]="tour" (saleChecked)="onSaleChecked($event)"></app-tour-card>
   </div>
   
-  <div class="tour-list-empty" *ngIf="tours.length === 0">
+  <div class="tour-list-empty" *ngIf="filteredTours.length === 0">
     <mat-icon>explore</mat-icon>
     <h3>No tours available</h3>
     <p>Check back later for new adventures</p>

@@ -1,4 +1,10 @@
 <div class="comments-container">
+  <div class="back-button-container">
+      <button mat-button (click)="goBack()" class="back-button">
+          <mat-icon>arrow_back</mat-icon>
+          Back to Problems
+      </button>
+  </div>
 
   <!-- Problem Details Section -->
   <div class="problem-details-card" *ngIf="problem">
