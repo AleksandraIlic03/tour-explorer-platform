@@ -97,35 +97,6 @@ export class TourProblemFormComponent implements OnInit {
     });
   }
 
-  /* loadProblem(id: number): void {
-    this.tourProblemService.getProblems(0, 100).subscribe({
-      next: (result) => {
-        const problem = result.results.find(p => p.id === id);
-        if (problem) {
-          this.problem = problem;
-          // Sačuvaj originalni createdAt da bi se sačuvao pri update-u
-          this.originalCreatedAt = problem.createdAt;
-          
-          const date = new Date(problem.occurredAt);
-          const hours = String(date.getHours()).padStart(2, '0');
-          const minutes = String(date.getMinutes()).padStart(2, '0');
-
-          this.problemForm.patchValue({
-            tourId: problem.tourId,
-            category: problem.category,
-            priority: problem.priority,
-            description: problem.description,
-            occurredDate: date,
-            occurredHour: hours,
-            occurredMinute: minutes
-          });
-        }
-      },
-      error: (err) => {
-      }
-    });
-  } */
-
   loadProblem(id: number): void {
     this.tourProblemService.getProblems(0, 100).subscribe({
       next: (result) => {

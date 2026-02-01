@@ -5,6 +5,7 @@ import { TourDisplay } from '../../models/tour-display.model';
 import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-spin-wheel',
@@ -27,6 +28,7 @@ export class SpinWheelComponent implements OnInit, OnChanges {
     private tourDisplayService: TourDisplayService,
     private router: Router,
     private snackBar: MatSnackBar,
+    private toastService: ToastService,
     private authService: AuthService
   ) {}
 
@@ -77,12 +79,12 @@ export class SpinWheelComponent implements OnInit, OnChanges {
       error: err => {
         this.isSpinning = false;
         if (err?.error?.message === 'Premium wheel already used this month.' || err.status === 400) {
-          this.snackBar.open('You have already used your spin for this month. Come back next month for another chance to win a free tour!', 'Close', { duration: 4000 });
+          this.toastService.error('You have already used your spin for this month. Come back next month for another chance to win a free tour');
           this.canSpin = false;
         } else if (err.status === 403) {
-          this.snackBar.open('Premium membership required to spin the wheel!', 'Close', { duration: 3000 });
+          this.toastService.error('Premium membership required to spin the wheel');
         } else {
-          this.snackBar.open('Failed to spin the wheel. Try again!', 'Close', { duration: 3000 });
+          this.toastService.error('Failed to spin the wheel. Try again');
         }
       }
     });
