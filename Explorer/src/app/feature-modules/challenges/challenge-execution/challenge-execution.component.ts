@@ -6,6 +6,7 @@ import { interval, Subscription } from 'rxjs';
 import { ChallengeExecution } from '../challenge-execution.model';
 import { ToastService } from '../../../shared/toasts/toast.service';
 import { Monument } from '../../administration/models/monument.model';
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
 @Component({
   selector: 'app-challenge-execution',
@@ -29,12 +30,14 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
   challengeImageUrl?: string;
   private isAbandoning: boolean = false;
   private isCompleting: boolean = false;
+  isPremium = false;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private challengeService: ChallengeService,
-    private toastService: ToastService
+    private toastService: ToastService,
+    private premiumService: PremiumService
   ) { }
 
   goBack(): void {
@@ -46,6 +49,10 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
+    this.premiumService.getStatus().subscribe({
+      next: s => this.isPremium = s,
+      error: () => this.isPremium = false
+    });
     this.route.params.subscribe(params => {
       if (params['id']) {
         this.executionId = +params['id'];
@@ -250,7 +257,9 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
         
         this.router.navigate(['/challenges/browse']).then(() => {
           this.toastService.success(
-            `🎉 ${challengeName} completed with the group! You earned ${experiencePoints} XP`,
+            this.isPremium
+            ? `🎉 ${challengeName} completed! You earned ${experiencePoints} XP (+100% Premium bonus)`
+            : `🎉 ${challengeName} completed! You earned ${experiencePoints} XP`,  
             5000
           );
         });
@@ -286,15 +295,16 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
 
     this.challengeService.completeChallenge(this.executionId).subscribe({
       next: () => {
-        // Dodaj mali delay da se osigura da je sve očišćeno pre navigacije
-        setTimeout(() => {
-          this.router.navigate(['/challenges/browse']).then(() => {
-            this.toastService.success(
-              `🎉 ${challengeName} completed! You earned ${experiencePoints} XP`,
-              5000
-            );
-          });
-        }, 100);
+        this.cleanupResources();
+        
+        this.router.navigate(['/challenges/browse']).then(() => {
+          this.toastService.success(
+            this.isPremium
+            ? `🎉 ${challengeName} completed! You earned ${experiencePoints} XP (+100% Premium bonus)`
+            : `🎉 ${challengeName} completed! You earned ${experiencePoints} XP`,
+            5000
+          );
+        });
       },
       error: (err) => {
         console.error('Error completing challenge:', err);

@@ -1,3 +1,13 @@
+.spin-wheel-button {
+  /* ...existing styles... */
+  cursor: pointer;
+}
+
+.spin-wheel-button:hover {
+  background: linear-gradient(90deg, #3d8a97 0%, #51abbb 100%);
+  box-shadow: 0 4px 16px rgba(81,171,187,0.18);
+  filter: brightness(1.08);
+}
 .tour-list-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -18,8 +28,52 @@
 
 .tour-list-header p {
   color: var(--text-medium);
-  margin: 0;
+  margin: 0 0 16px 0;
   font-size: 1rem;
+}
+
+
+.header-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spin-wheel-btn-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.spin-wheel-button {
+  font-weight: 600;
+  border-radius: 24px;
+  padding: 8px 24px;
+  font-size: 1rem;
+  background: linear-gradient(90deg, #51abbb 0%, #3d8a97 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(81,171,187,0.08);
+  transition: background 0.2s;
+  border: none;
+  letter-spacing: 0.5px;
+}
+.spin-wheel-button mat-icon {
+  margin-right: 8px;
+}
+.spin-wheel-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spin-wheel-button {
+  font-weight: 600;
+}
+
+.spin-wheel-button mat-icon {
+  margin-right: 8px;
 }
 
 .tour-filter-tabs {

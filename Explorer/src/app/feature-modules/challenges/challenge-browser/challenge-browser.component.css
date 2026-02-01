@@ -203,7 +203,6 @@
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-medium);
-  text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
@@ -742,4 +741,37 @@
     width: 100%;
     justify-content: center;
   }
+}
+
+.no-challenges-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--card-bg);
+  padding: 24px 32px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  z-index: 1000;
+  text-align: center;
+}
+
+.no-challenges-message p {
+  margin: 0;
+  color: var(--text-dark);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+
+.xp-multiplier {
+  margin-left: 6px;
+  padding: 2px 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 10px;
+  background: #e8f5e9;
+  color: #2e7d32;
+  display: inline-block;
+  line-height: 1;
 }

@@ -12,3 +12,12 @@ export interface TourReviewStatistics {
   totalCount: number;
   averageGrade: number;
 }
+
+export interface TourReviewStatsItem {
+    id: number;
+    grade: number;
+    comment: string;
+    touristUsername: string;
+    reviewTime: string;
+    tourName: string;
+}

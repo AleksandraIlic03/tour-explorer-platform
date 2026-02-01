@@ -1,0 +1,29 @@
+<div class="tour-list-container">
+  <div class="search-bar">
+    <mat-icon class="search-icon"> search </mat-icon>
+    <input type="text" class="search-input" placeholder="Search tours..." [(ngModel)]="searchText" (input)="onSearchChange()">
+  </div>
+
+  <div class="tour-drag-list" id="tourList" cdkDropList>
+    <div class="tour-drag-pill" *ngFor="let tour of filteredTours" cdkDrag [cdkDragData]="tour">
+      <mat-icon class="tour-icon"> tour </mat-icon>
+      <span class="tour-name" [title]="tour.name">{{ tour.name }}</span>
+
+      <mat-icon class="transport-menu-icon" [matMenuTriggerFor]="tourMenu" [matTooltip]="'Transport Mode Menu'">more_vert</mat-icon>
+      <mat-menu class="transport-menu" #tourMenu="matMenu">
+        <button mat-menu-item (click)="selectTransport(tour, 'Walking')" [ngClass]="{'selected-transport': transportMenuMap.get(tour.id!) === 'Walking'}">
+          <mat-icon>directions_walk</mat-icon>
+             Walking
+        </button>
+        <button mat-menu-item (click)="selectTransport(tour, 'Bicycle')" [ngClass]="{'selected-transport': transportMenuMap.get(tour.id!) === 'Bicycle'}">
+          <mat-icon>directions_bike</mat-icon>
+           Bicycle
+        </button>
+         <button mat-menu-item (click)="selectTransport(tour, 'Car')" [ngClass]="{'selected-transport': transportMenuMap.get(tour.id!) === 'Car'}">
+          <mat-icon>directions_car</mat-icon>
+          Car
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</div>

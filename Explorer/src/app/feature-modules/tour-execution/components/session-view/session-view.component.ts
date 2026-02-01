@@ -133,6 +133,11 @@ export class SessionViewComponent implements AfterViewInit {
         .subscribe(() => {
           this.toastService.success('Tour completed successfully');
           this.showReviewPrompt = true;
+          // Proveri za nove badge-ove odmah
+          setTimeout(() => {
+            const badgeService = (window as any).badgeNotificationService;
+            if (badgeService) badgeService.checkForNewBadges();
+          }, 500);
         });
     };
   }

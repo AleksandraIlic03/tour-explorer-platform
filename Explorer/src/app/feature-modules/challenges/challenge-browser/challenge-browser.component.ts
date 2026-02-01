@@ -7,6 +7,7 @@ import { interval, Subscription } from 'rxjs';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ProfileService } from '../../stakeholders/user-profile/profile.service';
 import { MapComponent } from 'src/app/shared/map/map.component';
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
 @Component({
   selector: 'app-challenge-browser',
@@ -35,6 +36,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   selectedXP: number | null = null;
   mapViewLocation?: { latitude: number; longitude: number };
   panToMarkers: any[] = [];
+  isPremium = false;
 
   @ViewChild(MapComponent) mapComponent?: MapComponent;
 
@@ -43,10 +45,15 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     private router: Router,
     private cdr: ChangeDetectorRef,
     private authService: AuthService,
-    private profileService: ProfileService
+    private profileService: ProfileService,
+    private premiumService: PremiumService
   ) { }
 
   ngOnInit(): void {
+    this.premiumService.getStatus().subscribe({
+      next: s => this.isPremium = s,
+      error: () => this.isPremium = false
+    });
     // Reset state when component initializes
     this.challenges = [];
     this.selectedChallenge = undefined;
@@ -88,8 +95,6 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     this.initialLocation = undefined;
     this.stopTimer();
   }
-
-  
 
   startTimer(): void {
     if (!this.activeExecution?.startedAt) return;
@@ -166,8 +171,10 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
       next: (challenges) => {
         this.challenges = challenges;
         this.applyFilters();
+        this.cdr.detectChanges();
       },
       error: (err) => {
+        console.error('Error loading challenges:', err);
       }
     });
   }

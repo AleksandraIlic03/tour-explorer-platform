@@ -70,6 +70,35 @@
             [options]="reviewChartOptions">
           </canvas>
         </div>
+        <div class="reviews-list-section">
+          <h3>Reviews Details ({{ reviewsList.length }})</h3>
+          <div class="review-list-container">
+            <div class="review-card" *ngFor="let review of reviewsList">
+              <div class="review-header">
+                
+                <div class="review-author-info">
+                  <strong class="username">{{ review.touristUsername }}</strong>
+                  <span class="review-date">
+                    {{ review.reviewTime | date:'dd.MM.yyyy.' }} 
+                    <span class="tour-ref">• on <i>{{ review.tourName }}</i></span>
+                  </span>
+                </div>
+
+                <div class="review-rating-display">
+                  <div class="star-rating">
+                    <span *ngFor="let filled of [1,2,3,4,5]; let i = index"
+                          [class.filled]="i < review.grade">★</span>
+                  </div>
+                  <span class="rating-number">{{ review.grade }}/5</span>
+                </div>
+              </div>
+              <p class="review-comment">{{ review.comment }}</p>
+            </div>
+            <div *ngIf="reviewsList.length === 0" class="no-reviews">
+              <p>No reviews found for this period.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </mat-tab>
   </mat-tab-group>

@@ -7,6 +7,8 @@ import { WalletService } from 'src/app/feature-modules/marketplace/wallet.servic
 import { ToastService } from 'src/app/shared/toasts/toast.service';
 import { NotificationService } from 'src/app/shared/notification/notification.service';
 import { PaymentService } from 'src/app/feature-modules/marketplace/payment.service';
+import { GiftsService } from 'src/app/feature-modules/marketplace/gifts.service';
+import { ProfileService } from 'src/app/feature-modules/stakeholders/user-profile/profile.service';
 
 @Component({
   selector: 'app-shopping-cart',
@@ -16,7 +18,7 @@ import { PaymentService } from 'src/app/feature-modules/marketplace/payment.serv
 export class ShoppingCartComponent implements OnInit {
   isOpen = false;
   cart: ShoppingCart | null = null;
-  touristId: number;
+  touristId!: number;
   couponCode: string = '';
   isApplyingCoupon = false;
 
@@ -27,15 +29,15 @@ export class ShoppingCartComponent implements OnInit {
     private walletService: WalletService,
     private toastService: ToastService,
     private notificationService: NotificationService,
-    private paymentService: PaymentService
-  ) { }
+    private paymentService: PaymentService,
+    private giftsService: GiftsService,
+    private profileService: ProfileService
+  ) {}
 
   ngOnInit(): void {
     this.authService.user$.subscribe(user => {
-      if (user) {
-        if (user.role != "tourist") return;
-        this.touristId = user.id;
-      }
+      if (!user || user.role !== 'tourist') return;
+      this.touristId = user.id;
     });
 
     this.cartService.cartState.subscribe(state => {
@@ -46,9 +48,32 @@ export class ShoppingCartComponent implements OnInit {
 
   loadCart(): void {
     this.cartService.getOrCreateCart(this.touristId).subscribe({
-      next: (cart) => { this.cart = cart; },
+      next: cart => {
+        this.cart = cart;
+
+        (this.cart.items || []).forEach(item => {
+          try {
+            const recipientId = (item as any).recipientId as number | undefined;
+            if (recipientId && recipientId > 0) {
+              item.isGift = true;
+              item.giftRecipients = [{ id: recipientId, name: null }];
+
+              this.profileService.getPublicProfile(recipientId).subscribe({
+                next: p => {
+                  item.giftRecipients![0].name =
+                    `${p.name || ''}${p.surname ? ' ' + p.surname : ''}`.trim() || 'Friend';
+                },
+                error: () => {
+                  item.giftRecipients![0].name = 'Friend';
+                }
+              });
+            }
+          } catch { /* ignore */ }
+        });
+      },
       error: () => {}
     });
+
     this.cart = { ...this.cart! };
   }
 
@@ -64,27 +89,30 @@ export class ShoppingCartComponent implements OnInit {
 
   applyCoupon(): void {
     if (!this.cart || !this.couponCode.trim()) return;
-    
+
     this.isApplyingCoupon = true;
-    
-    this.cartService
-      .applyCoupon(this.touristId, this.couponCode.trim())
-      .subscribe({
-        next: cart => {
-          this.cart = cart;
-          this.toastService.success('Coupon applied successfully');
-          this.couponCode = '';
-          this.isApplyingCoupon = false;
-        },
-        error: err => {
-          this.toastService.error('Invalid or inapplicable coupon');
-          this.isApplyingCoupon = false;
-        }
-      });
+
+    this.cartService.applyCoupon(this.touristId, this.couponCode.trim()).subscribe({
+      next: cart => {
+        this.cart = cart;
+        this.toastService.success('Coupon applied successfully');
+        this.couponCode = '';
+        this.isApplyingCoupon = false;
+      },
+      error: err => {
+        this.toastService.error(err?.error ?? 'Invalid or inapplicable coupon');
+        this.isApplyingCoupon = false;
+      }
+    });
   }
 
   checkout(): void {
     if (!this.cart) return;
+
+    const currentItems = this.cart.items || [];
+    const nonGiftTourIds = currentItems
+      .filter(i => !(i as any).recipientId)
+      .map(i => i.tourId);
 
     this.walletService.getWallet(this.touristId).subscribe({
       next: wallet => {
@@ -95,45 +123,61 @@ export class ShoppingCartComponent implements OnInit {
         }
 
         this.cartService.checkout(this.touristId).subscribe({
-          next: (cart) => {
-            // update local purchased list
-            const purchasedIds = cart.items.map(i => i.tourId);
-            this.cartService.markPurchased(purchasedIds);
-
-            // notify wallet update subscribers
+          next: () => {
+            this.cartService.markPurchased(nonGiftTourIds);
             this.walletService.notifyWalletUpdate();
 
-            // create payment records and notifications for each purchased tour (fire-and-forget)
-            cart.items.forEach(item => {
-              // create payment record
+            setTimeout(() => {
+              const badgeService = (window as any).badgeNotificationService;
+              if (badgeService) badgeService.checkForNewBadges();
+            }, 500);
+
+            currentItems.forEach(item => {
+
               this.paymentService.create({
                 touristId: this.touristId,
                 tourId: item.tourId,
                 price: item.itemPrice.finalPrice
               }).subscribe();
 
-              // create notification
-              this.notificationService.create({
-                userId: this.touristId,
-                type: 'info',
-                title: 'New tour in collection',
-                message: `Tour "${item.tourName}" has been added to your collection.`,
-                isRead: false,
-                tourId: item.tourId,
-                actionUrl: '/my-tours'
-              }).subscribe();
+              if (!(item as any).recipientId) {
+                this.notificationService.create({
+                  userId: this.touristId,
+                  type: 'info',
+                  title: 'New tour in collection',
+                  message: `Tour "${item.tourName}" has been added to your collection.`,
+                  isRead: false,
+                  tourId: item.tourId,
+                  actionUrl: '/public/tours'
+                }).subscribe();
+              }
             });
 
             this.toastService.info('Purchase successful — new tours added to your collection');
             this.toggleDrawer();
-            this.router.navigate(['/my-tours']);
+
+            // clear saved gift recipients
+            try {
+              currentItems.forEach(item => {
+                try {
+                  localStorage.removeItem(`last_gift_recipient_${item.tourId}`);
+                } catch {}
+              });
+              localStorage.removeItem('last_gift_recipient_global');
+            } catch {}
+
+            this.router.navigate(['/public/tours']);
           },
           error: err => {
-            this.toastService.error('Error during purchase. Please try again');
+            const status = err?.status;
+            const backendMsg = err?.error?.message || JSON.stringify(err?.error || '') || err?.message || '';
+            const isOwnership = status === 409 || /already (?:has|owns)|already owned|purchase token already exists/i.test(backendMsg);
+
+            this.toastService.error(isOwnership ? 'You already own this tour.' : 'Error during purchase. Please try again');
           }
         });
       },
-      error: err => {
+      error: () => {
         this.toastService.error('Unable to check wallet balance');
       }
     });

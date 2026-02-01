@@ -15,7 +15,11 @@
             </button>
 
             <xp-notification-bell *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')" matTooltip="My notifications"></xp-notification-bell>
-
+            
+            <button *ngIf="user && user.role == 'tourist'" mat-icon-button class="planner-button" [routerLink]="['planner']" matTooltip="My Planner">
+                <mat-icon>date_range</mat-icon>
+            </button>
+            
             <xp-wallet *ngIf="user && (user.role === 'tourist' || user.role === 'author')" matTooltip="My Wallet"></xp-wallet>
 
             <button *ngIf="user && user.role == 'tourist'" mat-icon-button class="cart-button" (click)="toggleShoppingCart()" matTooltip="My Cart">

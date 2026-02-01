@@ -67,7 +67,7 @@
         <div class="xp-badge">
           <mat-icon>stars</mat-icon>
           <span class="xp-value">{{ selectedChallenge.experiencePoints }}</span>
-          <span class="xp-label">XP</span>
+          <span class="xp-label">XP <span *ngIf="isPremium" class="xp-multiplier">x2</span></span>
         </div>
 
         <div class="info-section" *ngIf="selectedChallenge.description">
@@ -108,7 +108,7 @@
               <span class="label">Experience Points</span>
               <span class="value xp">
                 <mat-icon>stars</mat-icon>
-                {{ challengeToActivate.experiencePoints }} XP
+                {{ challengeToActivate.experiencePoints }} XP <span *ngIf="isPremium" class="xp-multiplier">x2</span>
               </span>
             </div>
             <div class="info-row" *ngIf="challengeToActivate.description">
