@@ -6,7 +6,13 @@
     </div>
 
     <button mat-raised-button color="primary" (click)="onSalesClicked()">Manage Sales</button>
-    <button mat-raised-button color="primary" (click)="onAddClicked()">Create Tour</button>
+    <span [matTooltip]="createButtonTooltip" 
+          matTooltipPosition="above"
+          [matTooltipDisabled]="!creationQuota || creationQuota.canCreate">
+      <button mat-raised-button color="primary" 
+              (click)="onAddClicked()" 
+              [disabled]="creationQuota && !creationQuota.canCreate">Create Tour</button>
+    </span>
   </div>
 
   <app-ai-chatbot [tourNames]="tourNames" [keyPoints]="selectedTour?.keyPoints ?? []" (chatToggled)="onChatToggled($event)"></app-ai-chatbot>

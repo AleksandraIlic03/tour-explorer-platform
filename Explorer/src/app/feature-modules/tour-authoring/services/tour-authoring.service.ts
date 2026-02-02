@@ -9,6 +9,7 @@ import { Equipment } from 'src/app/feature-modules/administration/models/equipme
 import { ToursByPrice } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
 import { TourReviewStatistics } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
 import { TourReviewStatsItem } from '../models/author-analytics.model';
+import { TourCreationQuota } from '../models/tour-creation-quota.model';
 
 @Injectable({
   providedIn: 'root'
@@ -180,5 +181,9 @@ export class TourAuthoringService {
     return this.http.get<TourReviewStatsItem[]>(
       environment.apiHost + `tours/analytics/reviews-list?userId=${authorId}&period=${period}`
     );
+  }
+
+  getCreationQuota(): Observable<TourCreationQuota> {
+    return this.http.get<TourCreationQuota>(environment.apiHost + 'tours/creation-quota');
   }
 }
