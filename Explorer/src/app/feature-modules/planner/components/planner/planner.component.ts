@@ -147,10 +147,7 @@ export class PlannerComponent implements OnInit {
   }
 
   private updateDayInPlanner(updatedDay: PlannerDay): void {
-    
-    if (!this.planner) {
-      return;
-    }
+    if (!this.planner || !updatedDay) return
 
     const dayIndex = this.planner.days.findIndex(d => d.date === updatedDay.date);
     
@@ -247,7 +244,7 @@ export class PlannerComponent implements OnInit {
     if(event.block.endTime == '')
       end = event.prevContainer != 'tourList' || this.view != 'month' ? addMinutesToTime(start, duration) : "00:00:00";
     else
-      end = event.block.endTime;
+      end = this.view != 'month' ? event.block.endTime : "00:00:00";
 
     if(event.prevContainer == 'day-' + event.date) return;
     
@@ -382,6 +379,7 @@ export class PlannerComponent implements OnInit {
   }
 
   onGenerate(): void {
+    (document.activeElement as HTMLElement)?.blur();
     if (!this.planner) return;
 
     const hasExistingPlan =
