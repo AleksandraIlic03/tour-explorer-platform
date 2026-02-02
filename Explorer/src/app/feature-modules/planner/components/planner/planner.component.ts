@@ -13,6 +13,7 @@ import { PlannerDay } from '../../model/planner-day.model';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
+import { PlannerGenerationOptions } from '../../model/planner-generation-options.model';
 
 @Component({
   selector: 'app-planner',
@@ -394,8 +395,10 @@ export class PlannerComponent implements OnInit {
   }
 
 
-  private generatePlanner(): void {
-    this.plannerService.generatePlan(this.touristId).subscribe({
+ private generatePlanner(): void {
+    const options = this.buildGenerationOptions();
+
+    this.plannerService.generatePlan(this.touristId, options).subscribe({
       next: (planner) => {
         this.planner = this.mapToursIntoPlanner(planner, this.tours);
 
@@ -412,6 +415,32 @@ export class PlannerComponent implements OnInit {
         this.loadPlanner();
       }
     });
+  }
+
+  private buildGenerationOptions(): PlannerGenerationOptions {
+     const start = this.date.toISOString().split('T')[0];
+
+     if (this.view === 'month') {
+       return {
+         startDate: start,
+         numberOfDays: 30,
+         maxToursPerDay: 1
+       };
+     }
+
+     if (this.view === 'week') {
+       return {
+         startDate: start,
+         numberOfDays: 7,
+         maxToursPerDay: 2
+       };
+     }
+
+     return {
+      startDate: start,
+      numberOfDays: 1,
+      maxToursPerDay: 3
+    };
   }
 
 
