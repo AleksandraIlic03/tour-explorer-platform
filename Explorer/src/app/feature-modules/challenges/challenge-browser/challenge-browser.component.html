@@ -3,6 +3,17 @@
     <h2>Browse Challenges</h2>
   </div>
 
+
+  <div class="header">
+    <button
+        mat-raised-button
+        color="primary"
+        (click)="openChallengeManual()">
+        How challenges work
+    </button>
+  </div>
+  
+
   <div class="map-wrapper" *ngIf="initialLocation">
     <app-map 
       [markers]="[]"
@@ -13,6 +24,7 @@
       [initialLocation]="initialLocation"
       (locationSelected)="onLocationSelected($event)">
     </app-map>
+
 
     <div class="no-challenges-message" *ngIf="challenges.length === 0">
       <p>No challenges available at the moment. Please check back later!</p>

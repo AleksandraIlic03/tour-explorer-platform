@@ -3,6 +3,9 @@ import { Router } from '@angular/router';
 import { Challenge } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
 import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
+import { MatDialog } from '@angular/material/dialog';
+import { TourManualModalComponent } from 'src/app/feature-modules/tour-manual/tour-manual-modal/tour-manual-modal.component';
+import { TourDisplayService } from 'src/app/feature-modules/tour-display/services/tour-display.service';
 
 
 @Component({
@@ -24,7 +27,9 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     private challengeService: ChallengeService,
     private router: Router,
     private cdr: ChangeDetectorRef,
-    private premiumService: PremiumService
+    private premiumService: PremiumService,
+    private dialog: MatDialog,
+    private tourDisplayService: TourDisplayService
   ) { }
 
   ngOnInit(): void {
@@ -49,7 +54,35 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
       this.loadChallenges();
       this.cdr.detectChanges();
     }, 50);
+
+    this.tourDisplayService.getManualStatus('challengebrowser').subscribe(res => {
+      if (!res.seen) {
+        this.dialog.open(TourManualModalComponent, {
+          data: { slides: this.challengeManualSlides },
+          width: '80%',
+          maxWidth: '900px'
+        });
+
+        this.tourDisplayService.markManualAsSeen('challengebrowser').subscribe();
+      }
+    });
+
   }
+
+    openChallengeManual(): void {
+    this.tourDisplayService.getManualStatus('challengebrowser').subscribe(res => {
+      this.dialog.open(TourManualModalComponent, {
+        data: { slides: this.challengeManualSlides },
+        width: '80%',
+        maxWidth: '900px'
+      });
+
+      if (!res.seen) {
+        this.tourDisplayService.markManualAsSeen('challengebrowser').subscribe();
+      }
+    });
+  }
+
 
   ngOnDestroy(): void {
     // Clean up component state
@@ -58,6 +91,26 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     this.userLocation = undefined;
     this.initialLocation = undefined;
   }
+
+  challengeManualSlides = [
+    {
+      image: 'assets/images/manuals/challenges1.png',
+      text: 'Browse available challenges directly on the map. Each marker represents a challenge you can complete.'
+    },
+    {
+      image: 'assets/images/manuals/challenges2.png',
+      text: 'Move to a challenge location. When you are close enough, you will be able to start the challenge.'
+    },
+    {
+      image: 'assets/images/manuals/challenges3.png',
+      text: 'Click on a challenge marker to see details like experience points and description.'
+    },
+    {
+      image: 'assets/images/manuals/challenges4.png',
+      text: 'Start the challenge and earn XP. Premium users earn double XP!'
+    }
+  ];
+
 
   loadChallenges(): void {
     console.log('Loading challenges...');
