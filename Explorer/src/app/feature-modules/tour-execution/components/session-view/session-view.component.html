@@ -1,6 +1,8 @@
 <div class="session-container" [class.chat-open]="isChatOpen">
   <div class="map-container" [class.chat-open]="isChatOpen">
-    <app-map [nextKeypoint]="nextKeypoint?.location" [isTourExecution]="true" (userMoved)="onUserMoved($event)"
+    <app-map [nextKeypoint]="nextKeypoint?.location" [isTourExecution]="true" 
+      [markers]="nearbyMonuments" [facilities]="nearbyFacilities"
+      (userMoved)="onUserMoved($event)"
       (keypointClicked)="onKeypointClicked($event)">
     </app-map>
 
