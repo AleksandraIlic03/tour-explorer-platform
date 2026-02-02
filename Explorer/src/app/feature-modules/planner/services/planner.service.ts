@@ -30,4 +30,9 @@ export class PlannerService {
   optimizePlanner(touristId: number): Observable<OptimizationResult> {
     return this.http.post<OptimizationResult>(`${environment.apiHost}planner/${touristId}/optimize`, {});
   }
+
+  generatePlan(touristId: number): Observable<Planner> {
+    return this.http.post<Planner>(`${environment.apiHost}planner/${touristId}/generate`, {});
+  }
+
 }

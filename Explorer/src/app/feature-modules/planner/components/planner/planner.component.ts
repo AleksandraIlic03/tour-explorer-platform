@@ -11,6 +11,8 @@ import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { addMinutesToTime } from 'src/app/shared/utils/time';
 import { PlannerDay } from '../../model/planner-day.model';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
+import { MatDialog } from '@angular/material/dialog';
+import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 
 @Component({
   selector: 'app-planner',
@@ -36,7 +38,7 @@ export class PlannerComponent implements OnInit {
   private moveAction$ = new Subject<{date: string, tourId: number, start: string, end: string, duration: number, prevDate: string, blockId: number, transportType: 'Walking' | 'Bicycle' | 'Car'}>();
   private rescheduleAction$ = new Subject<{date: string, blockId: number, start: string, end: string, transportType: 'Walking' | 'Bicycle' | 'Car'}>();
 
-  constructor(private plannerService: PlannerService, private tourService: TourDisplayService, private authService: AuthService, private toastService: ToastService) {}
+  constructor(private plannerService: PlannerService, private tourService: TourDisplayService, private authService: AuthService, private toastService: ToastService, private dialog: MatDialog) {}
 
   ngOnInit(): void {
     this.touristId = this.authService.user$.value.id;
@@ -361,4 +363,56 @@ export class PlannerComponent implements OnInit {
       next: (updatedDay) => this.updateDayInPlanner(updatedDay)
     });
   }
+
+  confirmOverwrite(): void {
+    const dialogRef = this.dialog.open(ConfirmDialogComponent, {
+      width: '400px',
+      data: {
+        title: 'Overwrite Planner?',
+        message: 'This will overwrite your current plan. Do you want to continue?'
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.generatePlanner();
+      }
+    });
+  }
+
+  onGenerate(): void {
+    if (!this.planner) return;
+
+    const hasExistingPlan =
+      this.planner.days.some(d => d.timeBlocks && d.timeBlocks.length > 0);
+
+    if (hasExistingPlan) {
+      this.confirmOverwrite();
+    } else {
+      this.generatePlanner();
+    }
+  }
+
+
+  private generatePlanner(): void {
+    this.plannerService.generatePlan(this.touristId).subscribe({
+      next: (planner) => {
+        this.planner = this.mapToursIntoPlanner(planner, this.tours);
+
+        this.blockById.clear();
+        this.planner.days.forEach(d =>
+          d.timeBlocks.forEach(b => this.blockById.set(b.id, b))
+        );
+
+        this.refreshMonth();
+        this.toastService.success('Plan generated successfully');
+      },
+      error: () => {
+        this.toastService.error('Failed to generate plan');
+        this.loadPlanner();
+      }
+    });
+  }
+
+
 }
