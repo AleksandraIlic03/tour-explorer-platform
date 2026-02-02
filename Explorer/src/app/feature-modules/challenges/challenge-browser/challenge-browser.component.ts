@@ -99,11 +99,12 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     },
     {
       image: 'assets/images/manuals/challenges2.png',
-      text: 'Move to a challenge location. When you are close enough, you will be able to start the challenge.'
+      text: 'Click on a challenge marker to see details like experience points and description.'
     },
     {
       image: 'assets/images/manuals/challenges3.png',
-      text: 'Click on a challenge marker to see details like experience points and description.'
+      
+      text: 'Move to a challenge location. When you are close enough, you will be able to start the challenge.'
     },
     {
       image: 'assets/images/manuals/challenges4.png',
