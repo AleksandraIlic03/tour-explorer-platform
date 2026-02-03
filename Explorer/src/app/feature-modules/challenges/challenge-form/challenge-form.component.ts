@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Challenge, ChallengeStatus, ChallengeType } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
@@ -35,7 +35,9 @@ export class ChallengeFormComponent implements OnInit {
   types = [
     { value: ChallengeType.Social, label: 'Social' },
     { value: ChallengeType.Location, label: 'Location' },
-    { value: ChallengeType.Misc, label: 'Miscellaneous' }
+    { value: ChallengeType.Misc, label: 'Miscellaneous' },
+    { value: ChallengeType.TimeBased, label: 'Time-Based' },
+    { value: ChallengeType.Community, label: 'Community' }
   ];
 
   constructor(
@@ -56,7 +58,9 @@ export class ChallengeFormComponent implements OnInit {
       status: [ChallengeStatus.Draft, Validators.required],
       type: [ChallengeType.Location, Validators.required],
       requiredParticipants: [null],
-      radiusInMeters: [null]
+      radiusInMeters: [null],
+      endChallenge: [null],
+      dailyParticipantLimit: [null, [Validators.required, Validators.min(1)]]
     });
 
     this.challengeForm.get('latitude')?.valueChanges.subscribe(() => {
@@ -160,7 +164,46 @@ export class ChallengeFormComponent implements OnInit {
     if (type !== ChallengeType.Location) {
       this.removeImage();
     }
+
+    const endChallengeDateControl = this.challengeForm.get('endChallenge');
+    const dailyParticipantLimitControl = this.challengeForm.get('dailyParticipantLimit');
+
+    if (type === ChallengeType.TimeBased) {
+      endChallengeDateControl?.setValidators([Validators.required, this.futureDateValidator()]);
+    } else {
+      endChallengeDateControl?.clearValidators();
+      endChallengeDateControl?.setValue(null);
+    }
+    endChallengeDateControl?.updateValueAndValidity();
+
+    if (type === ChallengeType.Community) {
+      dailyParticipantLimitControl?.setValidators([Validators.required, Validators.min(1)]);
+    } else {
+      dailyParticipantLimitControl?.clearValidators();
+      dailyParticipantLimitControl?.setValue(null);
+    }
+    dailyParticipantLimitControl?.updateValueAndValidity();
   }
+
+
+
+  futureDateValidator(): any {
+    return (control: FormControl) => {
+      const value = control.value;
+      if (!value) return null;
+
+      const selectedDate = new Date(value);
+      if (isNaN(selectedDate.getTime())) return { invalidDate: true };
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      return selectedDate < today ? { pastDate: true } : null;
+    };
+  }
+
+  
+
 
   removeImage(): void {
     this.imagePreview = undefined;
@@ -278,7 +321,26 @@ onReject(): void {
         requiredParticipants: null,
         radiusInMeters: null
       });
+    } if (currentType === ChallengeType.TimeBased) {
+      const endDate = this.challengeForm.get('endChallenge')?.value;
+      if (!endDate) {
+        alert('End date is required for Time-Based challenges.');
+        return;
+      }
+      if (new Date(endDate) < new Date(new Date().setHours(0,0,0,0))) {
+        alert('End date cannot be in the past.');
+        return;
+      }
     }
+    else if (currentType === ChallengeType.Community) {
+      this.challengeForm.get('dailyParticipantLimit')?.setValidators([Validators.required, Validators.min(1)]);
+    } else {
+      this.challengeForm.get('dailyParticipantLimit')?.clearValidators();
+      this.challengeForm.get('dailyParticipantLimit')?.setValue(null);
+    }
+    this.challengeForm.get('dailyParticipantLimit')?.updateValueAndValidity();
+
+
 
     // Check if image is required but missing
     if (this.isImageRequired() && !this.selectedFile && !this.existingImageUrl) {
@@ -289,7 +351,7 @@ onReject(): void {
     const formData = new FormData();
     
     // Add all form fields with PascalCase for backend DTO
-    const formValue = this.challengeForm.value;
+    const formValue = this.challengeForm.getRawValue();
     
     // Map frontend camelCase to backend PascalCase
     const fieldMapping: { [key: string]: string } = {
@@ -301,7 +363,9 @@ onReject(): void {
       'status': 'Status',
       'type': 'Type',
       'requiredParticipants': 'RequiredParticipants',
-      'radiusInMeters': 'RadiusInMeters'
+      'radiusInMeters': 'RadiusInMeters',
+      'endChallenge': 'EndChallenge',
+      'dailyParticipantLimit': 'DailyParticipantLimit'
     };
 
     Object.keys(formValue).forEach(key => {
@@ -309,6 +373,12 @@ onReject(): void {
       const backendKey = fieldMapping[key] || key;
       if (value !== null && value !== undefined) {
         let stringValue = value.toString();
+        if (value instanceof Date) {
+          stringValue = value.toISOString();
+        } else {
+          stringValue = value.toString();
+        }
+
         // Replace dot with comma for decimal numbers (European format)
         if (key === 'latitude' || key === 'longitude') {
           //stringValue = stringValue.replace('.', ',');
@@ -387,5 +457,10 @@ onReject(): void {
       return { latitude: lat, longitude: lng };
     }
     return undefined;
+  }
+
+  get showPending(): boolean {
+    // Prikazuje pending samo ako je izazov Pending i trenutno je admin
+    return this.isPending && !this.isTourist;
   }
 }

@@ -110,7 +110,9 @@ export class ChallengeListComponent implements OnInit {
     const labels: { [key in ChallengeType]: string } = {
       [ChallengeType.Social]: 'Social',
       [ChallengeType.Location]: 'Location',
-      [ChallengeType.Misc]: 'Miscellaneous'
+      [ChallengeType.Misc]: 'Miscellaneous',
+      [ChallengeType.TimeBased]: 'Time Based',
+      [ChallengeType.Community]: 'Community'
     };
     return labels[type];
   }

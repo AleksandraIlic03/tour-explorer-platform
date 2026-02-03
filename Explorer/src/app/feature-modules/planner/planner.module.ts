@@ -13,6 +13,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 import { MatIconModule } from '@angular/material/icon';
 import { NotesComponent } from './components/notes/notes.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
+import { ConfirmDialogComponent } from './components/confirm-dialog/confirm-dialog.component';
 
 @NgModule({
   declarations: [
@@ -22,7 +23,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
     WeekCalendarComponent,
     DayCalendarComponent,
     TourDragListComponent,
-    NotesComponent
+    NotesComponent,
+    ConfirmDialogComponent
   ],
   imports: [
     CommonModule,
