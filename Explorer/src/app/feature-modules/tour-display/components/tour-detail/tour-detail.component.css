@@ -105,6 +105,89 @@
   border-color: rgba(255, 255, 255, 0.5) !important;
 }
 
+.equipment-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.equipment-empty-block {
+  color: var(--text-dark);
+}
+
+.equipment-list {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.equipment-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid var(--primary-color);
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--text-dark);
+  font-size: 13px;
+  min-height: 34px;
+  position: relative;
+  transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+  transform: translateY(-2px) !important;
+}
+
+.equipment-item .equipment-name {
+  font-weight: 500;
+  color: var(--text-dark);
+  line-height: 1;
+}
+
+.equipment-item.optional {
+  background: rgba(15,23,42,0.03);
+  color: rgba(15,23,42,0.85);
+}
+
+.equipment-item.required {
+  background: linear-gradient(135deg, rgba(16,185,129,0.06), rgba(6,95,89,0.04));
+  border: 1px solid var(--primary-color);
+  color: var(--text-dark);
+}
+
+.equipment-divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(15,23,42,0.06);
+  margin: 18px 0;
+  border-radius: 1px;
+}
+
+.equipment-flag {
+  font-size: 11px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.06);
+  display: inline-block;
+}
+
+.equipment-flag.required {
+  background: rgba(220,38,38,0.12);
+  color: #7a1717;
+  border-color: rgba(220,38,38,0.2);
+}
+
+.equipment-flag.optional {
+  background: rgba(59,130,246,0.12);
+  color: #0f172a;
+  border: 1px solid var(--primary-color);
+}
+
 .tour-content {
   padding: 32px;
 }

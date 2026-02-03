@@ -23,7 +23,11 @@ export class OrderItemCardComponent {
 
   removeFromCart(event: MouseEvent): void {
     event.stopPropagation();
-    this.cartService.removeFromCart(this.touristId, this.tour.tourId).subscribe({
+    const recipientId = this.tour.isGift && this.tour.giftRecipients && this.tour.giftRecipients.length > 0
+      ? this.tour.giftRecipients[0].id
+      : undefined;
+
+    this.cartService.removeFromCart(this.touristId, this.tour.tourId, recipientId).subscribe({
       next: () => { this.cartUpdated.emit(); }
     });
   }

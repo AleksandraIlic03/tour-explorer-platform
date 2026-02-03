@@ -7,15 +7,16 @@
                 Sign in
             </button>
             
-            <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')"
-                mat-icon-button
-                [routerLink]="['ratings']"
-                matTooltip="Ratings">
+            <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" mat-icon-button [routerLink]="['ratings']" matTooltip="My App Rating">
                 <mat-icon>star</mat-icon>
             </button>
 
             <xp-notification-bell *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')" matTooltip="My notifications"></xp-notification-bell>
-
+            
+            <button *ngIf="user && user.role == 'tourist'" mat-icon-button class="planner-button" [routerLink]="['planner']" matTooltip="My Planner">
+                <mat-icon>date_range</mat-icon>
+            </button>
+            
             <xp-wallet *ngIf="user && (user.role === 'tourist' || user.role === 'author')" matTooltip="My Wallet"></xp-wallet>
 
             <button *ngIf="user && user.role == 'tourist'" mat-icon-button class="cart-button" (click)="toggleShoppingCart()" matTooltip="My Cart">
@@ -31,6 +32,10 @@
             <button mat-menu-item [routerLink]="['/profile']" *ngIf="user && user.username !== '' && (user.role === 'tourist' || user.role === 'author')">
                 <mat-icon>person</mat-icon>
                 Profile
+            </button>
+            <button mat-menu-item [routerLink]="['/premium']" *ngIf="user && (user.role === 'author' || user.role === 'tourist')">
+                <mat-icon class="premium-icon">diamond</mat-icon>
+                Premium
             </button>
             <button mat-menu-item [routerLink]="['tourist/preferences']" *ngIf="user && user.role === 'tourist'">
                 <mat-icon>style</mat-icon>

@@ -5,6 +5,13 @@
     <button mat-icon-button class="purchase-manual-button" (click)="openBuyManual()" matTooltip="Purchase instructions">
       <mat-icon>help</mat-icon>
     </button>
+    <div class="header-buttons">
+      <div class="spin-wheel-btn-wrapper">
+        <button *ngIf="isPremiumUser && user?.role === 'tourist'" mat-mdc-raised-button color="accent" class="spin-wheel-button" (click)="openSpinWheel()">
+          Spin the Wheel
+        </button>
+      </div>
+    </div>
   </div>
 
   <div class="tour-filter-tabs">

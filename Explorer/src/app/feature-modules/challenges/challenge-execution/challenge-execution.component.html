@@ -50,7 +50,7 @@
           <span class="label">Experience Points</span>
           <span class="value xp">
             <mat-icon>stars</mat-icon>
-            {{ challenge.experiencePoints }} XP
+            {{ challenge.experiencePoints }} XP <span *ngIf="isPremium" class="xp-multiplier">x2</span>
           </span>
         </div>
       </div>

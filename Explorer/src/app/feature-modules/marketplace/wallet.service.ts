@@ -24,6 +24,11 @@ export class WalletService {
     return this.http.get<Wallet>(`${this.baseUrl}/${touristId}`);
   }
 
+  // Author wallet endpoint (backend: GET api/tourist/wallet/author/{userId})
+  getAuthorWallet(userId: number): Observable<Wallet> {
+    return this.http.get<Wallet>(`${this.baseUrl}/author/${userId}`);
+  }
+
   notifyWalletUpdate(): void {
     this.walletUpdateSubject.next();
   }

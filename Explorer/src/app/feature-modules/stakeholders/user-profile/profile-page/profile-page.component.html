@@ -85,10 +85,35 @@
     </div>
   </div>
 
+  <div class="streak-section" *ngIf="!publicView && profile && profile.streak">
+    <h2>Activity Streak</h2>
+    <div class="streak-content">
+      <div class="streak-main">
+        <div class="streak-flame">
+          <span class="streak-number">{{ profile.streak.currentStreak }}</span>
+        </div>
+        <div class="streak-info">
+          <p class="streak-label">Current Streak</p>
+          <p class="streak-date">Started on: {{ profile.streak.startDate | date:'mediumDate' }}</p>
+        </div>
+      </div>
+      
+      <div class="streak-record">
+        <label>Personal Best:</label>
+        <div class="record-badge">
+          <span>{{ profile.streak.longestStreak }} days</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
   <div class="statistics-container">
     <div class="statistics-section" *ngIf="statistics">
       <h2>Tour Statistics</h2>
-      <div class="stats-grid">
+      
+      <!-- Tourist Statistics -->
+      <div class="stats-grid" *ngIf="isTouristStatistics(statistics)">
         <div class="stat-item">
           <label>Purchased Tours:</label>
           <p>{{ statistics.purchasedToursCount }}</p>
@@ -106,9 +131,50 @@
           <p>{{ statistics.mostCommonTag }}</p>
         </div>
       </div>
+
+      <!-- Author Statistics -->
+      <div class="stats-grid" *ngIf="isAuthorStatistics(statistics)">
+        <div class="stat-item">
+          <label>Published Tours:</label>
+          <p>{{ statistics.publishedToursCount }}</p>
+        </div>
+        <div class="stat-item">
+          <label>Sold Tours:</label>
+          <p>{{ statistics.soldToursCount }}</p>
+        </div>
+        <div class="stat-item" *ngIf="statistics.averageRating">
+          <label>Average Rating:</label>
+          <p>{{ statistics.averageRating | number:'1.1-1' }} ⭐</p>
+        </div>
+        <div class="stat-item" *ngIf="statistics.totalReviews">
+          <label>Total Reviews:</label>
+          <p>{{ statistics.totalReviews }}</p>
+        </div>
+      </div>
     </div>
 
     <div class="error-message" *ngIf="errorMessage">
       <p>{{ errorMessage }}</p>
     </div>
   </div>
+
+
+  <!-- Badges Section -->
+  <div class="badges-section" *ngIf="badges && badges.length > 0">
+    <div class="badges-header">
+      <h2>Badges</h2>
+      <button mat-raised-button color="primary" (click)="openBadgeBrowser()" class="view-all-button">
+        <mat-icon>emoji_events</mat-icon>
+        View All Badges
+      </button>
+    </div>
+    <div class="badges-container">
+      <div class="badge-item" *ngFor="let badge of badges" [title]="badge.description">
+        <img [src]="getBadgeImageUrl(badge)" [alt]="badge.name" class="badge-image">
+        <span class="badge-name">{{ badge.name }}</span>
+      </div>
+    </div>
+  </div>
+  
+</div>
+

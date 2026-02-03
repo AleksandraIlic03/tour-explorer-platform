@@ -18,6 +18,13 @@
     font-size: 0.9em;
 }
 
+.item-name mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    margin-bottom: -2px;
+}
+
 .item-pricing span {
     justify-content: flex-end;
     text-align: right;
@@ -81,6 +88,7 @@
 
 .item-name:hover {
     color: var(--primary-color);
+    cursor: pointer;
 }
 
 .item-desc {
@@ -95,4 +103,5 @@
 
 .item-remove:hover {
     color: var(--primary-color);
+    cursor: pointer;
 }

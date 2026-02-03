@@ -1,0 +1,14 @@
+mat-selection-list { max-height: 300px; overflow: auto; display: block; }
+
+[mat-dialog-actions] {
+	display: flex;
+	justify-content: center;
+	gap: 12px;
+	padding: 16px 24px;
+}
+
+mat-list-option { padding: 12px 8px; }
+
+mat-form-field { margin-top: 8px; }
+
+textarea[matInput] { min-height: 80px; }

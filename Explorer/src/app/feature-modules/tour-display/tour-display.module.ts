@@ -13,9 +13,12 @@ import { KeyPointDetailComponent } from './components/keypoint-detail/keypoint-d
 import { MarketplaceModule } from '../marketplace/marketplace.module';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { SorterComponent } from './components/sorter/sorter.component';
+import { SpinWheelComponent } from './components/spin-wheel/spin-wheel.component';
+import { SpinWheelModalComponent } from './components/spin-wheel-modal/spin-wheel-modal.component';
 
 const routes: Routes = [
   { path: '', component: TourListComponent },
+  { path: 'spin-wheel', component: SpinWheelComponent },
   { path: ':id', component: TourDetailComponent },
   { path: ':tourId/keypoints/:keyPointId', component: KeyPointDetailComponent }
 ];
@@ -25,7 +28,9 @@ const routes: Routes = [
     TourListComponent,
     TourDetailComponent,
     KeyPointDetailComponent,
-    SorterComponent
+    SorterComponent,
+    SpinWheelComponent,
+    SpinWheelModalComponent
   ],
   imports: [
     CommonModule,
