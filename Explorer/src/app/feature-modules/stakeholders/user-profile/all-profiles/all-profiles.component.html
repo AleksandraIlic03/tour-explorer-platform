@@ -26,7 +26,7 @@
 
           <td class="name-cell">
             <a [routerLink]="['/profile', profile.id]" [queryParams]="{ publicView: true }" class="name-link">
-              {{ profile.name }} {{ profile.surname }}
+              <span class="premium-user">{{ profile.name }} {{ profile.surname }}</span>
             </a>
           </td>
 
