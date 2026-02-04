@@ -308,3 +308,40 @@ a:hover {
 .streak-toast .mat-mdc-snack-bar-action button:hover .mdc-button__label {
   color: #ffffff !important;
 }
+
+.mat-mdc-tab-labels {
+  height: 40px !important;
+}
+
+.mat-mdc-tab {
+  height: 40px !important;
+  min-height: 40px !important;
+  font-family: var(--font) !important;
+}
+
+.mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
+.mdc-tab-indicator__content.mdc-tab-indicator__content--underline {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.mat-mdc-tab:hover .mdc-tab__ripple::before {
+  background-color: rgba(81, 171, 187, 0.1) !important;
+  opacity: 1 !important;
+}
+
+.mat-mdc-tab:active {
+  background-color: rgba(81, 171, 187, 0.101) !important;
+}
+
+.mat-mdc-tab:active .mat-ripple {
+  background-color: transparent !important;
+}
+
+.mat-mdc-tab:active .mat-mdc-tab-ripple {
+  opacity: 0 !important;
+}
+
+.mat-mdc-tab .mat-ripple-element {
+  display: none !important;
+}
