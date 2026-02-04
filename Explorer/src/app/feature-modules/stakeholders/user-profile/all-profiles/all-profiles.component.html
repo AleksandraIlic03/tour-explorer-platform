@@ -1,7 +1,7 @@
 <div class="profile-list-container">
   <div class="profiles-header">
-    <h1>Send message</h1>
-    <p>Find other users and visit their profiles to start a conversation.</p>
+    <h1>Private Messages</h1>
+    <p>Find other users and visit their profiles to start a conversation</p>
   </div>
 
   <mat-tab-group
@@ -9,7 +9,7 @@
     mat-stretch-tabs
     [selectedIndex]="tabIndex"
     (selectedIndexChange)="onTabChange($event)">
-    <mat-tab label="Following"></mat-tab>
+    <mat-tab label="Conversations"></mat-tab>
     <mat-tab label="All users"></mat-tab>
   </mat-tab-group>
 
@@ -21,16 +21,16 @@
   <!-- Zajednička tabela za oba taba; sadržaj zavisi od toga šta TS učita -->
   <div class="profiles-table" *ngIf="!isLoading && profiles.length > 0">
     <table>
-      <thead>
+      <thead *ngIf="tabIndex == 1">
         <tr>
           <th>Profile</th>
           <th>Full name</th>
-          <th>{{ tabIndex === 0 ? 'Last message' : 'Email' }}</th>
+          <th>Email</th>
         </tr>
       </thead>
 
       <tbody>
-        <tr *ngFor="let profile of profiles">
+        <tr *ngFor="let profile of profiles" [routerLink]="tabIndex == 0 ? ['/stakeholders/messages', profile.id] : null" [class.active]="tabIndex == 0">
           <td>
             <img
               [src]="getProfileImage(profile) || 'assets/images/default-avatar.jpg'"
@@ -40,18 +40,7 @@
           </td>
 
           <td class="name-cell">
-            <!-- Following: direktno u chat -->
-            <a *ngIf="tabIndex === 0"
-               [routerLink]="['/stakeholders/messages', profile.id]"
-               class="name-link">
-              {{ profile.name }} {{ profile.surname }}
-            </a>
-
-            <!-- All users: na public profil -->
-            <a *ngIf="tabIndex === 1"
-               [routerLink]="['/profile', profile.id]"
-               [queryParams]="{ publicView: true }"
-               class="name-link">
+            <a [routerLink]="['/profile', profile.id]" [queryParams]="{ publicView: true }" class="name-link">
               {{ profile.name }} {{ profile.surname }}
             </a>
           </td>

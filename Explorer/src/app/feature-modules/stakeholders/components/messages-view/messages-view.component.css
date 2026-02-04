@@ -10,6 +10,7 @@
   box-shadow: var(--shadow);
   overflow: hidden;
   font-family: var(--font);
+  border: 2px solid var(--border-light);
 }
 
 /* Header */
