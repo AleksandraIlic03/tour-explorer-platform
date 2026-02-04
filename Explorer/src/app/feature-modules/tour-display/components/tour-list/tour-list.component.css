@@ -80,6 +80,7 @@
   gap: 12px;
   margin: 16px 0;
   justify-content: flex-start;
+  align-items: center;
 }
 
 .tour-filter-tabs button {
@@ -149,4 +150,13 @@
   top: 0;
   right: 0;
   color: var(--text-dark);
+}
+
+.tour-search-wrapper {
+  margin: 16px 0 24px;
+}
+
+.tour-filter-tabs button mat-icon {
+  font-size: 24px;
+  vertical-align: middle;
 }

@@ -15,6 +15,7 @@ import { SharedModule } from 'src/app/shared/shared.module';
 import { SorterComponent } from './components/sorter/sorter.component';
 import { SpinWheelComponent } from './components/spin-wheel/spin-wheel.component';
 import { SpinWheelModalComponent } from './components/spin-wheel-modal/spin-wheel-modal.component';
+import { TourSearchModule } from '../tour-search/tour-search.module';
 
 const routes: Routes = [
   { path: '', component: TourListComponent },
@@ -41,7 +42,8 @@ const routes: Routes = [
     RouterModule.forChild(routes),
     MarketplaceModule,
     SharedModule,
-    MatMenuModule
+    MatMenuModule,
+    TourSearchModule
   ]
 })
 export class TourDisplayModule { }

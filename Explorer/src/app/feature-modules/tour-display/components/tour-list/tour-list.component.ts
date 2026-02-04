@@ -31,7 +31,7 @@ export class TourListComponent implements OnInit {
 
     // Always show button, but check backend each time modal opens
     wheelAvailabilityChecked = false;
-
+    showSearch = false;
 
   constructor(
     private tourService: TourDisplayService, 
@@ -142,6 +142,9 @@ export class TourListComponent implements OnInit {
       });
   }
 
+  toggleSearch(): void {
+    this.showSearch = !this.showSearch;
+  }
 }
 
 

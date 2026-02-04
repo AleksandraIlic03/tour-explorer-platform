@@ -5,6 +5,7 @@
     <button mat-icon-button class="purchase-manual-button" (click)="openBuyManual()" matTooltip="Purchase instructions">
       <mat-icon>help</mat-icon>
     </button>
+
     <div class="header-buttons">
       <div class="spin-wheel-btn-wrapper">
         <button *ngIf="isPremiumUser && user?.role === 'tourist'" mat-mdc-raised-button color="accent" class="spin-wheel-button" (click)="openSpinWheel()">
@@ -15,11 +16,22 @@
   </div>
 
   <div class="tour-filter-tabs">
+
+      <button mat-mdc-button [class.active]="showSearch" (click)="toggleSearch()">
+        <mat-icon>search</mat-icon>
+        Search
+      </button>
+
+
       <app-sorter (sortChange)="setSort($event)"></app-sorter>
       <button mat-mdc-button [class.active]="tourFilter==='ALL'" (click)="setFilter('ALL')">All</button>
       <button mat-mdc-button [class.active]="tourFilter==='SALE'" (click)="setFilter('SALE')">On Sale</button>
   </div>
-  
+
+  <div *ngIf="showSearch" class="tour-search-wrapper">
+    <xp-tour-search></xp-tour-search>
+  </div>
+
   <div class="tour-list">
     <app-tour-card *ngFor="let tour of filteredTours" [tour]="tour" (saleChecked)="onSaleChecked($event)"></app-tour-card>
   </div>
