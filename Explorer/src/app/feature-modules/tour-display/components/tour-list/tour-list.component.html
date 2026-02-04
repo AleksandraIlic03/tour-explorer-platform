@@ -2,27 +2,37 @@
   <div class="tour-list-header">
     <h1>Available Tours</h1>
     <p>Discover amazing tours for your next adventure</p>
-    <div class="header-buttons">
-      <button mat-mdc-raised-button color="primary" class="purchase-manual-button" (click)="openBuyManual()">Purchase manual</button>
-      <div class="spin-wheel-btn-wrapper">
-        <button *ngIf="isPremiumUser && user?.role === 'tourist'" mat-mdc-raised-button color="accent" class="spin-wheel-button" (click)="openSpinWheel()">
-          Spin the Wheel
-        </button>
-      </div>
+
+    <div class="icon-buttons">
+      <button *ngIf="isPremiumUser && user?.role === 'tourist'" mat-icon-button (click)="openSpinWheel()" matTooltip="Spin the wheel">
+        <mat-icon >attractions</mat-icon>
+      </button>
+      <button mat-icon-button (click)="openBuyManual()" matTooltip="Purchase instructions">
+        <mat-icon>help</mat-icon>
+      </button>
     </div>
   </div>
 
   <div class="tour-filter-tabs">
+      <button *ngIf="!showSearchResults" mat-raised-button color="primary" class="search-button" (click)="toggleSearch()">
+        <mat-icon>search</mat-icon>
+        Search Tours
+      </button>
+      <button *ngIf="showSearchResults" mat-raised-button color="accent" class="search-button" (click)="resetSearch()">
+        <mat-icon>clear_all</mat-icon>
+        Clear Search
+      </button>
+
       <app-sorter (sortChange)="setSort($event)"></app-sorter>
       <button mat-mdc-button [class.active]="tourFilter==='ALL'" (click)="setFilter('ALL')">All</button>
       <button mat-mdc-button [class.active]="tourFilter==='SALE'" (click)="setFilter('SALE')">On Sale</button>
   </div>
-  
+
   <div class="tour-list">
     <app-tour-card *ngFor="let tour of filteredTours" [tour]="tour" (saleChecked)="onSaleChecked($event)"></app-tour-card>
   </div>
   
-  <div class="tour-list-empty" *ngIf="tours.length === 0">
+  <div class="tour-list-empty" *ngIf="filteredTours.length === 0">
     <mat-icon>explore</mat-icon>
     <h3>No tours available</h3>
     <p>Check back later for new adventures</p>

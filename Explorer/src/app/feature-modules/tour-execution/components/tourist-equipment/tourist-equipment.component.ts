@@ -3,6 +3,7 @@ import { TouristEquipmentService } from '../../services/tourist-equipment.servic
 import { Equipment } from '../../../administration/models/equipment.model';
 import { TouristEquipment } from '../../models/tourist-equipment.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-tourist-equipment',
@@ -14,7 +15,7 @@ export class TouristEquipmentComponent implements OnInit {
   allEquipment: Equipment[] = [];
   myEquipment: TouristEquipment[] = [];
 
-  constructor(private service: TouristEquipmentService) { }
+  constructor(private service: TouristEquipmentService, private toastService: ToastService) { }
 
   ngOnInit(): void {
     this.loadData();
@@ -25,8 +26,7 @@ export class TouristEquipmentComponent implements OnInit {
       next: (result: PagedResults<Equipment>) => {
         this.allEquipment = result.results;
         this.getMyEquipment();
-      },
-      error: (err: any) => {}
+      }
     });
   }
 
@@ -34,8 +34,7 @@ export class TouristEquipmentComponent implements OnInit {
     this.service.getOwnedEquipment().subscribe({
       next: (result: PagedResults<TouristEquipment>) => {
         this.myEquipment = result.results;
-      },
-      error: (err: any) => {}
+      }
     });
   }
 
@@ -49,7 +48,7 @@ export class TouristEquipmentComponent implements OnInit {
       next: () => {
         this.getMyEquipment();
       },
-      error: (err: any) => alert("Error adding equipment: " + err.error)
+      error: () => this.toastService.error("Error adding equipment")
     });
   }
 
@@ -58,7 +57,7 @@ export class TouristEquipmentComponent implements OnInit {
       next: () => {
         this.getMyEquipment();
       },
-      error: (err: any) => alert("Error deleting equipment: " + err.error)
+      error: () => this.toastService.error("Error deleting equipment")
     });
   }
 }

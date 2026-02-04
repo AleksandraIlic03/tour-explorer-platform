@@ -1,7 +1,7 @@
 <div class="tour-requests-container">
   <div class="header">
-    <h1>Tour requests</h1>
-    <p>Review and respond to requests from tourists.</p>
+    <h1>Tour Requests</h1>
+    <p>Review and respond to requests from tourists</p>
   </div>
 
   <div class="loading-wrapper" *ngIf="isLoading">
@@ -53,8 +53,10 @@
     </table>
   </div>
 
-  <div class="no-data" *ngIf="!isLoading && requests.length === 0">
-    <p>No tour requests at the moment.</p>
+  <div class="tour-request-empty" *ngIf="requests.length === 0">
+    <mat-icon>explore_off</mat-icon>
+    <h3>No Requests Found</h3>
+    <p>There are no tour requests at the moment</p>
   </div>
 
   <div class="paginator-wrapper" *ngIf="!isLoading && totalCount > 0">
@@ -65,9 +67,5 @@
       [pageSizeOptions]="[5, 10, 20]"
       (page)="onPageChange($event)">
     </mat-paginator>
-  </div>
-
-  <div class="error-message" *ngIf="errorMessage">
-    {{ errorMessage }}
   </div>
 </div>

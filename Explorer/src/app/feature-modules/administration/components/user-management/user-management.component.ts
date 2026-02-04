@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Router } from '@angular/router';
 import { AdministrationService } from '../../services/administration.service';
-import { UserDto, CreateUserDto } from '../../models/user.model';
+import { UserDto } from '../../models/user.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-user-management',
@@ -10,20 +11,12 @@ import { UserDto, CreateUserDto } from '../../models/user.model';
 })
 export class UserManagementComponent {
   users: UserDto[] = [];
-  createForm: FormGroup;
-  showCreateForm = false;
 
   constructor(
     private adminService: AdministrationService,
-    private fb: FormBuilder
-  ) {
-    this.createForm = this.fb.group({
-      username: ['', Validators.required],
-      password: ['', Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      role: ['', Validators.required]
-    });
-  }
+    private router: Router,
+    private toastService: ToastService
+  ) {}
 
   ngOnInit(): void {
     this.getUsers();
@@ -36,47 +29,43 @@ export class UserManagementComponent {
           this.users = result;
         } else if (result.results) {
           this.users = result.results;
-        } else {
         }
       },
-      error: () => {}
-    });
-  }
-
-  onCreateUser(): void {
-    if (this.createForm.invalid) return;
-
-    const newUser: CreateUserDto = this.createForm.value;
-    this.adminService.createUser(newUser).subscribe({
-      next: () => {
-        this.getUsers();
-        this.createForm.reset({ role: 'Administrator' });
-      },
-      error: (err) => alert('Error: ' + err.error)
+      error: () => {
+        this.toastService.error('Failed to load users');
+      }
     });
   }
 
   onBlockUser(user: UserDto): void {
     if (!confirm(`Are you sure you want to block ${user.username}?`)) return;
 
-    this.adminService.blockUser(user.id).subscribe(() => {
-      user.isActive = false;
+    this.adminService.blockUser(user.id).subscribe({
+      next: () => {
+        user.isActive = false;
+        this.toastService.success(`User ${user.username} has been blocked`);
+      },
+      error: () => {
+        this.toastService.error('Failed to block user');
+      }
     });
   }
 
   onUnblockUser(user: UserDto): void {
     if(!confirm(`Are you sure you want to unblock ${user.username}?`)) return;
 
-    this.adminService.unblockUser(user.id).subscribe(() => {
-      user.isActive = true;
+    this.adminService.unblockUser(user.id).subscribe({
+      next: () => {
+        user.isActive = true;
+        this.toastService.success(`User ${user.username} has been unblocked`);
+      },
+      error: () => {
+        this.toastService.error('Failed to unblock user');
+      }
     });
   }
 
-  toggleCreateForm(): void {
-  this.showCreateForm = !this.showCreateForm;
-
-  if (!this.showCreateForm) {
-    this.createForm.reset({ role: 'Author' });
+  onAddClicked(): void {
+    this.router.navigate(['/users/new']);
   }
-}
 }

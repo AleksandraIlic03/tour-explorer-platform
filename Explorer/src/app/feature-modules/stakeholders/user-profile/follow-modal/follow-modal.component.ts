@@ -69,7 +69,7 @@ export class FollowModalComponent implements OnInit, OnDestroy {
   onFollowClick(targetProfileId: number): void {
     this.followService.follow(this.userId, targetProfileId).subscribe({
       next: () => this.followMap.delete(targetProfileId),
-      error: (err) => console.log(err)
+      error: (err) => console.error(err)
     });
   }
 

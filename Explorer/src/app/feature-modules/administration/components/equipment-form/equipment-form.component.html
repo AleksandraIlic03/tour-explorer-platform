@@ -1,18 +1,54 @@
-<form [formGroup]="equipmentForm">
-    <div>
-        <mat-form-field>
-            <mat-label>Name</mat-label>
-            <input matInput formControlName="name" type="text"/>
+<div class="equipment-form-container">
+  <div class="back-button-container">
+    <button mat-button routerLink="/equipment" matTooltip="Back to equipment">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Equipment
+    </button>
+  </div>
+
+  <div class="equipment-form-header">
+    <h2>{{ shouldEdit ? 'Edit Equipment' : 'Add New Equipment' }}</h2>
+    <p>{{ shouldEdit ? 'Update equipment information' : 'Fill in the details to create new equipment' }}</p>
+  </div>
+
+  <form [formGroup]="equipmentForm" class="equipment-form-content">
+    <div class="form-section">
+      <h3>Equipment Details</h3>
+      <div class="form-fields">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" type="text" placeholder="Enter equipment name"/>
+          <mat-error *ngIf="equipmentForm.controls.name.hasError('required')">
+            Name is required
+          </mat-error>
         </mat-form-field>
-        <mat-form-field>
+
+        <mat-form-field appearance="outline">
           <mat-label>Description</mat-label>
-          <textarea matInput
-          cdkTextareaAutosize
-          cdkAutosizeMinRows="1"
-          formControlName="description"
-          cdkAutosizeMaxRows="5"></textarea>
+          <textarea 
+            matInput
+            cdkTextareaAutosize
+            cdkAutosizeMinRows="3"
+            formControlName="description"
+            cdkAutosizeMaxRows="5"
+            placeholder="Enter equipment description"></textarea>
+          <mat-error *ngIf="equipmentForm.controls.description.hasError('required')">
+            Description is required
+          </mat-error>
         </mat-form-field>
-    <button *ngIf="!shouldEdit" color="primary" type="submit" (click)="addEquipment()" mat-raised-button>Done</button>
-    <button *ngIf="shouldEdit" color="primary" type="submit" (click)="updateEquipment()" mat-raised-button>Done</button>
+      </div>
     </div>
-</form>
+
+    <div class="form-actions">
+      <button mat-button type="button" routerLink="/equipment" matTooltip="Cancel">
+        Cancel
+      </button>
+      <button mat-raised-button color="primary" type="submit" 
+        (click)="shouldEdit ? updateEquipment() : addEquipment()"
+        [matTooltip]="shouldEdit ? 'Update equipment' : 'Create equipment'">
+        <mat-icon>{{shouldEdit ? 'save' : 'add'}}</mat-icon>
+        {{shouldEdit ? 'Update Equipment' : 'Create Equipment'}}
+      </button>
+    </div>
+  </form>
+</div>

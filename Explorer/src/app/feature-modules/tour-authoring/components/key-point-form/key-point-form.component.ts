@@ -111,7 +111,6 @@ export class KeyPointFormComponent implements OnChanges {
             latitude: formValue.latitude!,
             longitude: formValue.longitude!
           };
-          console.log('Latitude:', formValue.latitude, 'Longitude:', formValue.longitude);
           tourLength = await this.mapComponent.getTourLength(newLocation);
         } catch (error) {
           // Silently ignore routing errors - tour length will be null

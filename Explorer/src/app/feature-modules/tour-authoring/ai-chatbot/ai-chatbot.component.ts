@@ -3,7 +3,6 @@ import { AiChatbotService, ChatMessage } from '../../tour-execution/services/ai-
 import { Tour } from '../models/tour.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { KeyPoint } from '../models/key-point.model';
-import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
 

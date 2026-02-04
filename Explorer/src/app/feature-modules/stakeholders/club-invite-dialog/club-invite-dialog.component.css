@@ -3,15 +3,90 @@
   max-width: 600px;
 }
 
-.loading, .error, .empty {
-  padding: 20px;
+/* Loading State */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
   text-align: center;
 }
 
-.error {
-  color: #d32f2f;
+.loading-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: var(--primary-color);
+  margin-bottom: 16px;
+  animation: spin 2s linear infinite;
 }
 
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-state p {
+  color: var(--text-medium);
+  margin: 0;
+}
+
+/* Error State */
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.error-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: var(--error-color);
+  margin-bottom: 16px;
+}
+
+.error-state p {
+  color: var(--error-color);
+  margin: 0;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.empty-state mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  opacity: 0.5;
+  color: var(--text-medium);
+  margin-bottom: 16px;
+}
+
+.empty-state h3 {
+  font-size: 1.3rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin: 0 0 8px 0;
+}
+
+.empty-state p {
+  color: var(--text-medium);
+  margin: 0;
+}
+
+/* Tourist List */
 .tourist-list {
   max-height: 400px;
   overflow-y: auto;
@@ -21,12 +96,26 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 12px;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--border-color);
+  transition: all 0.2s ease;
 }
 
 .tourist-item:hover {
-  background-color: #f5f5f5;
+  background-color: var(--background-color);
+}
+
+.tourist-item:last-child {
+  border-bottom: none;
+}
+
+.tourist-avatar {
+  color: var(--primary-color);
+  opacity: 0.7;
+  font-size: 32px;
+  width: 32px;
+  height: 32px;
 }
 
 .tourist-info {
@@ -36,10 +125,37 @@
 .tourist-name {
   font-weight: 500;
   font-size: 16px;
+  color: var(--text-dark);
   margin-bottom: 4px;
 }
 
 .tourist-username {
-  color: #666;
+  color: var(--text-medium);
   font-size: 14px;
+}
+
+.tourist-item button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.tourist-item button mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+/* Dialog Actions */
+mat-dialog-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+mat-dialog-actions button mat-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
 }

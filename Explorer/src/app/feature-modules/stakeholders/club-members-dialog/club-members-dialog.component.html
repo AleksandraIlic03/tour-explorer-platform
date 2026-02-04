@@ -1,32 +1,48 @@
 <h2 mat-dialog-title>Club Members</h2>
 
 <mat-dialog-content>
-  <div *ngIf="loading" class="loading">
+  <div *ngIf="loading" class="loading-state">
+    <mat-icon>hourglass_empty</mat-icon>
     <p>Loading members...</p>
   </div>
 
-  <div *ngIf="error" class="error">
+  <div *ngIf="error" class="error-state">
+    <mat-icon>error_outline</mat-icon>
     <p>{{ error }}</p>
   </div>
 
-  <div *ngIf="!loading && !error && members.length === 0" class="empty">
-    <p>No members yet. Invite tourists to join your club!</p>
+  <div *ngIf="!loading && !error && members.length === 0" class="empty-state">
+    <mat-icon>people_outline</mat-icon>
+    <h3>No Members Yet</h3>
+    <p>Invite tourists to join your club!</p>
   </div>
 
   <div *ngIf="!loading && !error && members.length > 0" class="members-list">
     <div *ngIf="clubClosed" class="closed-info">
-      <p>The club is closed — members cannot be removed.</p>
+      <mat-icon>info</mat-icon>
+      <span>The club is closed — members cannot be removed</span>
     </div>
     <div *ngFor="let member of members" class="member-item">
+      <mat-icon class="member-avatar">person</mat-icon>
       <div class="member-info">
         <span class="member-name">{{ member.name }} {{ member.surname }}</span>
         <span class="member-username">@{{ member.username }}</span>
       </div>
-      <button class="remove-btn" (click)="removeMember(member)" title="Remove member" [disabled]="clubClosed">✕</button>
+      <button 
+        mat-icon-button 
+        (click)="removeMember(member)" 
+        matTooltip="Remove member" 
+        [disabled]="clubClosed"
+        class="remove-btn">
+        <mat-icon>person_remove</mat-icon>
+      </button>
     </div>
   </div>
 </mat-dialog-content>
 
 <mat-dialog-actions align="end">
-  <button mat-button (click)="close()">Close</button>
+  <button mat-button (click)="close()">
+    <mat-icon>close</mat-icon>
+    Close
+  </button>
 </mat-dialog-actions>

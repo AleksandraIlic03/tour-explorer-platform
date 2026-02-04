@@ -16,33 +16,36 @@
       </div>
   </mat-list>
 
-  <div class="drawer-coupon">
-    <ng-container *ngIf="(cart?.items?.length ?? 0) > 0">
-      
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Coupon code</mat-label>
-        <input
-          matInput
-          [(ngModel)]="couponCode"
-          placeholder="Enter coupon code" />
-      </mat-form-field>
-    
-      <button
-        mat-stroked-button
-        color="primary"
-        class="apply-coupon-button"
-        [disabled]="!couponCode || isApplyingCoupon"
-        (click)="applyCoupon()">
-        Apply coupon
-      </button>
-    
-    </ng-container>
-  </div>
-
   <div color="primary" class="drawer-footer">
+    <div class="drawer-coupon">
+      <ng-container *ngIf="(cart?.items?.length ?? 0) > 0">
+        <div class="coupon-input-group">
+          <mat-form-field appearance="outline" class="coupon-field">
+            <mat-label>Coupon code</mat-label>
+            <input
+              matInput
+              [(ngModel)]="couponCode"
+              placeholder="Enter code" />
+          </mat-form-field>
+        
+          <button
+            mat-stroked-button
+            color="primary"
+            class="apply-coupon-button"
+            [disabled]="!couponCode || isApplyingCoupon"
+            (click)="applyCoupon()">
+            Apply
+          </button>
+        </div>
+      </ng-container>
+    </div>
+
     <div class="pricing">
       <span>Total:</span>
-      <div class="total-price">{{ cart?.total | currency:'USD':'symbol':'1.0-2' }}</div>
+      <div class="total-price">
+        {{ cart?.total | number:'1.0-2' }}
+        <mat-icon>fiber_smart_record</mat-icon>
+      </div>
     </div>
     <button mat-raised-button color="accent" class="checkout-button" [disabled]="cart?.items?.length === 0" (click)="checkout()">Checkout</button>
   </div>

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TourAuthoringService } from '../../services/tour-authoring.service';
 import { Tour } from '../../models/tour.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-tour-edit',
@@ -16,14 +17,12 @@ export class TourEditComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
-    private service: TourAuthoringService
+    private service: TourAuthoringService,
+    private toastService: ToastService
   ) {}
 
   ngOnInit(): void {
     const tourId = this.route.snapshot.params['id'];
-    
-    // Get author ID from route or localStorage/auth service
-    // For now, using a placeholder - adjust based on your auth implementation
     this.authorId = parseInt(localStorage.getItem('userId') || '0');
     
     if (tourId) {
@@ -40,8 +39,8 @@ export class TourEditComponent implements OnInit {
         this.authorId = tour.authorId;
         this.isLoading = false;
       },
-      error: (err) => {
-        alert('Error loading tour');
+      error: () => {
+        this.toastService.error('Error loading tour');
         this.router.navigate(['/tours']);
       }
     });
@@ -49,7 +48,6 @@ export class TourEditComponent implements OnInit {
 
   onTourUpdated(tour: Tour): void {
     this.tour = tour;
-    // Optionally show success message
   }
 
   onCancel(): void {

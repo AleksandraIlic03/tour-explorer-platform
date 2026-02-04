@@ -1,4 +1,10 @@
 <div class="comments-container">
+  <div class="back-button-container">
+      <button mat-button (click)="goBack()" class="back-button">
+          <mat-icon>arrow_back</mat-icon>
+          Back to Problems
+      </button>
+  </div>
 
   <!-- Problem Details Section -->
   <div class="problem-details-card" *ngIf="problem">
@@ -93,7 +99,8 @@
       </div>
     </div>
 
-    <button class="btn-submit" (click)="setDeadline()">Set Deadline</button>
+    <!-- <button class="btn-submit" (click)="setDeadline()">Set Deadline</button> -->
+     <button mat-stroked-button color="primary" (click)="setDeadline()">Set Deadline</button>
     <div *ngIf="isDeadlineInvalid && (deadlineDate || deadlineHour !== undefined || deadlineMinute !== undefined)" class="deadline-error">
       Deadline cannot be in the past.
     </div>
@@ -135,5 +142,5 @@
   
   <h3 class="add-comment-title">Add a comment</h3>
   <textarea [(ngModel)]="newComment" placeholder="Write a comment..."></textarea>
-  <button class="btn-primary" (click)="addComment()">Submit</button>
+  <button mat-stroked-button color="primary" class="add-comment-btn" (click)="addComment()">Submit</button>
 </div>

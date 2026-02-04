@@ -66,5 +66,14 @@ export class ProfileService {
     );
   }
 
+  getFollowingProfiles(page: number = 1, pageSize: number = 10): Observable<PagedResults<ProfileDto>> {
+    let params = new HttpParams()
+      .set('page', page.toString())
+      .set('pageSize', pageSize.toString());
 
+    return this.http.get<PagedResults<ProfileDto>>(
+      `${this.baseUrl}/following`,
+      { params }
+    );
+  }
 }

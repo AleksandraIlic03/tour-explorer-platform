@@ -1,103 +1,66 @@
-<div id="user-management">
-
-  <p>User Management</p>
-  <hr />
-
-  <div id="user-management-content">
-    
-    <!-- TABLE -->
-    <div class="user-table">
-      <table *ngIf="users.length > 0">
-        <thead>
-          <tr>
-            <th>Username</th>
-            <th>Email</th>
-            <th>Role</th>
-            <th>Status</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let user of users" style="cursor: default;">
-            <td>
-              <a [routerLink]="['/profile', user.id]" [queryParams]="{ publicView: true }" class="username-link">
-                {{ user.username }}
-              </a>
-            </td>
-
-            <td>{{ user.email }}</td>
-            <td>{{ user.role | titlecase }}</td>
-            <td>
-              <span
-                class="status"
-                [class.active]="user.isActive"
-                [class.blocked]="!user.isActive">
-                {{ user.isActive ? 'Active' : 'Blocked' }}
-              </span>
-            </td>
-            <td>
-              <button
-                *ngIf="user.role?.toLowerCase() !== 'administrator' && user.isActive"
-                mat-icon-button
-                color="warn"
-                (click)="onBlockUser(user)">
-                <mat-icon>block</mat-icon>
-              </button>
-              <button
-                *ngIf="user.role?.toLowerCase() !== 'administrator' && !user.isActive"
-                mat-icon-button
-                color="primary"
-                (click)="onUnblockUser(user)">
-                <mat-icon>lock_open</mat-icon>
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+<div class="user-management-container">
+  <div class="user-management-header">
+    <div>
+      <h1>User Management</h1>
+      <p>Manage system users and their access</p>
     </div>
+    <button mat-raised-button color="primary" (click)="onAddClicked()" matTooltip="Add new user">
+      <mat-icon>person_add</mat-icon>
+      Add User
+    </button>
+  </div>
 
-    <!-- RIGHT PANEL (ADD USER FORM) -->
-    <div class="right-panel">
-      <button
-        mat-raised-button
-        color="primary"
-        (click)="toggleCreateForm()"
-        style="margin-bottom: 10px;">
-        <mat-icon>{{ showCreateForm ? 'close' : 'person_add' }}</mat-icon>
-        {{ showCreateForm ? 'Cancel' : 'Add new user' }}
-      </button>
+  <div class="user-management-content">
+    <table *ngIf="users.length > 0">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>
+            <a [routerLink]="['/profile', user.id]" [queryParams]="{ publicView: true }" class="username-link">
+              {{ user.username }}
+            </a>
+          </td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role | titlecase }}</td>
+          <td>
+            <span class="status-pill" [class.active]="user.isActive" [class.blocked]="!user.isActive">
+              {{ user.isActive ? 'Active' : 'Blocked' }}
+            </span>
+          </td>
+          <td>
+            <button
+              *ngIf="user.role?.toLowerCase() !== 'administrator' && user.isActive"
+              mat-icon-button
+              color="accent"
+              (click)="onBlockUser(user)"
+              matTooltip="Block user">
+              <mat-icon>block</mat-icon>
+            </button>
+            <button
+              *ngIf="user.role?.toLowerCase() !== 'administrator' && !user.isActive"
+              mat-icon-button
+              color="primary"
+              (click)="onUnblockUser(user)"
+              matTooltip="Unblock user">
+              <mat-icon>lock_open</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
 
-      <div class="user-form" *ngIf="showCreateForm">
-        <form [formGroup]="createForm" (ngSubmit)="onCreateUser()">
-          <mat-form-field appearance="outline">
-            <mat-label>Username</mat-label>
-            <input matInput formControlName="username">
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Password</mat-label>
-            <input matInput type="password" formControlName="password">
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Email</mat-label>
-            <input matInput formControlName="email">
-          </mat-form-field>
-
-          <mat-form-field appearance="outline">
-            <mat-label>Role</mat-label>
-            <mat-select formControlName="role">
-              <mat-option value="Administrator">Administrator</mat-option>
-              <mat-option value="Author">Author</mat-option>
-            </mat-select>
-          </mat-form-field>
-
-          <button mat-raised-button color="primary" type="submit" [disabled]="createForm.invalid">
-            Create user
-          </button>
-        </form>
-      </div>
+    <div *ngIf="!users || users.length === 0" class="user-empty">
+      <mat-icon>people</mat-icon>
+      <h3>No users yet</h3>
+      <p>Add your first user to get started</p>
     </div>
-
   </div>
 </div>

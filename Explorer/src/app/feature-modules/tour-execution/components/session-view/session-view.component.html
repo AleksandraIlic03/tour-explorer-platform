@@ -6,7 +6,7 @@
       (keypointClicked)="onKeypointClicked($event)">
     </app-map>
 
-    <button mat-mdc-raised-button color="primary" class="tourexe-manual-button" (click)="openTourExeManual()">Tour execution manual</button>
+    <button class="tourexe-manual-button" (click)="openTourExeManual()" matTooltip="Tour execution instructions">?</button>
 
     <app-keypoint-info *ngIf="selectedKeypoint" [keypoint]="selectedKeypoint" (closed)="selectedKeypoint = undefined">
     </app-keypoint-info>

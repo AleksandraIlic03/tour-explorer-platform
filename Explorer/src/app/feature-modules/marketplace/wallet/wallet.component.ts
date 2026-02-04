@@ -107,8 +107,12 @@ export class WalletComponent implements OnInit {
     this.isOpen = false;
   }
 
+  get badgeBalance(): string {
+    if (this.balance > 99) return '99+';
+    return Number(this.balance).toFixed(1).replace(/\.?0+$/, '');
+  }
+
   openTransactions(event: Event): void {
-    // prevent routerLink default behavior and close the wallet UI first
     event.preventDefault();
     event.stopPropagation();
     this.closeWallet();

@@ -73,6 +73,13 @@
   padding: 4px 12px;
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  transition: none;
+}
+
+.meta-item .value.author:hover {
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
 }
 
 .tour-actions {
@@ -109,12 +116,8 @@
   font-size: 13px;
 }
 
-.equipment-empty {
-  display: inline-block;
-  margin-left: 8px;
-  color: rgba(255,255,255,0.8);
-  font-size: 13px;
-  opacity: 0.9;
+.equipment-empty-block {
+  color: var(--text-dark);
 }
 
 .equipment-list {
@@ -129,66 +132,34 @@
   align-items: center;
   gap: 8px;
   background: #ffffff;
-  border: 1px solid rgba(59,130,246,0.36); /* stronger blue border like buttons */
-  padding: 6px 14px;
-  border-radius: 999px; /* fully rounded */
+  border: 1px solid var(--primary-color);
+  padding: 6px 10px;
+  border-radius: 999px;
   color: var(--text-dark);
   font-size: 13px;
-  min-height: 36px;
-  box-shadow: 0 8px 24px rgba(6,95,89,0.08) !important; /* permanent elevated look */
+  min-height: 34px;
   position: relative;
   transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease;
-  border: 1px solid rgba(59,130,246,0.36) !important; /* permanent blue border for all chips */
-  transform: translateY(-2px) !important; /* keep elevated effect always */
+  transform: translateY(-2px) !important;
 }
 
 .equipment-item .equipment-name {
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-dark);
+  line-height: 1;
 }
 
-.equipment-item {
-  cursor: default;
-}
-
-/* Accent to visually separate required equipment from general tags */
-
-/* Small circular marker for required items */
-.equipment-item.required::before {
-  content: '';
-  position: absolute;
-  left: 8px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  top: 50%;
-  transform: translateY(-50%);
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-  box-shadow: 0 2px 6px rgba(2,6,23,0.12);
-}
-
-/* Optional items: subdued, no accent */
 .equipment-item.optional {
   background: rgba(15,23,42,0.03);
-  border-color: rgba(15,23,42,0.03);
   color: rgba(15,23,42,0.85);
 }
 
-/* Required chips: primary gradient background with light text */
 .equipment-item.required {
   background: linear-gradient(135deg, rgba(16,185,129,0.06), rgba(6,95,89,0.04));
-  border: 1px solid rgba(59,130,246,0.36) !important; /* stronger blue border for required */
+  border: 1px solid var(--primary-color);
   color: var(--text-dark);
 }
 
-.equipment-item:hover {
-  /* keep same visual on hover */
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(6,95,89,0.08);
-  border-color: rgba(59,130,246,0.44);
-}
-
-/* Divider separating equipment from tags/other sections */
 .equipment-divider {
   height: 1px;
   width: 100%;
@@ -212,9 +183,9 @@
 }
 
 .equipment-flag.optional {
-  background: rgba(59,130,246,0.12); /* transparent blue */
-  color: #0f172a; /* dark text for contrast */
-  border-color: rgba(59,130,246,0.18);
+  background: rgba(59,130,246,0.12);
+  color: #0f172a;
+  border: 1px solid var(--primary-color);
 }
 
 .tour-content {
@@ -244,10 +215,6 @@
   border-radius: 20px;
   border: 1px solid var(--border-light);
   font-weight: 500;
-}
-
-.tag:hover {
-  border-color: var(--primary-color);
 }
 
 .difficulty-easy {
@@ -283,11 +250,6 @@
   text-align: center;
 }
 
-.info-card:hover {
-  border-color: var(--primary-color);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
 .info-label {
   display: block;
   font-size: 12px;
@@ -307,20 +269,59 @@
 
 .info-pricing {
   display: flex;
-  gap: 2px;
+  gap: 4px;
   justify-content: center;
 }
 
-.info-value.price, .info-value.new-price {
-  color: var(--primary-dark);
+.info-value.price, .info-value.new-price, .info-value.old-price {
+  display: flex !important;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+  justify-content: center;
+  color: var(--primary-color);
   font-size: 22px;
+}
+
+.info-value.price mat-icon, .info-value.new-price mat-icon {
+  font-size: 24px;
+  height: 24px;
+  width: 24px;
+  margin-bottom: 1px;
+}
+
+.info-value.old-price mat-icon {
+  font-size: 0.9rem;
+  height: 0.9rem;
+  width: 0.9rem;
+  margin-top: -0.15rem;
+  overflow: visible;
+}
+
+.strike {
+  position: relative;
+  display: inline-block;
+}
+
+.strike::after {
+  content: "";
+  position: absolute;
+  left: -0.2rem;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: currentColor;
+}
+
+.info-value.old-price span {
+  text-decoration: line-through;
 }
 
 .info-value.old-price {
   color: var(--text-muted);
   font-size: 0.8rem;
-  margin-top: -4px;
-  text-decoration: line-through;
+  align-items: start;
+  gap: 3px;
 }
 
 .keypoints-section {
@@ -541,11 +542,6 @@
   padding: 20px;
   border: 1px solid var(--border-light);
   transition: all 0.2s ease;
-}
-
-.review-card:hover {
-  border-color: var(--primary-color);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
 .review-header {

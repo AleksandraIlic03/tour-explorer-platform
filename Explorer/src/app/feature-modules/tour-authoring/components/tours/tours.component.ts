@@ -69,11 +69,11 @@ export class ToursComponent implements OnInit {
 
     this.service.publishTour(tour.id).subscribe({
       next: () => {
-        this.toastService.success('Tour was successfully published.');
+        this.toastService.success('Tour was successfully published');
         this.getTours();
       },
       error: (err) => {
-        this.toastService.error('Publishing failed on server. Please try again.');
+        this.toastService.error('Publishing failed on server. Please try again');
       }
     });
   }
@@ -112,19 +112,19 @@ export class ToursComponent implements OnInit {
   private validateTourForPublish(tour: Tour): string[] {
     const errors: string[] = [];
 
-    if (!tour.name || tour.name.trim().length === 0) errors.push('Name is required.');
+    if (!tour.name || tour.name.trim().length === 0) errors.push('Name is required');
 
-    if (!tour.description || tour.description.trim().length === 0) errors.push('Description is required.');
+    if (!tour.description || tour.description.trim().length === 0) errors.push('Description is required');
 
-    if (!tour.difficulty) errors.push('Difficulty is required.');
+    if (!tour.difficulty) errors.push('Difficulty is required');
 
-    if (!tour.tags || tour.tags.length === 0) errors.push('At least one tag is required.');
+    if (!tour.tags || tour.tags.length === 0) errors.push('At least one tag is required');
 
-    if (!tour.keyPoints || tour.keyPoints.length < 2) errors.push('At least 2 key points are required.');
+    if (!tour.keyPoints || tour.keyPoints.length < 2) errors.push('At least 2 key points are required');
 
     const hasDuration = tour.durations && tour.durations.some(d => d.durationMinutes && d.durationMinutes > 0);
 
-    if (!hasDuration) errors.push('At least one duration (walking, bicycle or car) must be defined.');
+    if (!hasDuration) errors.push('At least one duration (walking, bicycle or car) must be defined');
 
     return errors;
   }

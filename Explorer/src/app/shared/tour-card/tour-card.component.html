@@ -7,13 +7,11 @@
   </ng-container>
   <div class="tour-card-header">
 
-
     <img *ngIf="isTourWithThumbnail(tour)" [src]="getThumbnailUrl()" alt="{{ tour.name }}" class="tour-thumbnail">
 
     <div *ngIf="!isTourWithThumbnail(tour)" class="tour-thumbnail-placeholder">
       <span>🏞️</span>
     </div>
-    
 
     <div class="tour-authoring" *ngIf="authorTours">
       <div class="tour-status-container">
@@ -45,10 +43,12 @@
       </div>
     </div>
 
-    <h3>{{ tour.name }}</h3>
+    <h3 class="tour-name">{{ tour.name }}</h3>
     <p class="tour-description">{{ tour.description || 'No description available' }}</p>
 
     <ng-container *ngIf="!authorTours && isTourDisplay(tour)">
+      <a [routerLink]="['/profile', tour.authorId]" [queryParams]="{ publicView: true }" class="name-link">{{ tour.author }}</a>
+      
       <div class="tour-rating" *ngIf="tour.averageRating !== null && tour.averageRating !== undefined">
         <span class="star-rating">
           <span *ngFor="let filled of getStarArray(tour.averageRating)" [class.filled]="filled">★</span>
@@ -64,11 +64,20 @@
 
   <div class="tour-footer">
     <div class="tour-pricing" *ngIf="price?.discountPercentage != 0 && price?.basePrice != 0; else regularPrice">
-      <div class="old-tour-price">{{ price?.basePrice | currency:'USD':'symbol':'1.0-2' }}</div>
-      <div class="new-tour-price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</div>
+      <div class="old-tour-price">
+        <span>{{ price?.basePrice | number:'1.0-2' }}</span>
+        <mat-icon class="strike">fiber_smart_record</mat-icon>
+      </div>
+      <div class="new-tour-price">
+        {{ price?.finalPrice | number:'1.0-2' }}
+        <mat-icon>fiber_smart_record</mat-icon>
+      </div>
     </div>
     <ng-template #regularPrice>
-      <div class="tour-price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</div>
+      <div class="tour-price">
+        {{ price?.finalPrice | number:'1.0-2' }}
+        <mat-icon>fiber_smart_record</mat-icon>
+      </div>
     </ng-template>
     <div class="tour-difficulty {{tour.difficulty.toLowerCase()}}">
       {{ tour.difficulty }}

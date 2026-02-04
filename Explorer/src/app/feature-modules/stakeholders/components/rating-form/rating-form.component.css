@@ -1,43 +1,54 @@
 .rating-form-card {
-  background: #ffffff;
-  border: 2px solid #51abbb;
-  border-radius: 12px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
   padding: 24px;
   margin-bottom: 24px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  position: relative;
+  box-shadow: var(--shadow);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .form-header {
-  margin-bottom: 16px;
-  text-align: center;
+  margin-bottom: 24px;
 }
 
-.edit-badge {
-  display: inline-block;
-  background: rgba(81, 171, 187, 0.1);
-  color: var(--primary-dark);
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 16px;
-  font-weight: 700;
-  border: 2px solid var(--primary-color);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+
+.header-content h3 {
+  margin: 0;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.edit-icon {
+  color: var(--primary-color);
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
 }
 
 .stars-section {
   text-align: center;
   margin-bottom: 24px;
-  padding: 20px;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-  border-radius: 8px;
+  padding: 24px;
+  background: var(--subheader-bg);
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
 }
 
 .stars-label {
   display: block;
-  font-size: 18px;
+  font-size: 1rem;
   font-weight: 600;
-  color: #333;
+  color: var(--text-dark);
   margin-bottom: 16px;
 }
 
@@ -50,7 +61,9 @@
 
 .star {
   font-size: 48px;
-  color: #ddd;
+  width: 48px;
+  height: 48px;
+  color: var(--text-muted);
   cursor: pointer;
   transition: all 0.2s ease;
   user-select: none;
@@ -58,95 +71,44 @@
 
 .star.filled,
 .star.hovered {
-  color: #ffd700;
+  color: #ffc107;
   transform: scale(1.1);
-  text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
 }
 
 .star:hover {
-  transform: scale(1.2);
+  transform: scale(1.15);
 }
 
 .rating-text {
-  font-size: 24px;
-  font-weight: 700;
-  color: #51abbb;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--primary-color);
   margin-top: 8px;
 }
 
 .comment-section {
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
-.comment-section label {
-  display: block;
-  font-size: 16px;
-  font-weight: 600;
-  color: #555;
-  margin-bottom: 8px;
-}
-
-.comment-section textarea {
+.full-width {
   width: 100%;
-  padding: 12px;
-  border: 2px solid #ddd;
-  border-radius: 8px;
-  font-size: 14px;
-  font-family: inherit;
-  resize: vertical;
-  transition: border-color 0.3s;
-}
-
-.comment-section textarea:focus {
-  outline: none;
-  border-color: #51abbb;
-  box-shadow: 0 0 0 3px rgba(81, 171, 187, 0.1);
 }
 
 .form-actions {
   display: flex;
   gap: 12px;
   justify-content: center;
+  align-items: center;
 }
 
-.btn-submit,
-.btn-cancel {
-  padding: 14px 40px;
-  border: none;
-  border-radius: 8px;
-  font-size: 18px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.3s;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  min-width: 180px;
+.form-actions button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.btn-submit {
-  background: linear-gradient(135deg, #51abbb 0%, #3d8a97 100%);
-  color: white;
-  box-shadow: 0 4px 15px rgba(81, 171, 187, 0.4);
-}
-
-.btn-submit:hover {
-  background: linear-gradient(135deg, #3d8a97 0%, #2c6b75 100%);
-  transform: translateY(-3px);
-  box-shadow: 0 6px 20px rgba(81, 171, 187, 0.6);
-}
-
-.btn-submit:active {
-  transform: translateY(-1px);
-}
-
-.btn-cancel {
-  background: #f8f9fa;
-  color: #666;
-  border: 2px solid #ddd;
-}
-
-.btn-cancel:hover {
-  background: #e9ecef;
-  border-color: #999;
-  transform: translateY(-2px);
+.form-actions button mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
 }
