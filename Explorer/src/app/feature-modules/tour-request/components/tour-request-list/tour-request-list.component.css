@@ -125,9 +125,12 @@ tbody tr:hover {
   border: 2px dashed var(--border-light);
   display: flex;
   flex-direction: column;
+  flex: 1;
+  height: 100%;
   align-items: center;
-  margin-top: 24px;
+  justify-content: center;
 }
+
 .tour-request-empty mat-icon {
   font-size: 64px;
   width: 64px;
@@ -135,4 +138,17 @@ tbody tr:hover {
   color: var(--text-medium);
   opacity: 0.5;
   margin-bottom: 16px;
+}
+
+.tour-request-empty h3 {
+  color: var(--text-dark);
+  font-size: 1.5rem;
+  margin: 0 0 8px 0;
+  font-weight: 400;
+}
+
+.tour-request-empty p {
+  color: var(--text-medium);
+  margin: 0;
+  font-size: 1rem;
 }

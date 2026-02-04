@@ -2,6 +2,7 @@
   <div class="tour-request-header">
     <div>
       <h1>My Tour Requests</h1>
+      <p>Request a custom tour tailored to your interests and preferences</p>
     </div>
     <button mat-raised-button color="primary" (click)="createNew()">
       <mat-icon>add</mat-icon>
@@ -59,6 +60,6 @@
   <div class="tour-request-empty" *ngIf="requests.length === 0">
     <mat-icon>explore_off</mat-icon>
     <h3>No Requests Found</h3>
-    <p>You haven't created any tour requests yet.</p>
+    <p>You haven't created any tour requests yet</p>
   </div>
 </div>
