@@ -80,12 +80,4 @@
   <button *ngIf="user && (user.role === 'tourist' || user.role === 'administrator' || user.role === 'author')" color="primary" mat-raised-button
     [routerLink]="['tour-problem']">Reports</button>
 
-  <!-- TODO: Move -->
-
-  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
-    [routerLink]="['tours/search']">Tour Search</button>
-
-  <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" mat-raised-button color="primary" [routerLink]="['/send-message']">
-    Send Message
-  </button>
 </mat-toolbar>

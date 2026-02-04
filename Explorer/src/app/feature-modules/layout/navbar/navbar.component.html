@@ -16,6 +16,10 @@
             <button *ngIf="user && user.role == 'tourist'" mat-icon-button class="planner-button" [routerLink]="['planner']" matTooltip="My Planner">
                 <mat-icon>date_range</mat-icon>
             </button>
+
+            <button *ngIf="user && (user.role === 'tourist' || user.role === 'author')" mat-icon-button [routerLink]="['/send-message']" matTooltip="My Messages">
+                <mat-icon>email</mat-icon>
+            </button>
             
             <xp-wallet *ngIf="user && (user.role === 'tourist' || user.role === 'author')" matTooltip="My Wallet"></xp-wallet>
 
