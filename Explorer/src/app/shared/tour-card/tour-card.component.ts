@@ -23,6 +23,7 @@ export class TourCardComponent implements OnChanges {
   @Output() publishTour = new EventEmitter<Tour>();
   @Output() archiveTour = new EventEmitter<Tour>();
   @Output() reactivateTour = new EventEmitter<Tour>();
+  @Output() sponsorTour = new EventEmitter<Tour>();
 
   
  price?: TourPrice;
@@ -71,6 +72,7 @@ export class TourCardComponent implements OnChanges {
   onTourPublish(): void { this.publishTour.emit(this.tour as Tour); }
   onTourArchive(): void { this.archiveTour.emit(this.tour as Tour); }
   onTourReactivate(): void { this.reactivateTour.emit(this.tour as Tour); }
+  onTourSponsor(): void { this.sponsorTour.emit(this.tour as Tour); }
 
   isTourWithThumbnail(tour: Tour | TourDisplay): tour is Tour & { thumbnailPath: string } {
     return (tour as any).thumbnailPath !== undefined;

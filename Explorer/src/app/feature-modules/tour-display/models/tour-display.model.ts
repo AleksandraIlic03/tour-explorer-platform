@@ -43,4 +43,5 @@ export interface TourDisplay {
   averageRating?: number;
   reviews?: (TourReview | ReviewEdit)[];
   thumbnailPath?: string;
+  isSponsored?: boolean;
 }

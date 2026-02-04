@@ -96,6 +96,11 @@ export class ToursComponent implements OnInit {
     });
   }
 
+  onTourSponsor(tour: Tour): void {
+    if (!tour.id) return;
+    this.router.navigate(['/tours', tour.id, 'sponsor']);
+  }
+
   onTourSelected(tour: Tour) {
     this.selectedTour = tour;
   }

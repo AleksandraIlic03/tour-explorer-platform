@@ -21,5 +21,6 @@ export interface Tour {
     durations?: Duration[];
     keyPoints?: KeyPoint[];
     requiredEquipmentIds?: number[];
-    thumbnailPath?: string; 
+    thumbnailPath?: string;
+    isSponsored?: boolean;
 }
