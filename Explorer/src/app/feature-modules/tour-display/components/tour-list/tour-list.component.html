@@ -14,9 +14,13 @@
   </div>
 
   <div class="tour-filter-tabs">
-      <button mat-raised-button color="primary" class="search-button" (click)="toggleSearch()">
+      <button *ngIf="!showSearchResults" mat-raised-button color="primary" class="search-button" (click)="toggleSearch()">
         <mat-icon>search</mat-icon>
         Search Tours
+      </button>
+      <button *ngIf="showSearchResults" mat-raised-button color="accent" class="search-button" (click)="resetSearch()">
+        <mat-icon>clear_all</mat-icon>
+        Clear Search
       </button>
 
       <app-sorter (sortChange)="setSort($event)"></app-sorter>

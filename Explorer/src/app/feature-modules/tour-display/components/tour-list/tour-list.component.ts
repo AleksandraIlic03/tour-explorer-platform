@@ -32,6 +32,7 @@ export class TourListComponent implements OnInit {
     // Always show button, but check backend each time modal opens
     wheelAvailabilityChecked = false;
     showSearch = false;
+    showSearchResults = false;
 
   constructor(
     private tourService: TourDisplayService, 
@@ -147,6 +148,15 @@ export class TourListComponent implements OnInit {
       });
   }
 
+  resetSearch(): void {
+    this.tourService.getAllTours().subscribe(data => {
+      this.tours = data.results;
+      this.showSearchResults = false;
+      this.tourFilter = 'ALL';
+      this.sortOption = 'NONE';
+    });
+  }
+
   toggleSearch(): void {
     const dialogRef = this.dialog.open(TourSearchComponent, {
       width: '95vw',
@@ -160,6 +170,7 @@ export class TourListComponent implements OnInit {
       if (result && result.tours) {
         // Replace current tours with search results
         this.tours = result.tours;
+        this.showSearchResults = true;
         // Reset filters when showing search results
         this.tourFilter = 'ALL';
         this.sortOption = 'NONE';
