@@ -1,0 +1,29 @@
+import { NgModule } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TourRequestListComponent } from 'src/app/feature-modules/tour-request/components/tour-request-list/tour-request-list.component';
+import { TourRequestFormComponent } from 'src/app/feature-modules/tour-request/components/tour-request-form/tour-request-form.component';
+import { MaterialModule } from 'src/app/infrastructure/material/material.module';
+import { ReactiveFormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { SharedModule } from 'src/app/shared/shared.module';
+import { TourAuthoringModule } from 'src/app/feature-modules/tour-authoring/tour-authoring.module';
+
+@NgModule({
+  declarations: [
+    TourRequestListComponent,
+    TourRequestFormComponent
+  ],
+  imports: [
+    CommonModule,
+    MaterialModule,
+    ReactiveFormsModule,
+    RouterModule,
+    SharedModule,
+    TourAuthoringModule
+  ],
+  exports: [
+    TourRequestListComponent,
+    TourRequestFormComponent
+  ]
+})
+export class TourRequestModule { }
