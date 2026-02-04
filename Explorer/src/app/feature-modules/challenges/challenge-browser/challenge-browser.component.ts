@@ -122,12 +122,24 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
 
 
   ngOnDestroy(): void {
+    // Stop timer first
+    this.stopTimer();
+    
+    // Explicitly trigger map cleanup if it exists
+    if (this.mapComponent && this.mapComponent.map) {
+      try {
+        this.mapComponent.map.off();
+        this.mapComponent.map.remove();
+      } catch (e) {
+        console.warn('Error cleaning up map in challenge browser:', e);
+      }
+    }
+    
     // Clean up component state
     this.challenges = [];
     this.selectedChallenge = undefined;
     this.userLocation = undefined;
     this.initialLocation = undefined;
-    this.stopTimer();
   }
 
   startTimer(): void {

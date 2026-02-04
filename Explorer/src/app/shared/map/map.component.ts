@@ -18,7 +18,7 @@ import { Challenge } from 'src/app/feature-modules/challenges/challenge.model';
   styleUrls: ['./map.component.css'],
 })
 export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  private map: any;
+  map: any;
   private originMarker: L.Marker | null = null;
   private destinationMarker: L.Marker | null = null;
   private routeControl: any = null;
