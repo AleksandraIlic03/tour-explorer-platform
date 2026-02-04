@@ -382,6 +382,10 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
         return 'Location';
       case ChallengeType.Misc:
         return 'Miscellaneous';
+      case ChallengeType.TimeBased:
+        return 'Time-Based';
+      case ChallengeType.Community:
+        return 'Community';
       default:
         return 'Unknown';
     }

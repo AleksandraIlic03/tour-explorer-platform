@@ -49,6 +49,24 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
     shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
     shadowSize: [41, 41]
   });
+  
+  nearbyMonumentIcon = L.icon({
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-yellow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    shadowSize: [41, 41]
+  });
+  
+  nearbyFacilityIcon = L.icon({
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    shadowSize: [41, 41]
+  });
 
   userIconWithHalo = L.divIcon({
     className: 'user-marker-wrapper',
@@ -220,7 +238,9 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
 
     if (this.markers && this.markers.length > 0) {
       this.markers.forEach(m => {
-        const marker = L.marker([m.location.latitude, m.location.longitude], { icon: this.basicIcon })
+        // U tour execution modu koristi žutu ikonu za nearby monuments
+        const icon = this.isTourExecution ? this.nearbyMonumentIcon : this.basicIcon;
+        const marker = L.marker([m.location.latitude, m.location.longitude], { icon: icon })
           .addTo(this.map)
           .bindPopup(`<b>${m.name}</b><br>${m.description}`);
         this.displayedMarkers.push(marker);
@@ -242,8 +262,10 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
 
     if (this.facilities && this.facilities.length > 0) {
       this.facilities.forEach(f => {
+        // U tour execution modu koristi crvenu ikonu za nearby facilities
+        const icon = this.isTourExecution ? this.nearbyFacilityIcon : this.basicIcon;
         const typeName = FacilityType[f.type];
-        const marker = L.marker([f.latitude, f.longitude], { icon: this.basicIcon })
+        const marker = L.marker([f.latitude, f.longitude], { icon: icon })
           .addTo(this.map)
           .bindPopup(`<b>${f.name}</b><br>${typeName}`);
         this.displayedMarkers.push(marker);
@@ -265,8 +287,8 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
       });
     }
 
-    // Samo u location picker modu ne centriramo mapu ponovo
-    if (hasMarkers && !this.isLocationPicker) {
+    // Samo u location picker i tour execution modu ne centriramo mapu ponovo
+    if (hasMarkers && !this.isLocationPicker && !this.isTourExecution) {
       this.map.fitBounds(markerBounds, { padding: [50, 50] });
     }
   }

@@ -18,6 +18,7 @@ export class CalendarHeaderComponent {
   @Output() today = new EventEmitter<void>();
   @Output() viewChange = new EventEmitter<CalendarView>();
   @Output() optimize = new EventEmitter<void>();
+  @Output() generate = new EventEmitter<void>();
 
   get title(): string {
     if (this.view === 'month')

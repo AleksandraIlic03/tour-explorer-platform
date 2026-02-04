@@ -40,6 +40,15 @@ export class SubheaderComponent implements OnInit {
   }
 
   checkPremiumStatus(): void {
+    const token = localStorage.getItem('jwt');
+
+  
+    if (!token) {
+      this.isPremiumUser = false;
+      localStorage.removeItem('isPremiumUser');
+      return;
+    }
+
     this.premiumService.getStatus().subscribe({
       next: status => {
         this.isPremiumUser = status;

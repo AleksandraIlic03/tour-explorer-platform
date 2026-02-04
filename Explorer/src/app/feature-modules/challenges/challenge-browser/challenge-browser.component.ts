@@ -8,6 +8,10 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ProfileService } from '../../stakeholders/user-profile/profile.service';
 import { MapComponent } from 'src/app/shared/map/map.component';
 import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
+import { MatDialog } from '@angular/material/dialog';
+import { TourManualModalComponent } from 'src/app/feature-modules/tour-manual/tour-manual-modal/tour-manual-modal.component';
+import { TourDisplayService } from 'src/app/feature-modules/tour-display/services/tour-display.service';
+
 
 @Component({
   selector: 'app-challenge-browser',
@@ -46,7 +50,9 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     private cdr: ChangeDetectorRef,
     private authService: AuthService,
     private profileService: ProfileService,
-    private premiumService: PremiumService
+    private premiumService: PremiumService,
+    private dialog: MatDialog,
+    private tourDisplayService: TourDisplayService
   ) { }
 
   ngOnInit(): void {
@@ -85,7 +91,35 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
       this.loadChallenges();
       this.cdr.detectChanges();
     }, 50);
+
+    this.tourDisplayService.getManualStatus('challengebrowser').subscribe(res => {
+      if (!res.seen) {
+        this.dialog.open(TourManualModalComponent, {
+          data: { slides: this.challengeManualSlides },
+          width: '80%',
+          maxWidth: '900px'
+        });
+
+        this.tourDisplayService.markManualAsSeen('challengebrowser').subscribe();
+      }
+    });
+
   }
+
+    openChallengeManual(): void {
+    this.tourDisplayService.getManualStatus('challengebrowser').subscribe(res => {
+      this.dialog.open(TourManualModalComponent, {
+        data: { slides: this.challengeManualSlides },
+        width: '80%',
+        maxWidth: '900px'
+      });
+
+      if (!res.seen) {
+        this.tourDisplayService.markManualAsSeen('challengebrowser').subscribe();
+      }
+    });
+  }
+
 
   ngOnDestroy(): void {
     // Clean up component state
@@ -165,6 +199,27 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
         return 'star';
     }
   }
+
+  challengeManualSlides = [
+    {
+      image: 'assets/images/manuals/challenges1.png',
+      text: 'Browse available challenges directly on the map. Each marker represents a challenge you can complete.'
+    },
+    {
+      image: 'assets/images/manuals/challenges2.png',
+      text: 'Click on a challenge marker to see details like experience points and description.'
+    },
+    {
+      image: 'assets/images/manuals/challenges3.png',
+      
+      text: 'Move to a challenge location. When you are close enough, you will be able to start the challenge.'
+    },
+    {
+      image: 'assets/images/manuals/challenges4.png',
+      text: 'Start the challenge and earn XP. Premium users earn double XP!'
+    }
+  ];
+
 
   loadChallenges(): void {
     this.challengeService.getAllForTourist().subscribe({

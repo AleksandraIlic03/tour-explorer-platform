@@ -21,6 +21,10 @@
       <span *ngIf="!isOptimizing">Optimize</span>
       <span *ngIf="isOptimizing">Optimizing...</span>
     </button>
+    <button mat-mdc-button (click)="generate.emit()" class="generate-btn">
+       Generate
+    </button>
+
   </div>
 
   <div class="view-switch">

@@ -10,6 +10,10 @@ import { TourDisplayService } from 'src/app/feature-modules/tour-display/service
 import { MatDialog } from '@angular/material/dialog';
 import { TourManualModalComponent } from 'src/app/feature-modules/tour-manual/tour-manual-modal/tour-manual-modal.component';
 import { TourManualSlide } from 'src/app/feature-modules/tour-display/models/tour-manual.model';
+import { MonumentService } from 'src/app/feature-modules/tour-map/services/monument.service';
+import { FacilitiesService } from 'src/app/feature-modules/tour-map/services/facilities.service';
+import { Monument } from 'src/app/feature-modules/administration/models/monument.model';
+import { Facility } from 'src/app/feature-modules/administration/models/facility.model';
 
 @Component({
   selector: 'app-session-view',
@@ -27,6 +31,12 @@ export class SessionViewComponent implements AfterViewInit {
   selectedKeypoint?: KeypointInfo;
   showReviewPrompt = false;
   isChatOpen = false;
+  
+  allMonuments: Monument[] = [];
+  allFacilities: Facility[] = [];
+  nearbyMonuments: Monument[] = [];
+  nearbyFacilities: Facility[] = [];
+  currentUserLocation?: { latitude: number; longitude: number };
 
 
   constructor(
@@ -36,7 +46,9 @@ export class SessionViewComponent implements AfterViewInit {
     private confirmService: ConfirmService,
     private toastService: ToastService,
     private tourDisplayService: TourDisplayService, 
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private monumentService: MonumentService,
+    private facilitiesService: FacilitiesService
   ) { }
 
   ngOnInit(): void {
@@ -46,6 +58,15 @@ export class SessionViewComponent implements AfterViewInit {
         this.startSession();
       }
     });
+    
+    this.monumentService.getAllMonuments().subscribe(monuments => {
+      this.allMonuments = monuments;
+    });
+    
+    this.facilitiesService.getAllFacilities().subscribe(facilities => {
+      this.allFacilities = facilities;
+    });
+    
     this.tourDisplayService.getManualStatus('tourexemanual').subscribe(res => {
       if (!res.seen) {
         this.dialog.open(TourManualModalComponent, {
@@ -84,6 +105,11 @@ export class SessionViewComponent implements AfterViewInit {
 
   onUserMoved(location: { latitude: number; longitude: number }): void {
     if (!this.executionId) return;
+    
+    this.currentUserLocation = location;
+    
+    this.nearbyMonuments = this.filterNearbyItems(this.allMonuments, location, 3000);
+    this.nearbyFacilities = this.filterNearbyFacilities(this.allFacilities, location, 3000);
 
     this.tourService.checkProximity(this.executionId, location).subscribe((res: CheckProximityResult) => {
 
@@ -198,5 +224,46 @@ export class SessionViewComponent implements AfterViewInit {
 
   onChatToggled(isOpen: boolean): void {
     this.isChatOpen = isOpen;
+  }
+  
+
+  private calculateDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
+    const R = 6371000;
+    const dLat = this.toRadians(lat2 - lat1);
+    const dLon = this.toRadians(lon2 - lon1);
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(this.toRadians(lat1)) * Math.cos(this.toRadians(lat2)) *
+      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    return R * c;
+  }
+  
+  private toRadians(degrees: number): number {
+    return degrees * (Math.PI / 180);
+  }
+  
+  private filterNearbyItems(monuments: Monument[], userLocation: { latitude: number; longitude: number }, radiusMeters: number): Monument[] {
+    return monuments.filter(monument => {
+      const distance = this.calculateDistance(
+        userLocation.latitude,
+        userLocation.longitude,
+        monument.location.latitude,
+        monument.location.longitude
+      );
+      return distance <= radiusMeters;
+    });
+  }
+  
+  private filterNearbyFacilities(facilities: Facility[], userLocation: { latitude: number; longitude: number }, radiusMeters: number): Facility[] {
+    return facilities.filter(facility => {
+      const distance = this.calculateDistance(
+        userLocation.latitude,
+        userLocation.longitude,
+        facility.latitude,
+        facility.longitude
+      );
+      return distance <= radiusMeters;
+    });
   }
 }

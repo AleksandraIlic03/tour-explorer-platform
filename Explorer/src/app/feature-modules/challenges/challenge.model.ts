@@ -11,6 +11,8 @@ export interface Challenge {
   radiusInMeters?: number;
   imageUrl?: string;
   createdByTouristId?: number;
+  endChallenge?: Date;
+  dailyParticipantLimit?: number;
 }
 
 export enum ChallengeStatus {
@@ -23,5 +25,7 @@ export enum ChallengeStatus {
 export enum ChallengeType {
   Social = 'Social',
   Location = 'Location',
-  Misc = 'Misc'
+  Misc = 'Misc',
+  TimeBased = 'TimeBased',
+  Community = 'Community'
 }
