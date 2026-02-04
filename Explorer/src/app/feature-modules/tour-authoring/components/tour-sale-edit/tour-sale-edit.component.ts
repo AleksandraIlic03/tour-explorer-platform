@@ -5,6 +5,7 @@ import { TourSale } from '../../models/tour-sale.model';
 import { TourSaleService } from '../../services/tour-sales.service';
 import { Tour } from '../../models/tour.model';
 import { TourAuthoringService } from '../../services/tour-authoring.service';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-tour-sale-edit',
@@ -17,7 +18,7 @@ export class TourSaleEditComponent implements OnInit {
   isLoading: boolean = true;
   tours: Tour[];
 
-  constructor(private service: TourSaleService, private router: Router, private route: ActivatedRoute, private authService: AuthService, private tourService: TourAuthoringService) {}
+  constructor(private service: TourSaleService, private router: Router, private route: ActivatedRoute, private authService: AuthService, private tourService: TourAuthoringService, private toastService: ToastService) {}
 
   ngOnInit(): void {
     const saleId = this.route.snapshot.params['id'];
@@ -38,8 +39,8 @@ export class TourSaleEditComponent implements OnInit {
         this.loadTours(sale.tourIds);
         this.isLoading = false;
       },
-      error: (err) => {
-        alert('Error loading sale');
+      error: () => {
+        this.toastService.error('Error loading sale');
         this.router.navigate(['/tours/sales']);
       }
     });
@@ -47,8 +48,7 @@ export class TourSaleEditComponent implements OnInit {
 
   loadTours(ids: number[]): void {
     this.tourService.getMultipleTours(ids).subscribe({
-      next: (tours) => this.tours = tours,
-      error: () => {}
+      next: (tours) => this.tours = tours
     });
   }
 }

@@ -95,12 +95,12 @@ export class ShoppingCartComponent implements OnInit {
     this.cartService.applyCoupon(this.touristId, this.couponCode.trim()).subscribe({
       next: cart => {
         this.cart = cart;
-        this.toastService.success('Coupon applied successfully.');
+        this.toastService.success('Coupon applied successfully');
         this.couponCode = '';
         this.isApplyingCoupon = false;
       },
       error: err => {
-        this.toastService.error(err?.error ?? 'Invalid or inapplicable coupon.');
+        this.toastService.error(err?.error ?? 'Invalid or inapplicable coupon');
         this.isApplyingCoupon = false;
       }
     });
@@ -118,7 +118,7 @@ export class ShoppingCartComponent implements OnInit {
       next: wallet => {
         if (wallet.balance < this.cart!.total) {
           const need = (this.cart!.total - wallet.balance).toFixed(2);
-          this.toastService.error(`Insufficient AC. You need ${need} AC.`);
+          this.toastService.error(`Insufficient AC. You are missing ${need} AC`);
           return;
         }
 
@@ -153,7 +153,7 @@ export class ShoppingCartComponent implements OnInit {
               }
             });
 
-            this.toastService.info('Purchase successful — new tours added to your collection.');
+            this.toastService.info('Purchase successful — new tours added to your collection');
             this.toggleDrawer();
 
             // clear saved gift recipients
@@ -170,23 +170,15 @@ export class ShoppingCartComponent implements OnInit {
           },
           error: err => {
             const status = err?.status;
-            const backendMsg =
-              err?.error?.message || JSON.stringify(err?.error || '') || err?.message || '';
+            const backendMsg = err?.error?.message || JSON.stringify(err?.error || '') || err?.message || '';
+            const isOwnership = status === 409 || /already (?:has|owns)|already owned|purchase token already exists/i.test(backendMsg);
 
-            const isOwnership =
-              status === 409 ||
-              /already (?:has|owns)|already owned|purchase token already exists/i.test(backendMsg);
-
-            this.toastService.error(
-              isOwnership
-                ? 'User already owns this tour.'
-                : 'Error during purchase. Please try again.'
-            );
+            this.toastService.error(isOwnership ? 'You already own this tour.' : 'Error during purchase. Please try again');
           }
         });
       },
       error: () => {
-        this.toastService.error('Unable to check wallet balance.');
+        this.toastService.error('Unable to check wallet balance');
       }
     });
   }

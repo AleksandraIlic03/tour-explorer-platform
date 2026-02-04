@@ -1,16 +1,21 @@
 import { Component, OnInit } from '@angular/core';
 import { TourDisplayService } from '../../services/tour-display.service';
 import { TourDisplay } from '../../models/tour-display.model';
-
 import { SortOption } from '../sorter/sorter.component';
-
 import { TourManualSlide } from '../../models/tour-manual.model';
 import { MatDialog } from '@angular/material/dialog';
 import { TourManualModalComponent } from 'src/app/feature-modules/tour-manual/tour-manual-modal/tour-manual-modal.component';
 import { SpinWheelModalComponent } from '../spin-wheel-modal/spin-wheel-modal.component';
+import { TourSearchComponent } from 'src/app/feature-modules/tour-search/tour-search.component';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
+import { TourDifficulty } from 'src/app/feature-modules/tour-authoring/models/tour.model';
 
+const difficultyOrder: Record<TourDifficulty, number> = {
+  Easy: 1,
+  Medium: 2,
+  Hard: 3
+};
 
 @Component({
   selector: 'app-tour-list',
@@ -27,11 +32,13 @@ export class TourListComponent implements OnInit {
   showBuyManual = false;
   isPremiumUser = false;
   user: User | undefined;
+
   canSpinWheel = true;
 
     // Always show button, but check backend each time modal opens
     wheelAvailabilityChecked = false;
-
+    showSearch = false;
+    showSearchResults = false;
 
   constructor(
     private tourService: TourDisplayService, 
@@ -50,8 +57,9 @@ export class TourListComponent implements OnInit {
     this.tourService.getAllTours().subscribe(data => {
       this.tours = data.results;
     });
-     this.tourService.getManualStatus('buymanual').subscribe(res => {
-       if (!res.seen) {
+
+    this.tourService.getManualStatus('buymanual').subscribe(res => {
+      if (!res.seen) {
          this.dialog.open(TourManualModalComponent, {
           data: { slides: this.buyManualSlides },
           width: '80%',
@@ -62,7 +70,6 @@ export class TourListComponent implements OnInit {
       }
     });
   }
-
 
   onSaleChecked(event: { tourId: number; discount: number }) {
     this.saleMap.set(event.tourId, event.discount);
@@ -87,6 +94,14 @@ export class TourListComponent implements OnInit {
         return result.sort((a, b) => this.saleMap.get(a.id)! - this.saleMap.get(b.id)!);
       case 'SALE_DESC':
         return result.sort((a, b) => this.saleMap.get(b.id)! - this.saleMap.get(a.id)!);
+      case 'PRICE_ASC':
+        return result.sort((a, b) => a.price - b.price);
+      case 'PRICE_DESC':
+        return result.sort((a, b) => b.price - a.price);
+      case 'DIFF_ASC':
+        return result.sort((a, b) => difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty]);
+      case 'DIFF_DESC':
+        return result.sort((a, b) => difficultyOrder[b.difficulty] - difficultyOrder[a.difficulty]);
       default:
         return result;
     }
@@ -100,6 +115,7 @@ export class TourListComponent implements OnInit {
   ];
   
  openBuyManual(): void { 
+    (document.activeElement as HTMLElement | null)?.blur();
     this.tourService.getManualStatus('buymanual').subscribe(res => { 
       const seen = res.seen; 
       this.dialog.open(TourManualModalComponent, { 
@@ -141,6 +157,35 @@ export class TourListComponent implements OnInit {
       });
   }
 
+  resetSearch(): void {
+    this.tourService.getAllTours().subscribe(data => {
+      this.tours = data.results;
+      this.showSearchResults = false;
+      this.tourFilter = 'ALL';
+      this.sortOption = 'NONE';
+    });
+  }
+
+  toggleSearch(): void {
+    const dialogRef = this.dialog.open(TourSearchComponent, {
+      width: '95vw',
+      maxWidth: '1400px',
+      height: '90vh',
+      panelClass: 'tour-search-dialog',
+      disableClose: false
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && result.tours) {
+        // Replace current tours with search results
+        this.tours = result.tours;
+        this.showSearchResults = true;
+        // Reset filters when showing search results
+        this.tourFilter = 'ALL';
+        this.sortOption = 'NONE';
+      }
+    });
+  }
 }
 
 

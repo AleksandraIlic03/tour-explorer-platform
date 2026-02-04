@@ -122,6 +122,14 @@ export class ChallengeFormComponent implements OnInit {
     });
   }
 
+  goBack(): void {
+    if (this.isTourist) {
+      this.router.navigate(['/tourist/challenges']);
+    } else {
+      this.router.navigate(['/administration/challenges']);
+    }
+  }
+
 
 
 
@@ -344,7 +352,7 @@ onReject(): void {
 
     // Check if image is required but missing
     if (this.isImageRequired() && !this.selectedFile && !this.existingImageUrl) {
-      alert('Image is required for Location type challenges');
+      this.toastService.error('Image is required for Location type challenges');
       return;
     }
 
@@ -412,8 +420,8 @@ onReject(): void {
     request.subscribe({
       next: () => {
         const successMessage = this.isEditMode 
-          ? 'Challenge successfully updated!' 
-          : 'Challenge successfully created!';
+          ? 'Challenge successfully updated' 
+          : 'Challenge successfully created';
         this.toastService.success(successMessage);
         
         const path = this.isTourist ? '/tourist/challenges' : '/administration/challenge';
@@ -421,7 +429,7 @@ onReject(): void {
       },
       error: (err) => {
         console.error('Error saving challenge:', err);
-        this.toastService.error('Error saving challenge. Please try again.');
+        this.toastService.error('Error saving challenge. Please try again');
       }
     });
   }

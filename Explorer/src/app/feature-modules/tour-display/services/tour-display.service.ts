@@ -68,10 +68,6 @@ export class TourDisplayService {
     return this.http.get<{ averageRating: number }>(ratingUrl);
   }
 
-  getUserById(userId: number): Observable<{ id: number, username: string }> {
-    return this.http.get<{ id: number, username: string }>(`${environment.apiHost}users/${userId}`);
-  }
-
   addReview(review: ReviewEdit): Observable<any> {
     return this.http.post(
       `${this.apiUrl1}/${review.tourID}/reviews`,

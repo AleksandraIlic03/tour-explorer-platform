@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { BlogComment } from '../../models/blog-comment.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-comment-form',
@@ -15,6 +16,8 @@ export class CommentFormComponent implements OnChanges {
     text: ''
   };
 
+  constructor(private toastService: ToastService) {}
+
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['comment'] && this.comment) {
       this.formData.text = this.comment.text || '';
@@ -25,7 +28,7 @@ export class CommentFormComponent implements OnChanges {
 
   onSubmit(): void {
     if (!this.formData.text.trim()) {
-      alert('Comment cannot be empty.');
+      this.toastService.error('Comment cannot be empty');
       return;
     }
 

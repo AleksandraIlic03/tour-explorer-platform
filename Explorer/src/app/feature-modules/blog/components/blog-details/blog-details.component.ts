@@ -4,7 +4,7 @@ import { BlogService } from '../../services/blog.service';
 import { BlogPost } from '../../models/blog.model';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
-import { MatSnackBar } from '@angular/material/snack-bar';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-blog-details',
@@ -25,8 +25,8 @@ export class BlogDetailsComponent implements OnInit {
     private route: ActivatedRoute,
     private router: Router,
     private blogService: BlogService,
-    private authService: AuthService
-    , private snackBar: MatSnackBar
+    private authService: AuthService,
+    private toastService: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -55,6 +55,10 @@ export class BlogDetailsComponent implements OnInit {
   });
   }
 
+  goBack(): void {
+    this.router.navigate(['/blog']);
+  }
+
   goToEdit(): void {
     if (this.blog) this.router.navigate(['/blog/edit', this.blog.id]);
   }
@@ -71,11 +75,11 @@ export class BlogDetailsComponent implements OnInit {
         this.blog = updated;
         this.isMyBlog = this.blog.authorId === this.user?.id;
         // show confirmation
-        this.snackBar.open('Blog archived', 'Close', { duration: 3000 });
+        this.toastService.success('Blog archived', 3000);
       },
-      error: (err) => {
+      error: () => {
         this.isArchiving = false;
-        alert('Failed to archive the blog.');
+        this.toastService.error('Failed to archive the blog');
       }
     });
   }
@@ -88,12 +92,12 @@ export class BlogDetailsComponent implements OnInit {
     this.blogService.publishBlog(this.blog.id).subscribe({
       next: (updated) => {
         this.isPublishing = false;
-        this.snackBar.open('Blog published successfully', 'Close', { duration: 3000 });
+        this.toastService.success('Blog published successfully', 3000);
         this.router.navigate(['/blog']);
       },
-      error: (err) => {
+      error: () => {
         this.isPublishing = false;
-        alert('Failed to publish the blog.');
+        this.toastService.error('Failed to publish the blog');
       }
     });
   }

@@ -5,8 +5,14 @@
         <h1>My Tour Preferences</h1>
         <p>Customize your tour experience by setting your preferences</p>
       </div>
-      <button *ngIf="preferences" mat-raised-button color="primary" (click)="onEdit()">Edit Preferences</button>
-      <button *ngIf="!preferences && !loading" mat-raised-button color="primary" (click)="onCreate()">Create Preferences</button>
+      <button *ngIf="preferences" mat-raised-button color="primary" (click)="onEdit()">
+        <mat-icon>edit</mat-icon>
+        Edit Preferences
+      </button>
+      <button *ngIf="!preferences && !loading" mat-raised-button color="primary" (click)="onCreate()">
+        <mat-icon>add</mat-icon>
+        Create Preferences
+      </button>
     </div>
 
     <div *ngIf="loading" class="loading-message">Loading preferences...</div>
@@ -43,7 +49,10 @@
       </div>
       
       <div class="action-buttons">
-        <button mat-raised-button color="accent" (click)="onDelete()">Delete Preferences</button>
+        <button mat-raised-button color="accent" (click)="onDelete()">
+          <mat-icon>delete</mat-icon>
+          Delete Preferences
+        </button>
       </div>
     </div>
   </div>

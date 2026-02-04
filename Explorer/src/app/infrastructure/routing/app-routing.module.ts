@@ -7,10 +7,14 @@ import { AuthGuard } from '../auth/auth.guard';
 
 // Administration
 import { EquipmentComponent } from 'src/app/feature-modules/administration/components/equipment/equipment.component';
+import { EquipmentFormComponent } from 'src/app/feature-modules/administration/components/equipment-form/equipment-form.component';
 import { MonumentComponent } from 'src/app/feature-modules/administration/components/monument/monument.component';
+import { MonumentFormComponent } from 'src/app/feature-modules/administration/components/monument-form/monument-form.component';
 import { UserManagementComponent } from 'src/app/feature-modules/administration/components/user-management/user-management.component';
+import { UserFormComponent } from 'src/app/feature-modules/administration/components/user-form/user-form.component';
 import { RatingsOverviewComponent } from 'src/app/feature-modules/administration/components/ratings-overview/ratings-overview.component';
 import { FacilitiesComponent } from 'src/app/feature-modules/administration/components/facilities/facilities.component';
+import { FacilityFormComponent } from 'src/app/feature-modules/administration/components/facility-form/facility-form.component';
 import { TouristWalletsComponent } from 'src/app/feature-modules/administration/components/tourist-wallets/tourist-wallets.component';
 
 // Stakeholders
@@ -26,6 +30,9 @@ import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/compon
 import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-create/tour-create.component';
 import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/components/session-view/session-view.component';
 import { AuthorAnalyticsComponent } from 'src/app/feature-modules/tour-authoring/components/author-analytics/author-analytics.component';
+import { TourRequestListComponent } from 'src/app/feature-modules/tour-request/components/tour-request-list/tour-request-list.component';
+import { TourRequestFormComponent } from 'src/app/feature-modules/tour-request/components/tour-request-form/tour-request-form.component';
+import { SponsorshipPurchaseComponent } from 'src/app/feature-modules/tour-authoring/components/sponsorship-purchase/sponsorship-purchase.component';
 
 // Notifications
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
@@ -41,6 +48,8 @@ import { CouponComponent } from 'src/app/feature-modules/marketplace/coupon/comp
 import { BundlesComponent } from 'src/app/feature-modules/marketplace/bundles/bundles.component';
 import { WalletTransactionsComponent } from 'src/app/feature-modules/marketplace/wallet/wallet-transactions.component';
 
+// Tour Request
+import { AuthorTourRequestListComponent } from 'src/app/feature-modules/tour-request/components/author-tour-request-list/author-tour-request-list.component';
 // Planner
 import { PlannerComponent } from 'src/app/feature-modules/planner/components/planner/planner.component';
 
@@ -67,10 +76,17 @@ const routes: Routes = [
 
   // Admin
   { path: 'equipment', component: EquipmentComponent, canActivate: [AuthGuard] },
+  { path: 'equipment/new', component: EquipmentFormComponent, canActivate: [AuthGuard] },
+  { path: 'equipment/:id/edit', component: EquipmentFormComponent, canActivate: [AuthGuard] },
   { path: 'monument', component: MonumentComponent, canActivate: [AuthGuard] },
+  { path: 'monument/new', component: MonumentFormComponent, canActivate: [AuthGuard] },
+  { path: 'monument/:id/edit', component: MonumentFormComponent, canActivate: [AuthGuard] },
   { path: 'users', component: UserManagementComponent, canActivate: [AuthGuard] },
+  { path: 'users/new', component: UserFormComponent, canActivate: [AuthGuard] },
   { path: 'admin/ratings', component: RatingsOverviewComponent, canActivate: [AuthGuard] },
   { path: 'facilities', component: FacilitiesComponent, canActivate: [AuthGuard] },
+  { path: 'facilities/new', component: FacilityFormComponent, canActivate: [AuthGuard] },
+  { path: 'facilities/:id/edit', component: FacilityFormComponent, canActivate: [AuthGuard] },
   { path: 'tourist-wallets', component: TouristWalletsComponent, canActivate: [AuthGuard] },
 
   // Challenges (admin and tourist)
@@ -86,6 +102,7 @@ const routes: Routes = [
   { path: 'tours', component: ToursComponent, canActivate: [AuthGuard] },
   { path: 'tours/new', component: TourCreateComponent, canActivate: [AuthGuard] },
   { path: 'tours/:id/edit', component: TourEditComponent, canActivate: [AuthGuard] },
+  { path: 'tours/:id/sponsor', component: SponsorshipPurchaseComponent, canActivate: [AuthGuard] },
 
   { path: 'tours/sales', component: TourSaleComponent, canActivate: [AuthGuard] },
   { path: 'tours/sales/new', component: TourSaleCreateComponent, canActivate: [AuthGuard] },
@@ -93,6 +110,10 @@ const routes: Routes = [
 
   { path: 'tours/search', loadChildren: () => import('src/app/feature-modules/tour-search/tour-search.module').then(m => m.TourSearchModule) },
 
+  { path: 'tour-request', component: TourRequestListComponent, canActivate: [AuthGuard] },
+  { path: 'tour-request/create', component: TourRequestFormComponent, canActivate: [AuthGuard]},
+  { path: 'tour-request/form', component: TourRequestFormComponent, canActivate: [AuthGuard] },
+  { path: 'tour-request/form/:id', component: TourRequestFormComponent, canActivate: [AuthGuard] },
 
   // Tour Map Module
   {
@@ -142,6 +163,8 @@ const routes: Routes = [
   { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { role: 'author' }},
   { path: 'wallet/transactions', component: WalletTransactionsComponent, canActivate: [AuthGuard] },
 
+  // Tour requests
+  { path: 'author/tour-requests', component: AuthorTourRequestListComponent, canActivate: [AuthGuard] },
   // Planner
   { path: 'planner', component: PlannerComponent, canActivate: [AuthGuard]}
 ];

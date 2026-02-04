@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { Location } from '@angular/common';
 import { ClubService } from '../services/club.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { MatDialog } from '@angular/material/dialog';
@@ -7,6 +8,7 @@ import { ClubInviteDialogComponent } from '../club-invite-dialog/club-invite-dia
 import { ClubMembersDialogComponent } from '../club-members-dialog/club-members-dialog.component';
 import { ClubPendingRequestsDialogComponent } from '../club-pending-requests-dialog/club-pending-requests-dialog.component';
 import { ClubInvite } from '../models/club-invite.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-club-details',
@@ -30,9 +32,11 @@ export class ClubDetailsComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private router: Router,
+    private location: Location,
     private clubService: ClubService,
     private authService: AuthService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private toastService: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -82,8 +86,6 @@ export class ClubDetailsComponent implements OnInit {
     this.clubService.getMyInvite(clubId).subscribe({
       next: (invite) => {
         this.myInvite = invite;
-      },
-      error: (err) => {
       }
     });
   }
@@ -131,12 +133,12 @@ export class ClubDetailsComponent implements OnInit {
     
     request.processing = true;
     this.clubService.acceptJoinRequest(this.club.id, request.touristId).subscribe({
-      next: (response) => {
-        alert(response.message || 'Request accepted successfully!');
+      next: () => {
+        this.toastService.success('Request accepted successfully');
         this.loadPendingRequests(this.club!.id);
       },
-      error: (err) => {
-        alert('Failed to accept the request.');
+      error: () => {
+        this.toastService.error('Failed to accept the request');
         request.processing = false;
       }
     });
@@ -150,12 +152,12 @@ export class ClubDetailsComponent implements OnInit {
 
     request.processing = true;
     this.clubService.rejectJoinRequest(this.club.id, request.touristId).subscribe({
-      next: (response) => {
-        alert(response.message || 'Request rejected successfully!');
+      next: () => {
+        this.toastService.success('Request rejected successfully');
         this.loadPendingRequests(this.club!.id);
       },
-      error: (err) => {
-        alert('Failed to reject the request.');
+      error: () => {
+        this.toastService.error('Failed to reject the request');
         request.processing = false;
       }
     });
@@ -195,6 +197,10 @@ export class ClubDetailsComponent implements OnInit {
     this.currentImageIndex = (this.currentImageIndex - 1 + this.club.images.length) % this.club.images.length;
   }
 
+  goBack(): void {
+    this.location.back();
+  }
+
   goToEdit(): void {
     if (this.club) {
       this.router.navigate(['/clubs/edit', this.club.id]);
@@ -210,8 +216,8 @@ export class ClubDetailsComponent implements OnInit {
       next: () => {
         this.router.navigate(['/clubs']);
       },
-      error: (err) => {
-        alert('Failed to delete the club.');
+      error: () => {
+        this.toastService.error('Failed to delete the club');
       }
     });
   }
@@ -219,7 +225,7 @@ export class ClubDetailsComponent implements OnInit {
   inviteMembers(): void {
     if (!this.club?.id) return;
     if (this.clubClosed) {
-      alert('Club is closed and cannot invite tourists.');
+      this.toastService.error('Club is closed and cannot invite tourists');
       return;
     }
 
@@ -255,7 +261,7 @@ export class ClubDetailsComponent implements OnInit {
     
     this.clubService.acceptInvite(this.myInvite.id).subscribe({
       next: () => {
-        alert('You have successfully joined the club!');
+        this.toastService.success('You have successfully joined the club');
         this.myInvite = null;
         // mark user as member so UI hides the Join button immediately
         this.membershipStatus = 'Member';
@@ -265,8 +271,8 @@ export class ClubDetailsComponent implements OnInit {
           this.loadMembershipStatus(this.club.id);
         }
       },
-      error: (err) => {
-        alert('Failed to accept the invitation.');
+      error: () => {
+        this.toastService.error('Failed to accept the invitation');
       }
     });
   }
@@ -279,11 +285,11 @@ export class ClubDetailsComponent implements OnInit {
 
     this.clubService.rejectInvite(this.myInvite.id).subscribe({
       next: () => {
-        alert('Invitation rejected.');
+        this.toastService.success('Invitation rejected');
         this.myInvite = null;
       },
-      error: (err) => {
-        alert('Failed to reject the invitation.');
+      error: () => {
+        this.toastService.error('Failed to reject the invitation');
       }
     });
   }
@@ -311,7 +317,7 @@ export class ClubDetailsComponent implements OnInit {
     // Prevent sending a join request if already a member
     if (this.membershipStatus === 'Member') return;
     if (this.clubClosed) {
-      alert('Club is closed and is not accepting join requests.');
+      this.toastService.error('Club is closed and is not accepting join requests');
       return;
     }
     
@@ -328,7 +334,7 @@ export class ClubDetailsComponent implements OnInit {
       error: (err) => {
         // rollback optimistic
         this.optimisticPending = false;
-        alert('Failed to send join request.');
+        this.toastService.error('Failed to send join request');
       }
     });
   }
@@ -361,11 +367,11 @@ export class ClubDetailsComponent implements OnInit {
   cancelJoinRequest(): void {
     if (!this.club?.id) return;
     if (this.clubClosed) {
-      alert('Club is closed.');
+      this.toastService.error('Club is closed');
       return;
     }
     this.clubService.cancelJoinRequest(this.club.id).subscribe({
-      next: (response) => {
+      next: () => {
         
         // Set status immediately to None for immediate UI feedback
         this.membershipStatus = 'None';
@@ -373,8 +379,8 @@ export class ClubDetailsComponent implements OnInit {
         // Reload status from server to ensure persistent sync
         this.loadMembershipStatus(this.club!.id);
       },
-      error: (err) => {
-        alert('Failed to cancel join request.');
+      error: () => {
+        this.toastService.error('Failed to cancel join request');
       }
     });
   }
@@ -383,17 +389,17 @@ export class ClubDetailsComponent implements OnInit {
     if (!this.club?.id) return;
     if (!this.isOwner) return;
 
-    const confirmed = window.confirm('Are you sure you want to close this club? This action cannot be undone.');
+    const confirmed = window.confirm('Are you sure you want to close this club? This action cannot be undone');
     if (!confirmed) return;
 
     this.clubService.closeClub(this.club.id).subscribe({
       next: () => {
-        alert('Club closed successfully.');
+        this.toastService.success('Club closed successfully');
         if (this.club) this.club.status = 'Closed';
         this.updateClubStatusFlags();
       },
-      error: (err) => {
-        alert('Failed to close club.');
+      error: () => {
+        this.toastService.error('Failed to close club');
       }
     });
   }

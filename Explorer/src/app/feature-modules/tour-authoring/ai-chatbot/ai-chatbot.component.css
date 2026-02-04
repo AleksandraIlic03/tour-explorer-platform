@@ -56,7 +56,6 @@
 
   &:hover {
     background: var(--primary-dark, #357ABD);
-    right: 2px;
   }
 }
 

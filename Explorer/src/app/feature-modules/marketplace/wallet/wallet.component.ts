@@ -41,9 +41,12 @@ export class WalletComponent implements OnInit {
         }
     });
 
-    // Subscribe to wallet updates
     this.walletService.walletUpdate$.subscribe(() => {
-      if (this.touristId) {
+      if (!this.touristId) return;
+      const role = this.authService.user$.value?.role?.toLowerCase();
+      if (role === 'author') {
+        this.loadAuthorWallet();
+      } else {
         this.loadWallet();
       }
     });
@@ -104,8 +107,12 @@ export class WalletComponent implements OnInit {
     this.isOpen = false;
   }
 
+  get badgeBalance(): string {
+    if (this.balance > 99) return '99+';
+    return Number(this.balance).toFixed(1).replace(/\.?0+$/, '');
+  }
+
   openTransactions(event: Event): void {
-    // prevent routerLink default behavior and close the wallet UI first
     event.preventDefault();
     event.stopPropagation();
     this.closeWallet();

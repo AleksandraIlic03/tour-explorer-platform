@@ -9,6 +9,8 @@ import { MyToursComponent } from './models/my-tours/my-tours.component';
 import { MyToursRoutingModule } from './my-tours-routing.module';
 import { MyTourCardComponent } from './models/my-tour-card/my-tour-card.component';
 import { TourSessionsModalComponent } from './my-tours-sessions-modal/tour-sessions-modal.component';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @NgModule({
   declarations: [
@@ -21,7 +23,9 @@ import { TourSessionsModalComponent } from './my-tours-sessions-modal/tour-sessi
     RouterModule,
     MyToursRoutingModule,
     MatTabsModule,
-    MatButtonModule
+    MatButtonModule,
+    MatIconModule,
+    MatTooltipModule
   ]
 })
 export class MyToursModule {}

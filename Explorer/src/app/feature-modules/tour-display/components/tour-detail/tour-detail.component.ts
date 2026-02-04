@@ -6,16 +6,14 @@ import { ShoppingCartService } from 'src/app/feature-modules/marketplace/shoppin
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ReviewEdit } from '../../models/review.model';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
-
 import { TourPrice } from 'src/app/feature-modules/tour-authoring/models/tour-price.model';
-import { switchMap } from 'rxjs';
+import { forkJoin, switchMap } from 'rxjs';
 import { TourSaleService } from 'src/app/feature-modules/tour-authoring/services/tour-sales.service';
-
 import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
+import { ProfileService } from 'src/app/feature-modules/stakeholders/user-profile/profile.service';
 import { MatDialog } from '@angular/material/dialog';
 import { GiftRecipientDialogComponent } from 'src/app/feature-modules/marketplace/gift-recipient-dialog/gift-recipient-dialog.component';
 import { GiftsService } from 'src/app/feature-modules/marketplace/gifts.service';
-
 import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
 
@@ -56,15 +54,12 @@ export class TourDetailComponent implements OnInit {
     private cartService: ShoppingCartService,
     private authService: AuthService,
     private toastService: ToastService,
-
     private saleService: TourSaleService,
-
+    private profileService: ProfileService,
     private premiumService: PremiumService,
     private tourAuthoringService: TourAuthoringService,
-    
     private dialog: MatDialog,
     private giftsService: GiftsService
-
   ) { }
 
   ngOnInit(): void {
@@ -121,22 +116,25 @@ export class TourDetailComponent implements OnInit {
     this.tourService.getTourById(id).pipe(
       switchMap(tour => {
         this.tour = tour;
-        return this.saleService.getFinalPrice(tour.id);
-      })
-    ).subscribe({
-      next: (price) => {
-        this.price = price;
-        this.loading = false;
-
-        this.checkIfPurchased(this.tour!.id);
-        this.checkReviewButtonState(this.tour!.id);
-
-        this.loadRequiredEquipment(this.tour!.id);
-      },
-      error: () => {
-        this.error = 'Error loading tour';
-        this.loading = false;
-      }
+        return forkJoin({
+          price: this.saleService.getFinalPrice(tour.id),
+          author: this.profileService.getPublicProfile(tour.authorId)
+        });
+      }))
+      .subscribe({
+        next: ({ price, author }) => {
+          this.price = price;
+          this.tour = { ...this.tour!, author: `${author.name} ${author.surname}` };
+          this.loading = false;
+          // Check if purchased and review button state
+          this.checkIfPurchased(this.tour!.id);
+          this.checkReviewButtonState(this.tour!.id);
+          this.loadRequiredEquipment(this.tour!.id);
+        },
+        error: () => {
+          this.error = 'Error loading tour';
+          this.loading = false;
+        }
     });
   }
 
@@ -248,8 +246,8 @@ export class TourDetailComponent implements OnInit {
     if (this.isPurchased) this.router.navigate(['/tour-session', this.tour.id]);
 
     else {
-      this.cartService.addToCart(this.touristId, this.tour!.id).subscribe({
-        next: () => this.toastService.info("Tour added to cart. Please proceed to checkout so you may start the tour."),
+      this.cartService.addToCart(this.touristId, this.tour.id).subscribe({
+        next: () => this.toastService.info("Tour added to cart. Please proceed to checkout so you may start the tour"),
         error: err => {
           if (err.status === 409) this.toastService.info('Tour is already in your cart');
           else {
@@ -326,7 +324,6 @@ export class TourDetailComponent implements OnInit {
     this.tourService.getRequiredEquipment(tourId).subscribe({
       next: (r) => {
         this.requiredEquipment = r || [];
-        console.log('Required equipment loaded for tour', tourId, this.requiredEquipment);
         this.showEquipment = this.requiredEquipment.length > 0;
         this.hasRequiredEquipment = this.requiredEquipment.some(e => e.isRequired);
         this.loadingEquipment = false;

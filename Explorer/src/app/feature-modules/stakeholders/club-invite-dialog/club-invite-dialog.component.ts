@@ -2,6 +2,7 @@ import { Component, Inject } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ClubService } from '../services/club.service';
 import { AvailableTourist } from '../models/club-invite.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-club-invite-dialog',
@@ -16,7 +17,8 @@ export class ClubInviteDialogComponent {
   constructor(
     public dialogRef: MatDialogRef<ClubInviteDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: { clubId: number },
-    private clubService: ClubService
+    private clubService: ClubService,
+    private toastService: ToastService
   ) {
     this.loadAvailableTourists();
   }
@@ -27,7 +29,7 @@ export class ClubInviteDialogComponent {
         this.availableTourists = tourists;
         this.loading = false;
       },
-      error: (err) => {
+      error: () => {
         this.error = 'Failed to load available tourists';
         this.loading = false;
       }
@@ -39,10 +41,10 @@ export class ClubInviteDialogComponent {
       next: () => {
         // Remove invited tourist from list
         this.availableTourists = this.availableTourists.filter(t => t.id !== tourist.id);
-        alert(`Invitation sent to ${tourist.username}`);
+        this.toastService.success(`Invitation sent to ${tourist.username}`);
       },
-      error: (err) => {
-        alert('Failed to send invitation');
+      error: () => {
+        this.toastService.error('Failed to send invitation');
       }
     });
   }

@@ -5,7 +5,7 @@ export type ToastType = 'success' | 'error' | 'info' | 'warning';
 
 export interface ToastOptions {
   message: string;
-  type?: ToastType;
+  type: ToastType;
   duration?: number; // milisekunde
 }
 

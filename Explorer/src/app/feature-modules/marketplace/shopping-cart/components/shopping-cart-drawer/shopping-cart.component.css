@@ -86,6 +86,28 @@ mat-list {
   padding: 19px 24px;
 }
 
+.drawer-coupon {
+  width: 100%;
+}
+
+.coupon-input-group {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.coupon-field {
+  flex: 1;
+}
+
+.apply-coupon-button {
+  white-space: nowrap;
+  height: 56px;
+  min-width: 100px;
+  align-self: stretch;
+  text-size-adjust: 38px;
+}
+
 .pricing {
   display: flex;
   flex-direction: row;
@@ -98,6 +120,17 @@ mat-list {
   font-weight: 600;
   color: var(--primary-color);
   font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.total-price mat-icon {
+  font-size: 1.4rem;
+  height: 1.4rem;
+  width: 1.4rem;
+  margin-bottom: 0.1rem;
 }
 
 .close-btn {

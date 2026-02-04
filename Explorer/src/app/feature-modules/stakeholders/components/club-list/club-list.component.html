@@ -1,46 +1,88 @@
-<div class="club-list">
+<div class="club-list-container">
   <div class="club-list-header">
-    <div class="left-section">
-      <button 
-        mat-raised-button
-        color="primary"
-        class="tab-btn"
-        [class.active]="activeTab === 'all'" 
-        (click)="switchTab('all')">
-        All Clubs
-      </button>
-      <button 
-        mat-raised-button
-        color="primary"
-        class="tab-btn"
-        [class.active]="activeTab === 'my'" 
-        (click)="switchTab('my')">
-        My Clubs
-      </button>
-    </div>
-    <button routerLink="new" mat-raised-button color="primary" class="create-btn" *ngIf="currentUserRole === 'tourist'">Create Club</button>
+    <h1>Clubs</h1>
+    <p>Connect with fellow travelers and join communities</p>
   </div>
+
+  <div class="club-actions">
+    <button 
+      *ngIf="currentUserRole === 'tourist'"
+      routerLink="new" 
+      mat-raised-button 
+      color="primary" 
+      class="create-btn">
+      <mat-icon>add</mat-icon>
+      Create Club
+    </button>
+    <button 
+      mat-stroked-button 
+      (click)="toggleFilters()" 
+      class="filter-toggle-btn">
+      <mat-icon>{{ showFilters ? 'expand_less' : 'tune' }}</mat-icon>
+      {{ showFilters ? 'Hide Search' : 'Search' }}
+    </button>
+  </div>
+
+  <div class="filters-container" *ngIf="showFilters">
+    <div class="search-section">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search clubs</mat-label>
+        <input 
+          matInput 
+          [(ngModel)]="searchTerm" 
+          (ngModelChange)="onSearchChange()"
+          placeholder="Search by name or description">
+        <mat-icon matPrefix>search</mat-icon>
+        <button 
+          mat-icon-button 
+          matSuffix 
+          *ngIf="searchTerm" 
+          (click)="searchTerm=''; onSearchChange()"
+          aria-label="Clear">
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <mat-tab-group 
+    [selectedIndex]="scopeTabIndex" 
+    (selectedIndexChange)="onTabChange($event)"
+    class="club-tabs">
+    <mat-tab label="All Clubs"></mat-tab>
+    <mat-tab label="My Clubs"></mat-tab>
+  </mat-tab-group>
 
   <div *ngIf="loading" class="loading-msg">Loading clubs...</div>
   <div *ngIf="error" class="error-msg">{{ error }}</div>
-  <div *ngIf="!loading && !error && clubs.length === 0" class="no-clubs-msg">
-    <span>No clubs to display.</span>
-  </div>
-  <div *ngFor="let c of clubs; let i = index" class="club-item">
-    <div class="club-content" (click)="viewClubDetails(c)">
-      <div class="club-image">
-        <button type="button" aria-label="Previous image" title="Previous image" *ngIf="c.images?.length > 1" class="nav prev" (click)="prevImage(c, i); $event.stopPropagation()">&#9664;</button>
-        <img *ngIf="c.images?.length" [src]="buildImageSrc(c.images[getImageIndexForClub(c, i)])" alt="club image" class="club-main-image" />
-        <div *ngIf="!c.images?.length" class="placeholder">No image</div>
-        <button type="button" aria-label="Next image" title="Next image" *ngIf="c.images?.length > 1" class="nav next" (click)="nextImage(c, i); $event.stopPropagation()">&#9654;</button>
-        <div *ngIf="c.images?.length > 1" class="dots">
-          <span *ngFor="let _ of c.images; let j = index" [class.active]="getImageIndexForClub(c, i) === j"></span>
+  
+  <div class="club-list">
+    <div *ngFor="let c of filteredClubs; let i = index" class="club-item">
+      <div class="club-content" (click)="viewClubDetails(c)">
+        <div class="club-image">
+          <button *ngIf="c.images?.length > 1" class="nav-btn prev" (click)="prevImage(c, i); $event.stopPropagation()" mat-icon-button>
+            <mat-icon>chevron_left</mat-icon>
+          </button>
+          <img *ngIf="c.images?.length" [src]="buildImageSrc(c.images[getImageIndexForClub(c, i)])" alt="club image" class="club-main-image" />
+          <div *ngIf="!c.images?.length" class="placeholder">No image</div>
+          <button *ngIf="c.images?.length > 1" class="nav-btn next" (click)="nextImage(c, i); $event.stopPropagation()" mat-icon-button>
+            <mat-icon>chevron_right</mat-icon>
+          </button>
+          <div *ngIf="c.images?.length > 1" class="dots">
+            <span *ngFor="let _ of c.images; let j = index" [class.active]="getImageIndexForClub(c, i) === j"></span>
+          </div>
+        </div>
+        <div class="club-info">
+          <h3>{{ c.name }}</h3>
+          <p *ngIf="c.description">{{ c.description }}</p>
         </div>
       </div>
-      <div class="club-info">
-        <h3>{{ c.name }}</h3>
-        <p *ngIf="c.description">{{ c.description }}</p>
-      </div>
     </div>
+  </div>
+
+  <div class="club-empty" *ngIf="!loading && !error && filteredClubs.length === 0">
+    <mat-icon>groups</mat-icon>
+    <h3>No clubs found</h3>
+    <p>There are no clubs to display at the moment.</p>
   </div>
 </div>

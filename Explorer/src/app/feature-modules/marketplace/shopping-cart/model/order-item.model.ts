@@ -5,7 +5,7 @@ export interface OrderItem {
     tourId: number;
     tourName: string;
     itemPrice: TourPrice;
-   
+
     isGift?: boolean;
   
     giftRecipients?: { id: number; name?: string | null }[];

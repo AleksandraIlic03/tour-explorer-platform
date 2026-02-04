@@ -1,0 +1,65 @@
+<div class="tour-request-container">
+  <div class="tour-request-header">
+    <div>
+      <h1>My Tour Requests</h1>
+      <p>Request a custom tour tailored to your interests and preferences</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="createNew()">
+      <mat-icon>add</mat-icon>
+      New Request
+    </button>
+  </div>
+
+  <div class="request-table" *ngIf="requests.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Difficulty</th>
+          <th>Max Price</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let request of requests">
+          <td>{{ request.description.length > 50 ? (request.description | slice:0:50) + '...' : request.description }}</td>
+          
+          <td>{{ request.difficulty }}</td>
+          
+          <td>{{ request.maxPrice | currency:'EUR' }}</td>
+          
+          <td>
+            <span class="status-badge" [ngClass]="getStatusClass(request.status)">
+              {{ request.status }}
+            </span>
+          </td>
+
+          <td class="actions">
+            <ng-container *ngIf="request.status === 'Pending'">
+              <button mat-icon-button 
+                      class="edit-btn"
+                      (click)="onEdit(request)" 
+                      matTooltip="Edit request">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button mat-icon-button 
+                      class="delete-btn"
+                      (click)="onDelete(request.id!)" 
+                      matTooltip="Delete request">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </ng-container>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tour-request-empty" *ngIf="requests.length === 0">
+    <mat-icon>explore_off</mat-icon>
+    <h3>No Requests Found</h3>
+    <p>You haven't created any tour requests yet</p>
+  </div>
+</div>

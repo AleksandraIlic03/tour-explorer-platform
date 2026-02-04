@@ -1,0 +1,71 @@
+<div class="tour-requests-container">
+  <div class="header">
+    <h1>Tour Requests</h1>
+    <p>Review and respond to requests from tourists</p>
+  </div>
+
+  <div class="loading-wrapper" *ngIf="isLoading">
+    <mat-spinner diameter="32"></mat-spinner>
+  </div>
+
+  <div class="requests-table" *ngIf="!isLoading && requests.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Difficulty</th>
+          <th>Max price</th>
+          <th>Tags</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th style="width: 170px;">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let req of requests">
+          <td>{{ req.difficulty }}</td>
+          <td>{{ req.maxPrice | currency:'EUR':'symbol':'1.0-2' }}</td>
+          <td>{{ formatTags(req) }}</td>
+          <td class="description-cell">{{ req.description }}</td>
+          <td>
+            <span class="status-badge" [ngClass]="req.status?.toLowerCase()">
+              {{ req.status }}
+            </span>
+          </td>
+          <td class="actions-cell">
+            <button
+              mat-stroked-button
+              color="primary"
+              (click)="accept(req)"
+              [disabled]="req.status !== 'Pending'">
+              Accept
+            </button>
+            <button
+              mat-stroked-button
+              color="warn"
+              (click)="decline(req)"
+              [disabled]="req.status !== 'Pending'">
+              Decline
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tour-request-empty" *ngIf="requests.length === 0">
+    <mat-icon>explore_off</mat-icon>
+    <h3>No Requests Found</h3>
+    <p>There are no tour requests at the moment</p>
+  </div>
+
+  <div class="paginator-wrapper" *ngIf="!isLoading && totalCount > 0">
+    <mat-paginator
+      [length]="totalCount"
+      [pageSize]="pageSize"
+      [pageIndex]="pageIndex"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="onPageChange($event)">
+    </mat-paginator>
+  </div>
+</div>

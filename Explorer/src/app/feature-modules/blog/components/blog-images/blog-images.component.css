@@ -1,9 +1,27 @@
-.image-gallery {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
+.blog-images-container {
+  margin: 24px 0;
+  font-family: var(--font);
 }
-.image-gallery img {
-  max-width: 150px;
-  border-radius: 8px;
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.blog-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.blog-image:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-color: var(--primary-color);
 }

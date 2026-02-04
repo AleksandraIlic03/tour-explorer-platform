@@ -1,23 +1,24 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Facility } from '../../models/facility.model';
 import { FacilityType } from '../../models/facility-type.enum';
 import { AdministrationService } from '../../services/administration.service';
 import { MapService } from 'src/app/shared/map/map.service';
 import { MapComponent } from 'src/app/shared/map/map.component';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-facility-form',
   templateUrl: './facility-form.component.html',
   styleUrls: ['./facility-form.component.css']
 })
-export class FacilityFormComponent implements OnChanges, OnInit {
+export class FacilityFormComponent implements OnInit {
 
-  @Output() facilityUpdated = new EventEmitter<null>();
-  @Input() facility: Facility | null = null;
-  @Input() shouldEdit: boolean = false;
   @ViewChild(MapComponent) mapComponent?: MapComponent;
   
+  facility?: Facility;
+  shouldEdit: boolean = false;
   addressSearch: string = '';
 
   facilityTypes = [
@@ -36,10 +37,19 @@ export class FacilityFormComponent implements OnChanges, OnInit {
 
   constructor(
     private service: AdministrationService,
-    private mapService: MapService
+    private mapService: MapService,
+    private router: Router,
+    private route: ActivatedRoute,
+    private toastService: ToastService
   ) {}
 
   ngOnInit(): void {
+    const id = this.route.snapshot.params['id'];
+    if (id) {
+      this.shouldEdit = true;
+      this.loadFacility(parseInt(id));
+    }
+
     this.facilityForm.get('latitude')?.valueChanges.subscribe(() => {
       this.onManualCoordinateChange();
     });
@@ -49,22 +59,34 @@ export class FacilityFormComponent implements OnChanges, OnInit {
     });
   }
 
-  ngOnChanges(): void {
-    if (this.shouldEdit && this.facility) {
-      this.facilityForm.patchValue({
-        name: this.facility.name,
-        latitude: this.facility.latitude,
-        longitude: this.facility.longitude,
-        type: this.facility.type
-      });
-    } else {
-      this.resetForm();
-    }
+  loadFacility(id: number): void {
+    this.service.getFacilities().subscribe({
+      next: (result) => {
+        const facility = result.results.find(f => f.id === id);
+        if (facility) {
+          this.facility = facility;
+          this.facilityForm.patchValue({
+            name: facility.name,
+            latitude: facility.latitude,
+            longitude: facility.longitude,
+            type: facility.type
+          });
+        } else {
+          this.toastService.error('Facility not found');
+          this.router.navigate(['/facilities']);
+        }
+      },
+      error: () => {
+        this.toastService.error('Failed to load facility');
+        this.router.navigate(['/facilities']);
+      }
+    });
   }
 
   addFacility(): void {
     if (this.facilityForm.invalid) {
       this.facilityForm.markAllAsTouched();
+      this.toastService.warning('Please fill in all required fields correctly');
       return;
     }
 
@@ -77,14 +99,20 @@ export class FacilityFormComponent implements OnChanges, OnInit {
 
     this.service.addFacility(facility).subscribe({
       next: () => {
-        this.facilityUpdated.emit();
-        this.resetForm();
+        this.router.navigate(['/facilities']);
+        this.toastService.success('Facility created successfully');
+      },
+      error: () => {
+        this.toastService.error('Failed to create facility');
       }
     });
   }
 
   updateFacility(): void {
-    if (!this.facility || this.facilityForm.invalid) return;
+    if (!this.facility || this.facilityForm.invalid) {
+      this.toastService.warning('Please fill in all required fields correctly');
+      return;
+    }
 
     const facility: Facility = {
       id: this.facility.id,
@@ -96,18 +124,12 @@ export class FacilityFormComponent implements OnChanges, OnInit {
 
     this.service.updateFacility(facility).subscribe({
       next: () => {
-        this.facilityUpdated.emit();
-        this.resetForm();
+        this.router.navigate(['/facilities']);
+        this.toastService.success('Facility updated successfully');
+      },
+      error: () => {
+        this.toastService.error('Failed to update facility');
       }
-    });
-  }
-
-  private resetForm(): void {
-    this.facilityForm.reset({
-      name: '',
-      latitude: null,
-      longitude: null,
-      type: null
     });
   }
 

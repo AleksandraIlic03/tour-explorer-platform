@@ -5,6 +5,7 @@ import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { environment } from 'src/env/environment';
 import { MatDialog } from '@angular/material/dialog';
 import { AddCreditDialogComponent } from './add-credit-dialog.component';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-tourist-wallets',
@@ -19,7 +20,8 @@ export class TouristWalletsComponent implements OnInit {
   constructor(
     private administrationService: AdministrationService,
     private authService: AuthService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private toastService: ToastService
   ) {}
 
   ngOnInit(): void {
@@ -54,11 +56,11 @@ export class TouristWalletsComponent implements OnInit {
       }
       this.administrationService.creditToTourist(tourist.id, amount).subscribe({
         next: () => {
-          alert(`Successfully added ${amount} AC to ${tourist.fullName}'s wallet.`);
+          this.toastService.success(`Successfully added ${amount} AC to ${tourist.fullName}'s wallet`);
           this.loadTourists();
         },
         error: (err) => {
-          alert('Failed to add credit. Please try again.');
+          this.toastService.error('Failed to add credit. Please try again');
         }
       });
     });

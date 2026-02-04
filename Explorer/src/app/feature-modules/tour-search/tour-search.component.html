@@ -1,241 +1,129 @@
-<div class="tour-search-container">
-  <div class="header">
-    <h2>Tour Search</h2>
-    <button 
-      mat-mdc-button
-      (click)="toggleHistory()"
-      *ngIf="touristId">
-      <mat-icon>{{ showHistory ? 'close' : 'history' }}</mat-icon>
-      {{ showHistory ? 'Hide History' : 'Show History' }}
+<div class="tour-search-modal">
+  
+  <!-- Modal Header -->
+  <div class="modal-header">
+    <div class="modal-title-section">
+      <h2 class="modal-title">Search Tours by Location</h2>
+      <p class="modal-subtitle">Select a point on the map and refine results using filters below</p>
+    </div>
+    <button mat-icon-button (click)="closeModal()" matTooltip="Close">
+      <mat-icon>close</mat-icon>
     </button>
   </div>
 
-  <div class="search-section">
-    <div class="map-section">
-      <app-map 
-        [isLocationPicker]="true"
-        [keyPoints]="tourMarkers"
-        (locationSelected)="onLocationSelected($event)">
-      </app-map>
-    </div>
+  <!-- Modal Content -->
+  <div class="modal-content">
 
-    <div class="controls-section">
-      <form [formGroup]="searchForm">
-        <div class="form-field">
-          <label for="distance">Distance (km)</label>
-          <input 
-            id="distance" 
-            type="number" 
-            formControlName="distance"
-            step="0.1"
-            min="0.1"
-            placeholder="Enter distance in kilometers">
-          <div class="error" *ngIf="searchForm.get('distance')?.invalid && searchForm.get('distance')?.touched">
-            <span *ngIf="searchForm.get('distance')?.hasError('required')">Distance is required.</span>
-            <span *ngIf="searchForm.get('distance')?.hasError('min')">Distance must be at least 0.1 km.</span>
-          </div>
+    <!-- Main Search Section -->
+    <div class="search-section">
+      
+      <!-- Map Section -->
+      <div class="map-section">
+        <div class="map-wrapper">
+          <app-map
+            [isLocationPicker]="true"
+            [initialLocation]="selectedLocation || undefined"
+            [keyPoints]="tourMarkers"
+            (locationSelected)="onLocationSelected($event)">
+          </app-map>
         </div>
-
-        <div class="form-field">
-          <label for="difficulty">Difficulty (optional)</label>
-          <select id="difficulty" formControlName="difficulty">
-            <option value="">All difficulties</option>
-            <option value="Easy">Easy</option>
-            <option value="Medium">Medium</option>
-            <option value="Hard">Hard</option>
-          </select>
-        </div>
-
-        <div class="form-field">
-          <label>Price Range (optional)</label>
-          <div class="price-range">
-            <input 
-              type="number" 
-              formControlName="priceMin"
-              placeholder="Min"
-              min="0"
-              step="0.01">
-            <span class="price-separator">-</span>
-            <input 
-              type="number" 
-              formControlName="priceMax"
-              placeholder="Max"
-              min="0"
-              step="0.01">
-          </div>
-        </div>
-
-        <div class="form-field" *ngIf="availableTags.length > 0">
-          <label>Tags (optional)</label>
-          <div class="tags-container">
-            <div class="tag-checkbox" *ngFor="let tag of availableTags">
-              <input 
-                type="checkbox" 
-                [id]="'tag-' + tag"
-                [checked]="isTagSelected(tag)"
-                (change)="onTagToggle(tag, $event)">
-              <label [for]="'tag-' + tag">{{ tag }}</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="form-field">
-          <label for="sortBy">Sort by (optional)</label>
-          <select id="sortBy" formControlName="sortBy">
-            <option value="">Default</option>
-            <option value="distance">Distance (nearest first)</option>
-            <option value="priceAsc">Price (low to high)</option>
-            <option value="priceDesc">Price (high to low)</option>
-            <option value="difficulty">Difficulty</option>
-          </select>
-        </div>
-      </form>
-
-      <div class="search-actions">
-        <button 
-          mat-mdc-raised-button
-          color="primary"
-          type="button" 
-          (click)="onSearch()"
-          [disabled]="isLoading">
-          <span *ngIf="!isLoading">Search</span>
-          <span *ngIf="isLoading">Searching...</span>
-        </button>
-        <button 
-          mat-mdc-button
-          type="button"
-          (click)="saveSearchToHistory(true)"
-          *ngIf="touristId && hasSearched && !isLoading && tours.length > 0">
-          <mat-icon>bookmark</mat-icon>
-          Save Search
-        </button>
       </div>
-    </div>
-  </div>
 
-  <div class="search-history-section" *ngIf="showHistory && touristId">
-    <div class="history-header">
-      <h3>Search History</h3>
-      <div class="history-actions">
-        <button 
-          mat-mdc-button
-          (click)="exportSearchHistory()"
-          [disabled]="searchHistory.length === 0">
-          <mat-icon>download</mat-icon>
-          Export
-        </button>
-        <button 
-          mat-mdc-button
-          (click)="deleteAllSearchHistory()"
-          [disabled]="searchHistory.length === 0"
-          class="delete-all-button">
-          <mat-icon>delete_sweep</mat-icon>
-          Clear All
-        </button>
-      </div>
-    </div>
-    <div class="history-list" *ngIf="searchHistory.length > 0">
-      <div *ngFor="let groupKey of getGroupedHistoryKeys()">
-        <div class="history-group-header">{{ groupKey }}</div>
-        <div class="history-item" *ngFor="let history of groupedHistory[groupKey]">
-          <div class="history-content" (click)="loadSearchFromHistory(history)">
-            <div class="history-name" *ngIf="history.name">{{ history.name }}</div>
-            <div class="history-summary">{{ getSearchHistorySummary(history) }}</div>
-            <div class="history-date">{{ formatSearchHistoryDate(history.searchDate) }}</div>
+      <!-- Search Form Section -->
+      <div class="form-section">
+        <form [formGroup]="searchForm" class="search-form">
+
+          <!-- Distance -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Search Radius (km)</mat-label>
+            <input
+              matInput
+              type="number"
+              formControlName="distance"
+              step="0.1"
+              min="0.1"
+              placeholder="Enter distance in kilometers" />
+            <mat-icon matPrefix>place</mat-icon>
+            <mat-error *ngIf="searchForm.get('distance')?.hasError('required')">
+              Distance is required
+            </mat-error>
+            <mat-error *ngIf="searchForm.get('distance')?.hasError('min')">
+              Distance must be at least 0.1 km
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Difficulty -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Difficulty Level</mat-label>
+            <mat-select formControlName="difficulty">
+              <mat-option value="">All Difficulties</mat-option>
+              <mat-option value="Easy">Easy</mat-option>
+              <mat-option value="Medium">Medium</mat-option>
+              <mat-option value="Hard">Hard</mat-option>
+            </mat-select>
+            <mat-icon matPrefix>bar_chart</mat-icon>
+          </mat-form-field>
+
+          <!-- Price Range -->
+          <div class="price-row">
+            <mat-form-field appearance="outline" class="price-field">
+              <mat-label>Min Price ($)</mat-label>
+              <input
+                matInput
+                type="number"
+                formControlName="priceMin"
+                min="0"
+                step="0.01"
+                placeholder="0" />
+              <mat-icon matPrefix>fiber_smart_record</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="price-field">
+              <mat-label>Max Price ($)</mat-label>
+              <input
+                matInput
+                type="number"
+                formControlName="priceMax"
+                min="0"
+                step="0.01"
+                placeholder="∞" />
+              <mat-icon matPrefix>fiber_smart_record</mat-icon>
+            </mat-form-field>
           </div>
-          <button 
-            mat-icon-button
-            (click)="deleteSearchHistory(history.id!); $event.stopPropagation()"
-            class="delete-button">
-            <mat-icon>delete</mat-icon>
+
+          <!-- Tags -->
+          <div class="form-field">
+            <label class="field-label">Tags</label>
+            <xp-tag-selector formControlName="tags"></xp-tag-selector>
+          </div>
+
+
+
+        </form>
+
+        <!-- Error Message -->
+        <div class="error-message" *ngIf="errorMessage">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="search-actions">
+          <button
+            mat-raised-button
+            color="primary"
+            class="search-button"
+            type="button"
+            (click)="onSearch()"
+            [disabled]="isLoading || searchForm.invalid || !selectedLocation">
+            <mat-icon *ngIf="!isLoading">search</mat-icon>
+            <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+            <span>{{ isLoading ? 'Searching...' : 'Search Tours' }}</span>
           </button>
         </div>
       </div>
-    </div>
-    <div class="no-history" *ngIf="searchHistory.length === 0">
-      No search history yet. Your searches will be saved here.
+
     </div>
   </div>
 
-  <div class="save-dialog-overlay" *ngIf="showSaveDialog" (click)="cancelSaveDialog()">
-    <div class="save-dialog" (click)="$event.stopPropagation()">
-      <div class="dialog-header">
-        <h3>Save Search</h3>
-        <button mat-icon-button (click)="cancelSaveDialog()">
-          <mat-icon>close</mat-icon>
-        </button>
-      </div>
-      <div class="dialog-content">
-        <div class="form-field">
-          <label for="searchName">Search Name (optional)</label>
-          <input 
-            id="searchName"
-            type="text"
-            [(ngModel)]="searchName"
-            placeholder="e.g., Weekend trips near Belgrade"
-            (keyup.enter)="saveSearchHistoryItem()"
-            (keyup.escape)="cancelSaveDialog()">
-        </div>
-      </div>
-      <div class="dialog-actions">
-        <button mat-mdc-button (click)="cancelSaveDialog()">Cancel</button>
-        <button 
-          mat-mdc-raised-button 
-          color="primary"
-          (click)="saveSearchHistoryItem()">
-          Save
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <div class="error-message" *ngIf="errorMessage">
-    {{ errorMessage }}
-  </div>
-
-  <div class="results-section" *ngIf="hasSearched">
-    <div class="results-header">
-      <h3>Results</h3>
-      <span class="results-count" *ngIf="!isLoading">{{ totalCount }} tour(s) found</span>
-    </div>
-
-    <div class="tours-grid" *ngIf="isLoading">
-      <div class="skeleton-card" *ngFor="let i of [1,2,3,4,5,6]">
-        <div class="skeleton-thumbnail"></div>
-        <div class="skeleton-content">
-          <div class="skeleton-title"></div>
-          <div class="skeleton-text"></div>
-          <div class="skeleton-text short"></div>
-        </div>
-        <div class="skeleton-footer">
-          <div class="skeleton-price"></div>
-          <div class="skeleton-badge"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="no-results" *ngIf="!isLoading && tours.length === 0">
-      No tours found in the specified area.
-    </div>
-
-    <div class="tours-grid" *ngIf="!isLoading && tours.length > 0">
-      <div class="tour-card-wrapper" *ngFor="let tour of tours">
-        <app-tour-card
-          [tour]="tour"
-          [authorTours]="false">
-        </app-tour-card>
-        <div class="tour-location-info" *ngIf="getTourDistance(tour.id) !== null">
-          <div class="location-info-item">
-            <span class="info-label">Nearest point:</span>
-            <span class="info-value">{{ getNearestKeyPoint(tour.id)?.name }}</span>
-          </div>
-          <div class="location-info-item">
-            <span class="info-label">Distance:</span>
-            <span class="info-value">{{ getTourDistance(tour.id) | number:'1.1-1' }} km</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
 </div>
-
