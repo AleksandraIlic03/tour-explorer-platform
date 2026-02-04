@@ -10,12 +10,12 @@
 .planner-display {
   display: flex;
   flex-direction: column;
-  margin: 0 40px;
-  padding: 20px;
+  padding: 20px 40px;
   gap: 20px;
   flex: 1;
   min-height: 0;
   font-family: var(--font);
+  box-sizing: border-box;
 }
 
 .planner-track {
