@@ -9,7 +9,13 @@ import { SpinWheelModalComponent } from '../spin-wheel-modal/spin-wheel-modal.co
 import { TourSearchComponent } from 'src/app/feature-modules/tour-search/tour-search.component';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
+import { TourDifficulty } from 'src/app/feature-modules/tour-authoring/models/tour.model';
 
+const difficultyOrder: Record<TourDifficulty, number> = {
+  Easy: 1,
+  Medium: 2,
+  Hard: 3
+};
 
 @Component({
   selector: 'app-tour-list',
@@ -93,6 +99,14 @@ export class TourListComponent implements OnInit {
         return result.sort((a, b) => this.saleMap.get(a.id)! - this.saleMap.get(b.id)!);
       case 'SALE_DESC':
         return result.sort((a, b) => this.saleMap.get(b.id)! - this.saleMap.get(a.id)!);
+      case 'PRICE_ASC':
+        return result.sort((a, b) => a.price - b.price);
+      case 'PRICE_DESC':
+        return result.sort((a, b) => b.price - a.price);
+      case 'DIFF_ASC':
+        return result.sort((a, b) => difficultyOrder[a.difficulty] - difficultyOrder[b.difficulty]);
+      case 'DIFF_DESC':
+        return result.sort((a, b) => difficultyOrder[b.difficulty] - difficultyOrder[a.difficulty]);
       default:
         return result;
     }

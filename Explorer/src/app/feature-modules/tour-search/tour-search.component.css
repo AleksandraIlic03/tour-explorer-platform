@@ -156,6 +156,10 @@
   font-size: 0.875rem;
 }
 
+mat-icon{
+  color: var(--text-dark);
+}
+
 .search-button mat-icon {
   font-size: 20px;
   width: 20px;
