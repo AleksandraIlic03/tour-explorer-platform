@@ -69,11 +69,6 @@ export class TourListComponent implements OnInit {
         this.tourService.markManualAsSeen('buymanual').subscribe();
       }
     });
-
-    this.tourService.checkPremiumWheelAvailability().subscribe({
-      next: (res: { canSpin: boolean }) => this.canSpinWheel = res.canSpin
-    });
-    console.log(this.canSpinWheel)
   }
 
   onSaleChecked(event: { tourId: number; discount: number }) {
