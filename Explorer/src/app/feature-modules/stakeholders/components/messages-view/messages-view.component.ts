@@ -2,6 +2,7 @@ import { Component, OnInit, ViewChild, ElementRef, AfterViewChecked, ChangeDetec
 import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
+import { Location } from '@angular/common';
 import { ProfileMessageService } from '../../services/profile-message.service';
 import { ProfileService } from '../../user-profile/profile.service';
 import { ProfileMessage, CreateMessageDto, UpdateMessageDto } from '../../models/profile-message.model';
@@ -54,7 +55,8 @@ export class MessagesViewComponent implements OnInit, AfterViewChecked {
     private authService: AuthService,
     private fb: FormBuilder,
     private http: HttpClient,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private location: Location
   ) {
     this.messageForm = this.fb.group({
       content: ['', [Validators.required, Validators.maxLength(280)]],
@@ -429,5 +431,9 @@ export class MessagesViewComponent implements OnInit, AfterViewChecked {
 
   isMyMessage(message: ProfileMessage): boolean {
     return message.authorId === this.currentUserId;
+  }
+
+  goBack(): void {
+    this.location.back();
   }
 }
