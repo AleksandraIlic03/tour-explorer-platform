@@ -6,6 +6,7 @@ import { CreateKeyPointDto, KeyPoint } from '../../models/key-point.model';
 import { MapComponent } from 'src/app/shared/map/map.component';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
 import { Equipment } from 'src/app/feature-modules/administration/models/equipment.model';
+import { TourRequest } from 'src/app/feature-modules/tour-request/model/tour-request.model';
 
 @Component({
   selector: 'xp-tour-form',
@@ -18,6 +19,7 @@ export class TourFormComponent implements OnChanges {
   @Input() tour: Tour;
   @Input() shouldEdit: boolean = false;
   @Input() authorId: number;
+  @Input() requestPrefill?: TourRequest;
 
   difficulties = ["Easy", "Medium", "Hard"];
   statuses = ["Draft", "Published", "Archived"];
@@ -53,7 +55,7 @@ export class TourFormComponent implements OnChanges {
       });
 
       if (this.tour.thumbnailPath) {
-      this.thumbnailPreview = this.service.getThumbnailUrl(this.tour.id!, this.tour.thumbnailPath);
+        this.thumbnailPreview = this.service.getThumbnailUrl(this.tour.id!, this.tour.thumbnailPath);
       }
       
       this.keyPoints = this.tour.keyPoints ? [...this.tour.keyPoints].sort((a, b) => a.position - b.position) : [];
@@ -66,6 +68,7 @@ export class TourFormComponent implements OnChanges {
       }
 
     } else {
+      // Kreiranje nove ture (shouldEdit = false)
       this.tourForm.reset({
         name: '',
         description: '',
@@ -77,9 +80,22 @@ export class TourFormComponent implements OnChanges {
         durationBicycle: null,
         durationCar: null
       });
+
+      // PREFILL iz TourRequest-a
+      if (!this.shouldEdit && this.requestPrefill) {
+        this.tourForm.patchValue({
+          description: this.requestPrefill.description || '',
+          difficulty: this.requestPrefill.difficulty as any || null,
+          tags: this.requestPrefill.tags || []
+          // Ako želiš, možeš i:
+          // price: this.requestPrefill.maxPrice
+        });
+      }
+
       this.keyPoints = [];
       this.selectedEquipmentIds = [];
     }
+
     this.editingKeyPoint = undefined;
     this.showKeyPointForm = false;
   }
@@ -122,24 +138,28 @@ export class TourFormComponent implements OnChanges {
   }
 
   addTour(): void {
-    const tour: Tour = {
-      name: this.tourForm.value.name || "",
-      description: this.tourForm.value.description || "",
-      difficulty: this.tourForm.value.difficulty || 'Easy',
-      tags: this.tourForm.value.tags || [],
-      price: 0.0,
-      status: 'Draft',
-      authorId: this.authorId,
-      keyPoints: []
-    };
-    this.service.addTour(tour).subscribe({
-      next: (tour) => {
-        this.tour = tour;
-        this.keyPoints = tour.keyPoints ? [...tour.keyPoints].sort((a, b) => a.position - b.position) : [];
-        this.tourUpdated.emit(tour);
-      }
-    });
-  }
+  const priceFromForm = this.tourForm.value.price ?? 0;
+  const price = priceFromForm || (this.requestPrefill?.maxPrice ?? 0);
+
+  const tour: Tour = {
+    name: this.tourForm.value.name || "",
+    description: this.tourForm.value.description || "",
+    difficulty: this.tourForm.value.difficulty || 'Easy',
+    tags: this.tourForm.value.tags || [],
+    price: price,
+    status: 'Draft',
+    authorId: this.authorId,
+    keyPoints: []
+  };
+
+  this.service.addTour(tour).subscribe({
+    next: (tour) => {
+      this.tour = tour;
+      this.keyPoints = tour.keyPoints ? [...tour.keyPoints].sort((a, b) => a.position - b.position) : [];
+      this.tourUpdated.emit(tour);
+    }
+  });
+}
 
   updateTour(): void {
     const durations: any[] = [];

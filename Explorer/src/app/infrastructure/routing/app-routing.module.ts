@@ -48,6 +48,9 @@ import { CouponComponent } from 'src/app/feature-modules/marketplace/coupon/comp
 import { BundlesComponent } from 'src/app/feature-modules/marketplace/bundles/bundles.component';
 import { WalletTransactionsComponent } from 'src/app/feature-modules/marketplace/wallet/wallet-transactions.component';
 
+// Tour Request
+import { AuthorTourRequestListComponent } from 'src/app/feature-modules/tour-request/components/author-tour-request-list/author-tour-request-list.component';
+
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
   { path: 'home', component: HomeComponent },
@@ -154,8 +157,10 @@ const routes: Routes = [
 
   // Marketplace
   { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { role: 'author' }},
-  { path: 'wallet/transactions', component: WalletTransactionsComponent, canActivate: [AuthGuard] }
+  { path: 'wallet/transactions', component: WalletTransactionsComponent, canActivate: [AuthGuard] },
 
+  // Tour requests
+  { path: 'author/tour-requests', component: AuthorTourRequestListComponent, canActivate: [AuthGuard] }
 ];
 
 
