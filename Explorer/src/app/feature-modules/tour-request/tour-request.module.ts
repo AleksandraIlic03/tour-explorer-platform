@@ -7,15 +7,19 @@ import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { TourAuthoringModule } from 'src/app/feature-modules/tour-authoring/tour-authoring.module';
+import { AuthorTourRequestListComponent } from './components/author-tour-request-list/author-tour-request-list.component';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 @NgModule({
   declarations: [
     TourRequestListComponent,
-    TourRequestFormComponent
+    TourRequestFormComponent,
+    AuthorTourRequestListComponent   
   ],
   imports: [
     CommonModule,
     MaterialModule,
+    MatPaginatorModule,
     ReactiveFormsModule,
     RouterModule,
     SharedModule,
@@ -23,7 +27,8 @@ import { TourAuthoringModule } from 'src/app/feature-modules/tour-authoring/tour
   ],
   exports: [
     TourRequestListComponent,
-    TourRequestFormComponent
+    TourRequestFormComponent,
+    AuthorTourRequestListComponent   
   ]
 })
 export class TourRequestModule { }

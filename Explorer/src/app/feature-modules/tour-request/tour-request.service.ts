@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from 'src/env/environment';
@@ -12,8 +12,19 @@ export class TourRequestService {
 
   constructor(private http: HttpClient) { }
 
-  getRequests(page: number, pageSize: number): Observable<PagedResults<TourRequest>> {
+  /* getRequests(page: number, pageSize: number): Observable<PagedResults<TourRequest>> {
     return this.http.get<PagedResults<TourRequest>>(environment.apiHost + 'tourist/tour-request');
+  } */
+
+  getRequests(page: number, pageSize: number): Observable<PagedResults<TourRequest>> {
+    const params = new HttpParams()
+      .set('page', page.toString())
+      .set('pageSize', pageSize.toString());
+
+    return this.http.get<PagedResults<TourRequest>>(
+      environment.apiHost + 'tourist/tour-request',
+      { params }
+    );
   }
 
   createRequest(request: TourRequest): Observable<TourRequest> {
@@ -34,5 +45,30 @@ export class TourRequestService {
   
   deleteRequest(id: number): Observable<void> {
     return this.http.delete<void>(environment.apiHost + 'tourist/tour-request/' + id);
+  }
+
+  getAuthorRequests(page: number, pageSize: number): Observable<PagedResults<TourRequest>> {
+    const params = new HttpParams()
+      .set('page', page.toString())
+      .set('pageSize', pageSize.toString());
+
+    return this.http.get<PagedResults<TourRequest>>(
+      environment.apiHost + 'author/tour-request',
+      { params }
+    );
+  }
+
+  acceptAuthorRequest(id: number): Observable<TourRequest> {
+    return this.http.post<TourRequest>(
+      environment.apiHost + `author/tour-request/${id}/accept`,
+      {}
+    );
+  }
+
+  declineAuthorRequest(id: number): Observable<TourRequest> {
+    return this.http.post<TourRequest>(
+      environment.apiHost + `author/tour-request/${id}/decline`,
+      {}
+    );
   }
 }
