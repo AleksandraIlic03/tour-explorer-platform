@@ -12,6 +12,7 @@ export class CalendarHeaderComponent {
   @Input() date!: Date;
   @Input() hasWarnings: boolean = false;
   @Input() isOptimizing: boolean = false;
+  @Input() isPremium: boolean = false;
 
   @Output() prev = new EventEmitter<void>();
   @Output() next = new EventEmitter<void>();

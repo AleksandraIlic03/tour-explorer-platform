@@ -17,7 +17,7 @@
   <div *ngFor="let comment of comments" class="comment-card">
     <div class="comment-header">
       <div class="comment-user">
-        <strong>{{ comment.username }}</strong>
+        <strong [class.premium-user]="isPremiumUser(comment.userId)">{{ comment.username }}</strong>
         <span class="comment-edited" *ngIf="comment.updatedAt">(edited)</span>
       </div>
       <span class="comment-time">

@@ -5,6 +5,7 @@ import { Tour } from '../../models/tour.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
+import { TourCreationQuota } from '../../models/tour-creation-quota.model';
 
 @Component({
   selector: 'xp-tours',
@@ -17,6 +18,8 @@ export class ToursComponent implements OnInit {
   selectedTour?: Tour;
   isChatOpen = false;
   tourNames: string[] = [];
+  creationQuota?: TourCreationQuota;
+  createButtonTooltip: string = '';
   
   constructor(
     private service: TourAuthoringService, 
@@ -28,6 +31,7 @@ export class ToursComponent implements OnInit {
   ngOnInit(): void {
     this.authorId = this.authService.user$.value.id;
     this.getTours();
+    this.getCreationQuota();
   }
   
   deleteTour(id: number): void {
@@ -43,6 +47,33 @@ export class ToursComponent implements OnInit {
         this.tourNames = this.tours.map(t => t.name);
       }
     })
+  }
+
+  getCreationQuota(): void {
+    this.service.getCreationQuota().subscribe({
+      next: (quota: TourCreationQuota) => {
+        this.creationQuota = quota;
+        this.updateCreateButtonTooltip();
+      },
+      error: (err) => {
+        console.error('Failed to fetch creation quota', err);
+      }
+    });
+  }
+
+  updateCreateButtonTooltip(): void {
+    if (this.creationQuota && !this.creationQuota.canCreate && this.creationQuota.resetAt) {
+      const resetDate = new Date(this.creationQuota.resetAt);
+      const formattedDate = resetDate.toLocaleDateString('en-US', { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric' 
+      });
+      this.createButtonTooltip = `Tour creation limit reached for this week. Limit resets on: ${formattedDate}`;
+    } else {
+      this.createButtonTooltip = 'Create a new tour';
+    }
   }
 
   onEditClicked(tour: Tour): void {

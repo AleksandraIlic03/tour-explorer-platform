@@ -3,7 +3,10 @@
     <button mat-icon-button class="back-btn" (click)="goBack()">
       <mat-icon>arrow_back</mat-icon>
     </button>
-    <h3 *ngIf="otherUserProfile">Messages with {{ otherUserProfile.name }} {{ otherUserProfile.surname }}</h3>
+    <h3 *ngIf="otherUserProfile">
+      Messages with 
+      <span [class.premium-user]="otherUserIsPremium">{{ otherUserProfile.name }} {{ otherUserProfile.surname }}</span>
+    </h3>
     <h3 *ngIf="!otherUserProfile">Messages</h3>
   </div>
 

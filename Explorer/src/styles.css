@@ -309,6 +309,48 @@ a:hover {
   color: #ffffff !important;
 }
 
+/* ============================================
+   Usage: Apply the "premium-user" class to any text element
+   ============================================ */
+
+.premium-user {
+  background: linear-gradient(
+    90deg,
+    var(--text-medium) 0%,
+    var(--primary-color) 25%,
+    var(--primary-dark) 50%,
+    var(--primary-color) 75%,
+    var(--text-medium) 100%
+  );
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: premium-shimmer 3s linear infinite;
+  font-weight: 600;
+  position: relative;
+}
+
+@keyframes premium-shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+/* Accessibility: Disable animation for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .premium-user {
+    animation: none;
+    background: var(--primary-color);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
 .mat-mdc-tab-labels {
   height: 40px !important;
 }

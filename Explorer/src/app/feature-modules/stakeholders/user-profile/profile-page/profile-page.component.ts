@@ -11,6 +11,7 @@ import { Follower, Following } from '../../models/follower.model';
 import { ProfileFollowingService } from '../../services/profile-following.service';
 import { StreakService } from '../../services/streak.service';
 import { BadgeService } from '../../services/badge.service';
+import { PremiumService } from '../../services/premium.service';
 import { Badge } from '../../models/badge.model';
 import { UserBadge } from '../../models/user-badge.model';
 import { forkJoin } from 'rxjs';
@@ -35,6 +36,7 @@ export class ProfilePageComponent implements OnInit {
   followers: Follower[] = [];
   following: Following[] = [];
   badges: Badge[] = [];
+  isPremiumUser = false;
 
   constructor(
     private profileService: ProfileService,
@@ -43,7 +45,8 @@ export class ProfilePageComponent implements OnInit {
     private dialog: MatDialog,
     private followService: ProfileFollowingService,
     private streakService: StreakService,
-    private badgeService: BadgeService
+    private badgeService: BadgeService,
+    private premiumService: PremiumService
   ) { }
 ngOnInit(): void {
   this.publicView = this.route.snapshot.data['publicView'] || false;
@@ -120,6 +123,7 @@ ngOnInit(): void {
     this.loadFollowers(this.profile.id);
     this.loadFollowing(this.profile.id);
     this.loadBadges(this.profile.id);
+    this.loadPremiumStatus(this.profile.id);
 
     if (data.profileImagePath) {
       this.profileImageUrl = this.profileService.getFullImageUrl(data.profileImagePath);
@@ -209,6 +213,17 @@ ngOnInit(): void {
           .map(ub => ub.badge!);
       },
       error: (err) => { console.error('Error loading user badges:', err); }
+    });
+  }
+
+  loadPremiumStatus(userId: number): void {
+    this.premiumService.batchGetStatus([userId]).subscribe({
+      next: (statusMap) => {
+        this.isPremiumUser = statusMap.get(userId) || false;
+      },
+      error: (err) => {
+        console.error('Error loading premium status:', err);
+      }
     });
   }
 
