@@ -26,6 +26,8 @@ import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/compon
 import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-create/tour-create.component';
 import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/components/session-view/session-view.component';
 import { AuthorAnalyticsComponent } from 'src/app/feature-modules/tour-authoring/components/author-analytics/author-analytics.component';
+import { TourRequestListComponent } from 'src/app/feature-modules/tour-request/components/tour-request-list/tour-request-list.component';
+import { TourRequestFormComponent } from 'src/app/feature-modules/tour-request/components/tour-request-form/tour-request-form.component';
 import { SponsorshipPurchaseComponent } from 'src/app/feature-modules/tour-authoring/components/sponsorship-purchase/sponsorship-purchase.component';
 
 // Notifications
@@ -42,6 +44,8 @@ import { CouponComponent } from 'src/app/feature-modules/marketplace/coupon/comp
 import { BundlesComponent } from 'src/app/feature-modules/marketplace/bundles/bundles.component';
 import { WalletTransactionsComponent } from 'src/app/feature-modules/marketplace/wallet/wallet-transactions.component';
 
+// Tour Request
+import { AuthorTourRequestListComponent } from 'src/app/feature-modules/tour-request/components/author-tour-request-list/author-tour-request-list.component';
 // Planner
 import { PlannerComponent } from 'src/app/feature-modules/planner/components/planner/planner.component';
 
@@ -95,6 +99,10 @@ const routes: Routes = [
 
   { path: 'tours/search', loadChildren: () => import('src/app/feature-modules/tour-search/tour-search.module').then(m => m.TourSearchModule) },
 
+  { path: 'tour-request', component: TourRequestListComponent, canActivate: [AuthGuard] },
+  { path: 'tour-request/create', component: TourRequestFormComponent, canActivate: [AuthGuard]},
+  { path: 'tour-request/form', component: TourRequestFormComponent, canActivate: [AuthGuard] },
+  { path: 'tour-request/form/:id', component: TourRequestFormComponent, canActivate: [AuthGuard] },
 
   // Tour Map Module
   {
@@ -144,6 +152,8 @@ const routes: Routes = [
   { path: 'bundles', component: BundlesComponent, canActivate: [AuthGuard], data: { role: 'author' }},
   { path: 'wallet/transactions', component: WalletTransactionsComponent, canActivate: [AuthGuard] },
 
+  // Tour requests
+  { path: 'author/tour-requests', component: AuthorTourRequestListComponent, canActivate: [AuthGuard] },
   // Planner
   { path: 'planner', component: PlannerComponent, canActivate: [AuthGuard]}
 ];
