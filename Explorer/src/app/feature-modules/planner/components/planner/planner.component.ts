@@ -14,6 +14,7 @@ import { ToastService } from 'src/app/shared/toasts/toast.service';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialogComponent } from '../confirm-dialog/confirm-dialog.component';
 import { PlannerGenerationOptions } from '../../model/planner-generation-options.model';
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
 @Component({
   selector: 'app-planner',
@@ -30,6 +31,7 @@ export class PlannerComponent implements OnInit {
   showMonth = true; 
 
   isOptimizing = false;
+  isPremium = false;
   private blockById = new Map<number, PlannerTimeBlock>();
   private plannerSnapshot?: Planner;
   tourTransportMap = new Map<number, 'Walking' | 'Bicycle' | 'Car'>();
@@ -39,10 +41,19 @@ export class PlannerComponent implements OnInit {
   private moveAction$ = new Subject<{date: string, tourId: number, start: string, end: string, duration: number, prevDate: string, blockId: number, transportType: 'Walking' | 'Bicycle' | 'Car'}>();
   private rescheduleAction$ = new Subject<{date: string, blockId: number, start: string, end: string, transportType: 'Walking' | 'Bicycle' | 'Car'}>();
 
-  constructor(private plannerService: PlannerService, private tourService: TourDisplayService, private authService: AuthService, private toastService: ToastService, private dialog: MatDialog) {}
+  constructor(private plannerService: PlannerService, private tourService: TourDisplayService, private authService: AuthService, private toastService: ToastService, private dialog: MatDialog, private premiumService: PremiumService) {}
 
   ngOnInit(): void {
     this.touristId = this.authService.user$.value.id;
+
+    this.premiumService.getStatus().subscribe({
+      next: (isPremium) => {
+        this.isPremium = isPremium;
+      },
+      error: () => {
+        this.isPremium = false;
+      }
+    });
 
     this.addAction$.pipe(
       concatMap(data =>

@@ -117,10 +117,15 @@
   color: #26829e;
 }
 
-.generate-btn:hover {
+.generate-btn:hover:not(:disabled) {
   border-color: var(--primary-dark);
   background: #e6f1f1;
   color: var(--primary-dark);
+}
+
+.generate-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 
 @keyframes pulse {

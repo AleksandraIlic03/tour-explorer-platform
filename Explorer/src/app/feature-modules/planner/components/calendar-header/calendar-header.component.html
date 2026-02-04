@@ -21,7 +21,13 @@
       <span *ngIf="!isOptimizing">Optimize</span>
       <span *ngIf="isOptimizing">Optimizing...</span>
     </button>
-    <button mat-mdc-button (click)="generate.emit()" class="generate-btn">
+    <button 
+      mat-mdc-button 
+      (click)="generate.emit()" 
+      class="generate-btn"
+      [disabled]="!isPremium"
+      [matTooltip]="isPremium ? '' : 'Buy premium to unlock this feature'"
+      matTooltipPosition="below">
        Generate
     </button>
 
