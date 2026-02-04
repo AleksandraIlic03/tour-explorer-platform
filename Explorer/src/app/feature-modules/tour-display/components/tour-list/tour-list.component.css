@@ -32,38 +32,14 @@
   align-items: center;
 }
 
-.spin-wheel-btn-wrapper {
-  display: flex;
-  justify-content: flex-end;
-  flex: 1;
+.search-button {
+  line-height: 18px;
 }
 
-.spin-wheel-button {
-  font-weight: 600;
-  border-radius: 24px;
-  padding: 8px 24px;
-  font-size: 1rem;
-  background: linear-gradient(90deg, #51abbb 0%, #3d8a97 100%);
-  color: #fff;
-  box-shadow: 0 2px 8px rgba(81,171,187,0.08);
-  transition: background 0.2s;
-  border: none;
-  letter-spacing: 0.5px;
-}
-.spin-wheel-button mat-icon {
-  margin-right: 8px;
-}
-.spin-wheel-button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.spin-wheel-button {
-  font-weight: 600;
-}
-
-.spin-wheel-button mat-icon {
-  margin-right: 8px;
+.search-button mat-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
 }
 
 .tour-filter-tabs {

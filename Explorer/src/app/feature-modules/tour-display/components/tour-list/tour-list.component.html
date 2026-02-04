@@ -2,7 +2,7 @@
   <div class="tour-list-header">
     <h1>Available Tours</h1>
     <p>Discover amazing tours for your next adventure</p>
-    
+
     <div class="icon-buttons">
       <button *ngIf="isPremiumUser && user?.role === 'tourist'" mat-icon-button (click)="openSpinWheel()" matTooltip="Spin the wheel">
         <mat-icon >attractions</mat-icon>
@@ -14,12 +14,10 @@
   </div>
 
   <div class="tour-filter-tabs">
-
-      <button mat-mdc-button [class.active]="showSearch" (click)="toggleSearch()">
+      <button mat-raised-button color="primary" class="search-button" [class.active]="showSearch" (click)="toggleSearch()">
         <mat-icon>search</mat-icon>
         Search
       </button>
-
 
       <app-sorter (sortChange)="setSort($event)"></app-sorter>
       <button mat-mdc-button [class.active]="tourFilter==='ALL'" (click)="setFilter('ALL')">All</button>
