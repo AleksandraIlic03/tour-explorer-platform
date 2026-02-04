@@ -28,6 +28,9 @@
         <li *ngIf="user?.role === 'tourist'">
           <mat-icon>check_circle</mat-icon> 1 keypoint preview before tour purchase
         </li>
+        <li *ngIf="user?.role === 'author'">
+          <mat-icon>check_circle</mat-icon> Create up to 3 tours per week
+        </li>
       </ul>
       <button class="card-button basic-button" (click)="$event.preventDefault(); onExplore()">Get Started</button>
     </div>
@@ -47,10 +50,10 @@
       
       <ul class="features">
         <li>
-          <mat-icon>check_circle</mat-icon> Free tour every month
-        </li>
-        <li>
           <mat-icon>check_circle</mat-icon> More tokens for chatbot
+        </li>
+        <li *ngIf="user?.role === 'tourist'">
+          <mat-icon>check_circle</mat-icon> Free tour every month
         </li>
         <li *ngIf="user?.role === 'tourist'">
           <mat-icon>check_circle</mat-icon> 2 keypoint previews before tour purchase
@@ -63,6 +66,12 @@
         </li>
         <li *ngIf="user?.role === 'tourist'">
           <mat-icon>check_circle</mat-icon> Double XP on challenges
+        </li>
+        <li *ngIf="user?.role === 'author'">
+          <mat-icon>check_circle</mat-icon> Unlimited tour creations
+        </li>
+        <li *ngIf="user?.role === 'tourist'">
+          <mat-icon>check_circle</mat-icon> Generate your plans for the day in Planner
         </li>
       </ul>
 
