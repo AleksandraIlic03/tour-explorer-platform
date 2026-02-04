@@ -1,21 +1,13 @@
-.spin-wheel-button {
-  cursor: pointer;
-}
-
-.spin-wheel-button:hover {
-  background: linear-gradient(90deg, #3d8a97 0%, #51abbb 100%);
-  box-shadow: 0 4px 16px rgba(81,171,187,0.18);
-  filter: brightness(1.08);
-}
 .tour-list-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px;
   font-family: var(--font);
 }
 
 .tour-list-header {
   position: relative;
+  margin-bottom: 24px;
 }
 
 .tour-list-header h1 {
@@ -27,10 +19,9 @@
 
 .tour-list-header p {
   color: var(--text-medium);
-  margin: 0 0 16px 0;
   font-size: 1rem;
+  margin: 0;
 }
-
 
 .header-buttons {
   display: flex;
@@ -78,7 +69,7 @@
 .tour-filter-tabs {
   display: flex;
   gap: 12px;
-  margin: 16px 0;
+  margin-bottom: 16px;
   justify-content: flex-start;
 }
 
@@ -120,6 +111,12 @@
   background: var(--header-bg);
   border-radius: var(--radius);
   border: 2px dashed var(--border-light);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
 }
 
 .tour-list-empty mat-icon {
@@ -144,7 +141,7 @@
   font-size: 1rem;
 }
 
-.purchase-manual-button {
+.icon-buttons {
   position: absolute;
   top: 0;
   right: 0;

@@ -27,11 +27,9 @@ export class TourListComponent implements OnInit {
   showBuyManual = false;
   isPremiumUser = false;
   user: User | undefined;
+
   canSpinWheel = true;
-
-    // Always show button, but check backend each time modal opens
-    wheelAvailabilityChecked = false;
-
+  wheelAvailabilityChecked = false;
 
   constructor(
     private tourService: TourDisplayService, 
@@ -50,8 +48,9 @@ export class TourListComponent implements OnInit {
     this.tourService.getAllTours().subscribe(data => {
       this.tours = data.results;
     });
-     this.tourService.getManualStatus('buymanual').subscribe(res => {
-       if (!res.seen) {
+
+    this.tourService.getManualStatus('buymanual').subscribe(res => {
+      if (!res.seen) {
          this.dialog.open(TourManualModalComponent, {
           data: { slides: this.buyManualSlides },
           width: '80%',
@@ -61,8 +60,12 @@ export class TourListComponent implements OnInit {
         this.tourService.markManualAsSeen('buymanual').subscribe();
       }
     });
-  }
 
+    this.tourService.checkPremiumWheelAvailability().subscribe({
+      next: (res: { canSpin: boolean }) => this.canSpinWheel = res.canSpin
+    });
+    console.log(this.canSpinWheel)
+  }
 
   onSaleChecked(event: { tourId: number; discount: number }) {
     this.saleMap.set(event.tourId, event.discount);

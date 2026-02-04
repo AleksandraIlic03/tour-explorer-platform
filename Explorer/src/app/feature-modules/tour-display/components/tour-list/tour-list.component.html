@@ -2,15 +2,14 @@
   <div class="tour-list-header">
     <h1>Available Tours</h1>
     <p>Discover amazing tours for your next adventure</p>
-    <button mat-icon-button class="purchase-manual-button" (click)="openBuyManual()" matTooltip="Purchase instructions">
-      <mat-icon>help</mat-icon>
-    </button>
-    <div class="header-buttons">
-      <div class="spin-wheel-btn-wrapper">
-        <button *ngIf="isPremiumUser && user?.role === 'tourist'" mat-mdc-raised-button color="accent" class="spin-wheel-button" (click)="openSpinWheel()">
-          Spin the Wheel
-        </button>
-      </div>
+
+    <div class="icon-buttons">
+      <button *ngIf="isPremiumUser && user?.role === 'tourist'" mat-icon-button (click)="openSpinWheel()" matTooltip="Spin the wheel">
+        <mat-icon >attractions</mat-icon>
+      </button>
+      <button mat-icon-button (click)="openBuyManual()" matTooltip="Purchase instructions">
+        <mat-icon>help</mat-icon>
+      </button>
     </div>
   </div>
 
@@ -24,7 +23,7 @@
     <app-tour-card *ngFor="let tour of filteredTours" [tour]="tour" (saleChecked)="onSaleChecked($event)"></app-tour-card>
   </div>
   
-  <div class="tour-list-empty" *ngIf="tours.length === 0">
+  <div class="tour-list-empty" *ngIf="filteredTours.length === 0">
     <mat-icon>explore</mat-icon>
     <h3>No tours available</h3>
     <p>Check back later for new adventures</p>

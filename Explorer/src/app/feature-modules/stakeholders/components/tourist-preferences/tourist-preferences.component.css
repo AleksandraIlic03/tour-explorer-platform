@@ -1,11 +1,23 @@
 .preferences-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.preferences-container > * {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
 }
 
 .preferences-header {
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   display: flex;
   gap: 8px;
   align-items: top;
@@ -28,6 +40,7 @@
   color: var(--text-medium);
   margin: 0;
   font-size: 1rem;
+  font-family: var(--font);
 }
 
 .loading-message,
@@ -55,6 +68,11 @@
   background: var(--header-bg);
   border-radius: var(--radius);
   border: 2px dashed var(--border-light);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .empty-state mat-icon {

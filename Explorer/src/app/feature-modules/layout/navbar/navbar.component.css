@@ -88,3 +88,20 @@ div {
 ::ng-deep .account-menu .logout:hover .mat-mdc-menu-item-text {
   color: rgb(158, 28, 28) !important;
 }
+
+.premium-icon {
+  color: var(--text-dark);
+  animation: gradient-shimmer 6s linear infinite;
+}
+
+@keyframes gradient-shimmer {
+  0% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    filter: hue-rotate(30deg) brightness(1.6);
+  }
+  100% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+}

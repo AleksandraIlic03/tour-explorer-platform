@@ -115,6 +115,12 @@
 }
 
 .blog-empty {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   padding: 80px 20px;
   background: var(--header-bg);

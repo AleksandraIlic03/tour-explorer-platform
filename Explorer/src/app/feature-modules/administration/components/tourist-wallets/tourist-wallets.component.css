@@ -1,6 +1,6 @@
 .tourist-wallets-container {
   padding: 24px;
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -12,16 +12,18 @@
 }
 
 .tourist-wallets-header h1 {
+  color: var(--text-dark);
+  font-size: 2rem;
   font-weight: 300;
   letter-spacing: 1px;
   margin: 0 0 8px 0;
-  color: var(--text-dark);
 }
 
 .tourist-wallets-header p {
   color: var(--text-medium);
   margin: 0;
-  font-size: 14px;
+  font-size: 1rem;
+  font-family: var(--font);
 }
 
 .wallets-table {

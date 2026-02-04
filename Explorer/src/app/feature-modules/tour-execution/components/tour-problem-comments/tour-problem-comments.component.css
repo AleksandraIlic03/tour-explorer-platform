@@ -5,6 +5,27 @@
     font-family: var(--font);
 }
 
+.back-button-container {
+    margin-bottom: 20px;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-medium) !important;
+    font-weight: 500;
+    padding: 8px 16px !important;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-color) !important;
+    background: var(--header-bg) !important;
+}
+
+.back-button:hover {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
 /* Problem Details Card */
 .problem-details-card {
     background: var(--card-bg);
@@ -93,7 +114,8 @@ h2.mini-header {
     color: var(--primary-color);
 }
 
-h3, .add-comment-title {
+h3,
+.add-comment-title {
     color: var(--primary-dark);
     margin-top: 30px;
     font-style: italic;
@@ -125,14 +147,33 @@ h3, .add-comment-title {
 }
 
 /* Author colors */
-.author.Tourist { color: #427ed3; font-weight: 600; }
-.author.Author { color: #a86008; font-weight: 600; }
-.author.Administrator { color: #805858; font-weight: 600; }
+.author.Tourist {
+    color: #427ed3;
+    font-weight: 600;
+}
+
+.author.Author {
+    color: #a86008;
+    font-weight: 600;
+}
+
+.author.Administrator {
+    color: #805858;
+    font-weight: 600;
+}
 
 /* Author backgrounds */
-.Tourist { background-color: #eef6ff; }
-.Author { background-color: #fff7e6; }
-.Administrator { background-color: #f1f1f1; }
+.Tourist {
+    background-color: #eef6ff;
+}
+
+.Author {
+    background-color: #fff7e6;
+}
+
+.Administrator {
+    background-color: #f1f1f1;
+}
 
 /* Textarea */
 textarea {
@@ -185,13 +226,13 @@ textarea {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
 }
 
 .btn-close-tour:hover {
     background-color: #c82333;
     border-color: #bd2130;
-    box-shadow: 0 6px 8px rgba(0,0,0,0.2);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
 }
 
 .btn-close-tour:disabled {
@@ -229,10 +270,17 @@ textarea {
     color: var(--text-light);
 }
 
-.resolved { background-color: #28a745; }
-.unresolved { background-color: #dc3545; }
+.resolved {
+    background-color: #28a745;
+}
 
-.status-badge i { margin-right: 4px; }
+.unresolved {
+    background-color: #dc3545;
+}
+
+.status-badge i {
+    margin-right: 4px;
+}
 
 .status-change-control select {
     padding: 5px 8px;
@@ -283,7 +331,7 @@ textarea {
 .deadline-section input:focus,
 .deadline-section select:focus {
     border-color: var(--primary-color);
-    box-shadow: 0 0 5px rgba(81,171,187,0.4);
+    box-shadow: 0 0 5px rgba(81, 171, 187, 0.4);
 }
 
 /* Deadline display */
@@ -336,4 +384,8 @@ textarea {
 
 .info-row span {
     flex: 1;
+}
+
+.add-comment-btn {
+    margin-top: 12px;
 }

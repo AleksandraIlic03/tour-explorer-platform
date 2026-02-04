@@ -1,4 +1,10 @@
 <div class="comments-container">
+  <div class="back-button-container">
+      <button mat-button (click)="goBack()" class="back-button">
+          <mat-icon>arrow_back</mat-icon>
+          Back to Problems
+      </button>
+  </div>
 
   <!-- Problem Details Section -->
   <div class="problem-details-card" *ngIf="problem">
@@ -136,5 +142,5 @@
   
   <h3 class="add-comment-title">Add a comment</h3>
   <textarea [(ngModel)]="newComment" placeholder="Write a comment..."></textarea>
-  <button mat-stroked-button color="primary" (click)="addComment()">Submit</button>
+  <button mat-stroked-button color="primary" class="add-comment-btn" (click)="addComment()">Submit</button>
 </div>

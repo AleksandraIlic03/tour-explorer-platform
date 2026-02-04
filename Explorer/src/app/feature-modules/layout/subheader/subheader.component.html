@@ -1,34 +1,37 @@
 <mat-toolbar color="accent" class="subheader">
- 
-
-  <!-- <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" mat-raised-button color="primary"
-    [routerLink]="['ratings']">
-    Ratings
-  </button> -->
-
-  <button *ngIf="user && (user.role === 'author' )" mat-raised-button color="primary"
-    [routerLink]="['bundles']">
-    Bundles
-  </button>
-
-  <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')"
-          mat-raised-button
-          color="primary"
-          [routerLink]="['/premium']">
-    Premium
-  </button>
-
 
   <!-- Administrator -->
+
+  <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['users']">
+    Manage Users
+  </button>
+
+  <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['tourist-wallets']">
+    Manage Wallets
+  </button>
+
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['equipment']">
     Manage Equipment
   </button>
 
+  <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['/administration/challenges']">
+    Manage Challenges
+  </button>
+
+  <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['monument']">
+    Manage Monuments
+  </button>
+
+  <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['facilities']">
+    Manage Facilities
+  </button>
 
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary"
     [routerLink]="['admin/ratings']">
     Ratings Overview
   </button>
+
+  <!-- Author -->
 
   <button *ngIf="user && user.role === 'author'" mat-raised-button color="primary" [routerLink]="['tours']">
     Manage Tours
@@ -38,33 +41,9 @@
     Statistics
   </button>
 
-  <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['monument']">
-    Manage Monuments
-  </button>
-
-
-  <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['users']">
-    Users Management
-  </button>
-
-  <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['facilities']">
-    Manage Facilities
-  </button>
-
-  <button *ngIf="user && user.role === 'administrator'" 
-          color="primary" mat-raised-button 
-          [routerLink]="['/administration/challenges']">
-    Challenges
-  </button>
-
-
-  <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['tourist-wallets']">
-    Tourist Wallets
-  </button>
-
-  <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" mat-raised-button color="primary"
-    [routerLink]="['/blog']">
-    Blogs
+  <button *ngIf="user && user.role === 'author'" mat-raised-button color="primary"
+    [routerLink]="['bundles']">
+    Bundles
   </button>
 
   <button *ngIf="user && user.role === 'author'" mat-raised-button color="primary" 
@@ -72,21 +51,7 @@
     Coupons
   </button>
 
-  <button *ngIf="(user?.role | lowercase) === 'tourist'" color="primary" mat-raised-button
-    [routerLink]="['/tour-map/monuments-map']">Explore map</button>
-
-
   <!-- Tourist -->
-  <button *ngIf="(user?.role | lowercase) === 'tourist'" color="primary" mat-raised-button
-    [routerLink]="['clubs']">Clubs</button>
-  <button *ngIf="user && user.role === 'tourist' && isPremiumUser" color="primary" mat-raised-button
-    [routerLink]="['tourist/preferences']">Preferences</button>
-
-  <button *ngIf="user && (user.role === 'tourist' || user.role === 'administrator' || user.role === 'author')" color="primary" mat-raised-button
-    [routerLink]="['tour-problem']">Reports</button>
-
-  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
-    [routerLink]="['tourist-equipment']">Equipment</button>
 
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['public/tours']">Explore Tours</button>
@@ -96,6 +61,26 @@
 
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['challenges/browse']">Browse Challenges</button>
+
+  <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
+    [routerLink]="['tourist-equipment']">Equipment</button>
+
+  <!-- Author + Tourist -->
+
+  <button *ngIf="user && (user.role === 'author' || user.role === 'tourist')" mat-raised-button color="primary"
+    [routerLink]="['/blog']">
+    Blogs
+  </button>
+
+  <!-- Tourist -->
+
+  <button *ngIf="(user?.role | lowercase) === 'tourist'" color="primary" mat-raised-button
+    [routerLink]="['clubs']">Clubs</button>
+
+  <button *ngIf="user && (user.role === 'tourist' || user.role === 'administrator' || user.role === 'author')" color="primary" mat-raised-button
+    [routerLink]="['tour-problem']">Reports</button>
+
+  <!-- TODO: Move -->
 
   <button *ngIf="user && user.role === 'tourist'" color="primary" mat-raised-button
     [routerLink]="['tours/search']">Tour Search</button>
