@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { TourProblemService } from '../../services/tour-problem.service';
 import { TourProblem, CreateCommentDto, ProblemCategory, ProblemPriority } from '../../models/tour-problem.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -32,7 +32,8 @@ export class TourProblemCommentsComponent implements OnInit {
     private route: ActivatedRoute,
     private service: TourProblemService,
     private authService: AuthService,
-    private toastService: ToastService
+    private toastService: ToastService,
+    private router: Router
   ) {}
 
   ngOnInit(): void {
@@ -243,4 +244,7 @@ export class TourProblemCommentsComponent implements OnInit {
     return classes[priority];
   }
 
+  goBack(): void {
+    this.router.navigate(['/tour-problem']);
+  }
 }

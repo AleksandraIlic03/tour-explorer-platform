@@ -4,18 +4,12 @@
   box-shadow: var(--shadow);
   border: 1px solid var(--border-light);
   padding: 20px;
-  cursor: pointer;
   display: flex;
   flex-direction: column;
   transition: all 0.2s ease;
   font-family: var(--font);
   height: 280px;
   overflow: hidden;
-}
-
-.bundle-card:hover {
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
-  border-color: var(--primary-color);
 }
 
 .bundle-card-header {
@@ -103,9 +97,24 @@
   align-items: center;
   padding-top: 12px;
   border-top: 1px solid var(--border-light);
+  flex-shrink: 0;
 }
 
-.bundle-price { font-weight: 600; color: var(--primary-dark); font-size: 1.2rem; }
+.bundle-price { 
+  font-weight: 600;
+  color: var(--primary-color);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.bundle-price mat-icon {
+  font-size: 1.4rem;
+  height: 1.4rem;
+  width: 1.4rem;
+}
 
 .bundle-modifications button mat-icon, 
 .bundle-status-container button mat-icon {

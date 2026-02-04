@@ -37,6 +37,7 @@
   margin: 0;
   color: var(--text-medium);
   font-size: 1rem;
+  font-family: var(--font);
 }
 
 .problems-table {
@@ -144,6 +145,12 @@ tbody tr:hover {
   background: var(--header-bg);
   border-radius: var(--radius);
   border: 2px dashed var(--border-light);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
 }
 
 .tour-problem-empty mat-icon {

@@ -7,26 +7,24 @@
 
 /* Back Button */
 .back-button-container {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
-.back-button-container button {
+.back-button {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--header-bg) !important;
+  color: var(--text-medium) !important;
+  font-weight: 500;
+  padding: 8px 16px !important;
+  border-radius: var(--radius);
   border: 1px solid var(--border-color) !important;
-  color: var(--text-dark) !important;
-  transition: all 0.2s ease;
+  background: var(--header-bg) !important;
 }
 
-.back-button-container button:hover {
-  border-color: var(--primary-color) !important;
+.back-button:hover {
   color: var(--primary-color) !important;
-}
-
-.back-button-container mat-icon {
-  font-size: 20px;
+  border-color: var(--primary-color) !important;
 }
 
 /* Page Header */
@@ -339,6 +337,8 @@
 
 .join-section mat-icon {
   font-size: 20px;
+  width: 20px;
+  height: 20px;
 }
 
 .member-badge {

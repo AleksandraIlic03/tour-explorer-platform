@@ -12,16 +12,18 @@
 }
 
 .user-management-header h1 {
+    color: var(--text-dark);
+    font-size: 2rem;
     font-weight: 300;
     letter-spacing: 1px;
     margin: 0 0 8px 0;
-    color: var(--text-dark);
 }
 
 .user-management-header p {
     color: var(--text-medium);
     margin: 0;
-    font-size: 14px;
+    font-size: 1rem;
+    font-family: var(--font);
 }
 
 .user-management-header button {
@@ -34,27 +36,33 @@
 
 .user-management-content {
     width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    overflow-y: hidden;
 }
 
 table {
     width: 100%;
+    overflow-x: auto;
     border-collapse: collapse;
-    background: var(--card-bg);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    overflow: hidden;
+}
+
+thead {
+    background-color: var(--subheader-bg);
 }
 
 thead tr {
-    background: var(--header-bg);
     color: var(--text-dark);
-    border-bottom: 1px solid var(--border-color);
 }
 
 th {
     padding: 16px;
     text-align: left;
     font-weight: 600;
+    color: var(--text-dark);
+    border-bottom: 2px solid var(--border-color);
     font-size: 14px;
 }
 

@@ -3,51 +3,48 @@
   max-width: 1000px;
   margin: 0 auto;
   padding: 24px;
+  font-family: var(--font);
 }
 
 /* Back Button */
 .back-button-container {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
-.back-button-container button {
+.back-button {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--header-bg) !important;
+  color: var(--text-medium) !important;
+  font-weight: 500;
+  padding: 8px 16px !important;
+  border-radius: var(--radius);
   border: 1px solid var(--border-color) !important;
-  color: var(--text-dark) !important;
-  transition: all 0.2s ease;
+  background: var(--header-bg) !important;
 }
 
-.back-button-container button:hover {
-  border-color: var(--primary-color) !important;
+.back-button:hover {
   color: var(--primary-color) !important;
-}
-
-.back-button-container mat-icon {
-  font-size: 20px;
+  border-color: var(--primary-color) !important;
 }
 
 /* Header */
 .club-form-header {
-  margin-bottom: 32px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 24px;
 }
 
 .club-form-header h1 {
-  font-size: 2.5rem;
+  color: var(--text-dark);
+  font-size: 2rem;
   font-weight: 300;
   letter-spacing: 1px;
-  color: var(--text-dark);
-  margin: 0 0 12px 0;
+  margin: 0 0 8px 0;
 }
 
 .club-form-header p {
-  font-size: 1.1rem;
   color: var(--text-medium);
   margin: 0;
+  font-size: 1rem;
 }
 
 /* Form */

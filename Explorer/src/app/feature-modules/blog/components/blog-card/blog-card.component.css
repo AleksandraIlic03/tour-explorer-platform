@@ -13,7 +13,7 @@
 .blog-card:hover {
   border-color: var(--primary-color);
   box-shadow: 0 2px 8px rgba(81, 171, 187, 0.15);
-  transform: translateX(4px);
+  transform: scale(1.008);
 }
 
 .blog-card-image-section {
