@@ -15,7 +15,7 @@
   </button>
 
   <button *ngIf="user && user.role === 'administrator'" color="primary" mat-raised-button [routerLink]="['/administration/challenges']">
-    Challenges
+    Manage Challenges
   </button>
 
   <button *ngIf="user && user.role === 'administrator'" mat-raised-button color="primary" [routerLink]="['monument']">

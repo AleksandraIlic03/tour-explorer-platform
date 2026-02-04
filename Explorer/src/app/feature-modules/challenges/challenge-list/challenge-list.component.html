@@ -1,5 +1,5 @@
 <div class="challenges-container">
-  <div class="back-button-container">
+  <div class="back-button-container" *ngIf="isTourist">
     <button mat-button (click)="goBack()">
       <mat-icon>arrow_back</mat-icon>
       Back to Challenges
@@ -8,7 +8,7 @@
 
   <div class="challenges-header">
     <div>
-      <h1>Challenges Management</h1>
+      <h1>Challenge Management</h1>
       <p>Create and manage challenges for tourists</p>
     </div>
     <button 

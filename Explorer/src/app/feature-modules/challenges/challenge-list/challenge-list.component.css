@@ -52,21 +52,25 @@
 
 .challenges-content {
   width: 100%;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+  overflow-y: hidden;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  background: var(--card-bg);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
+  overflow-x: auto;
+}
+
+thead {
+  background-color: var(--subheader-bg);
 }
 
 thead tr {
-  background: var(--header-bg);
   color: var(--text-dark);
-  border-bottom: 1px solid var(--border-color);
 }
 
 th {
@@ -74,6 +78,7 @@ th {
   text-align: left;
   font-weight: 600;
   font-size: 14px;
+  border-bottom: 2px solid var(--border-color);
 }
 
 td {
