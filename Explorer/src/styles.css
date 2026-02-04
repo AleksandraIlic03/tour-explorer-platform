@@ -345,3 +345,14 @@ a:hover {
 .mat-mdc-tab .mat-ripple-element {
   display: none !important;
 }
+
+/* Tour Search Dialog */
+.tour-search-dialog .mat-mdc-dialog-container {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tour-search-dialog .mat-mdc-dialog-surface {
+  border-radius: 12px;
+  overflow: hidden;
+}

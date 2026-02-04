@@ -1,56 +1,75 @@
-.tour-search-container {
-  max-width: 1200px;
-  margin: 0 auto;
+/* Modal Container */
+.tour-search-modal {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--header-bg);
+  overflow: hidden;
 }
 
-/* Glavna kartica oko pretrage, istorije i rezultata */
-.search-card {
+/* Modal Header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px 24px;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.modal-title-section {
+  flex: 1;
+}
+
+.modal-title {
+  color: var(--text-dark);
+  font-size: 1.75rem;
+  font-weight: 400;
+  margin: 0 0 6px 0;
+  font-family: var(--font);
+}
+
+.modal-subtitle {
+  color: var(--text-medium);
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+/* Modal Content */
+.modal-content {
+  flex: 1;
+  overflow-y: auto;
   padding: 24px;
-  background: #fff;
+}
+
+/* Search Section - Map + Form Side by Side */
+.search-section {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 24px;
+  background: var(--card-bg);
   border-radius: var(--radius);
-  border: 1px solid var(--border-light);
+  padding: 20px;
   box-shadow: var(--shadow);
 }
 
-/* Header */
-.search-header {
-  margin-bottom: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.search-header-text h3 {
-  color: var(--text-dark);
-  margin: 0 0 8px 0;
-  font-size: 1.5rem;      
-  font-weight: 300;     
-}
-
-.search-header-text p {
-  margin: 0 0 16px 0;   
-  color: var(--text-medium);
-  font-size: 1rem;      
-}
-
-/* Layout: mapa + forma */
-.search-section {
-  display: flex;
-  gap: 24px;
-  margin-bottom: 24px;
-}
-
+/* Map Section */
 .map-section {
-  flex: 1;
-  min-height: 400px;
+  min-height: 500px;
 }
 
-.controls-section {
+.map-wrapper {
+  height: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+/* Form Section */
+.form-section {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  min-width: 320px;
-  max-width: 420px;
 }
 
 .search-form {
@@ -63,9 +82,10 @@
   width: 100%;
 }
 
-/* Price row */
+/* Price Row */
 .price-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
@@ -118,24 +138,32 @@
   font-weight: normal;
 }
 
-/* Dugmad ispod forme */
+/* Action Buttons */
 .search-actions {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 10px;
+  margin-top: 8px;
 }
 
 .search-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 8px;
   text-transform: none;
   font-weight: 500;
+  font-size: 0.875rem;
 }
 
 .search-button mat-icon {
-  font-size: 24px;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+}
+
+.search-button mat-spinner {
+  margin: 0;
 }
 
 /* Save search dugme (sekundarno) */
@@ -149,398 +177,103 @@
 }
 
 .save-search-button mat-icon {
-  font-size: 24px;
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
 }
 
 /* Error poruka */
 .error-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 12px 16px;
-  background: var(--card-bg);
-  color: var(--error-color);
+  background: #fff3cd;
+  color: #856404;
   border-radius: var(--radius);
-  margin-top: 8px;
-  border: 1px solid var(--error-color);
-}
-
-/* Rezultati */
-.results-section {
-  margin-top: 24px;
-}
-
-.results-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.results-header h3 {
-  color: var(--text-dark);
-  margin: 0;
-  font-size: 1.3rem;
-  font-weight: 600;
-}
-
-.results-count {
-  color: var(--text-medium);
+  border: 1px solid #ffeaa7;
   font-size: 0.9rem;
 }
 
-.skeleton-card {
-  background: var(--card-bg);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  border: 1px solid var(--border-light);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  height: 380px;
-}
-
-.skeleton-thumbnail {
-  width: 100%;
-  height: 120px;
-  border-radius: var(--radius);
-  background: linear-gradient(90deg, var(--subheader-bg) 25%, rgba(255, 255, 255, 0.1) 50%, var(--subheader-bg) 75%);
-  background-size: 200% 100%;
-  animation: skeleton-loading 1.5s ease-in-out infinite;
-  margin-bottom: 12px;
-}
-
-.skeleton-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.skeleton-title,
-.skeleton-text,
-.skeleton-price,
-.skeleton-badge {
-  border-radius: var(--radius);
-  background: linear-gradient(90deg, var(--subheader-bg) 25%, rgba(255, 255, 255, 0.1) 50%, var(--subheader-bg) 75%);
-  background-size: 200% 100%;
-  animation: skeleton-loading 1.5s ease-in-out infinite;
-}
-
-.skeleton-title {
-  height: 24px;
-  width: 70%;
-}
-
-.skeleton-text {
-  height: 16px;
-  width: 100%;
-}
-
-.skeleton-text.short {
-  width: 60%;
-}
-
-.skeleton-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 12px;
-  border-top: 1px solid var(--border-light);
-}
-
-.skeleton-price {
+.error-message mat-icon {
+  font-size: 20px;
+  width: 20px;
   height: 20px;
-  width: 80px;
 }
 
-.skeleton-badge {
-  height: 24px;
-  width: 60px;
+/* Material Form Fields Customization */
+::ng-deep .tour-search-modal .mat-mdc-form-field {
+  font-family: var(--font);
 }
 
-@keyframes skeleton-loading {
-  0% {
-    background-position: 200% 0;
-  }
-  100% {
-    background-position: -200% 0;
-  }
+::ng-deep .tour-search-modal .mat-mdc-text-field-wrapper {
+  background-color: var(--card-bg);
 }
 
-.no-results {
-  padding: 24px;
-  text-align: center;
-  color: var(--text-medium);
-  background: var(--card-bg);
-  border-radius: var(--radius);
-  border: 1px solid var(--border-light);
+::ng-deep .tour-search-modal .mdc-text-field--outlined .mdc-notched-outline__leading,
+::ng-deep .tour-search-modal .mdc-text-field--outlined .mdc-notched-outline__notch,
+::ng-deep .tour-search-modal .mdc-text-field--outlined .mdc-notched-outline__trailing {
+  border-color: var(--border-light);
 }
 
-.tours-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 24px;
+::ng-deep .tour-search-modal .mdc-text-field--focused .mdc-notched-outline__leading,
+::ng-deep .tour-search-modal .mdc-text-field--focused .mdc-notched-outline__notch,
+::ng-deep .tour-search-modal .mdc-text-field--focused .mdc-notched-outline__trailing {
+  border-color: var(--primary-color);
 }
 
-.tour-card-wrapper {
-  display: flex;
-  flex-direction: column;
-}
-
-.tour-location-info {
-  margin-top: 12px;
-  padding: 12px;
-  background: var(--card-bg);
-  border-radius: var(--radius);
-  border: 1px solid var(--border-light);
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.location-info-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 0.9rem;
-}
-
-.info-label {
-  color: var(--text-medium);
-  font-weight: 500;
-}
-
-.info-value {
-  color: var(--text-dark);
-  font-weight: 600;
-}
-
-/* Istorija */
-.search-history-section {
-  margin-top: 24px;
-  background: var(--card-bg);
-  border-radius: var(--radius);
-  border: 1px solid var(--border-light);
-  box-shadow: var(--shadow);
-  padding: 20px;
-}
-
-.history-header {
-  margin-bottom: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.history-header h3 {
-  color: var(--text-dark);
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.history-actions {
-  display: flex;
-  gap: 8px;
-}
-
-.delete-all-button {
-  color: var(--error-color);
-}
-
-.history-list {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.history-group-header {
-  color: var(--text-dark);
-  font-weight: 600;
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border-light);
-}
-
-.history-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px;
-  background: var(--subheader-bg);
-  border-radius: var(--radius);
-  border: 1px solid var(--border-light);
-  transition: all 0.2s;
-}
-
-.history-item:hover {
-  border-color: var(--border-color);
-  box-shadow: var(--shadow);
-}
-
-.history-content {
-  flex: 1;
-  cursor: pointer;
-}
-
-.history-name {
-  color: var(--text-dark);
-  font-weight: 600;
-  font-size: 1rem;
-  margin-bottom: 6px;
-}
-
-.history-summary {
-  color: var(--text-dark);
-  font-weight: 500;
-  font-size: 0.95rem;
-  margin-bottom: 4px;
-}
-
-.history-date {
-  color: var(--text-medium);
-  font-size: 0.85rem;
-}
-
-.delete-button {
-  color: var(--text-medium);
-}
-
-.delete-button:hover {
-  color: var(--error-color);
-}
-
-.no-history {
-  padding: 24px;
-  text-align: center;
-  color: var(--text-medium);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
+/* Responsive Design */
+@media (max-width: 1200px) {
   .search-section {
-    flex-direction: column;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .form-section {
+    max-width: 100%;
+  }
+
+  .map-section {
+    min-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-header {
+    padding: 16px;
+  }
+
+  .modal-title {
+    font-size: 1.5rem;
+  }
+
+  .modal-content {
+    padding: 16px;
+  }
+
+  .search-section {
+    padding: 16px;
   }
 
   .map-section {
     min-height: 300px;
   }
 
-  .controls-section {
-    min-width: 100%;
-    max-width: 100%;
-  }
-
   .price-row {
-    flex-direction: column;
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .modal-title {
+    font-size: 1.25rem;
   }
 
-  .search-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
+  .modal-subtitle {
+    font-size: 0.85rem;
   }
 
-  .history-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .history-actions {
+  .search-button {
     width: 100%;
-    flex-direction: column;
   }
-
-  .search-actions {
-    flex-direction: column;
-  }
-}
-
-/* Save dialog overlay ostaje isti kao kod tebe */
-.save-dialog-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(13, 35, 71, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-}
-
-.save-dialog {
-  background: var(--card-bg);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 24px;
-  min-width: 400px;
-  max-width: 500px;
-  width: 90%;
-}
-
-.dialog-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
-.dialog-header h3 {
-  color: var(--text-dark);
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.dialog-content {
-  margin-bottom: 20px;
-}
-
-.dialog-content .form-field {
-  margin-bottom: 0;
-}
-
-.dialog-content input {
-  width: 100%;
-  padding: 10px 12px;
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius);
-  background: var(--card-bg);
-  color: var(--text-dark);
-  font-size: 0.95rem;
-}
-
-.dialog-content input:focus {
-  outline: none;
-  border-color: var(--primary-color);
-}
-
-.dialog-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 12px;
-}
-
-/* Show history toggle dugme u headeru */
-.history-toggle-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 500;
-  text-transform: none; /* da ne bude ALL CAPS ako imaš globalno podešeno */
-}
-
-.history-toggle-button mat-icon {
-  font-size: 24px;
-}
-
-/* Kad je otvorena istorija – naglasi dugme */
-.history-toggle-button.active {
-  background-color: rgba(81, 171, 187, 0.08);
-  border-radius: 999px;
 }

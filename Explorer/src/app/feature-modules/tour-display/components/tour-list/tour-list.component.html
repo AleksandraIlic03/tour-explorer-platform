@@ -14,18 +14,14 @@
   </div>
 
   <div class="tour-filter-tabs">
-      <button mat-raised-button color="primary" class="search-button" [class.active]="showSearch" (click)="toggleSearch()">
+      <button mat-raised-button color="primary" class="search-button" (click)="toggleSearch()">
         <mat-icon>search</mat-icon>
-        Search
+        Search Tours
       </button>
 
       <app-sorter (sortChange)="setSort($event)"></app-sorter>
       <button mat-mdc-button [class.active]="tourFilter==='ALL'" (click)="setFilter('ALL')">All</button>
       <button mat-mdc-button [class.active]="tourFilter==='SALE'" (click)="setFilter('SALE')">On Sale</button>
-  </div>
-
-  <div *ngIf="showSearch" class="tour-search-wrapper">
-    <xp-tour-search></xp-tour-search>
   </div>
 
   <div class="tour-list">

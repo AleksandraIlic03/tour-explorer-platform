@@ -1,43 +1,41 @@
-<div class="tour-search-container">
-
-  <!-- Glavna kartica za pretragu -->
-  <div class="search-card">
-
-    <!-- Header sa naslovom i history dugmetom -->
-    <div class="search-header">
-      <div class="search-header-text">
-        <h3>Search tours by location</h3>
-        <p>Select a point on the map and refine results using filters.</p>
-      </div>
-
-      <button
-        mat-mdc-button
-        color="primary"
-        class="history-toggle-button"
-        (click)="toggleHistory()"
-        *ngIf="touristId"
-        [class.active]="showHistory">
-        <mat-icon>{{ showHistory ? 'close' : 'history' }}</mat-icon>
-        <span>{{ showHistory ? 'Hide history' : 'Show history' }}</span>
-      </button>
+<div class="tour-search-modal">
+  
+  <!-- Modal Header -->
+  <div class="modal-header">
+    <div class="modal-title-section">
+      <h2 class="modal-title">Search Tours by Location</h2>
+      <p class="modal-subtitle">Select a point on the map and refine results using filters below</p>
     </div>
+    <button mat-icon-button (click)="closeModal()" matTooltip="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
 
-    <!-- Mapa + forma -->
+  <!-- Modal Content -->
+  <div class="modal-content">
+
+    <!-- Main Search Section -->
     <div class="search-section">
+      
+      <!-- Map Section -->
       <div class="map-section">
-        <app-map
-          [isLocationPicker]="true"
-          [keyPoints]="tourMarkers"
-          (locationSelected)="onLocationSelected($event)">
-        </app-map>
+        <div class="map-wrapper">
+          <app-map
+            [isLocationPicker]="true"
+            [initialLocation]="selectedLocation || undefined"
+            [keyPoints]="tourMarkers"
+            (locationSelected)="onLocationSelected($event)">
+          </app-map>
+        </div>
       </div>
 
-      <div class="controls-section">
+      <!-- Search Form Section -->
+      <div class="form-section">
         <form [formGroup]="searchForm" class="search-form">
 
           <!-- Distance -->
           <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Distance (km)</mat-label>
+            <mat-label>Search Radius (km)</mat-label>
             <input
               matInput
               type="number"
@@ -45,30 +43,31 @@
               step="0.1"
               min="0.1"
               placeholder="Enter distance in kilometers" />
-
+            <mat-icon matPrefix>place</mat-icon>
             <mat-error *ngIf="searchForm.get('distance')?.hasError('required')">
-              Distance is required.
+              Distance is required
             </mat-error>
             <mat-error *ngIf="searchForm.get('distance')?.hasError('min')">
-              Distance must be at least 0.1 km.
+              Distance must be at least 0.1 km
             </mat-error>
           </mat-form-field>
 
           <!-- Difficulty -->
           <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Difficulty</mat-label>
+            <mat-label>Difficulty Level</mat-label>
             <mat-select formControlName="difficulty">
-              <mat-option value="">All difficulties</mat-option>
+              <mat-option value="">All Difficulties</mat-option>
               <mat-option value="Easy">Easy</mat-option>
               <mat-option value="Medium">Medium</mat-option>
               <mat-option value="Hard">Hard</mat-option>
             </mat-select>
+            <mat-icon matPrefix>bar_chart</mat-icon>
           </mat-form-field>
 
-          <!-- Price range -->
+          <!-- Price Range -->
           <div class="price-row">
             <mat-form-field appearance="outline" class="price-field">
-              <mat-label>Min price</mat-label>
+              <mat-label>Min Price ($)</mat-label>
               <input
                 matInput
                 type="number"
@@ -76,10 +75,11 @@
                 min="0"
                 step="0.01"
                 placeholder="0" />
+              <mat-icon matPrefix>attach_money</mat-icon>
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="price-field">
-              <mat-label>Max price</mat-label>
+              <mat-label>Max Price ($)</mat-label>
               <input
                 matInput
                 type="number"
@@ -87,188 +87,53 @@
                 min="0"
                 step="0.01"
                 placeholder="∞" />
+              <mat-icon matPrefix>attach_money</mat-icon>
             </mat-form-field>
           </div>
 
           <!-- Tags -->
           <div class="form-field">
+            <label class="field-label">Tags</label>
             <xp-tag-selector formControlName="tags"></xp-tag-selector>
           </div>
 
-          <!-- Sort by -->
+          <!-- Sort By -->
           <mat-form-field appearance="outline" class="full-width">
-            <mat-label>Sort by</mat-label>
+            <mat-label>Sort Results By</mat-label>
             <mat-select formControlName="sortBy">
               <mat-option value="">Default</mat-option>
-              <mat-option value="distance">Distance (nearest first)</mat-option>
-              <mat-option value="priceAsc">Price (low to high)</mat-option>
-              <mat-option value="priceDesc">Price (high to low)</mat-option>
+              <mat-option value="distance">Distance (Nearest First)</mat-option>
+              <mat-option value="priceAsc">Price (Low to High)</mat-option>
+              <mat-option value="priceDesc">Price (High to Low)</mat-option>
               <mat-option value="difficulty">Difficulty</mat-option>
             </mat-select>
+            <mat-icon matPrefix>sort</mat-icon>
           </mat-form-field>
+
         </form>
 
-        <!-- Dugmad -->
+        <!-- Error Message -->
+        <div class="error-message" *ngIf="errorMessage">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <!-- Action Buttons -->
         <div class="search-actions">
           <button
-            mat-mdc-raised-button
+            mat-raised-button
             color="primary"
             class="search-button"
             type="button"
             (click)="onSearch()"
-            [disabled]="isLoading">
-            <ng-container *ngIf="!isLoading; else searchingTpl">
-              <mat-icon>search</mat-icon>
-              <span>Search</span>
-            </ng-container>
-            <ng-template #searchingTpl>
-              <span>Searching...</span>
-            </ng-template>
-          </button>
-
-          <button
-            mat-mdc-button
-            type="button"
-            class="save-search-button"
-            (click)="saveSearchToHistory(true)"
-            *ngIf="touristId && hasSearched && !isLoading && tours.length > 0">
-            <mat-icon>bookmark</mat-icon>
-            <span>Save search</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Error poruka -->
-    <div class="error-message" *ngIf="errorMessage">
-      {{ errorMessage }}
-    </div>
-
-    <!-- Istorija pretrage -->
-    <div class="search-history-section" *ngIf="showHistory && touristId">
-      <div class="history-header">
-        <h3>Search history</h3>
-        <div class="history-actions">
-          <button
-            mat-mdc-button
-            (click)="exportSearchHistory()"
-            [disabled]="searchHistory.length === 0">
-            <mat-icon>download</mat-icon>
-            Export
-          </button>
-          <button
-            mat-mdc-button
-            (click)="deleteAllSearchHistory()"
-            [disabled]="searchHistory.length === 0"
-            class="delete-all-button">
-            <mat-icon>delete_sweep</mat-icon>
-            Clear all
+            [disabled]="isLoading || searchForm.invalid || !selectedLocation">
+            <mat-icon *ngIf="!isLoading">search</mat-icon>
+            <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+            <span>{{ isLoading ? 'Searching...' : 'Search Tours' }}</span>
           </button>
         </div>
       </div>
 
-      <div class="history-list" *ngIf="searchHistory.length > 0">
-        <div *ngFor="let groupKey of getGroupedHistoryKeys()">
-          <div class="history-group-header">{{ groupKey }}</div>
-          <div class="history-item" *ngFor="let history of groupedHistory[groupKey]">
-            <div class="history-content" (click)="loadSearchFromHistory(history)">
-              <div class="history-name" *ngIf="history.name">{{ history.name }}</div>
-              <div class="history-summary">{{ getSearchHistorySummary(history) }}</div>
-              <div class="history-date">{{ formatSearchHistoryDate(history.searchDate) }}</div>
-            </div>
-            <button
-              mat-icon-button
-              (click)="deleteSearchHistory(history.id!); $event.stopPropagation()"
-              class="delete-button">
-              <mat-icon>delete</mat-icon>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="no-history" *ngIf="searchHistory.length === 0">
-        No search history yet. Your searches will be saved here.
-      </div>
-    </div>
-
-    <!-- Rezultati -->
-    <div class="results-section" *ngIf="hasSearched">
-      <div class="results-header">
-        <h3>Results</h3>
-        <span class="results-count" *ngIf="!isLoading">{{ totalCount }} tour(s) found</span>
-      </div>
-
-      <div class="tours-grid" *ngIf="isLoading">
-        <div class="skeleton-card" *ngFor="let i of [1,2,3,4,5,6]">
-          <div class="skeleton-thumbnail"></div>
-          <div class="skeleton-content">
-            <div class="skeleton-title"></div>
-            <div class="skeleton-text"></div>
-            <div class="skeleton-text short"></div>
-          </div>
-          <div class="skeleton-footer">
-            <div class="skeleton-price"></div>
-            <div class="skeleton-badge"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="no-results" *ngIf="!isLoading && tours.length === 0">
-        No tours found in the specified area.
-      </div>
-
-      <div class="tours-grid" *ngIf="!isLoading && tours.length > 0">
-        <div class="tour-card-wrapper" *ngFor="let tour of tours">
-          <app-tour-card
-            [tour]="tour"
-            [authorTours]="false">
-          </app-tour-card>
-          <div class="tour-location-info" *ngIf="getTourDistance(tour.id) !== null">
-            <div class="location-info-item">
-              <span class="info-label">Nearest point:</span>
-              <span class="info-value">{{ getNearestKeyPoint(tour.id)?.name }}</span>
-            </div>
-            <div class="location-info-item">
-              <span class="info-label">Distance:</span>
-              <span class="info-value">{{ getTourDistance(tour.id) | number:'1.1-1' }} km</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div> <!-- /search-card -->
-
-  <!-- Save search dijalog (overlay preko cijele stranice) -->
-  <div class="save-dialog-overlay" *ngIf="showSaveDialog" (click)="cancelSaveDialog()">
-    <div class="save-dialog" (click)="$event.stopPropagation()">
-      <div class="dialog-header">
-        <h3>Save search</h3>
-        <button mat-icon-button (click)="cancelSaveDialog()">
-          <mat-icon>close</mat-icon>
-        </button>
-      </div>
-      <div class="dialog-content">
-        <div class="form-field">
-          <label for="searchName">Search name (optional)</label>
-          <input
-            id="searchName"
-            type="text"
-            [(ngModel)]="searchName"
-            placeholder="e.g., Weekend trips near Belgrade"
-            (keyup.enter)="saveSearchHistoryItem()"
-            (keyup.escape)="cancelSaveDialog()">
-        </div>
-      </div>
-      <div class="dialog-actions">
-        <button mat-mdc-button (click)="cancelSaveDialog()">Cancel</button>
-        <button
-          mat-mdc-raised-button
-          color="primary"
-          (click)="saveSearchHistoryItem()">
-          Save
-        </button>
-      </div>
     </div>
   </div>
 

@@ -1,13 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { TourDisplayService } from '../../services/tour-display.service';
 import { TourDisplay } from '../../models/tour-display.model';
-
 import { SortOption } from '../sorter/sorter.component';
-
 import { TourManualSlide } from '../../models/tour-manual.model';
 import { MatDialog } from '@angular/material/dialog';
 import { TourManualModalComponent } from 'src/app/feature-modules/tour-manual/tour-manual-modal/tour-manual-modal.component';
 import { SpinWheelModalComponent } from '../spin-wheel-modal/spin-wheel-modal.component';
+import { TourSearchComponent } from 'src/app/feature-modules/tour-search/tour-search.component';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 
@@ -149,7 +148,23 @@ export class TourListComponent implements OnInit {
   }
 
   toggleSearch(): void {
-    this.showSearch = !this.showSearch;
+    const dialogRef = this.dialog.open(TourSearchComponent, {
+      width: '95vw',
+      maxWidth: '1400px',
+      height: '90vh',
+      panelClass: 'tour-search-dialog',
+      disableClose: false
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result && result.tours) {
+        // Replace current tours with search results
+        this.tours = result.tours;
+        // Reset filters when showing search results
+        this.tourFilter = 'ALL';
+        this.sortOption = 'NONE';
+      }
+    });
   }
 }
 
