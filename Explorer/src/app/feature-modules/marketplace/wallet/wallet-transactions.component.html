@@ -23,7 +23,7 @@
         </div>
 
         <div class="right">
-          <div class="amount">{{ r.price | number:'1.2-2' }} <span class="currency">AC</span></div>
+          <div class="amount">{{ r.price | number:'1.2-2' }} <mat-icon class="ac-icon">fiber_smart_record</mat-icon></div>
           <div class="status-list">
             <span class="status-chip" *ngIf="r.status">{{ r.status }}</span>
           </div>
