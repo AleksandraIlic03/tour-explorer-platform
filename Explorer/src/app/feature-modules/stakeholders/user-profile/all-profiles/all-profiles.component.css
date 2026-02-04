@@ -92,6 +92,10 @@ td {
   font-size: 14px;
 }
 
+tr.active {
+  cursor: pointer;
+}
+
 tbody tr:hover {
   background-color: var(--subheader-bg);
 }
@@ -113,7 +117,7 @@ tbody tr:hover {
 
 /* Paginator */
 .paginator-wrapper {
-  margin-top: 16px;
+  margin-top: auto;
 }
 
 mat-paginator {
