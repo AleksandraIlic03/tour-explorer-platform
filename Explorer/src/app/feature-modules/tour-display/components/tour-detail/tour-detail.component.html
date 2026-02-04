@@ -47,6 +47,9 @@
                         <button class="action-button" (click)="onActionButtonClick()">
                             {{ isPurchased ? 'Start Tour' : 'Buy Tour' }}
                         </button>
+                        <button *ngIf="tour.authorId !== touristId" class="action-button" (click)="buyAsGift()">
+                            Buy as a gift
+                        </button>
                         <button *ngIf="reviewButtonState === 1" class="action-button"
                             [routerLink]="['/tours', tour.id, 'review']">
                             Add Review
@@ -148,8 +151,8 @@
                             </div>
                         </li>
                     </ul>
-                    <div class="more-keypoints-hint" *ngIf="tour.keyPoints.length > 1 && !isPurchased">
-                        <p>This tour contains {{ tour.keyPoints.length - 1 }} more key points. Purchase the tour to see
+                    <div class="more-keypoints-hint" *ngIf="tour.keyPoints.length > (isPremium ? 2 : 1) && !isPurchased">
+                        <p>This tour contains {{ tour.keyPoints.length - (isPremium ? 2 : 1) }} more key points. Purchase the tour to see
                             all.</p>
                     </div>
                 </div>

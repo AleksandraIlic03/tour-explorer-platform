@@ -41,9 +41,12 @@ export class WalletComponent implements OnInit {
         }
     });
 
-    // Subscribe to wallet updates
     this.walletService.walletUpdate$.subscribe(() => {
-      if (this.touristId) {
+      if (!this.touristId) return;
+      const role = this.authService.user$.value?.role?.toLowerCase();
+      if (role === 'author') {
+        this.loadAuthorWallet();
+      } else {
         this.loadWallet();
       }
     });

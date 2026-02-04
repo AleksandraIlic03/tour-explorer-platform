@@ -5,6 +5,7 @@ import { KeyPointDisplay, TourDisplay, TourReview } from '../models/tour-display
 import { environment } from 'src/env/environment';
 import { ReviewEdit } from '../models/review.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { Tour } from '../../tour-authoring/models/tour.model';
 
 export interface TourPurchaseToken {
   tourId: number;
@@ -34,6 +35,10 @@ export class TourDisplayService {
     return this.http.get<{ results: TourDisplay[], totalCount: number }>(
       `${this.apiUrl}?page=${page}&pageSize=${pageSize}`
     );
+  }
+
+  getPurchasedTours(touristId: number): Observable<Tour[]> {
+    return this.http.get<Tour[]>(`${environment.apiHost}tourist/tours/${touristId}/purchased`);
   }
 
   getThumbnailUrl(tourId: number, thumbnailPath: string): string {
@@ -104,5 +109,13 @@ export class TourDisplayService {
   getRequiredEquipment(tourId: number): Observable<RequiredEquipment[]> {
     return this.http.get<RequiredEquipment[]>(`${environment.apiHost}tourist/touristEquipment/tour/${tourId}/required-equipment`);
   }
+
+  spinPremiumWheel(): Observable<TourDisplay> {
+    return this.http.post<TourDisplay>(`${this.apiUrl}/premium-wheel`, {});
+  }
+
+    checkPremiumWheelAvailability(): Observable<{ canSpin: boolean }> {
+      return this.http.get<{ canSpin: boolean }>(`${this.apiUrl}/premium-wheel/availability`);
+    }
 
 }

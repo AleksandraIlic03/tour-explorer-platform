@@ -20,6 +20,8 @@ import { ConfirmComponent } from './shared/toasts/confirm-toast/confirm.componen
 import { ToastComponent } from './shared/toasts/notification-toast/toast.component';
 import { TourManualModule } from './feature-modules/tour-manual/tour-manual.module';
 import { TourRequestModule } from './feature-modules/tour-request/tour-request.module';
+import { PlannerModule } from './feature-modules/planner/planner.module';
+
 @NgModule({
   declarations: [
     AppComponent,
@@ -42,7 +44,9 @@ import { TourRequestModule } from './feature-modules/tour-request/tour-request.m
     HttpClientModule,
     SharedModule,
     TourManualModule,
-    TourRequestModule
+    TourRequestModule,
+    PlannerModule
+
   ],
   providers: [
     {

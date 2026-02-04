@@ -1,0 +1,129 @@
+.calendar-header {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.left-part,
+.date-picker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+}
+
+.date-picker {
+  gap: 8px;
+}
+
+.nav {
+  width: 32px;
+  font-size: 18px;
+}
+
+.title {
+  font-weight: 600;
+  color: var(--text-dark);
+  flex: 1;
+}
+
+.view-switch {
+  display: flex;
+  gap: 6px;
+  margin: 16px 0;
+  justify-content: flex-start;
+}
+
+.view-switch button,
+.today,
+.nav-btn {
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  background: var(--header-bg);
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font);
+}
+
+.nav-btn {
+  display: flex;
+  padding: 0;
+  height: 29px;
+  aspect-ratio: 1;
+  width: auto;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn mat-icon {
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.view-switch button:hover,
+.today:hover,
+.nav-btn:hover {
+  background: var(--subheader-bg);
+  border-color: var(--primary-color);
+}
+
+.view-switch button.active,
+.today:active,
+.nav-btn:active {
+  background: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.optimize-btn, .generate-btn {
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font);
+}
+
+.optimize-btn {
+  border: 1px solid #f59e0b;
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.optimize-btn:hover:not(:disabled) {
+  background: #f8e8a6;
+  border-color: #ec8f24;
+}
+
+.optimize-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.optimize-btn.optimizing {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.generate-btn {
+  border: 1px solid var(--primary-color);
+  background: #eef7f8;
+  color: #26829e;
+}
+
+.generate-btn:hover {
+  border-color: var(--primary-dark);
+  background: #e6f1f1;
+  color: var(--primary-dark);
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}

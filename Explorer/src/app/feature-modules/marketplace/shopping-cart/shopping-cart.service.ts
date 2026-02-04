@@ -29,8 +29,21 @@ export class ShoppingCartService {
     );
   }
 
-  removeFromCart(touristId: number, tourId: number): Observable<ShoppingCart> {
-    return this.http.delete<ShoppingCart>(environment.apiHost + `shopping-cart/${touristId}/items/${tourId}`);
+  addGiftToCart(touristId: number, recipientId: number, tourId: number, message?: string): Observable<ShoppingCart> {
+    const body = { recipientId, tourId, giftMessage: message } as any;
+    return this.http.post<ShoppingCart>(`${environment.apiHost}shopping-cart/${touristId}/gift-items`, body).pipe(
+      tap(cart => {
+        this.cartState.next(true);
+      })
+    );
+  }
+
+  removeFromCart(touristId: number, tourId: number, recipientId?: number): Observable<ShoppingCart> {
+    const url = `${environment.apiHost}shopping-cart/${touristId}/items/${tourId}`;
+    if (recipientId && recipientId > 0) {
+      return this.http.delete<ShoppingCart>(url, { params: { recipientId: recipientId.toString() } });
+    }
+    return this.http.delete<ShoppingCart>(url);
   }
 
   createCart(touristId: number) {

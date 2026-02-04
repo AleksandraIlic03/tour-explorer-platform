@@ -7,6 +7,11 @@
     <p>You must be at least <strong>Level 10</strong> to create or edit challenges. Your current level: {{ userLevel }}</p>
   </div>
 
+  
+  <div *ngIf="isPending && isEditMode && isTourist" class="pending-banner">
+    <p>This challenge is currently <strong>Pending</strong>. Editing is disabled until it is reviewed by an administrator.</p>
+  </div>
+
   <form [formGroup]="challengeForm" (ngSubmit)="onSubmit()">
     <div class="form-group">
       <mat-form-field appearance="outline" class="full-width">
@@ -148,6 +153,43 @@
       </div>
     </div>
 
+    <div *ngIf="challengeForm.get('type')?.value === 'TimeBased'" class="time-based-fields">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>End Date *</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="endChallenge" placeholder="Choose end date">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        <mat-error *ngIf="challengeForm.get('endChallenge')?.hasError('required')">
+          End date is required
+        </mat-error>
+        <mat-error *ngIf="challengeForm.get('endChallenge')?.hasError('pastDate')">
+          End date cannot be in the past
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+
+    <div *ngIf="challengeForm.get('type')?.value === 'Community'" class="community-fields">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Daily Participant Limit *</mat-label>
+        <input 
+          matInput 
+          type="number" 
+          formControlName="dailyParticipantLimit" 
+          min="1">
+        <mat-error *ngIf="challengeForm.get('dailyParticipantLimit')?.hasError('required')">
+          Daily participant limit is required
+        </mat-error>
+        <mat-error *ngIf="challengeForm.get('dailyParticipantLimit')?.hasError('min')">
+          Must be at least 1
+        </mat-error>
+      </mat-form-field>
+    </div>
+
+
+
+
+
     <div class="form-group" >
       <mat-form-field appearance="outline" class="full-width">
         <mat-label>Status *</mat-label>
@@ -198,8 +240,5 @@
       
     </div>
 
-    <div *ngIf="isPending && isEditMode" class="pending-banner">
-      <p>This challenge is currently <strong>Pending</strong>. Editing is disabled until it is reviewed by an administrator.</p>
-    </div>
   </form>
 </div>

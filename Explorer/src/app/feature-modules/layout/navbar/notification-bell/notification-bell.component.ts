@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { interval, Subscription } from 'rxjs';
 import { switchMap } from 'rxjs/operators';
 import { NotificationAttachmentsService } from 'src/app/shared/notification/notification-attachments.service';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-notification-bell',
@@ -16,6 +17,7 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
   unreadCount: number = 0;
   notifications: Notification[] = [];
   showDropdown: boolean = false;
+  private previousUnreadCount: number = 0;
   private refreshSubscription?: Subscription;
   resourceInfoCache: Map<string, any> = new Map();
 
@@ -23,12 +25,12 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     private notificationService: NotificationService,
     private attachmentService: NotificationAttachmentsService,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private toastService: ToastService
   ) { }
 
   ngOnInit(): void {
     this.loadUnreadCount();
-    // Osvežavanje svakih 10 sekundi
     this.refreshSubscription = interval(10000)
       .pipe(switchMap(() => this.notificationService.getMyUnreadCount()))
       .subscribe(count => {
@@ -46,6 +48,14 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
   loadUnreadCount(): void {
     this.notificationService.getMyUnreadCount().subscribe(count => {
       this.unreadCount = count;
+    
+      if (this.unreadCount > this.previousUnreadCount) {
+        this.notificationService.getMyUnreadNotifications().subscribe(notifs => {
+          const newNotifs = notifs || [];
+         
+        });
+      }
+      this.previousUnreadCount = this.unreadCount;
       this.cdr.markForCheck();
     });
   }
@@ -74,7 +84,30 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     this.notificationService.markAsRead(notification.id).subscribe(() => {
       this.loadUnreadCount();
       
-      // Navigacija - prvo proveri clubId, pa actionUrl
+      const title = (notification.title || '').toLowerCase();
+      const msg = (notification.message || '').toLowerCase();
+      const type = (notification.type || '').toLowerCase();
+
+     
+      if (title.includes('new tour') || msg.includes('added to your collection') || msg.includes('added to your collection.')) {
+        this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => this.router.navigate(['/my-tours']));
+        return;
+      }
+
+      const looksLikeGift = type.includes('gift') || /gift/i.test(msg) || /poklon/i.test(msg);
+
+      if (looksLikeGift) {
+        this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => this.router.navigate(['/my-tours']));
+        return;
+      }
+
+     
+      if (notification.tourId) {
+        this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => this.router.navigate(['/public/tours', notification.tourId]));
+        return;
+      }
+
+
       if (notification.clubId) {
         this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
           this.router.navigate(['/clubs/details', notification.clubId]);
@@ -97,9 +130,8 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
       this.loadNotifications();
       this.cdr.markForCheck();
       
-      // Ako smo na stranici notifikacija, ponovo učitaj podatke umesto reload
+    
       if (this.router.url === '/notifications') {
-        // Navigate to the same route to trigger reload
         this.router.navigateByUrl('/', {skipLocationChange: true}).then(() => {
           this.router.navigate(['/notifications']);
         });
@@ -112,14 +144,11 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     if (confirm('Are you sure you want to delete this notification?')) {
       const wasUnread = !notification.isRead;
       this.notificationService.delete(notification.id).subscribe(() => {
-        // Uklanjamo notifikaciju iz liste
         this.notifications = this.notifications.filter(n => n.id !== notification.id);
-        // Odmah ažuriraj badge ako je bila nepročitana
         if (wasUnread && this.unreadCount > 0) {
           this.unreadCount--;
         }
         this.cdr.markForCheck();
-        // I ponovo učitaj sa servera da budeš siguran
         setTimeout(() => this.loadUnreadCount(), 200);
       });
     }
@@ -129,12 +158,10 @@ export class NotificationBellComponent implements OnInit, OnDestroy {
     event.stopPropagation();
     this.notificationService.markAsRead(notification.id).subscribe(() => {
       notification.isRead = true;
-      // Odmah ažuriraj badge
       if (this.unreadCount > 0) {
         this.unreadCount--;
       }
       this.cdr.markForCheck();
-      // I ponovo učitaj sa servera da budeš siguran
       setTimeout(() => this.loadUnreadCount(), 200);
     });
   }

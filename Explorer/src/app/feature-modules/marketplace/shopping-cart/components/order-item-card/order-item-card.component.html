@@ -1,6 +1,9 @@
 <div class="order-item-card">
   <div>
     <span class="item-name" (click)="goToDetail()">{{tour.tourName}}</span>
+    <ng-container *ngIf="tour?.isGift && ((tour?.giftRecipients?.length || 0) > 0)">
+      <span *ngFor="let gr of tour.giftRecipients" class="gift-badge">🎁 {{ gr.name || 'Friend' }}</span>
+    </ng-container>
     <span class="item-desc">1 Tour Purchase Token</span>
   </div>
   <div class="item-pricing">

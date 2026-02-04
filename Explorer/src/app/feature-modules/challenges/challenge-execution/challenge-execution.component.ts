@@ -6,6 +6,7 @@ import { interval, Subscription } from 'rxjs';
 import { ChallengeExecution } from '../challenge-execution.model';
 import { ToastService } from '../../../shared/toasts/toast.service';
 import { Monument } from '../../administration/models/monument.model';
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
 @Component({
   selector: 'app-challenge-execution',
@@ -27,15 +28,21 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
   secondsInArea: number = 0;
   distanceToTarget: number = 0;
   challengeImageUrl?: string;
+  isPremium = false;
 
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private challengeService: ChallengeService,
-    private toastService: ToastService
+    private toastService: ToastService,
+    private premiumService: PremiumService
   ) { }
 
   ngOnInit(): void {
+    this.premiumService.getStatus().subscribe({
+      next: s => this.isPremium = s,
+      error: () => this.isPremium = false
+    });
     this.route.params.subscribe(params => {
       if (params['id']) {
         this.executionId = +params['id'];
@@ -254,7 +261,9 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
         
         this.router.navigate(['/challenges/browse']).then(() => {
           this.toastService.success(
-            `🎉 ${challengeName} completed with the group! You earned ${experiencePoints} XP!`,
+            this.isPremium
+            ? `🎉 ${challengeName} completed! You earned ${experiencePoints} XP (+100% Premium bonus)!`
+            : `🎉 ${challengeName} completed! You earned ${experiencePoints} XP!`,  
             5000
           );
         });
@@ -287,7 +296,9 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
         
         this.router.navigate(['/challenges/browse']).then(() => {
           this.toastService.success(
-            `🎉 ${challengeName} completed! You earned ${experiencePoints} XP!`,
+            this.isPremium
+            ? `🎉 ${challengeName} completed! You earned ${experiencePoints} XP (+100% Premium bonus)!`
+            : `🎉 ${challengeName} completed! You earned ${experiencePoints} XP!`,
             5000
           );
         });
@@ -336,6 +347,10 @@ export class ChallengeExecutionComponent implements OnInit, OnDestroy {
         return 'Location';
       case ChallengeType.Misc:
         return 'Miscellaneous';
+      case ChallengeType.TimeBased:
+        return 'Time-Based';
+      case ChallengeType.Community:
+        return 'Community';
       default:
         return 'Unknown';
     }

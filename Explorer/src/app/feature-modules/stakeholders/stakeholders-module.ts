@@ -30,11 +30,9 @@ import { RatingFormComponent } from './components/rating-form/rating-form.compon
 import { TouristPreferencesComponent } from './components/tourist-preferences/tourist-preferences.component';
 import { TouristPreferencesFormComponent } from './components/tourist-preferences-form/tourist-preferences-form.component';
 import { TourAuthoringModule } from '../tour-authoring/tour-authoring.module';
-import { DiaryListComponent } from './components/diary-list/diary-list.component';
-import { DiaryFormComponent } from './components/diary-form/diary-form.component';
-import { DiaryDetailsComponent } from './components/diary-details/diary-details.component';
 import { FollowModalComponent } from './user-profile/follow-modal/follow-modal.component';
 import { PremiumComponent } from './components/premium-details/premium-details.component';
+import { BadgeBrowserComponent } from './components/badge-browser/badge-browser.component';
 
 @NgModule({
   declarations: [    
@@ -53,11 +51,10 @@ import { PremiumComponent } from './components/premium-details/premium-details.c
     RatingFormComponent,
     TouristPreferencesComponent,
     TouristPreferencesFormComponent,
-    DiaryListComponent,
-    DiaryFormComponent,
-    DiaryDetailsComponent,
     FollowModalComponent,
-    PremiumComponent
+    FollowModalComponent,
+    PremiumComponent,
+    BadgeBrowserComponent
   ],
   imports: [
     CommonModule,
@@ -82,9 +79,7 @@ import { PremiumComponent } from './components/premium-details/premium-details.c
     EditProfilePageComponent,
     RatingsComponent,
     RatingFormComponent,
-    DiaryListComponent,
-    DiaryFormComponent,
-    DiaryDetailsComponent,
+    RatingFormComponent,
     PremiumComponent
   ]
 })

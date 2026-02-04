@@ -2,7 +2,14 @@
   <div class="tour-list-header">
     <h1>Available Tours</h1>
     <p>Discover amazing tours for your next adventure</p>
+    <div class="header-buttons">
       <button mat-mdc-raised-button color="primary" class="purchase-manual-button" (click)="openBuyManual()">Purchase manual</button>
+      <div class="spin-wheel-btn-wrapper">
+        <button *ngIf="isPremiumUser && user?.role === 'tourist'" mat-mdc-raised-button color="accent" class="spin-wheel-button" (click)="openSpinWheel()">
+          Spin the Wheel
+        </button>
+      </div>
+    </div>
   </div>
 
   <div class="tour-filter-tabs">
