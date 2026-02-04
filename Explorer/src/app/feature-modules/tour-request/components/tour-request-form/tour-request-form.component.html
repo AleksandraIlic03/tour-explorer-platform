@@ -1,6 +1,6 @@
 <div class="tour-request-container">
-  <div class="header">
-    <h2>Create New Tour Request</h2>
+  <div class="tour-request-header">
+    <h1>{{ isEditMode ? 'Edit Tour Request' : 'Create New Tour Request' }}</h1>
   </div>
 
   <div class="form-card">
@@ -67,7 +67,9 @@
 
       <div class="actions">
         <button class="btn-cancel" (click)="onCancel()" type="button">Cancel</button>
-        <button class="btn-submit" (click)="create()" type="submit" [disabled]="!requestForm.valid">Submit Request</button>
+        <button class="btn-submit" (click)="create()" type="submit" [disabled]="!requestForm.valid">
+            {{ isEditMode ? 'Save Changes' : 'Submit Request' }}
+        </button>
       </div>
 
     </form>

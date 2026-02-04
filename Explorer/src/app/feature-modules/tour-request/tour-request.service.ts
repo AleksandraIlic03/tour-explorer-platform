@@ -23,4 +23,16 @@ export class TourRequestService {
   getAllAuthors(): Observable<any[]> {
     return this.http.get<any[]>(environment.apiHost + 'tourist/tour-request/authors');
   }
+
+  getRequest(id: number): Observable<TourRequest> {
+    return this.http.get<TourRequest>(environment.apiHost + 'tourist/tour-request/' + id);
+  }
+
+  updateRequest(request: TourRequest): Observable<TourRequest> {
+    return this.http.put<TourRequest>(environment.apiHost + 'tourist/tour-request/' + request.id, request);
+  }
+  
+  deleteRequest(id: number): Observable<void> {
+    return this.http.delete<void>(environment.apiHost + 'tourist/tour-request/' + id);
+  }
 }

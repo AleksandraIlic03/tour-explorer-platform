@@ -4,15 +4,22 @@
   margin: 0 auto;
 }
 
-.header {
+.tour-request-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
   margin-bottom: 24px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.header h2 {
+.tour-request-header h1 {
   margin: 0;
   color: var(--text-dark);
-  font-weight: 600;
-  font-size: 1.75rem;
+  font-weight: 300;
+  letter-spacing: 1px;
+  font-size: 2rem;
 }
 
 .form-card {
@@ -130,11 +137,12 @@ app-map {
 }
 
 .map-container ::ng-deep #map {
-    height: 600px !important;
+    height: 400px !important;
     width: 100% !important;
 }
 
 .tag-selector-container {
     flex: 1;
     min-width: 0;
+    padding-top: 4px;
 }

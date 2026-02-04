@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TourRequestService } from 'src/app/feature-modules/tour-request/tour-request.service';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { TourRequest } from 'src/app/feature-modules/tour-request/model/tour-request.model';
 
 @Component({
@@ -22,8 +22,10 @@ export class TourRequestFormComponent implements OnInit {
   });
 
   authors: any[] = [];
+  isEditMode: boolean = false;
+  requestId: number = 0;
 
-  constructor(private service: TourRequestService, private router: Router) { }
+  constructor(private service: TourRequestService, private router: Router, private route: ActivatedRoute) { }
 
   ngOnInit(): void {
     this.service.getAllAuthors().subscribe({
@@ -32,6 +34,33 @@ export class TourRequestFormComponent implements OnInit {
       },
       error: (err) => {
         console.error(err);
+      }
+    });
+    this.route.params.subscribe(params => {
+      if (params['id']) {
+        this.isEditMode = true;
+        this.requestId = +params['id'];
+        this.loadRequestData(this.requestId);
+      }
+    });
+  }
+
+  loadRequestData(id: number): void {
+    this.service.getRequest(id).subscribe({
+      next: (request: TourRequest) => {
+        let diffNumber = 0; 
+        if(request.difficulty === 'Medium') diffNumber = 1;
+        if(request.difficulty === 'Hard') diffNumber = 2;
+
+        this.requestForm.patchValue({
+          authorId: request.authorId.toString(),
+          difficulty: diffNumber,
+          description: request.description,
+          maxPrice: request.maxPrice,
+          tags: request.tags,
+          latitude: request.location.latitude,
+          longitude: request.location.longitude
+        });
       }
     });
   }
@@ -58,6 +87,7 @@ export class TourRequestFormComponent implements OnInit {
       else if (diffNumber === 2) difficultyString = 'Hard';
 
       const newRequest: TourRequest = {
+        id: this.isEditMode ? this.requestId : undefined,
         authorId: Number(val.authorId),
         difficulty: difficultyString,
         description: val.description || '',
@@ -70,7 +100,13 @@ export class TourRequestFormComponent implements OnInit {
         }
       };
 
-      this.service.createRequest(newRequest).subscribe({
+      if (this.isEditMode) {
+        this.service.updateRequest(newRequest).subscribe({
+          next: () => { this.router.navigate(['/tour-request']); },
+          error: (err) => console.error(err)
+        });
+      }else{
+        this.service.createRequest(newRequest).subscribe({
         next: () => {
           this.router.navigate(['/tour-request']);
         },
@@ -78,6 +114,8 @@ export class TourRequestFormComponent implements OnInit {
           console.error(err);
         }
       });
+      }
+      
     }
   }
 }

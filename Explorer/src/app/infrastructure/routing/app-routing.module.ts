@@ -94,6 +94,8 @@ const routes: Routes = [
 
   { path: 'tour-request', component: TourRequestListComponent, canActivate: [AuthGuard] },
   { path: 'tour-request/create', component: TourRequestFormComponent, canActivate: [AuthGuard]},
+  { path: 'tour-request/form', component: TourRequestFormComponent, canActivate: [AuthGuard] },
+  { path: 'tour-request/form/:id', component: TourRequestFormComponent, canActivate: [AuthGuard] },
 
   // Tour Map Module
   {

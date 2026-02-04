@@ -1,39 +1,64 @@
 <div class="tour-request-container">
-  <div class="header">
-    <h2>My Tour Requests</h2>
-    <button class="btn-create" [routerLink]="['/tour-request/create']">
-      Create
+  <div class="tour-request-header">
+    <div>
+      <h1>My Tour Requests</h1>
+    </div>
+    <button mat-raised-button color="primary" (click)="createNew()">
+      <mat-icon>add</mat-icon>
+      New Request
     </button>
   </div>
 
-  <div class="requests-table" *ngIf="requests.length > 0">
+  <div class="request-table" *ngIf="requests.length > 0">
     <table>
       <thead>
         <tr>
           <th>Description</th>
-          <th>Location</th>
           <th>Difficulty</th>
-          <th>Price</th>
+          <th>Max Price</th>
           <th>Status</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let r of requests">
-          <td class="description" title="{{r.description}}">{{ r.description }}</td>
-          <td>{{ r.location.latitude | number:'1.2-2' }}, {{ r.location.longitude | number:'1.2-2' }}</td>
-          <td>{{ getDifficultyLabel(r.difficulty) }}</td>
-          <td>{{ r.maxPrice }}$</td>
+        <tr *ngFor="let request of requests">
+          <td>{{ request.description.length > 50 ? (request.description | slice:0:50) + '...' : request.description }}</td>
+          
+          <td>{{ request.difficulty }}</td>
+          
+          <td>{{ request.maxPrice | currency:'EUR' }}</td>
+          
           <td>
-            <span [class]="'status-badge ' + getStatusClass(r.status || 'Pending')">
-              {{ r.status || 'Pending' }}
+            <span class="status-badge" [ngClass]="getStatusClass(request.status)">
+              {{ request.status }}
             </span>
+          </td>
+
+          <td class="actions">
+            <ng-container *ngIf="request.status === 'Pending'">
+              <button mat-icon-button 
+                      class="edit-btn"
+                      (click)="onEdit(request)" 
+                      matTooltip="Edit request">
+                <mat-icon>edit</mat-icon>
+              </button>
+
+              <button mat-icon-button 
+                      class="delete-btn"
+                      (click)="onDelete(request.id!)" 
+                      matTooltip="Delete request">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </ng-container>
           </td>
         </tr>
       </tbody>
     </table>
   </div>
 
-  <div class="no-data" *ngIf="requests.length === 0">
-    <p>No tour requests found.</p>
+  <div class="tour-request-empty" *ngIf="requests.length === 0">
+    <mat-icon>explore_off</mat-icon>
+    <h3>No Requests Found</h3>
+    <p>You haven't created any tour requests yet.</p>
   </div>
 </div>
