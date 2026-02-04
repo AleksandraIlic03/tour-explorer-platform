@@ -111,13 +111,79 @@
   color: var(--primary-dark);
 }
 
-.image-wrapper {
+.image-wrapper-container {
+  position: relative;
   width: 200px;
   height: 200px;
+}
+
+.image-wrapper {
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
   overflow: hidden;
   border: 4px solid var(--primary-color);
   box-shadow: var(--shadow);
+  position: relative;
+}
+
+/* Premium border effect */
+.image-wrapper.premium-border {
+  border: 4px solid transparent;
+  background: linear-gradient(white, white) padding-box,
+              linear-gradient(90deg, 
+                var(--text-medium) 0%, 
+                var(--primary-color) 25%, 
+                var(--primary-dark) 50%, 
+                var(--primary-color) 75%, 
+                var(--text-medium) 100%) border-box;
+  background-size: 200% auto;
+  animation: shimmer-border 3s linear infinite;
+  box-shadow: 0 0 25px rgba(81, 171, 187, 0.4),
+              0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes shimmer-border {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+/* Premium badge */
+.premium-badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4),
+              0 0 0 3px white;
+  z-index: 20;
+  cursor: help;
+}
+
+.premium-icon {
+  font-size: 26px !important;
+  width: 26px !important;
+  height: 26px !important;
+  color: white;
+}
+
+/* Accessibility: Disable animations for users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .image-wrapper.premium-border {
+    animation: none;
+    background: linear-gradient(white, white) padding-box,
+                var(--primary-color) border-box;
+  }
 }
 
 .profile-image {

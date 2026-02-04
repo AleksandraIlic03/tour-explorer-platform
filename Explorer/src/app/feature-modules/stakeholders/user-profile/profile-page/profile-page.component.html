@@ -21,11 +21,16 @@
 
     <div class="profile-content">
       <div class="profile-image-section">
-        <div class="image-wrapper">
-          <img *ngIf="profileImageUrl" [src]="profileImageUrl"
-            alt="Profile picture" class="profile-image">
-          <div *ngIf="!profileImageUrl" class="no-image">
-            <span class="no-image-icon">👤</span>
+        <div class="image-wrapper-container">
+          <div class="image-wrapper" [class.premium-border]="isPremiumUser">
+            <img *ngIf="profileImageUrl" [src]="profileImageUrl"
+              alt="Profile picture" class="profile-image">
+            <div *ngIf="!profileImageUrl" class="no-image">
+              <span class="no-image-icon">👤</span>
+            </div>
+          </div>
+          <div class="premium-badge" *ngIf="isPremiumUser" matTooltip="Premium user">
+            <mat-icon class="premium-icon">diamond</mat-icon>
           </div>
         </div>
 
