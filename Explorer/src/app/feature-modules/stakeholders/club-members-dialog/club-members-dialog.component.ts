@@ -2,6 +2,7 @@ import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { ClubService } from '../services/club.service';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
+import { PremiumService } from '../services/premium.service';
 
 @Component({
   selector: 'app-club-members-dialog',
@@ -13,12 +14,14 @@ export class ClubMembersDialogComponent implements OnInit {
   loading: boolean = true;
   error: string | null = null;
   clubClosed: boolean = false;
+  premiumStatusMap = new Map<number, boolean>();
 
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: { clubId: number },
     private dialogRef: MatDialogRef<ClubMembersDialogComponent>,
     private clubService: ClubService,
-    private toastService: ToastService
+    private toastService: ToastService,
+    private premiumService: PremiumService
   ) {}
 
   ngOnInit(): void {
@@ -32,6 +35,7 @@ export class ClubMembersDialogComponent implements OnInit {
     this.clubService.getClubMembers(this.data.clubId).subscribe({
       next: (members) => {
         this.members = members || [];
+        this.loadPremiumStatuses();
         this.loading = false;
       },
       error: () => {
@@ -39,6 +43,28 @@ export class ClubMembersDialogComponent implements OnInit {
         this.loading = false;
       }
     });
+  }
+
+  private loadPremiumStatuses(): void {
+    if (this.members.length === 0) return;
+    
+    const userIds = this.members.map(m => m.id).filter(id => id !== undefined) as number[];
+    
+    if (userIds.length === 0) return;
+
+    this.premiumService.batchGetStatus(userIds).subscribe({
+      next: (statusMap) => {
+        this.premiumStatusMap = statusMap;
+      },
+      error: (err) => {
+        console.error('Error loading premium statuses:', err);
+      }
+    });
+  }
+
+  isPremiumUser(userId: number | undefined): boolean {
+    if (!userId) return false;
+    return this.premiumStatusMap.get(userId) || false;
   }
 
   removeMember(member: any): void {

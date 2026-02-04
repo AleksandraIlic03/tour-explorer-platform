@@ -6,6 +6,7 @@ import { TourSaleService } from 'src/app/feature-modules/tour-authoring/services
 import { TourPrice } from 'src/app/feature-modules/tour-authoring/models/tour-price.model';
 import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
 import { ProfileService } from 'src/app/feature-modules/stakeholders/user-profile/profile.service';
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
 
 @Component({
@@ -27,12 +28,14 @@ export class TourCardComponent implements OnChanges {
 
   
  price?: TourPrice;
+  authorIsPremium: boolean = false;
 
   constructor(
     private router: Router,
     private saleService: TourSaleService,
     private tourService: TourAuthoringService,
-    private profileService: ProfileService
+    private profileService: ProfileService,
+    private premiumService: PremiumService
   ) {}
 
   ngOnChanges(): void {
@@ -47,8 +50,24 @@ export class TourCardComponent implements OnChanges {
       const tour = this.tour;
       if(this.isTourDisplay(tour))
         this.profileService.getPublicProfile(this.tour.authorId).subscribe({
-          next: (author) => this.tour = { ...tour, author: `${author.name} ${author.surname}` }
+          next: (author) => {
+            this.tour = { ...tour, author: `${author.name} ${author.surname}` };
+            this.loadAuthorPremiumStatus();
+          }
         })
+    }
+  }
+
+  private loadAuthorPremiumStatus(): void {
+    if (this.tour.authorId) {
+      this.premiumService.batchGetStatus([this.tour.authorId]).subscribe({
+        next: (statusMap) => {
+          this.authorIsPremium = statusMap.get(this.tour.authorId) || false;
+        },
+        error: (err) => {
+          console.error('Error loading premium status:', err);
+        }
+      });
     }
   }
 

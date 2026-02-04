@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Location } from '@angular/common';
 import { ProfileMessageService } from '../../services/profile-message.service';
 import { ProfileService } from '../../user-profile/profile.service';
+import { PremiumService } from '../../services/premium.service';
 import { ProfileMessage, CreateMessageDto, UpdateMessageDto } from '../../models/profile-message.model';
 import { ProfileDto } from '../../user-profile/profile.dto';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
@@ -28,6 +29,7 @@ export class MessagesViewComponent implements OnInit, AfterViewChecked {
   filteredMessages: ProfileMessage[] = [];
   otherUserId!: number;
   otherUserProfile?: ProfileDto;
+  otherUserIsPremium: boolean = false;
   currentUserId!: number;
   messageForm: FormGroup;
   isLoading = true;
@@ -53,6 +55,7 @@ export class MessagesViewComponent implements OnInit, AfterViewChecked {
     private messageService: ProfileMessageService,
     private profileService: ProfileService,
     private authService: AuthService,
+    private premiumService: PremiumService,
     private fb: FormBuilder,
     private http: HttpClient,
     private cdr: ChangeDetectorRef,
@@ -114,9 +117,21 @@ export class MessagesViewComponent implements OnInit, AfterViewChecked {
     this.profileService.getPublicProfile(this.otherUserId).subscribe({
       next: (profile) => {
         this.otherUserProfile = profile;
+        this.loadOtherUserPremiumStatus();
       },
       error: (err) => {
         console.error('Error loading other user profile:', err);
+      }
+    });
+  }
+
+  loadOtherUserPremiumStatus(): void {
+    this.premiumService.batchGetStatus([this.otherUserId]).subscribe({
+      next: (statusMap) => {
+        this.otherUserIsPremium = statusMap.get(this.otherUserId) || false;
+      },
+      error: (err) => {
+        console.error('Error loading premium status:', err);
       }
     });
   }

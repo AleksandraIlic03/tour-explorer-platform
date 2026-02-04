@@ -25,7 +25,7 @@
     <div *ngFor="let member of members" class="member-item">
       <mat-icon class="member-avatar">person</mat-icon>
       <div class="member-info">
-        <span class="member-name">{{ member.name }} {{ member.surname }}</span>
+        <span class="member-name" [class.premium-user]="isPremiumUser(member.id)">{{ member.name }} {{ member.surname }}</span>
         <span class="member-username">@{{ member.username }}</span>
       </div>
       <button 

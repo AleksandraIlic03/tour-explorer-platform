@@ -11,7 +11,7 @@
           <mat-label>Select Author</mat-label>
           <mat-select formControlName="authorId">
             <mat-option *ngFor="let author of authors" [value]="author.id">
-              {{ author.name || author.username }}
+              <span [class.premium-user]="isPremiumUser(author.id)">{{ author.name || author.username }}</span>
             </mat-option>
           </mat-select>
         </mat-form-field>

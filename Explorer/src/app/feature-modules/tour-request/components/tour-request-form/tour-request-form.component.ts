@@ -3,6 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TourRequestService } from 'src/app/feature-modules/tour-request/tour-request.service';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TourRequest } from 'src/app/feature-modules/tour-request/model/tour-request.model';
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
 @Component({
   selector: 'xp-tour-request-form',
@@ -24,13 +25,20 @@ export class TourRequestFormComponent implements OnInit {
   authors: any[] = [];
   isEditMode: boolean = false;
   requestId: number = 0;
+  premiumStatusMap = new Map<number, boolean>();
 
-  constructor(private service: TourRequestService, private router: Router, private route: ActivatedRoute) { }
+  constructor(
+    private service: TourRequestService, 
+    private router: Router, 
+    private route: ActivatedRoute,
+    private premiumService: PremiumService
+  ) { }
 
   ngOnInit(): void {
     this.service.getAllAuthors().subscribe({
       next: (result) => {
         this.authors = result;
+        this.loadPremiumStatuses();
       },
       error: (err) => {
         console.error(err);
@@ -43,6 +51,28 @@ export class TourRequestFormComponent implements OnInit {
         this.loadRequestData(this.requestId);
       }
     });
+  }
+
+  private loadPremiumStatuses(): void {
+    if (this.authors.length === 0) return;
+    
+    const userIds = this.authors.map(a => a.id).filter(id => id !== undefined) as number[];
+    
+    if (userIds.length === 0) return;
+
+    this.premiumService.batchGetStatus(userIds).subscribe({
+      next: (statusMap) => {
+        this.premiumStatusMap = statusMap;
+      },
+      error: (err) => {
+        console.error('Error loading premium statuses:', err);
+      }
+    });
+  }
+
+  isPremiumUser(userId: number | undefined): boolean {
+    if (!userId) return false;
+    return this.premiumStatusMap.get(userId) || false;
   }
 
   loadRequestData(id: number): void {

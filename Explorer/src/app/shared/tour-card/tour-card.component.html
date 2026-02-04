@@ -47,7 +47,9 @@
     <p class="tour-description">{{ tour.description || 'No description available' }}</p>
 
     <ng-container *ngIf="!authorTours && isTourDisplay(tour)">
-      <a [routerLink]="['/profile', tour.authorId]" [queryParams]="{ publicView: true }" class="name-link">{{ tour.author }}</a>
+      <a [routerLink]="['/profile', tour.authorId]" [queryParams]="{ publicView: true }" class="name-link">
+        <span [class.premium-user]="authorIsPremium">{{ tour.author }}</span>
+      </a>
       
       <div class="tour-rating" *ngIf="tour.averageRating !== null && tour.averageRating !== undefined">
         <span class="star-rating">

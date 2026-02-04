@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { map } from 'rxjs/operators';
 import { environment } from 'src/env/environment';
 
 @Injectable({
@@ -14,6 +15,19 @@ export class PremiumService {
 
   getStatus(): Observable<boolean> {
     return this.http.get<boolean>(`${this.baseUrl}/status`);
+  }
+
+  batchGetStatus(userIds: number[]): Observable<Map<number, boolean>> {
+    return this.http.post<{ [key: string]: boolean }>(`${this.baseUrl}/status/batch`, userIds)
+      .pipe(
+        map(response => {
+          const statusMap = new Map<number, boolean>();
+          Object.entries(response).forEach(([userId, isPremium]) => {
+            statusMap.set(Number(userId), isPremium);
+          });
+          return statusMap;
+        })
+      );
   }
 
   purchase(): Observable<void> {

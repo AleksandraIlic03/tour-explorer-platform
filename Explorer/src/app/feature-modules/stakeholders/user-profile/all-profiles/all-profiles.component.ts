@@ -1,6 +1,7 @@
 import { ProfileMessageService } from '../../services/profile-message.service';
 import { ProfileMessage } from '../../models/profile-message.model';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { PremiumService } from '../../services/premium.service';
 
 import { forkJoin, of } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
@@ -27,13 +28,18 @@ export class AllProfilesComponent implements OnInit {
 
   tabIndex = 0;
   lastMessageMap = new Map<number, ProfileMessage | null>();
+  premiumStatusMap = new Map<number, boolean>();
   currentUserId!: number;
   isLoading = false;
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
 
-  constructor(private profileService: ProfileService, private messageService: ProfileMessageService,
-    private authService: AuthService) { }
+  constructor(
+    private profileService: ProfileService, 
+    private messageService: ProfileMessageService,
+    private authService: AuthService,
+    private premiumService: PremiumService
+  ) { }
 
   ngOnInit(): void {
     this.currentUserId = this.authService.user$.value.id;
@@ -54,12 +60,14 @@ export class AllProfilesComponent implements OnInit {
     this.isLoading = true;
     this.profiles = [];
     this.lastMessageMap.clear();
+    this.premiumStatusMap.clear();
 
     this.profileService.getAllProfiles(page, pageSize).subscribe(paged => {
       this.profiles = paged.results;
       this.totalCount = paged.totalCount;
       this.pageSize = pageSize;
       this.pageIndex = page - 1;
+      this.loadPremiumStatuses();
       this.isLoading = false;
     });
   }
@@ -68,6 +76,7 @@ export class AllProfilesComponent implements OnInit {
     this.isLoading = true;
     this.profiles = [];
     this.lastMessageMap.clear();
+    this.premiumStatusMap.clear();
 
     this.profileService.getFollowingProfiles(page, pageSize).subscribe(paged => {
       const profiles = paged.results;
@@ -137,8 +146,31 @@ export class AllProfilesComponent implements OnInit {
       });
 
       this.profiles = profiles;
+      this.loadPremiumStatuses();
       this.isLoading = false;
     });
+  }
+
+  private loadPremiumStatuses(): void {
+    if (this.profiles.length === 0) return;
+    
+    const userIds = this.profiles.map(p => p.id).filter(id => id !== undefined) as number[];
+    
+    if (userIds.length === 0) return;
+
+    this.premiumService.batchGetStatus(userIds).subscribe({
+      next: (statusMap) => {
+        this.premiumStatusMap = statusMap;
+      },
+      error: (err) => {
+        console.error('Error loading premium statuses:', err);
+      }
+    });
+  }
+
+  isPremiumUser(userId: number | undefined): boolean {
+    if (!userId) return false;
+    return this.premiumStatusMap.get(userId) || false;
   }
 
   getLastMessagePreview(profileId: number | undefined): string {
