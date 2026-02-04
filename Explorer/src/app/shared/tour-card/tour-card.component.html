@@ -1,4 +1,5 @@
 <div class="tour-card" (click)="goToDetail()">
+  <div class="sponsored-badge" *ngIf="tour.isSponsored">Sponsored</div>
   <ng-container *ngIf="price as p">
     <div class="sale-flag" *ngIf="p.discountPercentage > 0 && p.basePrice > 0 && !authorTours">
       -{{ p.discountPercentage }}%
@@ -32,6 +33,9 @@
       </div>
 
       <div class="tour-modifications">
+        <button mat-icon-button *ngIf="tour.status === 'Published'" (click)="onTourSponsor()" matTooltip="Sponsor tour">
+          <mat-icon [inline]="true">star</mat-icon>
+        </button>
         <button mat-icon-button (click)="onTourEdit()" matTooltip="Edit tour">
           <mat-icon [inline]="true">edit</mat-icon>
         </button>

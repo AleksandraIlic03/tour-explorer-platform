@@ -26,6 +26,7 @@ import { TourEditComponent } from 'src/app/feature-modules/tour-authoring/compon
 import { TourCreateComponent } from 'src/app/feature-modules/tour-authoring/components/tour-create/tour-create.component';
 import { SessionViewComponent } from 'src/app/feature-modules/tour-execution/components/session-view/session-view.component';
 import { AuthorAnalyticsComponent } from 'src/app/feature-modules/tour-authoring/components/author-analytics/author-analytics.component';
+import { SponsorshipPurchaseComponent } from 'src/app/feature-modules/tour-authoring/components/sponsorship-purchase/sponsorship-purchase.component';
 
 // Notifications
 import { NotificationsPageComponent } from 'src/app/feature-modules/layout/notifications-page/notifications-page.component';
@@ -86,6 +87,7 @@ const routes: Routes = [
   { path: 'tours', component: ToursComponent, canActivate: [AuthGuard] },
   { path: 'tours/new', component: TourCreateComponent, canActivate: [AuthGuard] },
   { path: 'tours/:id/edit', component: TourEditComponent, canActivate: [AuthGuard] },
+  { path: 'tours/:id/sponsor', component: SponsorshipPurchaseComponent, canActivate: [AuthGuard] },
 
   { path: 'tours/sales', component: TourSaleComponent, canActivate: [AuthGuard] },
   { path: 'tours/sales/new', component: TourSaleCreateComponent, canActivate: [AuthGuard] },
