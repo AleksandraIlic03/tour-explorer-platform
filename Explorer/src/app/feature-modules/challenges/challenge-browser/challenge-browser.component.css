@@ -477,6 +477,7 @@
   flex-direction: column;
   border: 1px solid var(--border-color);
   animation: slideUp 0.3s ease;
+  overflow: hidden;
 }
 
 .search-modal-header {
@@ -486,6 +487,7 @@
   padding: 20px 24px;
   border-bottom: 1px solid var(--border-color);
   background: var(--subheader-bg);
+  overflow: hidden;
 }
 
 .search-modal-header h3 {
