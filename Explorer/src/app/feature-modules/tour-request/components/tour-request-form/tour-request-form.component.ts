@@ -16,7 +16,7 @@ export class TourRequestFormComponent implements OnInit {
     difficulty: new FormControl(0, [Validators.required]),
     description: new FormControl('', [Validators.required]),
     maxPrice: new FormControl(0, [Validators.required, Validators.min(0)]),
-    tags: new FormControl(''),
+    tags: new FormControl<string[]>([]),
     latitude: new FormControl(0, [Validators.required]),
     longitude: new FormControl(0, [Validators.required]),
   });
@@ -62,7 +62,7 @@ export class TourRequestFormComponent implements OnInit {
         difficulty: difficultyString,
         description: val.description || '',
         maxPrice: Number(val.maxPrice),
-        tags: val.tags ? val.tags.split(',').map((t: string) => t.trim()) : [],
+        tags: val.tags || [],
         status: 'Pending',
         location: {
           latitude: Number(val.latitude),

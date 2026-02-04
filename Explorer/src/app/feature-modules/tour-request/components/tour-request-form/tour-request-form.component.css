@@ -133,3 +133,8 @@ app-map {
     height: 600px !important;
     width: 100% !important;
 }
+
+.tag-selector-container {
+    flex: 1;
+    min-width: 0;
+}

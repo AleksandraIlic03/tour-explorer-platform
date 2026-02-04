@@ -6,6 +6,7 @@ import { MaterialModule } from 'src/app/infrastructure/material/material.module'
 import { ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { SharedModule } from 'src/app/shared/shared.module';
+import { TourAuthoringModule } from 'src/app/feature-modules/tour-authoring//tour-authoring.module';
 
 @NgModule({
   declarations: [
@@ -17,7 +18,8 @@ import { SharedModule } from 'src/app/shared/shared.module';
     MaterialModule,
     ReactiveFormsModule,
     RouterModule,
-    SharedModule
+    SharedModule,
+    TourAuthoringModule
   ],
   exports: [
     TourRequestListComponent,

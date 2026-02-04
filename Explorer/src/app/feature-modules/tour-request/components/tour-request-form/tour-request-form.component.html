@@ -37,10 +37,9 @@
           <input matInput type="number" formControlName="maxPrice" min="0">
         </mat-form-field>
 
-        <mat-form-field appearance="outline">
-          <mat-label>Tags (e.g. Nature, History)</mat-label>
-          <input matInput formControlName="tags" placeholder="Enter tags separated by comma">
-        </mat-form-field>
+        <div class="tag-selector-container">
+          <xp-tag-selector formControlName="tags"></xp-tag-selector>
+        </div>
       </div>
 
       <div class="location-section">
