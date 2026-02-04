@@ -316,11 +316,11 @@ a:hover {
 .premium-user {
   background: linear-gradient(
     90deg,
-    var(--text-dark) 0%,
+    var(--text-medium) 0%,
     var(--primary-color) 25%,
     var(--primary-dark) 50%,
     var(--primary-color) 75%,
-    var(--text-dark) 100%
+    var(--text-medium) 100%
   );
   background-size: 200% auto;
   background-clip: text;
