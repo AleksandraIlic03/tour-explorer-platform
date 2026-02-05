@@ -43,51 +43,54 @@ export class HomeComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
-  this.authService.user$.pipe(take(1)).subscribe(user => { 
-    this.user = user;
+    
+    this.loadTours();
+    this.startAutoPlay();
+    this.authService.user$.pipe(take(1)).subscribe(user => { 
+      this.user = user;
 
-    if (user?.id) {
-      const today = new Date().toISOString().split('T')[0];
-      const storageKey = `streak_recorded_${user.id}_${today}`;
+      if (this.user.role !== 'tourist') { return;}
 
-      if (localStorage.getItem(storageKey)) {
-        this.streakService.getMyStreak().subscribe(s => this.streak = s);
-        return; 
-      }
+      if (user?.id) {
+        const today = new Date().toISOString().split('T')[0];
+        const storageKey = `streak_recorded_${user.id}_${today}`;
 
-      this.streakService.getMyStreak().pipe(take(1)).subscribe(streak => {
-        this.streak = streak;
-        const lastDate = streak.lastActivityDate ? streak.lastActivityDate.toString().split('T')[0] : '';
-
-        if (lastDate !== today) {
-          localStorage.setItem(storageKey, 'true');
-
-          const wasEmpty = !streak || streak.currentStreak === 0;
-
-          this.streakService.recordStreak().subscribe({
-            next: (updatedStreak) => {
-              this.streak = updatedStreak;
-              let xpEarned = wasEmpty ? 10 : 7 * updatedStreak.currentStreak;
-              this.showStreakToast(updatedStreak, xpEarned);
-              // Proveri za nove badge-ove odmah
-              setTimeout(() => {
-                const badgeService = (window as any).badgeNotificationService;
-                if (badgeService) badgeService.checkForNewBadges();
-              }, 500);
-            },
-            error: (err) => {
-              localStorage.removeItem(storageKey);
-              console.error('Streak recording failed', err);
-            }
-          });
+        if (localStorage.getItem(storageKey)) {
+          this.streakService.getMyStreak().subscribe(s => this.streak = s);
+          return; 
         }
-      });
-    }
-  });
 
-  this.loadTours();
-  this.startAutoPlay();
-}
+        this.streakService.getMyStreak().pipe(take(1)).subscribe(streak => {
+          this.streak = streak;
+          const lastDate = streak.lastActivityDate ? streak.lastActivityDate.toString().split('T')[0] : '';
+
+          if (lastDate !== today) {
+            localStorage.setItem(storageKey, 'true');
+
+            const wasEmpty = !streak || streak.currentStreak === 0;
+
+            this.streakService.recordStreak().subscribe({
+              next: (updatedStreak) => {
+                this.streak = updatedStreak;
+                let xpEarned = wasEmpty ? 10 : 7 * updatedStreak.currentStreak;
+                this.showStreakToast(updatedStreak, xpEarned);
+                // Proveri za nove badge-ove odmah
+                setTimeout(() => {
+                  const badgeService = (window as any).badgeNotificationService;
+                  if (badgeService) badgeService.checkForNewBadges();
+                }, 500);
+              },
+              error: (err) => {
+                localStorage.removeItem(storageKey);
+                console.error('Streak recording failed', err);
+              }
+            });
+          }
+        });
+      }
+    });
+
+  }
 
   ngOnDestroy(): void {
     this.stopAutoPlay();

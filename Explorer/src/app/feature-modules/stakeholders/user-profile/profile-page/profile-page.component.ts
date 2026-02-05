@@ -109,7 +109,7 @@ ngOnInit(): void {
       this.statistics = data.statistics;
     }
 
-    if (!this.publicView) {
+    if (!this.publicView && this.authService.user$.value?.role === 'tourist') {
       this.streakService.getMyStreak().subscribe({
         next: (streak) => {
           if (this.profile) {

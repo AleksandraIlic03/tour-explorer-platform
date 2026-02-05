@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 export class BadgeNotificationService {
   private lastBadgeCount = 0;
   private pollSubscription?: Subscription;
+  private userSubscription?: Subscription;
   private userId?: number;
 
   constructor(
@@ -24,21 +25,39 @@ export class BadgeNotificationService {
   ) { }
 
   startMonitoring(): void {
-    this.authService.user$.pipe(
-      filter(user => !!user)
-    ).subscribe(user => {
+    if (this.userSubscription) {
+      this.userSubscription.unsubscribe();
+    }
+
+    this.userSubscription = this.authService.user$.subscribe(user => {
       if (user?.id) {
-        this.userId = user.id;
-        this.initializeLastBadgeCount();
-        this.startPolling();
+        if (this.userId !== user.id) {
+          this.userId = user.id;
+          this.initializeLastBadgeCount();
+          setTimeout(() => this.startPolling(), 2000);
+        }
+      } else {
+        this.stopPolling();
       }
     });
   }
 
   stopMonitoring(): void {
+    this.stopPolling();
+    
+    if (this.userSubscription) {
+      this.userSubscription.unsubscribe();
+      this.userSubscription = undefined;
+    }
+  }
+
+  private stopPolling(): void {
     if (this.pollSubscription) {
       this.pollSubscription.unsubscribe();
+      this.pollSubscription = undefined;
     }
+    this.userId = undefined;
+    this.lastBadgeCount = 0;
   }
 
   private initializeLastBadgeCount(): void {
@@ -48,12 +67,22 @@ export class BadgeNotificationService {
       next: (badges) => {
         this.lastBadgeCount = badges.length;
       },
-      error: (err) => console.error('Error initializing badge count:', err)
+      error: (err) => {
+        console.error('Error initializing badge count:', err);
+        if (err.status === 401) {
+          this.stopPolling();
+        }
+      }
     });
   }
 
   private startPolling(): void {
-    // Poll every 3 seconds for faster badge notifications
+    if (this.pollSubscription) {
+      this.pollSubscription.unsubscribe();
+    }
+
+    if (!this.userId) return;
+
     this.pollSubscription = interval(3000).pipe(
       filter(() => !!this.userId),
       switchMap(() => this.badgeService.getUserBestBadges(this.userId!))
@@ -65,7 +94,12 @@ export class BadgeNotificationService {
           this.lastBadgeCount = badges.length;
         }
       },
-      error: (err) => console.error('Error polling badges:', err)
+      error: (err) => {
+        console.error('Error polling badges:', err);
+        if (err.status === 401) {
+          this.stopPolling();
+        }
+      }
     });
   }
 
@@ -74,7 +108,6 @@ export class BadgeNotificationService {
     
     const message = `🎖️ Congratulations! You earned the "${badgeName}" badge!`;
     
-    // Show snackbar with streak-toast styling
     const snackBarRef = this.snackBar.open(message, 'View', {
       duration: 5000,
       horizontalPosition: 'center',
@@ -82,17 +115,14 @@ export class BadgeNotificationService {
       panelClass: ['streak-toast']
     });
 
-    // Kada korisnik klikne na "View", vodi ga na profil
     snackBarRef.onAction().subscribe(() => {
       this.router.navigate(['/profile']);
     });
   }
 
-  // Prikazuje više badge-ova sa delay-om između njih
   private showMultipleBadgeNotifications(userBadges: any[]): void {
     userBadges.forEach((userBadge, index) => {
       if (userBadge.badge) {
-        // Dodaj delay od 2 sekunde između svakog badge-a
         setTimeout(() => {
           this.showBadgeNotification(userBadge.badge.name, userBadge.badge.imagePath);
         }, index * 1000);
@@ -100,7 +130,6 @@ export class BadgeNotificationService {
     });
   }
 
-  // Manual method to trigger badge check (can be called after specific actions)
   checkForNewBadges(): void {
     if (!this.userId) return;
     
@@ -116,4 +145,3 @@ export class BadgeNotificationService {
     });
   }
 }
-
