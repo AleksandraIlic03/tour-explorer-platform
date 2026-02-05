@@ -31,6 +31,7 @@ import { MatMomentDateModule } from '@angular/material-moment-adapter';
 import { TourSaleEditComponent } from './components/tour-sale-edit/tour-sale-edit.component';
 import { AiChatbotComponent } from './ai-chatbot/ai-chatbot.component';
 import { AuthorAnalyticsComponent } from './components/author-analytics/author-analytics.component';
+import { SponsorshipPurchaseComponent } from './components/sponsorship-purchase/sponsorship-purchase.component';
 import { NgChartsModule } from 'ng2-charts';
 
 
@@ -50,7 +51,8 @@ import { NgChartsModule } from 'ng2-charts';
     TourSelectorComponent,
     TourSaleEditComponent,
     AiChatbotComponent,
-    AuthorAnalyticsComponent
+    AuthorAnalyticsComponent,
+    SponsorshipPurchaseComponent
   ],
   imports: [
     CommonModule,

@@ -3,8 +3,8 @@
       <h3>{{options.title || 'Confirm'}}</h3>
       <p>{{options.message}}</p>
       <div class="buttons">
-        <button (click)="cancel()">Cancel</button>
-        <button (click)="confirm()">OK</button>
+        <button (click)="cancel()">{{ options.cancelText || 'Cancel' }}</button>
+        <button (click)="confirm()">{{ options.confirmText || 'OK' }}</button>
       </div>
     </div>
   </div>

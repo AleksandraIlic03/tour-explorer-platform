@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AdministrationService } from '../../services/administration.service';
 import { Equipment } from '../../models/equipment.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 
 @Component({
@@ -12,11 +14,12 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 export class EquipmentComponent implements OnInit {
 
   equipment: Equipment[] = [];
-  selectedEquipment: Equipment;
-  shouldRenderEquipmentForm: boolean = false;
-  shouldEdit: boolean = false;
   
-  constructor(private service: AdministrationService) { }
+  constructor(
+    private service: AdministrationService,
+    private router: Router,
+    private toastService: ToastService
+  ) { }
 
   ngOnInit(): void {
     this.getEquipment();
@@ -26,7 +29,11 @@ export class EquipmentComponent implements OnInit {
     this.service.deleteEquipment(id).subscribe({
       next: () => {
         this.getEquipment();
+        this.toastService.success('Equipment deleted successfully');
       },
+      error: () => {
+        this.toastService.error('Failed to delete equipment');
+      }
     })
   }
 
@@ -36,18 +43,16 @@ export class EquipmentComponent implements OnInit {
         this.equipment = result.results;
       },
       error: () => {
+        this.toastService.error('Failed to load equipment');
       }
     })
   }
 
   onEditClicked(equipment: Equipment): void {
-    this.selectedEquipment = equipment;
-    this.shouldRenderEquipmentForm = true;
-    this.shouldEdit = true;
+    this.router.navigate(['/equipment', equipment.id, 'edit']);
   }
 
   onAddClicked(): void {
-    this.shouldEdit = false;
-    this.shouldRenderEquipmentForm = true;
+    this.router.navigate(['/equipment/new']);
   }
 }

@@ -18,7 +18,7 @@ import { Challenge } from 'src/app/feature-modules/challenges/challenge.model';
   styleUrls: ['./map.component.css'],
 })
 export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy {
-  private map: any;
+  map: any;
   private originMarker: L.Marker | null = null;
   private destinationMarker: L.Marker | null = null;
   private routeControl: any = null;
@@ -49,6 +49,24 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
     shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
     shadowSize: [41, 41]
   });
+  
+  nearbyMonumentIcon = L.icon({
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-yellow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    shadowSize: [41, 41]
+  });
+  
+  nearbyFacilityIcon = L.icon({
+    iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    shadowSize: [41, 41]
+  });
 
   userIconWithHalo = L.divIcon({
     className: 'user-marker-wrapper',
@@ -72,6 +90,7 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
   @Input() nextKeypoint?: { latitude: number, longitude: number };
   @Output() userMoved = new EventEmitter<{ latitude: number, longitude: number }>();
   @Output() keypointClicked = new EventEmitter<KeypointInfo>();
+  @Output() challengeClicked = new EventEmitter<Challenge>();
   @Input() isTourExecution: boolean = false;
 
 
@@ -219,7 +238,9 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
 
     if (this.markers && this.markers.length > 0) {
       this.markers.forEach(m => {
-        const marker = L.marker([m.location.latitude, m.location.longitude], { icon: this.basicIcon })
+        // U tour execution modu koristi žutu ikonu za nearby monuments
+        const icon = this.isTourExecution ? this.nearbyMonumentIcon : this.basicIcon;
+        const marker = L.marker([m.location.latitude, m.location.longitude], { icon: icon })
           .addTo(this.map)
           .bindPopup(`<b>${m.name}</b><br>${m.description}`);
         this.displayedMarkers.push(marker);
@@ -241,8 +262,10 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
 
     if (this.facilities && this.facilities.length > 0) {
       this.facilities.forEach(f => {
+        // U tour execution modu koristi crvenu ikonu za nearby facilities
+        const icon = this.isTourExecution ? this.nearbyFacilityIcon : this.basicIcon;
         const typeName = FacilityType[f.type];
-        const marker = L.marker([f.latitude, f.longitude], { icon: this.basicIcon })
+        const marker = L.marker([f.latitude, f.longitude], { icon: icon })
           .addTo(this.map)
           .bindPopup(`<b>${f.name}</b><br>${typeName}`);
         this.displayedMarkers.push(marker);
@@ -255,15 +278,17 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
       this.challenges.forEach(c => {
         const marker = L.marker([c.latitude, c.longitude], { icon: this.keyPointIcon })
           .addTo(this.map)
-          .bindPopup(`<b>${c.name}</b><br>XP: ${c.experiencePoints}`);
+          .on('click', () => {
+            this.challengeClicked.emit(c);
+          });
         this.displayedMarkers.push(marker);
         markerBounds.extend(marker.getLatLng());
         hasMarkers = true;
       });
     }
 
-    // Samo u location picker modu ne centriramo mapu ponovo
-    if (hasMarkers && !this.isLocationPicker) {
+    // Samo u location picker i tour execution modu ne centriramo mapu ponovo
+    if (hasMarkers && !this.isLocationPicker && !this.isTourExecution) {
       this.map.fitBounds(markerBounds, { padding: [50, 50] });
     }
   }
@@ -291,12 +316,6 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
       waypoints: [start, end],
       router: L.Routing.mapbox('pk.eyJ1IjoiaWthYmljIiwiYSI6ImNtaWcyc3Z0cjAydzUzY3IxemdqYTEyd3IifQ.PS6_DkLHMjm3_C65DbZTuw', { profile: 'mapbox/walking' })
     }).addTo(this.map);
-
-    this.routeControl.on('routesfound', (e: any) => {
-      var routes = e.routes;
-      var summary = routes[0].summary;
-      //alert('Total distance is ' + summary.totalDistance / 1000 + ' km and total time is ' + Math.round(summary.totalTime % 3600 / 60) + ' minutes');
-    });
   }
 
   resetRoute(): void {
@@ -530,6 +549,12 @@ export class MapComponent implements OnInit, AfterViewInit, OnChanges, OnDestroy
     } else {
       this.map.setView([keypoint.location.latitude, keypoint.location.longitude], 15);
     }
+  }
+
+  // Method to pan and zoom to a specific location
+  public panToLocation(latitude: number, longitude: number, zoom: number = 18): void {
+    if (!this.map) return;
+    this.map.setView([latitude, longitude], zoom, { animate: true });
   }
 
   ngOnDestroy(): void {

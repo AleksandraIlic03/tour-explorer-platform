@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, OnInit, OnChanges, Output } from '@angular/core';
 import { Rating } from '../../models/rating.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-rating-form',
@@ -13,6 +14,8 @@ export class RatingFormComponent implements OnInit, OnChanges {
 
   formData: { score: number; comment: string } = { score: 0, comment: '' };
   hoveredStar: number = 0;
+
+  constructor(private toastService: ToastService) {}
 
   ngOnInit(): void {
     this.updateFormData();
@@ -41,7 +44,7 @@ export class RatingFormComponent implements OnInit, OnChanges {
 
   onSubmit(): void {
     if (!this.formData.score || this.formData.score < 1 || this.formData.score > 5) {
-      alert('Please select a rating from 1 to 5 stars.');
+      this.toastService.warning('Please select a rating from 1 to 5 stars.');
       return;
     }
     this.ratingSubmitted.emit(this.formData);

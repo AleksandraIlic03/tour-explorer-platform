@@ -1,8 +1,13 @@
 .tour-list-container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 20px;
+  padding: 24px;
   font-family: var(--font);
+}
+
+.tour-list-header {
+  position: relative;
+  margin-bottom: 24px;
 }
 
 .tour-list-header h1 {
@@ -14,20 +19,40 @@
 
 .tour-list-header p {
   color: var(--text-medium);
-  margin: 0;
   font-size: 1rem;
+  margin: 0;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-button {
+  line-height: 18px;
+}
+
+.search-button mat-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
 }
 
 .tour-filter-tabs {
   display: flex;
   gap: 12px;
-  margin: 16px 0;
+  margin-bottom: 16px;
   justify-content: flex-start;
+  align-items: center;
 }
 
 .tour-filter-tabs button {
   font-weight: 500;
-  text-transform: uppercase;
+  font-family: var(--font);
   padding: 6px 14px;
   border-radius: var(--radius);
   border: 1px solid var(--border-light);
@@ -63,6 +88,12 @@
   background: var(--header-bg);
   border-radius: var(--radius);
   border: 2px dashed var(--border-light);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
 }
 
 .tour-list-empty mat-icon {
@@ -87,21 +118,18 @@
   font-size: 1rem;
 }
 
-.purchase-manual-button {
-  background: var(--primary-color);
-  color: var(--text-light);
-  min-width: 120px;
-  font-weight: 500;
-  text-transform: none;
-  padding: 10px 20px;
-  border-radius: var(--radius);
-  border: none;
-  cursor: pointer;
-  transition: background 0.2s ease, box-shadow 0.2s ease;
-  margin-top: 30px;
+.icon-buttons {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--text-dark);
 }
 
-.purchase-manual-button:hover {
-  background: var(--primary-dark);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+.tour-search-wrapper {
+  margin: 16px 0 24px;
+}
+
+.tour-filter-tabs button mat-icon {
+  font-size: 24px;
+  vertical-align: middle;
 }

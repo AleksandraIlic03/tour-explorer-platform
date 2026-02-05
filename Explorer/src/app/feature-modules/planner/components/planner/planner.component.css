@@ -1,0 +1,169 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  max-height: calc(100vh - 200px);
+  overflow: hidden;
+}
+
+.planner-display {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 40px;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+  font-family: var(--font);
+  box-sizing: border-box;
+}
+
+.planner-track {
+  height: 36px;
+  flex: 0 0 auto;
+}
+
+.planner-body {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+
+.left-column {
+  width: 260px;
+  flex: 0 0 260px;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.right-column {
+  flex: 1;
+}
+
+.purchased-tour-area {
+  flex: 1;
+  min-height: 0;
+}
+
+.action-tabs {
+  width: 260px;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+::ng-deep .action-tabs .mat-mdc-tab-body-wrapper {
+  flex: 1;
+  min-height: 0;
+}
+
+::ng-deep .action-tabs .mat-mdc-tab-body {
+  flex: 1;
+  min-height: 0;
+}
+
+::ng-deep .action-tabs .mat-mdc-tab-body-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+::ng-deep .action-tabs .mat-mdc-tab-labels {
+  height: 40px;
+}
+
+::ng-deep .action-tabs .mat-mdc-tab {
+  height: 40px !important;
+  min-height: 40px;
+  font-family: var(--font) !important;
+}
+
+::ng-deep .action-tabs .mat-mdc-tab.mdc-tab--active .mdc-tab__text-label,
+::ng-deep .action-tabs .mdc-tab-indicator__content.mdc-tab-indicator__content--underline {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+::ng-deep .action-tabs .mat-mdc-tab:hover .mdc-tab__ripple::before {
+  background-color: rgba(81, 171, 187, 0.1) !important;
+  opacity: 1 !important;
+}
+
+.remove-tour-area {
+  display: flex;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  background: #fdecea;
+  border: 1px dashed var(--error-color);
+  padding: 12px;
+  gap: 6px;
+  align-items: center;
+  font-size: 14px;
+  color: #721919;
+}
+
+.remove-tour-area mat-icon {
+  height: 16px;
+  width: 16px;
+  font-size: 16px;
+}
+
+::ng-deep .remove-tour-area.cdk-drop-list-dragging {
+  background: rgb(228, 167, 159, 0.5)
+}
+
+::ng-deep .cdk-drag-placeholder {
+  display: none !important;
+}
+
+.transport-tabs {
+  background: white;
+  border-bottom: 1px solid #e0e0e0;
+  padding: 16px 24px 0;
+}
+
+.tab-container {
+  display: flex;
+  gap: 4px;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+}
+
+.tab:hover {
+  background: rgba(81, 171, 187, 0.1);
+}
+
+.tab.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+  background: #e3f2fd;
+}
+
+.tab-icon {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.tab-label {
+  user-select: none;
+}

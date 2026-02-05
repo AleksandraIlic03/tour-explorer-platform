@@ -1,15 +1,27 @@
 <div class="order-item-card">
   <div>
-    <span class="item-name" (click)="goToDetail()">{{tour.tourName}}</span>
+    <span class="item-name" (click)="goToDetail()">
+      <mat-icon *ngIf="tour?.isGift">redeem</mat-icon>
+      {{tour.tourName}}
+    </span>
     <span class="item-desc">1 Tour Purchase Token</span>
   </div>
   <div class="item-pricing">
     <div class="discounted-pricing" *ngIf="tour.itemPrice.discountPercentage != 0 && tour.itemPrice.basePrice != 0; else regularPrice">
-      <span class="old-price">{{tour.itemPrice.basePrice | currency:'USD':'symbol':'1.0-2'}}</span>
-      <span>{{tour.itemPrice.finalPrice | currency:'USD':'symbol':'1.0-2'}}</span>
+      <span class="old-price">
+        <span>{{tour.itemPrice.basePrice | number:'1.0-2' }}</span>
+        <mat-icon class="strike">fiber_smart_record</mat-icon>
+      </span>
+      <span>
+        {{tour.itemPrice.finalPrice | number:'1.0-2' }}
+        <mat-icon>fiber_smart_record</mat-icon>
+      </span>
     </div>
     <ng-template #regularPrice>
-      <span>{{tour.itemPrice.finalPrice | currency:'USD':'symbol':'1.0-2'}}</span>
+      <span class="regular-price">
+        {{tour.itemPrice.finalPrice | number:'1.0-2' }}
+        <mat-icon>fiber_smart_record</mat-icon>
+      </span>
     </ng-template>
     <a class="item-remove" href="javascript:void(0)" (click)="removeFromCart($event)">Remove item</a>
   </div>

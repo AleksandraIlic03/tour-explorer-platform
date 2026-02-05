@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { TextFieldModule } from '@angular/cdk/text-field';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatMenuModule } from '@angular/material/menu';
@@ -14,9 +13,13 @@ import { KeyPointDetailComponent } from './components/keypoint-detail/keypoint-d
 import { MarketplaceModule } from '../marketplace/marketplace.module';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { SorterComponent } from './components/sorter/sorter.component';
+import { SpinWheelComponent } from './components/spin-wheel/spin-wheel.component';
+import { SpinWheelModalComponent } from './components/spin-wheel-modal/spin-wheel-modal.component';
+import { TourSearchModule } from '../tour-search/tour-search.module';
 
 const routes: Routes = [
   { path: '', component: TourListComponent },
+  { path: 'spin-wheel', component: SpinWheelComponent },
   { path: ':id', component: TourDetailComponent },
   { path: ':tourId/keypoints/:keyPointId', component: KeyPointDetailComponent }
 ];
@@ -26,19 +29,21 @@ const routes: Routes = [
     TourListComponent,
     TourDetailComponent,
     KeyPointDetailComponent,
-    SorterComponent
+    SorterComponent,
+    SpinWheelComponent,
+    SpinWheelModalComponent
   ],
   imports: [
     CommonModule,
     MaterialModule,
     ReactiveFormsModule,
-    MatSnackBarModule,
     TextFieldModule, 
     MatTabsModule,
     RouterModule.forChild(routes),
     MarketplaceModule,
     SharedModule,
-    MatMenuModule
+    MatMenuModule,
+    TourSearchModule
   ]
 })
 export class TourDisplayModule { }

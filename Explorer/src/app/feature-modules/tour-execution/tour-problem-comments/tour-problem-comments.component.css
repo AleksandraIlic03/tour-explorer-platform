@@ -320,7 +320,7 @@ textarea { width: 100%;
 .deadline-section {
     margin-top: 30px;
     padding: 20px;
-    background-color: #f0f8ff; /* svetloplava nijansa */
+    background-color: #f0f8ff;
     border-radius: 10px;
     box-shadow: 0 3px 6px rgba(0,0,0,0.1);
     border: 1px solid #cce7ff;
@@ -464,7 +464,7 @@ textarea { width: 100%;
 }
 
 .btn-close-tour:hover {
-    background-color: #c82333; /* tamnija crvena pri hoveru */
+    background-color: #c82333;
     border-color: #bd2130;
     box-shadow: 0 6px 8px rgba(0,0,0,0.2);
 }

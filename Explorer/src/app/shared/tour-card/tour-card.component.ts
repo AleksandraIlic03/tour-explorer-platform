@@ -2,11 +2,11 @@ import { Component, EventEmitter, Input, OnChanges, Output } from '@angular/core
 import { Router } from '@angular/router';
 import { TourDisplay } from 'src/app/feature-modules/tour-display/models/tour-display.model';
 import { Tour } from 'src/app/feature-modules/tour-authoring/models/tour.model';
-
 import { TourSaleService } from 'src/app/feature-modules/tour-authoring/services/tour-sales.service';
 import { TourPrice } from 'src/app/feature-modules/tour-authoring/models/tour-price.model';
-
 import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/services/tour-authoring.service';
+import { ProfileService } from 'src/app/feature-modules/stakeholders/user-profile/profile.service';
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
 
 @Component({
@@ -24,14 +24,18 @@ export class TourCardComponent implements OnChanges {
   @Output() publishTour = new EventEmitter<Tour>();
   @Output() archiveTour = new EventEmitter<Tour>();
   @Output() reactivateTour = new EventEmitter<Tour>();
+  @Output() sponsorTour = new EventEmitter<Tour>();
 
   
  price?: TourPrice;
+  authorIsPremium: boolean = false;
 
   constructor(
     private router: Router,
     private saleService: TourSaleService,
-    private tourService: TourAuthoringService
+    private tourService: TourAuthoringService,
+    private profileService: ProfileService,
+    private premiumService: PremiumService
   ) {}
 
   ngOnChanges(): void {
@@ -42,8 +46,31 @@ export class TourCardComponent implements OnChanges {
           this.saleChecked.emit({ tourId: this.tour.id!, discount: price.discountPercentage });
         }
       });
+      
+      const tour = this.tour;
+      if(this.isTourDisplay(tour))
+        this.profileService.getPublicProfile(this.tour.authorId).subscribe({
+          next: (author) => {
+            this.tour = { ...tour, author: `${author.name} ${author.surname}` };
+            this.loadAuthorPremiumStatus();
+          }
+        })
     }
   }
+
+  private loadAuthorPremiumStatus(): void {
+    if (this.tour.authorId) {
+      this.premiumService.batchGetStatus([this.tour.authorId]).subscribe({
+        next: (statusMap) => {
+          this.authorIsPremium = statusMap.get(this.tour.authorId) || false;
+        },
+        error: (err) => {
+          console.error('Error loading premium status:', err);
+        }
+      });
+    }
+  }
+
   isTourDisplay(tour: Tour | TourDisplay): tour is TourDisplay {
     return 'averageRating' in tour;
   }
@@ -64,6 +91,7 @@ export class TourCardComponent implements OnChanges {
   onTourPublish(): void { this.publishTour.emit(this.tour as Tour); }
   onTourArchive(): void { this.archiveTour.emit(this.tour as Tour); }
   onTourReactivate(): void { this.reactivateTour.emit(this.tour as Tour); }
+  onTourSponsor(): void { this.sponsorTour.emit(this.tour as Tour); }
 
   isTourWithThumbnail(tour: Tour | TourDisplay): tour is Tour & { thumbnailPath: string } {
     return (tour as any).thumbnailPath !== undefined;
@@ -75,6 +103,4 @@ export class TourCardComponent implements OnChanges {
 
     return this.tourService.getThumbnailUrl(id, path);
   }
-
-
 }

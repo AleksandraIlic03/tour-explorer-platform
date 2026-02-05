@@ -9,6 +9,7 @@ import { Login } from './model/login.model';
 import { AuthenticationResponse } from './model/authentication-response.model';
 import { User } from './model/user.model';
 import { Registration } from './model/registration.model';
+import { StreakService } from 'src/app/feature-modules/stakeholders/services/streak.service';
 
 @Injectable({
   providedIn: 'root'
@@ -18,10 +19,10 @@ export class AuthService {
 
   constructor(private http: HttpClient,
     private tokenStorage: TokenStorage,
-    private router: Router) { }
+    private router: Router, private streakService: StreakService  ) { }
 
   login(login: Login): Observable<AuthenticationResponse> {
-    return this.http
+    return this.http  
       .post<AuthenticationResponse>(environment.apiHost + 'users/login', login)
       .pipe(
         tap((authenticationResponse) => {

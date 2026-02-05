@@ -3,6 +3,7 @@ import { TourAuthoringService } from 'src/app/feature-modules/tour-authoring/ser
 import { ToastService } from 'src/app/shared/toasts/toast.service';
 //import { ToursByPrice, TourReviewStatistics } from '../model/author-analytics.model';
 import { ToursByPrice, TourReviewStatistics } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
+import { TourReviewStatsItem } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
 
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
@@ -20,6 +21,7 @@ export class AuthorAnalyticsComponent implements OnInit {
 
   private authorId: number = 0;
   isLoading = false;
+  reviewsList: TourReviewStatsItem[] = [];
 
   // Chart.js konfiguracija
   public barChartType: ChartType = 'bar';
@@ -100,27 +102,25 @@ export class AuthorAnalyticsComponent implements OnInit {
   constructor(
     private tourAuthoringService: TourAuthoringService,
     private toastService: ToastService,
-    private authService: AuthService          // <-- ovde ubacujemo AuthService
+    private authService: AuthService
   ) {}
 
   ngOnInit(): void {
-    // Uzmi trenutno ulogovanog user-a iz AuthService,
-    // kao što radiš u SubheaderComponent.
     this.authService.user$
-      .pipe(take(1))   // uzmi samo jednu vrednost i završi
+      .pipe(take(1))
       .subscribe((user: User | undefined) => {
         if (!user) {
-          this.toastService.error('You must be logged in to view analytics.');
+          this.toastService.error('You must be logged in to view analytics');
           return;
         }
 
         if (user.role !== 'author') {
-          this.toastService.error('Analytics are available only for authors.');
+          this.toastService.error('Analytics are available only for authors');
           return;
         }
 
-        this.authorId = user.id;    // OVDE DOBIJAMO authorId
-        this.loadToursByPrice();    // tek sad zovemo backend
+        this.authorId = user.id;
+        this.loadToursByPrice();
         this.loadReviewStatistics();
       });
   }
@@ -154,7 +154,7 @@ export class AuthorAnalyticsComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error loading analytics (tours by price):', err);
-        this.toastService.error('Failed to load analytics for tours by price.');
+        this.toastService.error('Failed to load analytics for tours by price');
         this.isLoading = false;
       }
     });
@@ -180,8 +180,14 @@ export class AuthorAnalyticsComponent implements OnInit {
       },
       error: (err) => {
         console.error(err);
-        this.toastService.error('Failed to load review statistics.');
+        this.toastService.error('Failed to load review statistics');
       }
+    });
+    this.tourAuthoringService.getAuthorReviews(this.authorId, this.selectedPeriod).subscribe({
+        next: (data) => {
+            this.reviewsList = data;
+        },
+        error: (err) => console.error('Error loading reviews list', err)
     });
   }
 

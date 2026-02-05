@@ -45,12 +45,12 @@
         [(ngModel)]="userInput"
         (keypress)="onKeyPress($event)"
         placeholder="Ask me anything about the tour..."
-        [disabled]="isLoading">
+        [disabled]="isLoading || isRateLimited">
       <button
         mat-icon-button
         color="primary"
         (click)="sendMessage()"
-        [disabled]="!userInput.trim() || isLoading">
+        [disabled]="!userInput.trim() || isLoading || isRateLimited">
         <mat-icon>send</mat-icon>
       </button>
     </div>

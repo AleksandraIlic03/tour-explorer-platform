@@ -6,7 +6,13 @@
     </div>
 
     <button mat-raised-button color="primary" (click)="onSalesClicked()">Manage Sales</button>
-    <button mat-raised-button color="primary" (click)="onAddClicked()">Create Tour</button>
+    <span [matTooltip]="createButtonTooltip" 
+          matTooltipPosition="above"
+          [matTooltipDisabled]="!creationQuota || creationQuota.canCreate">
+      <button mat-raised-button color="primary" 
+              (click)="onAddClicked()" 
+              [disabled]="creationQuota && !creationQuota.canCreate">Create Tour</button>
+    </span>
   </div>
 
   <app-ai-chatbot [tourNames]="tourNames" [keyPoints]="selectedTour?.keyPoints ?? []" (chatToggled)="onChatToggled($event)"></app-ai-chatbot>
@@ -15,7 +21,8 @@
     <app-tour-card *ngFor="let tour of tours"
         [tour]="tour" [authorTours]="true"
         (editTour)="onEditClicked($event)" (deleteTour)="deleteTour($event)"
-        (publishTour)="publishTour($event)" (archiveTour)="archiveTour($event)" (reactivateTour)="reactivateTour($event)">   
+        (publishTour)="publishTour($event)" (archiveTour)="archiveTour($event)" (reactivateTour)="reactivateTour($event)"
+        (sponsorTour)="onTourSponsor($event)">
     </app-tour-card>
   </div>
 

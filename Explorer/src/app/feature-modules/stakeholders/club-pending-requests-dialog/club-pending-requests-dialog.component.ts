@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { ClubService } from '../services/club.service';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-club-pending-requests-dialog',
@@ -16,7 +17,8 @@ export class ClubPendingRequestsDialogComponent implements OnInit {
   constructor(
     private dialogRef: MatDialogRef<ClubPendingRequestsDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any,
-    private clubService: ClubService
+    private clubService: ClubService,
+    private toastService: ToastService
   ) {
     this.clubId = data?.clubId;
     this.clubClosed = !!data?.clubClosed;
@@ -34,7 +36,7 @@ export class ClubPendingRequestsDialogComponent implements OnInit {
         this.pendingRequests = (res || []).map((r: any) => ({ ...r, processing: false }));
         this.loading = false;
       },
-      error: (err) => {
+      error: () => {
         this.pendingRequests = [];
         this.loading = false;
       }
@@ -43,26 +45,26 @@ export class ClubPendingRequestsDialogComponent implements OnInit {
 
   accept(request: any): void {
     if (this.clubClosed) {
-      alert('Club is closed — cannot accept join requests.');
+      this.toastService.error('Club is closed — cannot accept join requests');
       return;
     }
     if (!this.clubId || !request.touristId) return;
     request.processing = true;
     this.clubService.acceptJoinRequest(this.clubId, request.touristId).subscribe({
-      next: (res) => {
+      next: () => {
         request.processing = false;
         this.load();
       },
-      error: (err) => {
+      error: () => {
         request.processing = false;
-        alert('Failed to accept request.');
+        this.toastService.error('Failed to accept request');
       }
     });
   }
 
   reject(request: any): void {
     if (this.clubClosed) {
-      alert('Club is closed — cannot reject join requests.');
+      this.toastService.error('Club is closed — cannot reject join requests');
       return;
     }
     if (!this.clubId || !request.touristId) return;
@@ -70,13 +72,13 @@ export class ClubPendingRequestsDialogComponent implements OnInit {
     if (!confirmed) return;
     request.processing = true;
     this.clubService.rejectJoinRequest(this.clubId, request.touristId).subscribe({
-      next: (res) => {
+      next: () => {
         request.processing = false;
         this.load();
       },
-      error: (err) => {
+      error: () => {
         request.processing = false;
-        alert('Failed to reject request.');
+        this.toastService.error('Failed to reject request');
       }
     });
   }

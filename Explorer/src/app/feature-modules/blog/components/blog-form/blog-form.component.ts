@@ -1,11 +1,11 @@
 import { Component, EventEmitter, Input, Output, OnChanges, OnInit } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { Location } from '@angular/common';
 import { BlogPost } from '../../models/blog.model';
 import { BlogService } from '../../services/blog.service';
 import { Observable, forkJoin } from 'rxjs';
 import { Router, ActivatedRoute } from '@angular/router';
-import { MatSnackBar } from '@angular/material/snack-bar';
-
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'xp-blog-form',
@@ -29,7 +29,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
   pendingAction: 'creating' | 'savingDraft' | 'publishing' | 'uploading' | 'updating' | null = null;
   editMode: 'full' | 'description-only' | 'read-only' = 'full';
 
-  constructor(private blogService: BlogService, private router: Router, private route: ActivatedRoute,  private snackBar: MatSnackBar) { }
+  constructor(private blogService: BlogService, private router: Router, private route: ActivatedRoute, private location: Location, private toastService: ToastService) { }
 
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
@@ -70,6 +70,10 @@ export class BlogFormComponent implements OnChanges, OnInit {
       });
       this.setEditMode(this.blog.status);
     }
+  }
+
+  goBack(): void {
+    this.location.back();
   }
 
   setEditMode(status: string | undefined): void {
@@ -209,11 +213,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
   }
 
   private afterSave(savedBlog: BlogPost, message: string, action: 'draft' | 'publish' | 'update') {
-    this.snackBar.open(message, 'Close', {
-      duration: 3000,
-      horizontalPosition: 'right',
-      verticalPosition: 'top'
-    });
+    this.toastService.success(message, 3000);
 
     this.isSubmitting = false;
     this.pendingAction = null;
@@ -240,7 +240,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
     
     this.isSubmitting = false;
     this.pendingAction = null;
-    this.snackBar.open('Failed to save blog', 'Close', { duration: 3000 });
+    this.toastService.error('Failed to save blog');
   }
 
   private uploadImages(blogId: number, action: 'draft' | 'publish' | 'update') {
@@ -251,8 +251,8 @@ export class BlogFormComponent implements OnChanges, OnInit {
     forkJoin(uploads).subscribe({
       next: () => {
       },
-      error: err => {
-        this.snackBar.open('Failed to upload images', 'Close', { duration: 3000 });
+      error: () => {
+        this.toastService.error('Failed to upload images');
       }
     });
   }
@@ -269,15 +269,15 @@ export class BlogFormComponent implements OnChanges, OnInit {
           next: (published) => {
             this.afterSaveWithoutImageUpload(published, 'Blog published successfully!', 'publish');
           },
-          error: err => {
-            this.snackBar.open('Images uploaded but failed to publish', 'Close', { duration: 3000 });
+          error: () => {
+            this.toastService.error('Images uploaded but failed to publish');
             this.isSubmitting = false;
             this.pendingAction = null;
           }
         });
       },
-      error: err => {
-        this.snackBar.open('Failed to upload images', 'Close', { duration: 3000 });
+      error: () => {
+        this.toastService.error('Failed to upload images');
         this.isSubmitting = false;
         this.pendingAction = null;
       }
@@ -285,11 +285,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
   }
 
   private afterSaveWithoutImageUpload(savedBlog: BlogPost, message: string, action: 'draft' | 'publish' | 'update') {
-    this.snackBar.open(message, 'Close', {
-      duration: 3000,
-      horizontalPosition: 'right',
-      verticalPosition: 'top'
-    });
+    this.toastService.success(message);
 
     this.isSubmitting = false;
     this.pendingAction = null;
@@ -321,7 +317,7 @@ export class BlogFormComponent implements OnChanges, OnInit {
       next: () => {
         this.existingImages = this.existingImages.filter(i => i.id !== img.id);
       },
-      error: err => this.snackBar.open('Failed to delete image', 'Close', { duration: 3000 })
+      error: () => this.toastService.error('Failed to delete image')
     });
   }
 

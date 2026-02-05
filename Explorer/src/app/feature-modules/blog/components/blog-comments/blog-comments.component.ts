@@ -3,6 +3,7 @@ import { BlogComment } from '../../models/blog-comment.model';
 import { BlogCommentsService } from '../../services/blog-comments.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
+import { PremiumService } from 'src/app/feature-modules/stakeholders/services/premium.service';
 
 @Component({
   selector: 'app-blog-comments',
@@ -20,13 +21,15 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
   message: string = '';
   isError: boolean = false;
   currentUserId: number = 0;
+  premiumStatusMap = new Map<number, boolean>();
   private timerInterval: any;
   private notifiedComments: Set<number> = new Set();
 
   constructor(
     private commentsService: BlogCommentsService,
     private authService: AuthService,
-    private toastService: ToastService
+    private toastService: ToastService,
+    private premiumService: PremiumService
   ) { }
 
   ngOnInit(): void {
@@ -48,12 +51,37 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
     this.commentsService.getCommentsByBlogId(this.blogId).subscribe({
       next: (comments) => {
         this.comments = comments;
+        this.loadPremiumStatuses();
         this.checkForExpirationWarnings();
       },
       error: (err) => {
         this.showMessage('Error loading comments.', true);
       }
     });
+  }
+
+  private loadPremiumStatuses(): void {
+    if (this.comments.length === 0) return;
+    
+    const userIds = this.comments
+      .map(c => c.userId)
+      .filter((id, index, self) => id !== undefined && self.indexOf(id) === index) as number[];
+    
+    if (userIds.length === 0) return;
+
+    this.premiumService.batchGetStatus(userIds).subscribe({
+      next: (statusMap) => {
+        this.premiumStatusMap = statusMap;
+      },
+      error: (err) => {
+        console.error('Error loading premium statuses:', err);
+      }
+    });
+  }
+
+  isPremiumUser(userId: number | undefined): boolean {
+    if (!userId) return false;
+    return this.premiumStatusMap.get(userId) || false;
   }
 
   onCommentSubmitted(formData: { text: string }): void {
@@ -149,10 +177,7 @@ export class BlogCommentsComponent implements OnInit, OnDestroy {
       const diffMinutes = (now.getTime() - createdAt.getTime()) / (1000 * 60);
       
       if (diffMinutes >= 10 && diffMinutes <= 10.33) {
-        this.toastService.info(
-          `⏰ You have 5 minutes left to edit your comment.`,
-          7000
-        );
+        this.toastService.info(`You have 5 minutes left to edit your comment`, 7000);
         this.notifiedComments.add(comment.id!);
       }
     });

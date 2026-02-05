@@ -31,6 +31,9 @@
   </div>
   
   <div class="bundle-footer">
-    <div class="bundle-price">${{ bundle.price }}</div>
+    <div class="bundle-price">
+      {{ bundle.price | number:'1.0-2' }}
+      <mat-icon>fiber_smart_record</mat-icon>
+    </div>
   </div>
 </div>

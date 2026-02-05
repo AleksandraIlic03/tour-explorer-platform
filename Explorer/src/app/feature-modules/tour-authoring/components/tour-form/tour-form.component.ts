@@ -6,6 +6,7 @@ import { CreateKeyPointDto, KeyPoint } from '../../models/key-point.model';
 import { MapComponent } from 'src/app/shared/map/map.component';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
 import { Equipment } from 'src/app/feature-modules/administration/models/equipment.model';
+import { TourRequest } from 'src/app/feature-modules/tour-request/model/tour-request.model';
 
 @Component({
   selector: 'xp-tour-form',
@@ -15,9 +16,10 @@ import { Equipment } from 'src/app/feature-modules/administration/models/equipme
 export class TourFormComponent implements OnChanges {
 
   @Output() tourUpdated = new EventEmitter<Tour>();
-  @Input() tour: Tour;
+  @Input() tour?: Tour;
   @Input() shouldEdit: boolean = false;
   @Input() authorId: number;
+  @Input() requestPrefill?: TourRequest;
 
   difficulties = ["Easy", "Medium", "Hard"];
   statuses = ["Draft", "Published", "Archived"];
@@ -53,7 +55,7 @@ export class TourFormComponent implements OnChanges {
       });
 
       if (this.tour.thumbnailPath) {
-      this.thumbnailPreview = this.service.getThumbnailUrl(this.tour.id!, this.tour.thumbnailPath);
+        this.thumbnailPreview = this.service.getThumbnailUrl(this.tour.id!, this.tour.thumbnailPath);
       }
       
       this.keyPoints = this.tour.keyPoints ? [...this.tour.keyPoints].sort((a, b) => a.position - b.position) : [];
@@ -66,6 +68,7 @@ export class TourFormComponent implements OnChanges {
       }
 
     } else {
+      // Kreiranje nove ture (shouldEdit = false)
       this.tourForm.reset({
         name: '',
         description: '',
@@ -77,9 +80,22 @@ export class TourFormComponent implements OnChanges {
         durationBicycle: null,
         durationCar: null
       });
+
+      // PREFILL iz TourRequest-a
+      if (!this.shouldEdit && this.requestPrefill) {
+        this.tourForm.patchValue({
+          description: this.requestPrefill.description || '',
+          difficulty: this.requestPrefill.difficulty as any || null,
+          tags: this.requestPrefill.tags || []
+          // Ako želiš, možeš i:
+          // price: this.requestPrefill.maxPrice
+        });
+      }
+
       this.keyPoints = [];
       this.selectedEquipmentIds = [];
     }
+
     this.editingKeyPoint = undefined;
     this.showKeyPointForm = false;
   }
@@ -89,8 +105,8 @@ export class TourFormComponent implements OnChanges {
       next: (res) => {
         this.allEquipment = res.results;
       },
-      error: (err) => {
-        this.toastService.error('Failed to load equipment list.');
+      error: () => {
+        this.toastService.error('Failed to load equipment list');
       }
     });
   }
@@ -122,21 +138,87 @@ export class TourFormComponent implements OnChanges {
   }
 
   addTour(): void {
+    if (this.tourForm.invalid) return;
+
+    const priceFromForm = this.tourForm.value.price ?? 0;
+    const price = priceFromForm || (this.requestPrefill?.maxPrice ?? 0);
+
     const tour: Tour = {
       name: this.tourForm.value.name || "",
       description: this.tourForm.value.description || "",
       difficulty: this.tourForm.value.difficulty || 'Easy',
       tags: this.tourForm.value.tags || [],
-      price: 0.0,
+      price: price,
       status: 'Draft',
       authorId: this.authorId,
-      keyPoints: []
+      keyPoints: [],
+      durations: [],
+      requiredEquipmentIds: []
     };
+
     this.service.addTour(tour).subscribe({
-      next: (tour) => {
-        this.tour = tour;
-        this.keyPoints = tour.keyPoints ? [...tour.keyPoints].sort((a, b) => a.position - b.position) : [];
-        this.tourUpdated.emit(tour);
+      next: (createdTour) => {
+        this.tour = createdTour;
+        
+        const mappedDifficulty = typeof createdTour.difficulty === 'number' 
+          ? this.difficulties[createdTour.difficulty] 
+          : createdTour.difficulty;
+
+        const mappedStatus = typeof createdTour.status === 'number'
+          ? this.statuses[createdTour.status]
+          : createdTour.status;
+
+        this.tour.difficulty = mappedDifficulty as TourDifficulty;
+        this.tour.status = mappedStatus as TourStatus;
+        
+        this.shouldEdit = true;
+        this.loadEquipment();
+
+        this.tourForm.patchValue({
+          ...this.tour,
+          difficulty: mappedDifficulty as TourDifficulty,
+          status: mappedStatus as TourStatus
+        });
+
+        setTimeout(() => {
+          this.selectedTabIndex = 1; 
+        }, 0);
+
+        this.toastService.success('Tour created! Now add your key points on the map.');
+        this.tourUpdated.emit(this.tour);
+      },
+      error: (err) => {
+        this.toastService.error('Error while creating tour.');
+      }
+    });
+  }
+
+  publishTour(): void {
+    if (!this.tour?.id) return;
+
+    if (this.keyPoints.length < 2) {
+      this.toastService.error('You need at least 2 key points to publish a tour.');
+      return;
+    }
+
+    this.service.publishTour(this.tour.id).subscribe({
+      next: (publishedTour) => {
+        this.tour = publishedTour;
+
+        const mappedStatus = typeof publishedTour.status === 'number'
+          ? this.statuses[publishedTour.status]
+          : publishedTour.status;
+
+        this.tour.status = mappedStatus as TourStatus;
+
+        this.tourForm.patchValue({ status: mappedStatus as TourStatus });
+
+        this.toastService.success('Congratulations! Your tour is now published.');
+        this.tourUpdated.emit(publishedTour);
+      },
+      error: (err) => {
+        console.error(err);
+        this.toastService.error('Failed to publish tour. Make sure it has all required data.');
       }
     });
   }
@@ -164,7 +246,7 @@ export class TourFormComponent implements OnChanges {
       keyPoints: this.keyPoints,
       durations: durations.length > 0 ? durations : undefined
     };
-    tour.id = this.tour.id;
+    tour.id = this.tour?.id;
     this.service.updateTour(tour).subscribe({
       next: (updatedTour) => {
         this.tour = updatedTour;
@@ -180,11 +262,11 @@ export class TourFormComponent implements OnChanges {
           durationBicycle: bicycleDuration,
           durationCar: carDuration
         });
-        this.toastService.success('Tour was successfully updated!');
+        this.toastService.success('Tour was successfully updated');
         this.tourUpdated.emit(updatedTour);
       },
       error: (err) => {
-        this.toastService.error('Failed to update tour. Please try again.');
+        this.toastService.error('Failed to update tour. Please try again');
       }
     });
   }
@@ -198,7 +280,7 @@ export class TourFormComponent implements OnChanges {
       setTimeout(() => {
         this.editingKeyPoint = undefined;
         this.showKeyPointForm = true;
-      }, 100);
+      }, 300);
     } else {
       this.editingKeyPoint = undefined;
       this.showKeyPointForm = true;
@@ -222,9 +304,21 @@ export class TourFormComponent implements OnChanges {
 
   onKeyPointSubmitted(keyPointDto: CreateKeyPointDto): void {
     if (!this.tour?.id) {
-      alert('Please save the tour first before adding key points.');
+      this.toastService.error('Please save the tour first before adding key points');
       return;
     }
+
+    // Osiguraj da su brojevi, bez obzira na input format
+    const lat = Number(keyPointDto.location.latitude);
+    const lng = Number(keyPointDto.location.longitude);
+
+    if (isNaN(lat) || isNaN(lng)) {
+      this.toastService.error('Invalid coordinates format.');
+      return;
+    }
+
+    keyPointDto.location.latitude = lat;
+    keyPointDto.location.longitude = lng;
 
     if (this.editingKeyPoint && this.editingKeyPoint.id) {
       // Update existing key point
@@ -236,8 +330,8 @@ export class TourFormComponent implements OnChanges {
           this.editingKeyPoint = undefined;
           // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
         },
-        error: (err) => {
-          alert('Error updating key point.');
+        error: () => {
+          this.toastService.error('Error updating key point');
         }
       });
     } else {
@@ -249,8 +343,8 @@ export class TourFormComponent implements OnChanges {
           this.showKeyPointForm = false;
           // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
         },
-        error: (err) => {
-          alert('Error adding key point.');
+        error: () => {
+          this.toastService.error('Error adding key point');
         }
       });
     }
@@ -283,8 +377,8 @@ export class TourFormComponent implements OnChanges {
           this.keyPoints = updatedTour.keyPoints ? [...updatedTour.keyPoints].sort((a, b) => a.position - b.position) : [];
           // Ne emitujemo tourUpdated da ostanemo na stranici za editovanje
         },
-        error: (err) => {
-          alert('Error deleting key point.');
+        error: () => {
+          this.toastService.error('Error deleting key point');
         }
       });
     }
@@ -313,8 +407,8 @@ export class TourFormComponent implements OnChanges {
         this.keyPoints = updatedTour.keyPoints ? [...updatedTour.keyPoints].sort((a, b) => a.position - b.position) : [];
         // Ne emitujemo tourUpdated da ne bismo osvježili parent komponentu i vratili se na listu
       },
-      error: (err) => {
-        alert('Error reordering key points.');
+      error: () => {
+        this.toastService.error('Error reordering key points');
       }
     });
   }
@@ -377,12 +471,12 @@ export class TourFormComponent implements OnChanges {
     const equipmentId = equipment.id;
 
     if (!tourId || !equipmentId) {
-      this.toastService.error('Invalid tour or equipment id.');
+      this.toastService.error('Invalid tour or equipment id');
       return;
     }
 
     if (!this.canEditEquipment) {
-      this.toastService.error('Equipment can only be modified for tours that are not archived.');
+      this.toastService.error('Equipment can only be modified for tours that are not archived');
       return;
     }
 
@@ -393,7 +487,7 @@ export class TourFormComponent implements OnChanges {
           this.selectedEquipmentIds = updatedTour.requiredEquipmentIds ?? [];
         },
         error: (err) => {
-          this.toastService.error('Failed to add equipment.');
+          this.toastService.error('Failed to add equipment');
         }
       });
     } else {
@@ -403,7 +497,7 @@ export class TourFormComponent implements OnChanges {
           this.selectedEquipmentIds = updatedTour.requiredEquipmentIds ?? [];
         },
         error: (err) => {
-          this.toastService.error('Failed to remove equipment.');
+          this.toastService.error('Failed to remove equipment');
         }
       });
     }

@@ -1,41 +1,49 @@
-<div id="monument">
-    <p>Monuments</p>
-    <hr>
-    <div id="monument-details">
-    <div>
-        <table>
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Description</th>
-                    <th>Year</th>
-                    <th>Status</th>
-                    <th>Location</th>
-                    <th></th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let mo of monument" (click)="onEditClicked(mo)" style="cursor: pointer;">
-                    <td>{{mo.name}}</td>
-                    <td>{{mo.description}}</td>
-                    <td>{{mo.year}}</td>
-                    <td>{{mo.status}}</td>
-                    <td>{{mo.location.latitude}}, {{mo.location.longitude}}</td>
-                    <td (click)="$event.stopPropagation()">
-                        <button color="accent" (click)="deleteMonument(mo.id || 0)" mat-icon-button>
-                            <mat-icon>delete</mat-icon>
-                        </button>
-                    </td>
-                </tr>
-                <tr><button color="primary" (click)="onAddClicked()" mat-icon-button>
-                    <mat-icon>add</mat-icon>
-                </button></tr>
-            </tbody>
-        </table>
+<div class="monument-container">
+    <div class="monument-header">
+        <div>
+            <h1>Monuments</h1>
+            <p>Manage historical monuments and landmarks</p>
+        </div>
+        <button mat-raised-button color="primary" (click)="onAddClicked()" matTooltip="Add new monument">
+            <mat-icon>add</mat-icon>
+            Add Monument
+        </button>
     </div>
-    <div>
-        <xp-monument-form *ngIf="shouldRenderMonumentForm" [shouldEdit]="shouldEdit" [monument]="selectedMonument" (monumentUpdated)="getMonument()"></xp-monument-form>
-    </div>
+
+    <div class="monument-content">
+        <div class="monument-table-section">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Year</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let mo of monument" (click)="onEditClicked(mo)">
+                        <td>{{mo.name}}</td>
+                        <td>{{mo.year}}</td>
+                        <td>
+                            <span class="status-pill" [class.active]="mo.status === 'Active'">
+                                {{mo.status}}
+                            </span>
+                        </td>
+                        <td (click)="$event.stopPropagation()">
+                            <button mat-icon-button color="accent" (click)="deleteMonument(mo.id || 0)" matTooltip="Delete monument">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div *ngIf="!monument || monument.length === 0" class="monument-empty">
+                <mat-icon>location_city</mat-icon>
+                <h3>No monuments yet</h3>
+                <p>Add your first monument to get started</p>
+            </div>
+        </div>
     </div>
 </div>

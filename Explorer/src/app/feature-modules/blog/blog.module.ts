@@ -8,7 +8,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { MaterialModule } from 'src/app/infrastructure/material/material.module';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 import { BlogDetailsComponent } from './components/blog-details/blog-details.component';
-import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { BlogCommentsComponent } from './components/blog-comments/blog-comments.component';
 import { CommentFormComponent } from './components/comment-form/comment-form.component';
 
@@ -34,7 +33,6 @@ const routes: Routes = [
     MaterialModule,
     ReactiveFormsModule,
     FormsModule,
-    MatSnackBarModule,
     RouterModule.forChild(routes)
   ]
 })

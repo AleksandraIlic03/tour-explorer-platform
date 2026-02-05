@@ -3,11 +3,19 @@ import { ProfileService } from '../profile.service';
 import { ProfileDto } from '../profile.dto';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { TouristStatisticsDto } from '../../models/dtos/tourist-statistics.dto';
+import { AuthorStatisticsDto } from '../../models/dtos/author-statistics.dto';
 import { ActivatedRoute } from '@angular/router';
 import { FollowModalComponent } from '../follow-modal/follow-modal.component';
 import { MatDialog } from '@angular/material/dialog';
 import { Follower, Following } from '../../models/follower.model';
 import { ProfileFollowingService } from '../../services/profile-following.service';
+import { StreakService } from '../../services/streak.service';
+import { BadgeService } from '../../services/badge.service';
+import { PremiumService } from '../../services/premium.service';
+import { Badge } from '../../models/badge.model';
+import { UserBadge } from '../../models/user-badge.model';
+import { forkJoin } from 'rxjs';
+import { BadgeBrowserComponent } from '../../components/badge-browser/badge-browser.component';
 
 @Component({
   selector: 'app-profile-page',
@@ -16,23 +24,29 @@ import { ProfileFollowingService } from '../../services/profile-following.servic
 })
 export class ProfilePageComponent implements OnInit {
   profile?: ProfileDto;
-  statistics?: TouristStatisticsDto;
+  statistics?: TouristStatisticsDto | AuthorStatisticsDto;
   isLoading = true;
   errorMessage = '';
   profileImageUrl?: string;
   publicView = false;
   currentUserId?: number;
   isFollowing: boolean;
+  isAuthor = false;
 
   followers: Follower[] = [];
   following: Following[] = [];
+  badges: Badge[] = [];
+  isPremiumUser = false;
 
   constructor(
     private profileService: ProfileService,
     private authService: AuthService,
     private route: ActivatedRoute,
     private dialog: MatDialog,
-    private followService: ProfileFollowingService
+    private followService: ProfileFollowingService,
+    private streakService: StreakService,
+    private badgeService: BadgeService,
+    private premiumService: PremiumService
   ) { }
 ngOnInit(): void {
   this.publicView = this.route.snapshot.data['publicView'] || false;
@@ -87,10 +101,29 @@ ngOnInit(): void {
 
   private handleProfileData(data: ProfileDto) {
     this.profile = data;
-    this.statistics = data.statistics;
+    // Prikaži odgovarajuću statistiku na osnovu uloge korisnika
+    const userRole = this.authService.user$.value?.role;
+    if (userRole === 'author' && data.authorStatistics) {
+      this.statistics = data.authorStatistics;
+    } else {
+      this.statistics = data.statistics;
+    }
+
+    if (!this.publicView && this.authService.user$.value?.role === 'tourist') {
+      this.streakService.getMyStreak().subscribe({
+        next: (streak) => {
+          if (this.profile) {
+            this.profile.streak = streak;
+          }
+        },
+        error: (err) => console.error('Could not load streak', err)
+      });
+    }
 
     this.loadFollowers(this.profile.id);
     this.loadFollowing(this.profile.id);
+    this.loadBadges(this.profile.id);
+    this.loadPremiumStatus(this.profile.id);
 
     if (data.profileImagePath) {
       this.profileImageUrl = this.profileService.getFullImageUrl(data.profileImagePath);
@@ -151,7 +184,7 @@ ngOnInit(): void {
           this.loadFollowers(this.profile!.id);
           this.isFollowing = true;
         },
-        error: (err) => console.log(err)
+        error: (err) => console.error(err)
       })
   }
 
@@ -162,7 +195,7 @@ ngOnInit(): void {
         this.loadFollowers(this.profile!.id);
         this.isFollowing = false;
       },
-      error: (err) => console.log(err)
+      error: (err) => console.error(err)
     })
   }
 
@@ -170,5 +203,48 @@ ngOnInit(): void {
     if (!this.profile) return 0;
     const totalXpForLevel = this.profile.experiencePoints + this.profile.xpForNextLevel;
     return (this.profile.experiencePoints / totalXpForLevel) * 100;
+  }
+
+  loadBadges(userId: number): void {
+    this.badgeService.getUserBestBadges(userId).subscribe({
+      next: (userBadges: UserBadge[]) => {
+        this.badges = userBadges
+          .filter(ub => ub.badge)
+          .map(ub => ub.badge!);
+      },
+      error: (err) => { console.error('Error loading user badges:', err); }
+    });
+  }
+
+  loadPremiumStatus(userId: number): void {
+    this.premiumService.batchGetStatus([userId]).subscribe({
+      next: (statusMap) => {
+        this.isPremiumUser = statusMap.get(userId) || false;
+      },
+      error: (err) => {
+        console.error('Error loading premium status:', err);
+      }
+    });
+  }
+
+  getBadgeImageUrl(badge: Badge): string {
+    return this.badgeService.getFullImageUrl(badge.imagePath);
+  }
+
+  openBadgeBrowser(): void {
+    this.dialog.open(BadgeBrowserComponent, {
+      width: '900px',
+      maxWidth: '95vw',
+      maxHeight: '90vh'
+    });
+  }
+
+  // Helper metode za type guard
+  isTouristStatistics(stats: TouristStatisticsDto | AuthorStatisticsDto): stats is TouristStatisticsDto {
+    return (stats as TouristStatisticsDto).purchasedToursCount !== undefined;
+  }
+
+  isAuthorStatistics(stats: TouristStatisticsDto | AuthorStatisticsDto): stats is AuthorStatisticsDto {
+    return (stats as AuthorStatisticsDto).publishedToursCount !== undefined;
   }
 }

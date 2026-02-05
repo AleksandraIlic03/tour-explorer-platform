@@ -8,6 +8,8 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 import { Equipment } from 'src/app/feature-modules/administration/models/equipment.model';
 import { ToursByPrice } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
 import { TourReviewStatistics } from 'src/app/feature-modules/tour-authoring/models/author-analytics.model';
+import { TourReviewStatsItem } from '../models/author-analytics.model';
+import { TourCreationQuota } from '../models/tour-creation-quota.model';
 
 @Injectable({
   providedIn: 'root'
@@ -172,6 +174,16 @@ export class TourAuthoringService {
   }
 
   getReviewStatistics(authorId: number, period: string): Observable<TourReviewStatistics> {
-  return this.http.get<TourReviewStatistics>(environment.apiHost + `tours/analytics/reviews?userId=${authorId}&period=${period}`);
+    return this.http.get<TourReviewStatistics>(environment.apiHost + `tours/analytics/reviews?userId=${authorId}&period=${period}`);
+  }
+
+  getAuthorReviews(authorId: number, period: string = 'all'): Observable<TourReviewStatsItem[]> {
+    return this.http.get<TourReviewStatsItem[]>(
+      environment.apiHost + `tours/analytics/reviews-list?userId=${authorId}&period=${period}`
+    );
+  }
+
+  getCreationQuota(): Observable<TourCreationQuota> {
+    return this.http.get<TourCreationQuota>(environment.apiHost + 'tours/creation-quota');
   }
 }

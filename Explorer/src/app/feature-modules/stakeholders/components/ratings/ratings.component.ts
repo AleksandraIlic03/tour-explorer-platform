@@ -3,6 +3,7 @@ import { Subscription } from 'rxjs';
 import { Rating } from '../../models/rating.model';
 import { RatingsService } from '../../services/ratings.service';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 @Component({
   selector: 'app-ratings',
@@ -27,7 +28,8 @@ export class RatingsComponent implements OnInit, OnDestroy {
 
   constructor(
     private ratingsService: RatingsService,
-    private authService: AuthService
+    private authService: AuthService,
+    private toastService: ToastService
   ) { }
 
   ngOnInit(): void {
@@ -75,7 +77,7 @@ export class RatingsComponent implements OnInit, OnDestroy {
 
   onSubmit(): void {
     if (!this.currentScore || this.currentScore < 1 || this.currentScore > 5) {
-      alert('Please select a rating from 1 to 5 stars.');
+      this.toastService.warning('Please select a rating from 1 to 5 stars');
       return;
     }
 
@@ -101,7 +103,7 @@ export class RatingsComponent implements OnInit, OnDestroy {
 
   private addRating(formData: { score: number; comment: string }): void {
     this.ratingsService.create(formData).subscribe({
-      next: (created) => {
+      next: () => {
         this.showMessage('Rating added successfully!', false);
         this.editingRating = null;
         this.loadRatings();

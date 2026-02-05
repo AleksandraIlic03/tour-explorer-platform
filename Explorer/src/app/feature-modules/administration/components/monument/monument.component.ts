@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AdministrationService } from '../../services/administration.service';
 import { Monument } from '../../models/monument.model';
 import { PagedResults } from 'src/app/shared/model/paged-results.model';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
 
 
 @Component({
@@ -12,11 +14,12 @@ import { PagedResults } from 'src/app/shared/model/paged-results.model';
 export class MonumentComponent implements OnInit {
 
   monument: Monument[] = [];
-  selectedMonument: Monument;
-  shouldRenderMonumentForm: boolean = false;
-  shouldEdit: boolean = false;
   
-  constructor(private service: AdministrationService) { }
+  constructor(
+    private service: AdministrationService,
+    private router: Router,
+    private toastService: ToastService
+  ) { }
 
   ngOnInit(): void {
     this.getMonument();
@@ -26,7 +29,11 @@ export class MonumentComponent implements OnInit {
     this.service.deleteMonument(id).subscribe({
       next: () => {
         this.getMonument();
+        this.toastService.success('Monument deleted successfully');
       },
+      error: () => {
+        this.toastService.error('Failed to delete monument');
+      }
     })
   }
 
@@ -41,13 +48,10 @@ export class MonumentComponent implements OnInit {
   }
 
   onEditClicked(monument: Monument): void {
-    this.selectedMonument = monument;
-    this.shouldRenderMonumentForm = true;
-    this.shouldEdit = true;
+    this.router.navigate(['/monument', monument.id, 'edit']);
   }
 
   onAddClicked(): void {
-    this.shouldEdit = false;
-    this.shouldRenderMonumentForm = true;
+    this.router.navigate(['/monument/new']);
   }
 }

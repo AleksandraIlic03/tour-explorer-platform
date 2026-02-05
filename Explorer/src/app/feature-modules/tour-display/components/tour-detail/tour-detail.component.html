@@ -8,9 +8,6 @@
 
     <div class="tour-detail" *ngIf="tour">
         <div class="tour-card">
-
-
-
             <div class="tour-header">
                 <div>
                     <h2>{{ tour.name }}</h2>
@@ -28,6 +25,10 @@
                     </div>
                     
                     <div class="tour-meta-bar">
+                        <div class="meta-item" *ngIf="tour.author">
+                            <strong>Author:</strong>
+                            <a [routerLink]="['/profile', tour.authorId]" [queryParams]="{ publicView: true }" class="value author">{{ tour.author }}</a>
+                        </div>
                         <div class="meta-item" *ngIf="tour.publishedDate">
                             <strong>Published:</strong>
                             <span class="value">{{ tour.publishedDate | date:'dd.MM.yyyy.' }}</span>
@@ -47,6 +48,9 @@
                         <button class="action-button" (click)="onActionButtonClick()">
                             {{ isPurchased ? 'Start Tour' : 'Buy Tour' }}
                         </button>
+                        <button *ngIf="tour.authorId !== touristId" class="action-button" (click)="buyAsGift()">
+                            Buy as a gift
+                        </button>
                         <button *ngIf="reviewButtonState === 1" class="action-button"
                             [routerLink]="['/tours', tour.id, 'review']">
                             Add Review
@@ -61,6 +65,25 @@
 
             <div class="tour-content">
                 <p *ngIf="tour.description">{{ tour.description }}</p>
+                
+                    <div class="equipment-block">
+                        <h3>Required equipment</h3>
+                        <div *ngIf="loadingEquipment">Loading equipment...</div>
+                        <div *ngIf="!loadingEquipment">
+                            <div *ngIf="requiredEquipment && requiredEquipment.length > 0">
+                                <div class="equipment-list">
+                                    <div *ngFor="let eq of requiredEquipment" class="equipment-item" [ngClass]="{ 'required': eq.isRequired, 'optional': !eq.isRequired }">
+                                        <span class="equipment-name">{{ eq.name }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="!requiredEquipment || requiredEquipment.length === 0" class="equipment-empty-block">
+                                No required equipment specified for this tour.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="equipment-divider" aria-hidden="true"></div>
 
                 <div class="tour-tags">
                     <span class="tag difficulty-{{tour.difficulty.toLowerCase()}}">
@@ -73,11 +96,20 @@
                     <div class="info-card">
                         <strong class="info-label">Price</strong>
                         <div class="info-pricing" *ngIf="price?.discountPercentage != 0 && price?.basePrice != 0; else regularPrice">
-                            <span class="info-value old-price">{{ price?.basePrice | currency:'USD':'symbol':'1.0-2' }}</span>
-                            <span class="info-value new-price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</span>
+                            <div class="info-value old-price">
+                                <span>{{ price?.basePrice | number:'1.0-2' }}</span>
+                                <mat-icon class="strike">fiber_smart_record</mat-icon>
+                            </div>
+                            <div class="info-value new-price">
+                                {{ price?.finalPrice | number:'1.0-2' }}
+                                <mat-icon>fiber_smart_record</mat-icon>
+                            </div>
                         </div>
                         <ng-template #regularPrice>
-                            <span class="info-value price">{{ price?.finalPrice | currency:'USD':'symbol':'1.0-2' }}</span>
+                            <div class="info-value price">
+                                {{ price?.finalPrice | number:'1.0-2' }}
+                                <mat-icon>fiber_smart_record</mat-icon>
+                            </div>
                         </ng-template>
                     </div>
                     <div class="info-card">
@@ -129,8 +161,8 @@
                             </div>
                         </li>
                     </ul>
-                    <div class="more-keypoints-hint" *ngIf="tour.keyPoints.length > 1 && !isPurchased">
-                        <p>This tour contains {{ tour.keyPoints.length - 1 }} more key points. Purchase the tour to see
+                    <div class="more-keypoints-hint" *ngIf="tour.keyPoints.length > (isPremium ? 2 : 1) && !isPurchased">
+                        <p>This tour contains {{ tour.keyPoints.length - (isPremium ? 2 : 1) }} more key points. Purchase the tour to see
                             all.</p>
                     </div>
                 </div>
