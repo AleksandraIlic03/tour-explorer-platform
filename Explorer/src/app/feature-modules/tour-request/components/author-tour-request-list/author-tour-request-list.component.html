@@ -13,7 +13,7 @@
       <thead>
         <tr>
           <th>Difficulty</th>
-          <th>Max price</th>
+          <th>Max price (AC)</th>
           <th>Tags</th>
           <th>Description</th>
           <th>Status</th>
@@ -23,8 +23,8 @@
 
       <tbody>
         <tr *ngFor="let req of requests">
-          <td>{{ req.difficulty }}</td>
-          <td>{{ req.maxPrice | currency:'EUR':'symbol':'1.0-2' }}</td>
+          <td>{{ req.difficulty }} </td>
+          <td>{{ req.maxPrice }}</td>
           <td>{{ formatTags(req) }}</td>
           <td class="description-cell">{{ req.description }}</td>
           <td>

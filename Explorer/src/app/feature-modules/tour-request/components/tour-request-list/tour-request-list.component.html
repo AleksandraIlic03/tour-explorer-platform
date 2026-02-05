@@ -16,7 +16,7 @@
         <tr>
           <th>Description</th>
           <th>Difficulty</th>
-          <th>Max Price</th>
+          <th>Max Price (AC)</th>
           <th>Status</th>
           <th>Actions</th>
         </tr>
@@ -27,7 +27,7 @@
           
           <td>{{ request.difficulty }}</td>
           
-          <td>{{ request.maxPrice | currency:'EUR' }}</td>
+          <td>{{ request.maxPrice }} </td>
           
           <td>
             <span class="status-badge" [ngClass]="getStatusClass(request.status)">
