@@ -8,6 +8,7 @@ import { StreakService } from 'src/app/feature-modules/stakeholders/services/str
 import { Streak } from '../../stakeholders/models/streak.model';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { take } from 'rxjs/internal/operators/take';
+import { PremiumService } from '../../stakeholders/services/premium.service';
 
 
 @Component({
@@ -22,6 +23,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   streak?: Streak;
   streakMessage?: string;
   private streakRecordedToday = false;
+  isPremium = false;
 
   // Carousel properties
   carouselImages = [
@@ -40,6 +42,7 @@ export class HomeComponent implements OnInit, OnDestroy {
     private tourDisplayService: TourDisplayService,
     private streakService: StreakService,
     private snackBar: MatSnackBar,
+    private premiumService: PremiumService
   ) { }
 
   ngOnInit(): void {
@@ -90,6 +93,10 @@ export class HomeComponent implements OnInit, OnDestroy {
       }
     });
 
+    this.premiumService.getStatus().subscribe({
+      next: status => this.isPremium = status,
+      error: () => this.isPremium = false
+    });
   }
 
   ngOnDestroy(): void {
@@ -138,7 +145,7 @@ export class HomeComponent implements OnInit, OnDestroy {
   }
 
   goToTourDetail(tourId: number | undefined): void {
-    if (!tourId) return;
+    if (!tourId || this.user?.role !== 'tourist') return;
     this.router.navigate(['/public/tours', tourId]);
   }
 
