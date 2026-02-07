@@ -37,11 +37,10 @@ currentRoute: string = '';
         )
       );
 
-    });
-
-    this.premiumSubscription = this.premiumService.getStatus().subscribe({
-      next: res => this.isPremiumUser = res,
-      error: () => this.isPremiumUser = false
+      this.premiumSubscription = this.premiumService.getStatus().subscribe({
+        next: res => this.isPremiumUser = res,
+        error: () => this.isPremiumUser = false
+      });
     });
   }
 
