@@ -1,6 +1,6 @@
 <mat-toolbar>
     <div>
-        <p class="toolbar-title" [routerLink]="['home']">Explorer</p>
+        <p class="toolbar-title" [routerLink]="['home']">BuyTheWay</p>
 
         <div id="buttons" [class.active]="user && user.username === ''">
             <button *ngIf="user && user.username === ''" mat-raised-button [routerLink]="['login']">
@@ -41,10 +41,12 @@
                 <mat-icon class="premium-icon">diamond</mat-icon>
                 Premium
             </button>
-            <button mat-menu-item [routerLink]="['tourist/preferences']" *ngIf="user && user.role === 'tourist'">
-                <mat-icon>style</mat-icon>
-                Preferences
-            </button>
+            <span [matTooltip]="!isPremiumUser ? 'Buy premium to unlock this feature' : ''" matTooltipPosition="left">
+                <button mat-menu-item [routerLink]="['tourist/preferences']" *ngIf="user && user.role === 'tourist'" [disabled]="!isPremiumUser">
+                    <mat-icon>style</mat-icon>
+                    Preferences
+                </button>
+            </span>
             <button mat-menu-item [class]="'logout'" (click)="onLogout()">
                 <mat-icon>logout</mat-icon>
                 Logout

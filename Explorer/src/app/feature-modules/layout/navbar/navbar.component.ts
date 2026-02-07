@@ -1,24 +1,26 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
-import { Router, NavigationEnd } from '@angular/router';
 import { filter, map } from 'rxjs/operators';
 import { ShoppingCartService } from '../../marketplace/shopping-cart/shopping-cart.service';
 import { ProfileService } from '../../stakeholders/user-profile/profile.service';
-import { Observable } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
+import { PremiumService } from '../../stakeholders/services/premium.service';
 
 @Component({
   selector: 'xp-navbar',
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css']
 })
-export class NavbarComponent implements OnInit {
+export class NavbarComponent implements OnInit, OnDestroy {
 
   user: User | undefined;
   profileImage$: Observable<string>;
   isPremiumUser: boolean = false;
 
-constructor(private authService: AuthService, private router: Router, private cartService: ShoppingCartService, private profileService: ProfileService) {}
+  private premiumSubscription?: Subscription;
+
+constructor(private authService: AuthService, private premiumService: PremiumService, private cartService: ShoppingCartService, private profileService: ProfileService) {}
 currentRoute: string = '';
 
   ngOnInit(): void {
@@ -35,19 +37,15 @@ currentRoute: string = '';
         )
       );
 
-    });
-
-    this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe((event: any) => {
-        this.currentRoute = event.urlAfterRedirects;
-        this.isPremiumUser = localStorage.getItem('isPremiumUser') === 'true';
+      this.premiumSubscription = this.premiumService.getStatus().subscribe({
+        next: res => this.isPremiumUser = res,
+        error: () => this.isPremiumUser = false
       });
-
-    // Also check on storage event (for multi-tab)
-    window.addEventListener('storage', () => {
-      this.isPremiumUser = localStorage.getItem('isPremiumUser') === 'true';
     });
+  }
+
+  ngOnDestroy(): void {
+    this.premiumSubscription?.unsubscribe();
   }
 
   onLogout(): void {

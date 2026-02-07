@@ -110,8 +110,7 @@ export class TourDisplayService {
     return this.http.post<TourDisplay>(`${this.apiUrl}/premium-wheel`, {});
   }
 
-    checkPremiumWheelAvailability(): Observable<{ canSpin: boolean }> {
-      return this.http.get<{ canSpin: boolean }>(`${this.apiUrl}/premium-wheel/availability`);
-    }
-
+  checkPremiumWheelAvailability(): Observable<boolean> {
+    return this.http.get<boolean>(`${this.apiUrl}/premium-wheel/availability`);
+  }
 }

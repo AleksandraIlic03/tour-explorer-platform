@@ -219,8 +219,10 @@
 
 /* features */
 .feature-section {
-    padding: 60px 24px;
+    padding: 60px 24px 70px;
     background-color: var(--background-color);
+    width: auto;
+    margin-bottom: -10px;
 }
 
 .container {
@@ -291,6 +293,7 @@
 .tours-section {
     padding: 60px 24px;
     background-color: var(--background-color);
+    width: auto;
 }
 
 .tours-grid {

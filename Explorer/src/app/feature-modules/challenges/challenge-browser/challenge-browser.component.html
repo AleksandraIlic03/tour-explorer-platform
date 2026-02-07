@@ -224,6 +224,22 @@
               </button>
               <button
                 mat-stroked-button
+                [class.active]="selectedType === 'TimeBased'"
+                (click)="selectType('TimeBased')"
+              >
+                <mat-icon>timer</mat-icon>
+                Time Based
+              </button>
+              <button
+                mat-stroked-button
+                [class.active]="selectedType === 'Community'"
+                (click)="selectType('Community')"
+              >
+                <mat-icon>diversity_3</mat-icon>
+                Community
+              </button>
+              <button
+                mat-stroked-button
                 [class.active]="selectedType === 'Misc'"
                 (click)="selectType('Misc')"
               >

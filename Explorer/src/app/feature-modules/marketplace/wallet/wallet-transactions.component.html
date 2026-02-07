@@ -2,6 +2,7 @@
   <div class="transactions-header">
     <div>
       <h1>Transaction History</h1>
+      <p>Review your past transactions and track your payment activity</p>
     </div>
   </div>
 
@@ -23,7 +24,7 @@
         </div>
 
         <div class="right">
-          <div class="amount">{{ r.price | number:'1.2-2' }} <mat-icon class="ac-icon">fiber_smart_record</mat-icon></div>
+          <div class="amount">- {{ r.price | number:'1.2-2' }} <mat-icon class="ac-icon">fiber_smart_record</mat-icon></div>
           <div class="status-list">
             <span class="status-chip" *ngIf="r.status">{{ r.status }}</span>
           </div>

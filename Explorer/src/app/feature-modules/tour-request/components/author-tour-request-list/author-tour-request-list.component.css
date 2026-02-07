@@ -110,7 +110,7 @@ tbody tr:hover {
 }
 
 .paginator-wrapper {
-  margin-top: 16px;
+  margin-top: auto;
 }
 
 mat-paginator {

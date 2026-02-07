@@ -4,9 +4,11 @@
     <p>Discover amazing tours for your next adventure</p>
 
     <div class="icon-buttons">
-      <button *ngIf="isPremiumUser && user?.role === 'tourist'" mat-icon-button (click)="openSpinWheel()" matTooltip="Spin the wheel">
-        <mat-icon >attractions</mat-icon>
-      </button>
+      <span [matTooltip]="!isPremiumUser ? 'Buy premium to unlock this feature' : ''">
+        <button *ngIf="user?.role === 'tourist'" mat-icon-button (click)="openSpinWheel()" matTooltip="Spin the wheel" [disabled]="!isPremiumUser">
+          <mat-icon >attractions</mat-icon>
+        </button>
+      </span>
       <button mat-icon-button (click)="openBuyManual()" matTooltip="Purchase instructions">
         <mat-icon>help</mat-icon>
       </button>

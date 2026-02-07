@@ -547,3 +547,29 @@
     max-width: 90%;
   }
 }
+
+::ng-deep .messages-container .mat-mdc-form-field.mat-form-field-invalid,
+::ng-deep .messages-container .mat-mdc-form-field.mat-form-field-invalid .mdc-text-field--invalid {
+  .mdc-notched-outline__leading,
+  .mdc-notched-outline__notch,
+  .mdc-notched-outline__trailing {
+    border-color: rgba(0, 0, 0, 0.38) !important;
+  }
+  
+  .mdc-line-ripple::before,
+  .mdc-line-ripple::after {
+    border-bottom-color: rgba(0, 0, 0, 0.42) !important;
+  }
+}
+
+::ng-deep .messages-container .mat-mdc-form-field.mat-form-field-invalid input,
+::ng-deep .messages-container .mat-mdc-form-field.mat-form-field-invalid .mdc-text-field__input,
+::ng-deep .messages-container .mat-mdc-form-field.mat-form-field-invalid .mat-mdc-input-element {
+  caret-color: rgba(0, 0, 0, 0.87) !important;
+  color: rgba(0, 0, 0, 0.87) !important;
+}
+
+::ng-deep .messages-container .mat-mdc-form-field.mat-form-field-invalid textarea {
+  caret-color: rgba(0, 0, 0, 0.87) !important;
+  color: rgba(0, 0, 0, 0.87) !important;
+}

@@ -31,9 +31,9 @@
 
     <div class="modal-body">
       <div *ngFor="let execution of getExecutions()" class="session-card">
-        <p>Status: {{ execution.status }}</p>
-        <p>Start: {{ execution.startTime | date:'short' }}</p>
-        <p *ngIf="execution.status === 'Completed'">End: {{ execution.endTime | date:'short' }}</p>
+        <p><span>Status</span>: <span [class]="execution.status.toLowerCase()">{{ execution.status }}</span></p>
+        <p><span>Start</span>: {{ execution.startTime | date:'short' }}</p>
+        <p *ngIf="execution.status === 'Completed'"><span>End</span>: {{ execution.endTime | date:'short' }}</p>
 
         <button *ngIf="execution.status === 'Active'"
                 mat-mdc-raised-button

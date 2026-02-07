@@ -37,18 +37,17 @@
     </svg>
   </div>
   
-  <button 
-    mat-raised-button 
-    color="primary" 
-    class="spin-btn"
-    (click)="spinWheel()"
-    [disabled]="!canSpin || isSpinning || tours.length === 0">
-    <mat-icon>casino</mat-icon>
-    {{ isSpinning ? 'Spinning...' : 'Spin the Wheel' }}
-  </button>
-
-
-  
+  <span [matTooltip]="this.tours.length === 0 ? 'No tours available at the moment' : isDisabled() && isPremiumUser && !canSpin ? 'Come back next month for another chance to win a free tour' : ''">
+    <button 
+      mat-raised-button 
+      color="primary" 
+      class="spin-btn"
+      (click)="spinWheel()"
+      [disabled]="isDisabled">
+      <mat-icon>casino</mat-icon>
+      {{ isSpinning ? 'Spinning...' : 'Spin the Wheel' }}
+    </button>
+  </span>
 </div>
 
 <!-- Winner Modal -->

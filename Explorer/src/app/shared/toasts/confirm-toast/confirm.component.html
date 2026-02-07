@@ -1,10 +1,11 @@
   <div *ngIf="visible" class="confirm-backdrop">
     <div class="confirm-box">
       <h3>{{options.title || 'Confirm'}}</h3>
+      <mat-icon *ngIf="options.icon">{{ options.icon }}</mat-icon>
       <p>{{options.message}}</p>
       <div class="buttons">
-        <button (click)="cancel()">{{ options.cancelText || 'Cancel' }}</button>
         <button (click)="confirm()">{{ options.confirmText || 'OK' }}</button>
+        <button (click)="cancel()">{{ options.cancelText || 'Cancel' }}</button>
       </div>
     </div>
   </div>

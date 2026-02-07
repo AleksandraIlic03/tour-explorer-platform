@@ -130,14 +130,14 @@ export class TourListComponent implements OnInit {
   openSpinWheel(): void {
       // Check backend for wheel availability before opening modal
       this.tourService.checkPremiumWheelAvailability().subscribe({
-        next: (res: { canSpin: boolean }) => {
-          this.canSpinWheel = res.canSpin;
+        next: (res) => {
+          this.canSpinWheel = res;
           this.wheelAvailabilityChecked = true;
           const dialogRef = this.dialog.open(SpinWheelModalComponent, {
             width: '90%',
-            maxWidth: '1000px',
+            maxWidth: '700px',
             panelClass: 'spin-wheel-dialog',
-            data: { canSpin: res.canSpin }
+            data: { canSpin: res }
           });
           dialogRef.afterClosed().subscribe(() => {
             // No need to hide button after closing
@@ -148,7 +148,7 @@ export class TourListComponent implements OnInit {
           this.wheelAvailabilityChecked = true;
           const dialogRef = this.dialog.open(SpinWheelModalComponent, {
             width: '90%',
-            maxWidth: '1000px',
+            maxWidth: '700px',
             panelClass: 'spin-wheel-dialog',
             data: { canSpin: false }
           });
@@ -187,7 +187,3 @@ export class TourListComponent implements OnInit {
     });
   }
 }
-
-
-
-

@@ -147,6 +147,7 @@ export class SessionViewComponent implements AfterViewInit {
 
     const options: ConfirmOptions = {
       title: 'Finish Tour',
+      icon: 'flag',
       message: 'Are you sure you want to finish this tour?',
       confirmText: 'Finish',
       cancelText: 'Cancel'
@@ -158,7 +159,7 @@ export class SessionViewComponent implements AfterViewInit {
       this.tourService.complete(this.executionId!)
         .subscribe(() => {
           this.toastService.success('Tour completed successfully');
-          this.showReviewPrompt = true;
+          this.reviewSession();
           // Proveri za nove badge-ove odmah
           setTimeout(() => {
             const badgeService = (window as any).badgeNotificationService;
@@ -168,13 +169,12 @@ export class SessionViewComponent implements AfterViewInit {
     };
   }
 
-
-
   async abandonSession() {
     if (!this.executionId) return;
 
     const options: ConfirmOptions = {
       title: 'Abandon Tour',
+      icon: 'directions_run',
       message: 'Are you sure you want to abandon this tour?',
       confirmText: 'Yes',
       cancelText: 'No'
@@ -190,7 +190,24 @@ export class SessionViewComponent implements AfterViewInit {
     }
   }
 
+  async reviewSession() {
+    if (!this.tourId) return;
 
+    const options: ConfirmOptions = {
+      title: 'Rate Tour',
+      icon: 'star_half',
+      message: 'You completed this tour.\nDo you wish to leave a review?',
+      confirmText: 'Yes',
+      cancelText: 'No'
+    };
+
+    const confirmed = await this.confirmService.confirm(options);
+
+    if (confirmed)
+      this.goToReview();
+    else
+      this.cancelReview();
+  }
 
   goToReview() {
     this.router.navigate(['public/tours', this.tourId]);
@@ -198,7 +215,7 @@ export class SessionViewComponent implements AfterViewInit {
 
   cancelReview() {
     this.showReviewPrompt = false;
-    this.router.navigate(['/home']);
+    this.router.navigate(['/my-tours']);
   }
 
   tourExecutionSlides: TourManualSlide[] = [

@@ -3,6 +3,7 @@ import { Subject } from 'rxjs';
 
 export interface ConfirmOptions {
   title?: string;
+  icon?: string;
   message: string;
   confirmText?: string;
   cancelText?: string;

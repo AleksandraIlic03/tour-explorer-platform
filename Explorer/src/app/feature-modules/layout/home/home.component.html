@@ -61,14 +61,14 @@
 <section class="feature-section">
   <div class="container">
     <div class="feature-grid">
-      <div class="feature-card" routerLink="/blog">
+      <div class="feature-card" [routerLink]="user && user.role == 'tourist' ? ['/blog'] : null">
         <img src="assets/images/feature/blog.png" alt="blog">
         <h3 class="feature-title">Explore Our Blogs</h3>
         <p class="feature-text">Stay updated with fresh stories, ideas, and insights from our community. From helpful
           tips to inspiring journeys — our blog is your go-to place for learning, discovering, and staying inspired.
         </p>
       </div>
-      <div class="feature-card" routerLink="/clubs">
+      <div class="feature-card" [routerLink]="user && user.role == 'tourist' ? ['/clubs'] : null">
         <img src="assets/images/feature/clubs.png" alt="club">
         <h3 class="feature-title">Explore Our Clubs</h3>
         <p class="feature-text">Dive into a community where creativity, passion, and connection come together. Whether
@@ -76,7 +76,7 @@
         </p>
 
       </div>
-      <div class="feature-card" routerLink="/tourist/preferences">
+      <div class="feature-card" [routerLink]="user && user.role == 'tourist' && isPremium ? ['/tourist/preferences'] : null">
         <img src="assets/images/feature/prefs.png" alt="pref">
 
         <h3 class="feature-title">Adjust Your Preferences</h3>
@@ -85,7 +85,7 @@
           you visit.
         </p>
       </div>
-      <div class="feature-card" routerLink="/equipment">
+      <div class="feature-card" [routerLink]="user && user.role == 'tourist' ? ['/equipment'] : null">
         <img src="assets/images/feature/equip.png" alt="equip">
 
         <h3 class="feature-title"> Gear Up With Us </h3>
