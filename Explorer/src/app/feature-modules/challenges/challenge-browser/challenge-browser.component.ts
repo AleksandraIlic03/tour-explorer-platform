@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Challenge } from '../challenge.model';
 import { ChallengeService } from '../challenge.service';
 import { ChallengeExecution } from '../challenge-execution.model';
-import { interval, Subscription } from 'rxjs';
+import { interval, Subject, Subscription, takeUntil } from 'rxjs';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { ProfileService } from '../../stakeholders/user-profile/profile.service';
 import { MapComponent } from 'src/app/shared/map/map.component';
@@ -42,6 +42,11 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   panToMarkers: any[] = [];
   isPremium = false;
 
+  isDestroyed = false;
+  private destroy$ = new Subject<void>();
+  private userSubscription?: Subscription;
+  private premiumSubscription?: Subscription;
+
   @ViewChild(MapComponent) mapComponent?: MapComponent;
 
   constructor(
@@ -56,7 +61,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
-    this.premiumService.getStatus().subscribe({
+    this.premiumSubscription = this.premiumService.getStatus().subscribe({
       next: s => this.isPremium = s,
       error: () => this.isPremium = false
     });
@@ -68,12 +73,13 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     this.challengeToActivate = undefined;
     
     // Get user level from profile
-    this.authService.user$.subscribe(user => {
+    this.userSubscription = this.authService.user$.subscribe(user => {
       if (user) {
-        this.profileService.getProfile(user.id).subscribe({
+        this.profileService.getProfile(user.id).pipe(takeUntil(this.destroy$)).subscribe({
           next: (profile) => {
             this.userLevel = profile.level || 0;
-            this.cdr.detectChanges();
+            if (!this.isDestroyed)
+              this.cdr.detectChanges();
           },
           error: (err) => {
             console.error('Error loading user profile:', err);
@@ -84,6 +90,8 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     });
     
     setTimeout(() => {
+      if (this.isDestroyed) return;
+
       this.initialLocation = {
         latitude: 44.8178,
         longitude: 20.4051
@@ -92,7 +100,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
       this.cdr.detectChanges();
     }, 50);
 
-    this.tourDisplayService.getManualStatus('challengebrowser').subscribe(res => {
+    this.tourDisplayService.getManualStatus('challengebrowser').pipe(takeUntil(this.destroy$)).subscribe(res => {
       if (!res.seen) {
         this.dialog.open(TourManualModalComponent, {
           data: { slides: this.challengeManualSlides },
@@ -100,14 +108,14 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
           maxWidth: '900px'
         });
 
-        this.tourDisplayService.markManualAsSeen('challengebrowser').subscribe();
+        this.tourDisplayService.markManualAsSeen('challengebrowser').pipe(takeUntil(this.destroy$)).subscribe();
       }
     });
 
   }
 
-    openChallengeManual(): void {
-    this.tourDisplayService.getManualStatus('challengebrowser').subscribe(res => {
+  openChallengeManual(): void {
+    this.tourDisplayService.getManualStatus('challengebrowser').pipe(takeUntil(this.destroy$)).subscribe(res => {
       this.dialog.open(TourManualModalComponent, {
         data: { slides: this.challengeManualSlides },
         width: '80%',
@@ -115,13 +123,20 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
       });
 
       if (!res.seen) {
-        this.tourDisplayService.markManualAsSeen('challengebrowser').subscribe();
+        this.tourDisplayService.markManualAsSeen('challengebrowser').pipe(takeUntil(this.destroy$)).subscribe();
       }
     });
   }
 
-
   ngOnDestroy(): void {
+    this.isDestroyed = true;
+    
+    this.destroy$.next();
+    this.destroy$.complete();
+    
+    this.userSubscription?.unsubscribe();
+    this.premiumSubscription?.unsubscribe();
+
     // Stop timer first
     this.stopTimer();
     
@@ -173,7 +188,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
   abandonExpiredChallenge(): void {
     if (!this.activeExecution?.id) return;
 
-    this.challengeService.abandonChallenge(this.activeExecution.id).subscribe({
+    this.challengeService.abandonChallenge(this.activeExecution.id).pipe(takeUntil(this.destroy$)).subscribe({
       next: () => {
         this.activeExecution = null;
         this.remainingTime = 0;
@@ -238,7 +253,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
 
 
   loadChallenges(): void {
-    this.challengeService.getAllForTourist().subscribe({
+    this.challengeService.getAllForTourist().pipe(takeUntil(this.destroy$)).subscribe({
       next: (challenges) => {
         this.challenges = challenges;
         this.applyFilters();
@@ -415,7 +430,7 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
     const challengeId = this.challengeToActivate.id;
     this.closeActivationModal();
 
-    this.challengeService.startChallenge(challengeId).subscribe({
+    this.challengeService.startChallenge(challengeId).pipe(takeUntil(this.destroy$)).subscribe({
       next: (execution) => {
         // Navigate with executionId and pass challengeId and userLocation in state
         this.router.navigate(['/challenges/execution', execution.id], {
