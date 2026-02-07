@@ -205,6 +205,10 @@ export class ChallengeBrowserComponent implements OnInit, OnDestroy {
         return 'people';
       case 'Location':
         return 'place';
+      case 'TimeBased':
+        return 'timer';
+      case 'Community':
+        return 'diversity_3';
       case 'Misc':
         return 'category';
       default:

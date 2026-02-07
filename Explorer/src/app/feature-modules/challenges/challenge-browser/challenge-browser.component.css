@@ -563,9 +563,9 @@
 }
 
 .filter-chips button.active {
-  background: var(--primary-color);
-  color: var(--text-light);
-  border-color: var(--primary-color);
+  background: var(--primary-color) !important;
+  color: var(--text-light) !important;
+  border-color: var(--primary-color) !important;
 }
 
 .filter-chips button:not(.active):hover {
