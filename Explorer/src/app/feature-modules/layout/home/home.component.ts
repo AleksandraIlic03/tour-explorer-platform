@@ -93,10 +93,11 @@ export class HomeComponent implements OnInit, OnDestroy {
       }
     });
 
-    this.premiumService.getStatus().subscribe({
-      next: status => this.isPremium = status,
-      error: () => this.isPremium = false
-    });
+    if(this.user?.id)
+      this.premiumService.getStatus().subscribe({
+        next: status => this.isPremium = status,
+        error: () => this.isPremium = false
+      });
   }
 
   ngOnDestroy(): void {
