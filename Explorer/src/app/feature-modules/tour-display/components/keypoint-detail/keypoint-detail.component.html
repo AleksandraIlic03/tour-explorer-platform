@@ -58,9 +58,9 @@
       <div class="keypoint-sidebar">
         <div class="image-section">
           <h2>Image</h2>
-          <div class="keypoint-image-wrapper" *ngIf="keyPoint.image" (click)="openLightbox()">
+          <div class="keypoint-image-wrapper" *ngIf="keyPoint.imagePath" (click)="openLightbox()">
             <img 
-              [src]="getImageWithPrefix(keyPoint.image)" 
+              [src]="getImageWithPrefix(keyPoint.imagePath)" 
               [alt]="keyPoint.name"
               class="keypoint-image"
               (error)="onImageError($event)">
@@ -68,7 +68,7 @@
               <mat-icon>zoom_in</mat-icon>
             </div>
           </div>
-          <div *ngIf="!keyPoint.image" class="no-image-placeholder">
+          <div *ngIf="!keyPoint.imagePath" class="no-image-placeholder">
             <mat-icon>image_not_supported</mat-icon>
             <p>No image available</p>
           </div>
@@ -85,7 +85,7 @@
       <mat-icon>close</mat-icon>
     </button>
     <div class="lightbox-image-wrapper">
-      <img [src]="getImageWithPrefix(keyPoint.image)" [alt]="keyPoint.name" class="lightbox-image">
+      <img [src]="getImageWithPrefix(keyPoint.imagePath)" [alt]="keyPoint.name" class="lightbox-image">
     </div>
   </div>
 </div>

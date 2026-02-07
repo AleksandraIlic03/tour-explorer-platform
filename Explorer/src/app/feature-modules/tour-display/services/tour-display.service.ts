@@ -48,6 +48,13 @@ export class TourDisplayService {
     return `${environment.apiHost}tours/${tourId}/thumbnail/${fileName}`;
   }
 
+  getKeyPointImageUrl(keyPointId: number, imagePath: string): string {
+    if (!imagePath) return '';
+
+    const fileName = imagePath.split('/').pop();
+    return `${environment.apiHost}tours/${keyPointId}/keypoints/images/${fileName}`;
+  }
+
   getTourById(id: number): Observable<TourDisplay> {
     return this.http.get<TourDisplay>(`${this.apiUrl}/${id}`);
   }

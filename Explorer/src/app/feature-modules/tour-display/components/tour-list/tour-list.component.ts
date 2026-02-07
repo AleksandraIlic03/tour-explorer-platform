@@ -54,7 +54,7 @@ export class TourListComponent implements OnInit {
     const isPremium = localStorage.getItem('isPremiumUser');
     this.isPremiumUser = isPremium === 'true';
     
-    this.tourService.getAllTours().subscribe(data => {
+    this.tourService.getAllTours(1, 1000).subscribe(data => {
       this.tours = data.results;
     });
 
@@ -158,7 +158,7 @@ export class TourListComponent implements OnInit {
   }
 
   resetSearch(): void {
-    this.tourService.getAllTours().subscribe(data => {
+    this.tourService.getAllTours(1, 1000).subscribe(data => {
       this.tours = data.results;
       this.showSearchResults = false;
       this.tourFilter = 'ALL';
