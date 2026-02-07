@@ -43,8 +43,8 @@ export class MyToursService {
     );
   }
 
-  getPurchasedTours(): Observable<Tour[]> {
-    return this.http.get<Tour[]>(`${this.apiUrl}/tourist/execution/purchased`);
+  getPurchasedTours(touristId: number): Observable<Tour[]> {
+    return this.http.get<Tour[]>(`${this.apiUrl}/tourist/tours/${touristId}/purchased`);
   }
 
   getSessionTours(): Observable<MyTourItem[]> {
@@ -89,8 +89,8 @@ export class MyToursService {
     })
   );
 }
-  getPurchasedTourItems(): Observable<MyTourItem[]> {
-    return this.getPurchasedTours().pipe(
+  getPurchasedTourItems(touristId: number): Observable<MyTourItem[]> {
+    return this.getPurchasedTours(touristId).pipe(
       map(tours =>
         tours.map(tour => ({
           tour,

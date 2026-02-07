@@ -55,6 +55,27 @@
   overflow-y: auto;          
   flex: 1;                   
   padding-right: 6px;  
+  color: var(--text-dark);
+}
+
+.modal-body p {
+  margin: 0;
+}
+
+.modal-body p span {
+  font-weight: 500;
+}
+
+.modal-body p span.active {
+  color: #3b82f6;
+}
+
+.modal-body p span.completed {
+  color: #4caf50;
+}
+
+.modal-body p span.abandoned {
+  color: #f59e0b;
 }
 
 .session-card {
@@ -136,7 +157,7 @@
 
 .modal-filter-tabs button {
   font-weight: 500;
-  text-transform: uppercase;
+  font-family: var(--font);
   padding: 6px 14px;
   border-radius: var(--radius);
   border: 1px solid var(--border-light);

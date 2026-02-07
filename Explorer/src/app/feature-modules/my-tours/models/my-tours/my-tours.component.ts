@@ -7,6 +7,7 @@ import { TourDisplayService } from 'src/app/feature-modules/tour-display/service
 import { MatDialog } from '@angular/material/dialog';
 import { TourManualModalComponent } from 'src/app/feature-modules/tour-manual/tour-manual-modal/tour-manual-modal.component';
 import { TourManualSlide } from 'src/app/feature-modules/tour-display/models/tour-manual.model';
+import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 
 export type MyToursTab = 'PURCHASED' | 'SESSIONS';
 
@@ -16,16 +17,18 @@ export type MyToursTab = 'PURCHASED' | 'SESSIONS';
   styleUrls: ['./my-tours.component.css']
 })
 export class MyToursComponent implements OnInit {
-
+  touristId: number
   items: MyTourItem[] = [];
   filtered: MyTourItem[] = [];
   selectedTab: MyToursTab = 'PURCHASED';
   selectedTourItemForModal?: MyTourItem;
   showSessionsModal = false;
 
-  constructor(private service: MyToursService, private router: Router, private tourDisplayService: TourDisplayService, private dialog: MatDialog) {}
+  constructor(private service: MyToursService, private router: Router, private tourDisplayService: TourDisplayService, private dialog: MatDialog, private authService: AuthService) {}
 
   ngOnInit(): void {
+    this.touristId = this.authService.user$.value.id;
+
     this.loadPurchased();
     this.tourDisplayService.getManualStatus('mytoursmanual').subscribe(res => {
     if (!res.seen) {
@@ -50,7 +53,7 @@ export class MyToursComponent implements OnInit {
   }
 
   private loadPurchased() {
-    this.service.getPurchasedTourItems()
+    this.service.getPurchasedTourItems(this.touristId)
       .subscribe(items => {
         this.items = items;
         this.filtered = items;
