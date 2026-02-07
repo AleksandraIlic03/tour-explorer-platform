@@ -14,7 +14,7 @@ import { ToastService } from 'src/app/shared/toasts/toast.service';
 })
 export class SpinWheelComponent implements OnInit, OnChanges {
   @Output() tourViewed = new EventEmitter<void>();
-  @Input() canSpin = true;
+  @Input() canSpin : boolean;
 
   tours: TourDisplay[] = [];
   isSpinning = false;
@@ -162,5 +162,9 @@ export class SpinWheelComponent implements OnInit, OnChanges {
 
   getTextRotation(index: number): number {
     return (360 / this.tours.length) * index + (360 / this.tours.length / 2);
+  }
+
+  isDisabled() {
+    return !this.canSpin || this.isSpinning || this.tours.length === 0;
   }
 }
