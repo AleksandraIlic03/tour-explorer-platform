@@ -1,7 +1,6 @@
 .session-container {
   display: flex;
-  min-height: calc(100vh + 60px);
-  height: 100%;
+  height: fit-content !important;
   position: relative;
 }
 
@@ -69,12 +68,12 @@ app-map {
 }
 
 .session-buttons {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: 250px;
-  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin: auto 0 10px;
   transition: left 0.3s ease, transform 0.3s ease;
+  
 }
 
 .session-container.chat-open .session-buttons {
@@ -83,10 +82,11 @@ app-map {
 
 .session-buttons button {
   width: 150px !important;
-  height: 70px !important;
+  height: 50px !important;
   font-size: large !important;
   min-width: 0 !important;
   gap: 12px;
+  cursor: pointer;
 }
 
 .tourexe-manual-button {
