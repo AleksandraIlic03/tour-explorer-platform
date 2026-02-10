@@ -145,8 +145,15 @@ export class TourDetailComponent implements OnInit {
     return kps.slice(0, 1);
   }
 
-  getImageWithPrefix(imageData: string | undefined): string {
+  getImageWithPrefix(imageData: string | undefined, keyPointId?: number): string {
     if (!imageData) return '';
+
+    // If it's a file path (starts with /images/), construct API URL
+    if (imageData.startsWith('/images/') && keyPointId) {
+      return this.tourService.getKeyPointImageUrl(keyPointId, imageData);
+    }
+
+    // Otherwise, treat as base64 data (backwards compatibility)
     return imageData.startsWith('data:image/') ? imageData : `data:image/jpeg;base64,${imageData}`;
   }
 

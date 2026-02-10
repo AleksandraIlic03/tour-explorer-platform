@@ -139,14 +139,14 @@
 
                             <p class="keypoint-description">{{ tour.keyPoints[i].description }}</p>
 
-                            <div class="keypoint-image-container" *ngIf="tour.keyPoints[i].image">
+                            <div class="keypoint-image-container" *ngIf="tour.keyPoints[i].imagePath">
                                 <div class="image-wrapper">
-                                    <img [src]="getImageWithPrefix(tour.keyPoints[i].image)"
+                                    <img [src]="getImageWithPrefix(tour.keyPoints[i].imagePath, tour.keyPoints[i].id)"
                                         [alt]="tour.keyPoints[i].name" class="keypoint-image"
                                         (error)="onImageError($event)">
                                 </div>
                             </div>
-                            <div *ngIf="!tour.keyPoints[i].image" class="no-keypoint-image">
+                            <div *ngIf="!tour.keyPoints[i].imagePath" class="no-keypoint-image">
                                 <div class="no-image">
                                     <span class="no-image-icon">🏞️</span>
                                 </div>

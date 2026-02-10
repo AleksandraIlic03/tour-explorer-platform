@@ -48,6 +48,13 @@ export class KeyPointDetailComponent implements OnInit {
 
   getImageWithPrefix(imageData: string | undefined): string {
     if (!imageData) return '';
+
+    // If it's a file path (starts with /images/), construct API URL
+    if (imageData.startsWith('/images/')) {
+      return this.service.getKeyPointImageUrl(this.keyPoint?.id || 0, imageData);
+    }
+
+    // Otherwise, treat as base64 data (backwards compatibility)
     return imageData.startsWith('data:image/') ? imageData : `data:image/jpeg;base64,${imageData}`;
   }
 

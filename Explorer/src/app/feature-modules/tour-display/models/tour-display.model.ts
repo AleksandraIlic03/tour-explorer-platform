@@ -12,7 +12,7 @@ export interface KeyPointDisplay {
   name: string;
   description: string;
   location: Location;
-  image?: string;
+  imagePath?: string;
   position: number;
 }
 
