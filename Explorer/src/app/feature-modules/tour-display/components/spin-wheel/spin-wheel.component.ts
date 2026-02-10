@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitter } from '@angular/core';
+import { Component, OnInit, Input, OnChanges, SimpleChanges, Output, EventEmitter, Inject } from '@angular/core';
 import { AuthService } from 'src/app/infrastructure/auth/auth.service';
 import { TourDisplayService } from '../../services/tour-display.service';
 import { TourDisplay } from '../../models/tour-display.model';
@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { User } from 'src/app/infrastructure/auth/model/user.model';
 import { ToastService } from 'src/app/shared/toasts/toast.service';
+import { MAT_DIALOG_DATA } from '@angular/material/dialog';
 
 @Component({
   selector: 'xp-spin-wheel',
@@ -14,8 +15,8 @@ import { ToastService } from 'src/app/shared/toasts/toast.service';
 })
 export class SpinWheelComponent implements OnInit, OnChanges {
   @Output() tourViewed = new EventEmitter<void>();
-  @Input() canSpin : boolean;
-
+  
+  canSpin : boolean;
   tours: TourDisplay[] = [];
   isSpinning = false;
   rotation = 0;
@@ -29,7 +30,8 @@ export class SpinWheelComponent implements OnInit, OnChanges {
     private router: Router,
     private snackBar: MatSnackBar,
     private toastService: ToastService,
-    private authService: AuthService
+    private authService: AuthService,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {}
 
   ngOnInit(): void {
@@ -38,6 +40,8 @@ export class SpinWheelComponent implements OnInit, OnChanges {
     });
     this.isPremiumUser = true; 
     this.loadTours();
+
+    this.canSpin = this.data.canSpin;
   }
 
   ngOnChanges(changes: SimpleChanges): void {

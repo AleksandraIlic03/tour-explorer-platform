@@ -43,7 +43,7 @@
       color="primary" 
       class="spin-btn"
       (click)="spinWheel()"
-      [disabled]="isDisabled">
+      [disabled]="isDisabled()">
       <mat-icon>casino</mat-icon>
       {{ isSpinning ? 'Spinning...' : 'Spin the Wheel' }}
     </button>
