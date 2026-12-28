@@ -1,0 +1,148 @@
+.monument-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.monument-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.monument-header h1 {
+    color: var(--text-dark);
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+}
+
+.monument-header p {
+    color: var(--text-medium);
+    margin: 0;
+    font-size: 1rem;
+    font-family: var(--font);
+}
+
+.monument-header button {
+    transition: all 0.2s ease;
+}
+
+.monument-header button mat-icon {
+    margin-right: 4px;
+}
+
+.monument-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.monument-table-section {
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    overflow-y: hidden;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    overflow-x: auto;
+}
+
+thead {
+    background-color: var(--subheader-bg);
+}
+
+thead tr {
+    color: var(--text-dark);
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-dark);
+    border-bottom: 2px solid var(--border-color);
+    font-size: 14px;
+}
+
+td {
+    padding: 16px;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--border-light);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+tbody tr:hover {
+    background: var(--subheader-bg);
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    background: rgba(100, 116, 139, 0.1);
+    color: var(--text-medium);
+}
+
+.status-pill.active {
+    background: rgba(81, 171, 187, 0.1);
+    color: var(--primary-color);
+}
+
+button[mat-icon-button] {
+    transition: all 0.2s ease;
+}
+
+button[mat-icon-button]:hover {
+    color: var(--primary-color);
+}
+
+.monument-empty {
+    text-align: center;
+    padding: 60px 24px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.monument-empty mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    opacity: 0.5;
+    color: var(--text-medium);
+}
+
+.monument-empty h3 {
+    margin: 16px 0 8px 0;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.monument-empty p {
+    color: var(--text-medium);
+    margin: 0;
+    font-size: 14px;
+}
+
+tbody tr.active-row {
+    font-weight: bold;
+    color: #3f51b5;
+}

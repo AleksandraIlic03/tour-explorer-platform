@@ -1,0 +1,135 @@
+.monument-form-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.back-button-container {
+    margin-bottom: 24px;
+}
+
+.back-button-container button {
+    color: var(--text-dark);
+    border-color: var(--border-color);
+    transition: all 0.2s ease;
+}
+
+.back-button-container button:hover {
+    background: var(--header-bg);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.back-button-container button mat-icon {
+    margin-right: 4px;
+}
+
+.monument-form-header {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.monument-form-header h2 {
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin: 0 0 8px 0;
+    color: var(--text-dark);
+    font-size: 20px;
+}
+
+.monument-form-header p {
+    color: var(--text-medium);
+    margin: 0;
+    font-size: 14px;
+}
+
+.monument-form-content {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-section h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-dark);
+    letter-spacing: 0.5px;
+}
+
+.form-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.form-row mat-form-field {
+    flex: 1;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.address-search {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.address-search mat-form-field {
+    flex: 1;
+}
+
+.address-search button {
+    transition: all 0.2s ease;
+}
+
+.address-search button mat-icon {
+    margin-right: 4px;
+}
+
+.map-container {
+    margin-top: 12px;
+}
+
+.map-instruction {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: var(--text-medium);
+    font-weight: 500;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-light);
+}
+
+.form-actions button {
+    transition: all 0.2s ease;
+}
+
+.form-actions button mat-icon {
+    margin-right: 4px;
+}

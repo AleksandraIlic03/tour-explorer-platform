@@ -1,0 +1,7 @@
+<div class="spin-wheel-modal">
+  <button class="close-button" mat-icon-button (click)="closeModal()">
+    <mat-icon>close</mat-icon>
+  </button>
+  
+  <xp-spin-wheel (tourViewed)="closeModal()"></xp-spin-wheel>
+</div>

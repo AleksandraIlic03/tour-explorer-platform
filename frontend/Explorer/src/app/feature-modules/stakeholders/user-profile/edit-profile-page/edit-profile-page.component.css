@@ -1,0 +1,222 @@
+.profile-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+/* CARD */
+.profile-card {
+  background: white;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+/* HEADER */
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  color: var(--text-light);
+}
+
+.profile-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 200;
+  font-family: var(--font);
+}
+
+/* CONTENT GRID */
+.profile-content {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 32px;
+  padding: 32px;
+}
+
+/* IMAGE SECTION */
+.profile-image-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.image-upload-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.image-wrapper {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid var(--primary-color);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.image-container {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.profile-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.no-image {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.no-image-icon {
+  font-size: 80px;
+  opacity: 0.8;
+  color: var(--text-light);
+}
+
+/* REMOVE IMAGE BUTTON */
+.remove-image-btn {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background-color: rgba(255, 0, 0, 0.85);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.remove-image-btn:hover {
+  background-color: rgba(255, 0, 0, 1);
+}
+
+/* FILE UPLOAD */
+.file-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.upload-button {
+  padding: 10px 16px;
+  background: var(--primary-color);
+  color: var(--text-light);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-weight: 600;
+  font-family: var(--font);
+  min-width: 160px;
+  border: 1px solid var(--border-color);
+}
+
+.upload-button:hover {
+  background: var(--primary-dark);
+  color: var(--text-light);
+  box-shadow: var(--shadow);
+}
+
+.file-info {
+  font-size: 14px;
+  color: var(--text-medium);
+  text-align: center;
+  max-width: 200px;
+  word-break: break-word;
+  font-family: var(--font);
+}
+
+/* DETAILS */
+.profile-details {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.detail-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-medium);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  font-family: var(--font);
+}
+
+.detail-group input,
+.detail-group textarea {
+  padding: 8px;
+  font-size: 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  font-family: var(--font);
+  outline: none;
+}
+
+.detail-group input:focus,
+.detail-group textarea:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 4px var(--primary-color);
+}
+
+/* FORM BUTTONS */
+.form-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.save-button,
+.cancel-button {
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  font-weight: 200;
+  font-family: var(--font);
+}
+
+/* SAVE = PRIMARY */
+.save-button {
+  background: var(--header-bg);
+  color: var(--text-dark);
+}
+
+.save-button:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+
+/* CANCEL = NEUTRAL */
+.cancel-button {
+  background: var(--header-bg);
+  color: var(--text-dark);
+}
+
+.cancel-button:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+}
+

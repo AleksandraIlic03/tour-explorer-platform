@@ -1,0 +1,37 @@
+<div class="blog-card" (click)="onClick()">
+  <div class="blog-card-image-section" *ngIf="currentImageUrl">
+    <img [src]="currentImageUrl" alt="Blog image" class="blog-image">
+    <div class="image-nav" *ngIf="hasMultipleImages">
+      <button class="nav-btn prev" (click)="previousImage($event)" mat-icon-button>
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      <button class="nav-btn next" (click)="nextImage($event)" mat-icon-button>
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+    <div class="dots" *ngIf="hasMultipleImages">
+      <span *ngFor="let _ of imageUrls; let j = index" [class.active]="currentImageIndex === j"></span>
+    </div>
+  </div>
+  
+  <div class="blog-card-content">
+    <div class="blog-card-header">
+      <h3 class="blog-title">{{ blog.title }}</h3>
+      <span class="blog-status" [ngClass]="getStatusBadgeClass(blog.status)">
+        {{ blog.status || 'Draft' }}
+      </span>
+    </div>
+    <p class="blog-description">{{ blog.description | slice:0:200 }}{{ blog.description.length > 200 ? '...' : '' }}</p>
+    <div class="blog-meta">
+      <span class="blog-date">
+        <mat-icon>schedule</mat-icon>
+        {{ blog.createdAt | date:'MMM d, yyyy' }}
+      </span>
+      <span class="blog-counter" *ngIf="hasMultipleImages">
+        <mat-icon>photo_library</mat-icon>
+        {{ imageUrls.length }} photos
+      </span>
+    </div>
+  </div>
+</div>
+

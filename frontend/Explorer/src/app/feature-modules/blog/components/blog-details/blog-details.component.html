@@ -1,0 +1,94 @@
+<div *ngIf="blog" class="blog-details">
+  <div class="header-row">
+    <button mat-button (click)="goBack()" class="back-btn">
+      <mat-icon>arrow_back</mat-icon>
+      Back
+    </button>
+    <div class="header-actions" *ngIf="isMyBlog && blog.status !== 'Archived'">
+      <button mat-raised-button color="primary" (click)="goToEdit()">
+        <mat-icon>edit</mat-icon>
+        Edit Blog
+      </button>
+      <button *ngIf="blog.status === 'Draft'" mat-raised-button color="accent" (click)="publishDraftBlog()" [disabled]="isPublishing">
+        {{ isPublishing ? 'Publishing...' : 'Publish' }}
+      </button>
+      <button *ngIf="blog.status === 'Published'" mat-raised-button color="warn" class="archive-btn" (click)="archiveBlog()" [disabled]="isArchiving">
+        {{ isArchiving ? 'Archiving...' : 'Archive' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="blog-details-header">
+    <h2>{{ blog.title }}</h2>
+    <div class="status-container" *ngIf="blog.status === 'Active' || blog.status === 'Famous'">
+      <span class="status-badge" [ngClass]="blog.status.toLowerCase()">
+        {{ blog.status }}
+      </span>
+    </div>
+  </div>
+
+  <p>{{ blog.description }}</p>
+
+  <div *ngIf="currentImageUrl" class="image-carousel">
+    <button class="carousel-btn prev" (click)="previousImage()" *ngIf="hasMultipleImages" mat-icon-button>
+      <span>‹</span>
+    </button>
+    <img [src]="currentImageUrl" alt="Blog image" class="blog-image">
+    <button class="carousel-btn next" (click)="nextImage()" *ngIf="hasMultipleImages" mat-icon-button>
+      <span>›</span>
+    </button>
+    <div class="image-indicator" *ngIf="hasMultipleImages">
+      {{ currentImageIndex + 1 }} / {{ imageUrls.length }}
+    </div>
+  </div>
+<hr class="divider">
+  
+  <div class="vote-container">
+    <div class="vote-header">
+      <mat-icon>how_to_vote</mat-icon>
+      <h3>Rate This Blog</h3>
+    </div>
+    
+    <div class="vote-actions">
+      <button 
+        mat-icon-button 
+        class="vote-btn upvote" 
+        [class.active]="userVoteType === 'Upvote'"
+        (click)="onUpvote()"
+        matTooltip="Upvote this blog">
+        <mat-icon>thumb_up</mat-icon>
+      </button>
+      
+      <div class="vote-score">
+        <span class="score-number" 
+              [class.positive]="(blog.voteScore || 0) > 0" 
+              [class.negative]="(blog.voteScore || 0) < 0"
+              [class.neutral]="(blog.voteScore || 0) === 0">
+          {{ blog.voteScore || 0 }}
+        </span>
+        <span class="score-label">score</span>
+      </div>
+      
+      <button 
+        mat-icon-button 
+        class="vote-btn downvote" 
+        [class.active]="userVoteType === 'Downvote'"
+        (click)="onDownvote()"
+        matTooltip="Downvote this blog">
+        <mat-icon>thumb_down</mat-icon>
+      </button>
+    </div>
+  </div>
+  
+  <!-- Sekcija za komentare -->
+  <app-blog-comments 
+    [blogId]="blog.id!" 
+    [blogStatus]="blog.status || 'Draft'"
+    (commentAdded)="onCommentAction()">>
+  </app-blog-comments>
+
+</div>
+
+<div *ngIf="!blog">
+  <p>Blog not found.</p>
+</div>

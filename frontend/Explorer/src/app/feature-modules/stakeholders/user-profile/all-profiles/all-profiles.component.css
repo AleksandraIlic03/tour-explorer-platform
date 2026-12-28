@@ -1,0 +1,170 @@
+.profile-list-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: var(--font);
+}
+
+/* Header kao u tour-list */
+.profiles-header h1 {
+  color: var(--text-dark);
+  font-size: 2rem;
+  font-weight: 300;
+  margin: 0 0 8px 0;
+}
+
+.profiles-header p {
+  color: var(--text-medium);
+  margin: 0 0 16px 0;
+  font-size: 1rem;
+}
+
+/* Tab dugmad (Following / All users) – isti stil kao tour-filter-tabs */
+.profiles-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 24px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.profiles-tabs button {
+  font-weight: 500;
+  font-family: var(--font);
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  background: var(--header-bg);
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profiles-tabs button:hover {
+  background: var(--subheader-bg);
+  border-color: var(--primary-color);
+}
+
+.profiles-tabs button.active {
+  background: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* Tabela */
+.profiles-table {
+  overflow-x: auto;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border-color);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead {
+  background-color: var(--subheader-bg);
+}
+
+th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-dark);
+  border-bottom: 2px solid var(--border-color);
+  font-size: 14px;
+}
+
+th:nth-child(1),
+td:nth-child(1) {
+  text-align: center;
+  width: 90px;
+}
+
+td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-dark);
+  font-size: 14px;
+}
+
+tr.active {
+  cursor: pointer;
+}
+
+tbody tr:hover {
+  background-color: var(--subheader-bg);
+}
+
+.profile-image {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-color);
+}
+
+/* Prazan state */
+.no-data {
+  text-align: center;
+  padding: 48px;
+  color: var(--text-light);
+}
+
+/* Paginator */
+.paginator-wrapper {
+  margin-top: auto;
+}
+
+mat-paginator {
+  background: transparent;
+}
+
+@media (max-width: 768px) {
+  .profile-list-container {
+    padding: 16px;
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  th,
+  td {
+    padding: 8px;
+  }
+
+  .profile-image {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.profiles-tabs ::ng-deep .mat-mdc-tab-header {
+  width: 100%;
+}
+
+.profiles-tabs ::ng-deep .mat-mdc-tab-labels {
+  width: 100%;
+}
+
+.profiles-tabs ::ng-deep .mat-mdc-tab {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.last-message-time {
+  font-size: 0.85rem;
+  color: var(--text-medium);
+}
+
+.loading-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0;
+}

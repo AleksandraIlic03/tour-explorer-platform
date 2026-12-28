@@ -1,0 +1,79 @@
+<div class="notifications-container">
+  <div class="header">
+    <h1>Notifications</h1>
+  </div>
+
+  <div class="notifications-content">
+    <div *ngIf="loading" class="loading">
+      <mat-spinner diameter="50"></mat-spinner>
+    </div>
+
+    <div *ngIf="!loading && notifications.length === 0" class="empty-state">
+      <mat-icon>notifications</mat-icon>
+      <h2>No notifications</h2>
+      <p>You don't have any notifications yet</p>
+    </div>
+
+    <div *ngIf="!loading && notifications.length > 0" class="notifications-list">
+      <div class="notification-card" 
+           *ngFor="let notification of notifications"
+           [class.unread]="!notification.isRead"
+           (click)="onNotificationClick(notification)">
+        
+        <div class="notification-icon-wrapper" [style.background-color]="getNotificationColor(notification.type)">
+          <mat-icon>{{ getNotificationIcon(notification.type) }}</mat-icon>
+        </div>
+
+        <div class="notification-body">
+          <div class="notification-header-row">
+            <h3 class="notification-title">{{ notification.title }}</h3>
+            <div class="notification-actions">
+              <button mat-icon-button 
+                      *ngIf="!notification.isRead"
+                      (click)="markAsRead(notification); $event.stopPropagation()"
+                      matTooltip="Mark as read">
+                <mat-icon>done</mat-icon>
+              </button>
+              <button mat-icon-button 
+                      *ngIf="notification.isRead"
+                      (click)="markAsUnread(notification); $event.stopPropagation()"
+                      matTooltip="Mark as unread">
+                <mat-icon>markunread</mat-icon>
+              </button>
+              <button mat-icon-button 
+                      (click)="deleteNotification(notification, $event)"
+                      matTooltip="Delete">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </div>
+          </div>
+          <div class="notification-attachment" *ngIf="notification.type == 'NewMessage' && (notification.tourId || notification.blogId)">
+            <a [routerLink]="getResourceLink(notification.tourId, notification.blogId)" class="attachment-link" (click)="$event.stopPropagation()">
+              <mat-icon class="attachment-icon">{{ notification.tourId ? 'tour' : 'article' }}</mat-icon>
+              <span class="attachment-name">{{ getResourceInfo(notification.tourId, notification.blogId).name }}</span>
+            </a>
+          </div>
+          <p class="notification-message">{{ notification.message }}</p>
+          <span class="notification-date">{{ formatDate(notification.createdAt) }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div *ngIf="!loading && totalPages > 1" class="pagination">
+      <button mat-icon-button 
+              [disabled]="currentPage === 1"
+              (click)="onPageChange(currentPage - 1)">
+        <mat-icon>chevron_left</mat-icon>
+      </button>
+      
+      <span class="page-info">Page {{ currentPage }} of {{ totalPages }}</span>
+      
+      <button mat-icon-button 
+              [disabled]="currentPage === totalPages"
+              (click)="onPageChange(currentPage + 1)">
+        <mat-icon>chevron_right</mat-icon>
+      </button>
+    </div>
+  </div>
+</div>

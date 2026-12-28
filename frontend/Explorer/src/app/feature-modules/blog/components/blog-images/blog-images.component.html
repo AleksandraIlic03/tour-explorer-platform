@@ -1,0 +1,9 @@
+<div class="blog-images-container" *ngIf="images && images.length > 0">
+  <div class="image-grid">
+    <img 
+      *ngFor="let img of images" 
+      [src]="'data:' + img.ContentType + ';base64,' + img.Base64" 
+      class="blog-image"
+      alt="Blog image" />
+  </div>
+</div>

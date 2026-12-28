@@ -1,0 +1,78 @@
+<div class="comments-container">
+  <div class="comments-header">
+    <h3>Comments</h3>
+    <span class="comments-count">{{ comments.length }}</span>
+  </div>
+
+  <div *ngIf="message" [class]="isError ? 'message error' : 'message success'">
+    {{ message }}
+  </div>
+
+  <div *ngIf="comments.length === 0" class="comments-empty">
+    <mat-icon>chat_bubble_outline</mat-icon>
+    <h3>No comments yet</h3>
+    <p>Be the first to share your thoughts</p>
+  </div>
+
+  <div *ngFor="let comment of comments" class="comment-card">
+    <div class="comment-header">
+      <div class="comment-user">
+        <strong [class.premium-user]="isPremiumUser(comment.userId)">{{ comment.username }}</strong>
+        <span class="comment-edited" *ngIf="comment.updatedAt">(edited)</span>
+      </div>
+      <span class="comment-time">
+        <mat-icon>schedule</mat-icon>
+        {{ (comment.updatedAt || comment.createdAt) | date:'MMM d, yyyy h:mm a' }}
+      </span>
+    </div>
+    
+    <div class="comment-text" *ngIf="editingComment?.id !== comment.id">{{ comment.text }}</div>
+    
+    <div *ngIf="editingComment?.id === comment.id" class="inline-edit-form">
+      <app-comment-form
+        [comment]="editingComment"
+        (commentSubmitted)="onCommentSubmitted($event)"
+        (cancelled)="onFormCancelled()">
+      </app-comment-form>
+    </div>
+
+    <div class="comment-actions" *ngIf="comment.userId === currentUserId && editingComment?.id !== comment.id && canEditOrDelete(comment)">
+      <button 
+        mat-icon-button
+        (click)="startEdit(comment)"
+        matTooltip="Edit comment">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button 
+        mat-icon-button
+        color="warn"
+        (click)="deleteComment(comment.id!)"
+        matTooltip="Delete comment">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="canAddComment() && !showAddForm && !editingComment" class="add-button-container">
+    <button 
+      mat-raised-button 
+      color="primary"
+      (click)="toggleAddForm()">
+      <mat-icon>add</mat-icon>
+      Add Comment
+    </button>
+  </div>
+
+  <div *ngIf="showAddForm && !editingComment" class="add-comment-form">
+    <app-comment-form
+      [comment]="null"
+      (commentSubmitted)="onCommentSubmitted($event)"
+      (cancelled)="toggleAddForm()">
+    </app-comment-form>
+  </div>
+
+  <div *ngIf="!canAddComment() && blogStatus !== 'Published'" class="info-message">
+    <mat-icon>info</mat-icon>
+    <p>Comments can only be added to published blogs</p>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+<div class="wallet-container">
+  <button mat-icon-button class="wallet-button" (click)="toggleWallet()" [title]="'Balance: ' + balance + ' AC'">
+    <mat-icon class="icon" [matBadge]="badgeBalance" matBadgeSize="small" aria-hidden="false">account_balance_wallet</mat-icon>
+  </button>
+
+  <div class="wallet-dropdown" *ngIf="isOpen" (click)="$event.stopPropagation()">
+    <div class="wallet-header">
+      <h3>My Wallet</h3>
+      <button mat-icon-button (click)="closeWallet()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+
+    <div class="wallet-content">
+      <div *ngIf="loading" class="loading">
+        <mat-spinner diameter="40"></mat-spinner>
+      </div>
+
+      <div *ngIf="!loading && !error" class="balance-display">
+        <div class="balance-icon">
+          <mat-icon>payments</mat-icon>
+        </div>
+        <div class="balance-info">
+          <p class="balance-label">Available Balance</p>
+          <p class="balance-amount">{{ balance | number:'1.2-2' }}</p>
+          <p class="balance-description">Adventure Coins</p>
+        </div>
+      </div>
+
+      <div class="wallet-footer">
+        <button mat-button color="primary" class="transactions-button" (click)="openTransactions($event)">View Transactions</button>
+      </div>
+
+      <div *ngIf="error" class="error-message">
+        <mat-icon>error</mat-icon>
+        <p>{{ error }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wallet-backdrop" *ngIf="isOpen" (click)="closeWallet()"></div>

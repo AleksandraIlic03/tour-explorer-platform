@@ -1,0 +1,14 @@
+<h2 mat-dialog-title>Add Credit</h2>
+<mat-dialog-content>
+  <p>Enter the amount of AC to add for <b>{{ data.fullName }}</b>:</p>
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Amount</mat-label>
+  <input matInput type="text" inputmode="decimal" pattern="[0-9]+([\.,][0-9]+)?" [formControl]="amountControl" autocomplete="off">
+    <mat-error *ngIf="amountControl.hasError('required')">Amount is required</mat-error>
+    <mat-error *ngIf="amountControl.hasError('min')">Amount must be greater than 0</mat-error>
+  </mat-form-field>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onConfirm()" [disabled]="!amountControl.valid">Add</button>
+</mat-dialog-actions>

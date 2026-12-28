@@ -1,0 +1,102 @@
+<div class="facility-form-container">
+  <div class="back-button-container">
+    <button mat-button routerLink="/facilities" matTooltip="Back to facilities">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Facilities
+    </button>
+  </div>
+
+  <div class="facility-form-header">
+    <h2>{{shouldEdit ? 'Edit Facility' : 'Add New Facility'}}</h2>
+    <p>{{shouldEdit ? 'Update facility information' : 'Fill in the details to create a new facility'}}</p>
+  </div>
+
+  <form [formGroup]="facilityForm" class="facility-form-content">
+    <div class="form-section">
+      <h3>Basic Information</h3>
+      <div class="form-fields">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" type="text" placeholder="Enter facility name"/>
+          <mat-error *ngIf="facilityForm.controls.name.hasError('required')">
+            Name is required
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Type</mat-label>
+          <mat-select formControlName="type">
+            <mat-option *ngFor="let ft of facilityTypes" [value]="ft.value">
+              {{ ft.label }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="facilityForm.controls.type.hasError('required')">
+            Type is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Location</h3>
+      <div class="form-fields">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Latitude</mat-label>
+            <input matInput formControlName="latitude" type="number" step="any" placeholder="e.g. 40.7128"/>
+            <mat-error *ngIf="facilityForm.controls.latitude.hasError('required')">
+              Latitude is required
+            </mat-error>
+            <mat-error *ngIf="facilityForm.controls.latitude.hasError('min') || facilityForm.controls.latitude.hasError('max')">
+              Latitude must be between -90 and 90
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Longitude</mat-label>
+            <input matInput formControlName="longitude" type="number" step="any" placeholder="e.g. -74.0060"/>
+            <mat-error *ngIf="facilityForm.controls.longitude.hasError('required')">
+              Longitude is required
+            </mat-error>
+            <mat-error *ngIf="facilityForm.controls.longitude.hasError('min') || facilityForm.controls.longitude.hasError('max')">
+              Longitude must be between -180 and 180
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="address-search">
+        <mat-form-field appearance="outline">
+          <mat-label>Search by Address</mat-label>
+          <input matInput [(ngModel)]="addressSearch" [ngModelOptions]="{standalone: true}" type="text" placeholder="e.g., Times Square, New York"/>
+        </mat-form-field>
+        <button mat-raised-button type="button" (click)="searchAddressAndSetLocation()" matTooltip="Search location">
+          <mat-icon>search</mat-icon>
+          Search
+        </button>
+      </div>
+
+      <div class="map-container">
+        <p class="map-instruction">Click on the map to select location</p>
+        <app-map 
+          *ngIf="!shouldEdit || facility"
+          [isLocationPicker]="true"
+          [initialLocation]="facility ? {latitude: facility.latitude, longitude: facility.longitude} : undefined"
+          (locationSelected)="onLocationSelected($event)">
+        </app-map>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button mat-button type="button" routerLink="/facilities" matTooltip="Cancel">
+        Cancel
+      </button>
+      <button mat-raised-button color="primary" type="submit" 
+        (click)="shouldEdit ? updateFacility() : addFacility()"
+        [matTooltip]="shouldEdit ? 'Update facility' : 'Create facility'">
+        <mat-icon>{{shouldEdit ? 'save' : 'add'}}</mat-icon>
+        {{shouldEdit ? 'Update Facility' : 'Create Facility'}}
+      </button>
+    </div>
+  </form>
+</div>

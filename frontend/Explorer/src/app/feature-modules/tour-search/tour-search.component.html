@@ -1,0 +1,129 @@
+<div class="tour-search-modal">
+  
+  <!-- Modal Header -->
+  <div class="modal-header">
+    <div class="modal-title-section">
+      <h2 class="modal-title">Search Tours by Location</h2>
+      <p class="modal-subtitle">Select a point on the map and refine results using filters below</p>
+    </div>
+    <button mat-icon-button (click)="closeModal()" matTooltip="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <!-- Modal Content -->
+  <div class="modal-content">
+
+    <!-- Main Search Section -->
+    <div class="search-section">
+      
+      <!-- Map Section -->
+      <div class="map-section">
+        <div class="map-wrapper">
+          <app-map
+            [isLocationPicker]="true"
+            [initialLocation]="selectedLocation || undefined"
+            [keyPoints]="tourMarkers"
+            (locationSelected)="onLocationSelected($event)">
+          </app-map>
+        </div>
+      </div>
+
+      <!-- Search Form Section -->
+      <div class="form-section">
+        <form [formGroup]="searchForm" class="search-form">
+
+          <!-- Distance -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Search Radius (km)</mat-label>
+            <input
+              matInput
+              type="number"
+              formControlName="distance"
+              step="0.1"
+              min="0.1"
+              placeholder="Enter distance in kilometers" />
+            <mat-icon matPrefix>place</mat-icon>
+            <mat-error *ngIf="searchForm.get('distance')?.hasError('required')">
+              Distance is required
+            </mat-error>
+            <mat-error *ngIf="searchForm.get('distance')?.hasError('min')">
+              Distance must be at least 0.1 km
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Difficulty -->
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Difficulty Level</mat-label>
+            <mat-select formControlName="difficulty">
+              <mat-option value="">All Difficulties</mat-option>
+              <mat-option value="Easy">Easy</mat-option>
+              <mat-option value="Medium">Medium</mat-option>
+              <mat-option value="Hard">Hard</mat-option>
+            </mat-select>
+            <mat-icon matPrefix>bar_chart</mat-icon>
+          </mat-form-field>
+
+          <!-- Price Range -->
+          <div class="price-row">
+            <mat-form-field appearance="outline" class="price-field">
+              <mat-label>Min Price ($)</mat-label>
+              <input
+                matInput
+                type="number"
+                formControlName="priceMin"
+                min="0"
+                step="0.01"
+                placeholder="0" />
+              <mat-icon matPrefix>fiber_smart_record</mat-icon>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="price-field">
+              <mat-label>Max Price ($)</mat-label>
+              <input
+                matInput
+                type="number"
+                formControlName="priceMax"
+                min="0"
+                step="0.01"
+                placeholder="∞" />
+              <mat-icon matPrefix>fiber_smart_record</mat-icon>
+            </mat-form-field>
+          </div>
+
+          <!-- Tags -->
+          <div class="form-field">
+            <label class="field-label">Tags</label>
+            <xp-tag-selector formControlName="tags"></xp-tag-selector>
+          </div>
+
+
+
+        </form>
+
+        <!-- Error Message -->
+        <div class="error-message" *ngIf="errorMessage">
+          <mat-icon>error_outline</mat-icon>
+          <span>{{ errorMessage }}</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="search-actions">
+          <button
+            mat-raised-button
+            color="primary"
+            class="search-button"
+            type="button"
+            (click)="onSearch()"
+            [disabled]="isLoading || searchForm.invalid || !selectedLocation">
+            <mat-icon *ngIf="!isLoading">search</mat-icon>
+            <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+            <span>{{ isLoading ? 'Searching...' : 'Search Tours' }}</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>

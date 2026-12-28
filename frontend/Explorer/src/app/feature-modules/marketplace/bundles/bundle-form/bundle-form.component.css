@@ -1,0 +1,80 @@
+.form-wrapper {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 40px;
+    max-width: 800px;
+    margin: 0 auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    color: var(--text-dark);
+}
+
+.form-header h2 {
+    margin: 0 0 10px 0;
+    color: #1e293b;
+}
+
+.form-subtitle {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.w-100 {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.tours-selection-list {
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 30px;
+}
+
+.tour-item {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    color: var(--text-dark);
+}
+
+.tour-price {
+    color: var(--text-dark);
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+}
+
+.tour-price mat-icon, .form-container span mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    margin-bottom: -3px;
+}
+
+mat-hint mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    margin-bottom: -3.5px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.tour-status {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background-color: #f1f5f9;
+    color: #64748b;
+    margin-right: 10px;
+}
+.tour-status.published {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+}

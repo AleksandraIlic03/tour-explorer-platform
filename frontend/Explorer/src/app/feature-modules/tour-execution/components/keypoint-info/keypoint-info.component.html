@@ -1,0 +1,12 @@
+<div class="keypoint-info" *ngIf="keypoint">
+  <img *ngIf="imageUrl" [src]="imageUrl" alt="{{ keypoint.name }}">
+  <h3>{{ keypoint.name }}</h3>
+  <p>{{ keypoint.description }}</p>
+  <p>
+    <b>Secret:</b>
+    {{ keypoint.secret
+    ? (keypoint.unlocked ? keypoint.secret : 'Reach this keypoint to unlock its secret.')
+    : 'There is no secret for this checkpoint.' }}
+  </p>
+  <button mat-mdc-button color="primary" (click)="close()">Close</button>
+</div>

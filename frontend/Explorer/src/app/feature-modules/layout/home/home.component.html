@@ -1,0 +1,98 @@
+<div class="hero-section">
+  <div class="carousel-container">
+    <div class="carousel-images">
+      <div class="hero-image"
+           *ngFor="let image of carouselImages; let i = index"
+           [class.active]="i === currentSlide">
+        <img [src]="image" [alt]="'Slide ' + (i + 1)">
+        <div class="hero-overlay"></div>
+      </div>
+    </div>
+
+    <button class="carousel-arrow carousel-arrow-left" (click)="prevSlide()">
+      <mat-icon>chevron_left</mat-icon>
+    </button>
+    <button class="carousel-arrow carousel-arrow-right" (click)="nextSlide()">
+      <mat-icon>chevron_right</mat-icon>
+    </button>
+
+    <div class="carousel-indicators">
+      <button *ngFor="let image of carouselImages; let i = index"
+              class="indicator"
+              [class.active]="i === currentSlide"
+              (click)="goToSlide(i)">
+      </button>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-actions">
+      <button mat-button color="primary" class="hero-btn" (click)="OnTours()">
+        Explore
+      </button>
+    </div>
+  </div>
+</div>
+
+<section class="tours-section" *ngIf="!loading">
+  <div class="container">
+    <h2 class="section-title">Popular Tours</h2>
+    <div class="tours-grid">
+      <div class="tour-card" *ngFor="let tour of tours" (click)="goToTourDetail(tour.id)">
+        <div class="tour-image">
+          <img
+            *ngIf="tour.thumbnailPath"
+            [src]="getThumbnailUrl(tour)"
+            [alt]="tour.name"
+            (error)="onImageError($event)">
+          <div *ngIf="!tour.thumbnailPath" class="tour-placeholder">
+            <mat-icon class="placeholder-icon">image</mat-icon>
+          </div>
+          <div class="tour-name-overlay">
+            <span class="tour-first-word">{{ getFirstWord(tour.name) }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="feature-section">
+  <div class="container">
+    <div class="feature-grid">
+      <div class="feature-card" [routerLink]="user && user.role == 'tourist' ? ['/blog'] : null">
+        <img src="assets/images/feature/blog.png" alt="blog">
+        <h3 class="feature-title">Explore Our Blogs</h3>
+        <p class="feature-text">Stay updated with fresh stories, ideas, and insights from our community. From helpful
+          tips to inspiring journeys — our blog is your go-to place for learning, discovering, and staying inspired.
+        </p>
+      </div>
+      <div class="feature-card" [routerLink]="user && user.role == 'tourist' ? ['/clubs'] : null">
+        <img src="assets/images/feature/clubs.png" alt="club">
+        <h3 class="feature-title">Explore Our Clubs</h3>
+        <p class="feature-text">Dive into a community where creativity, passion, and connection come together. Whether
+          you're here to learn, create, or simply meet new people, our clubs open the door to unforgettable experiences.
+        </p>
+
+      </div>
+      <div class="feature-card" [routerLink]="user && user.role == 'tourist' && isPremium ? ['/tourist/preferences'] : null">
+        <img src="assets/images/feature/prefs.png" alt="pref">
+
+        <h3 class="feature-title">Adjust Your Preferences</h3>
+        <p class="feature-text">Customize your travel interests and discover tours tailored specifically to you. Set
+          your preferred destinations, activities, and travel style to receive personalized recommendations every time
+          you visit.
+        </p>
+      </div>
+      <div class="feature-card" [routerLink]="user && user.role == 'tourist' ? ['/equipment'] : null">
+        <img src="assets/images/feature/equip.png" alt="equip">
+
+        <h3 class="feature-title"> Gear Up With Us </h3>
+        <p class="feature-text">Browse and manage the equipment needed for your tours, including availability, details,
+          and requirements.</p>
+      </div>
+    </div>
+  </div>
+
+</section>

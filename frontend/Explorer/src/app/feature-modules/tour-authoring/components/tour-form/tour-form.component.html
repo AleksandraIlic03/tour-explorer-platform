@@ -1,0 +1,175 @@
+<div class="tour-form-container">
+  <mat-tab-group [(selectedIndex)]="selectedTabIndex" class="tour-tabs">
+
+    <mat-tab label="Basic Information">
+      <div class="tab-content">
+        <form [formGroup]="tourForm">
+          <div class="form-fields">
+            <mat-form-field appearance="outline">
+              <mat-label>Name</mat-label>
+              <input matInput formControlName="name" type="text" />
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Description</mat-label>
+              <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="3" 
+                        formControlName="description" cdkAutosizeMaxRows="5"></textarea>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Difficulty</mat-label>
+              <mat-select formControlName="difficulty">
+                <mat-option *ngFor="let d of difficulties" [value]="d">{{ d }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <xp-tag-selector formControlName="tags"></xp-tag-selector>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Price</mat-label>
+              <input matInput type="number" formControlName="price">
+            </mat-form-field>
+
+            <div class="duration-section" *ngIf="tour?.id">
+              <h3>Tour Duration</h3>
+              <p class="duration-hint">Enter estimated time in minutes for each transport type</p>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Walking (minutes)</mat-label>
+                <input matInput type="number" formControlName="durationWalking" min="0">
+                <mat-icon matPrefix>directions_walk</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Bicycle (minutes)</mat-label>
+                <input matInput type="number" formControlName="durationBicycle" min="0">
+                <mat-icon matPrefix>directions_bike</mat-icon>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Car (minutes)</mat-label>
+                <input matInput type="number" formControlName="durationCar" min="0">
+                <mat-icon matPrefix>directions_car</mat-icon>
+              </mat-form-field>
+            </div>
+
+            <div class="form-actions">
+              <button color="primary" type="button" 
+                      (click)="tour?.id ? updateTour() : addTour()" 
+                      mat-raised-button [disabled]="tourForm.invalid">
+                {{ tour?.id ? 'Save Changes' : 'Create & Continue' }}
+              </button>
+
+              <button *ngIf="tour?.id && tour?.status === 'Draft'" 
+                      color="accent" type="button" 
+                      (click)="publishTour()" 
+                      mat-raised-button [disabled]="keyPoints.length < 2">
+                <mat-icon>publish</mat-icon> Publish Tour
+              </button>
+              
+              <span *ngIf="tour?.id && tour?.status === 'Draft' && keyPoints.length < 2" class="hint-text warning">
+                * Add at least 2 key points to publish.
+              </span>
+            </div>
+          </div>
+        </form>
+
+        <div class="thumbnail-upload" *ngIf="tour?.id">
+          <label for="thumbnailInput" class="upload-label">
+            <mat-icon>image</mat-icon>
+            <span>{{ tour?.thumbnailPath ? 'Change Thumbnail' : 'Upload Thumbnail' }}</span>
+          </label>
+          <input id="thumbnailInput" type="file" (change)="onThumbnailSelected($event)" 
+                 accept=".jpg,.jpeg,.png" hidden>
+
+          <div *ngIf="thumbnailPreview" class="thumbnail-preview">
+            <img [src]="thumbnailPreview" alt="Thumbnail Preview">
+          </div>
+
+          <div *ngIf="thumbnailError" class="thumbnail-error">
+            {{ thumbnailError }}
+          </div>
+        </div>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Key Points" [disabled]="!tour?.id">
+      <div class="tab-content" *ngIf="tour?.id">
+        <div class="key-points-header">
+          <div class="header-info">
+            <h3>Manage Key Points</h3>
+            <p class="subtitle">Add and organize the key points for your tour</p>
+          </div>
+          <div class="header-actions">
+            <button *ngIf="keyPoints.length >= 2" type="button" (click)="toggleRoute()" mat-raised-button>
+              <mat-icon>{{ showRoute ? 'visibility_off' : 'route' }}</mat-icon>
+              {{ showRoute ? 'Hide Route' : 'Show Route' }}
+            </button>
+            <button *ngIf="canEditKeyPoints && !showKeyPointForm" type="button" 
+                    (click)="onShowAddKeyPointForm()" mat-raised-button color="primary">
+              <mat-icon>add</mat-icon> Add Key Point
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="showRoute && keyPoints.length >= 2" class="route-map-container">
+          <app-map #routeMap [keyPoints]="keyPoints" [showKeyPointsRoute]="true"></app-map>
+        </div>
+
+        <xp-key-point-form *ngIf="showKeyPointForm && canEditKeyPoints" 
+                           [keyPoint]="editingKeyPoint"
+                           [allKeyPoints]="keyPoints" 
+                           (keyPointSubmitted)="onKeyPointSubmitted($event)"
+                           (cancelled)="onKeyPointFormCancelled()">
+        </xp-key-point-form>
+
+        <xp-key-point-list [keyPoints]="keyPoints"
+                           [canEdit]="canEditKeyPoints"
+                           [tourId]="tour?.id!"
+                           (editKeyPoint)="onEditKeyPoint($event)"
+                           (deleteKeyPoint)="onDeleteKeyPoint($event)"
+                           (reorderKeyPoints)="onReorderKeyPoints($event)">
+        </xp-key-point-list>
+      </div>
+    </mat-tab>
+
+    <mat-tab label="Required Equipment" [disabled]="!tour?.id">
+      <div class="tab-content" *ngIf="tour?.id">
+        <h3>Required Equipment</h3>
+        <p class="duration-hint">Select which equipment is needed for this tour.</p>
+
+        <div *ngIf="allEquipment.length === 0" class="empty-state">
+          <span>No equipment defined.</span>
+        </div>
+
+        <div class="equipment-list" *ngIf="allEquipment.length > 0">
+          <mat-checkbox *ngFor="let eq of allEquipment" class="equipment-item"
+                        [checked]="selectedEquipmentIds.includes(eq.id ?? 0)" 
+                        [disabled]="!canEditEquipment"
+                        (change)="onEquipmentToggle(eq, $event.checked)">
+            {{ eq.name }}
+          </mat-checkbox>
+        </div>
+
+        <div *ngIf="selectedEquipment.length > 0" class="selected-equipment">
+          <h3>Selected Equipment Preview</h3>
+          <table class="selected-equipment-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let eq of selectedEquipment">
+                <td>{{ eq.name }}</td>
+                <td>{{ eq.description || '-' }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </mat-tab>
+
+  </mat-tab-group>
+</div>

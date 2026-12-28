@@ -1,0 +1,66 @@
+<div class="user-management-container">
+  <div class="user-management-header">
+    <div>
+      <h1>User Management</h1>
+      <p>Manage system users and their access</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="onAddClicked()" matTooltip="Add new user">
+      <mat-icon>person_add</mat-icon>
+      Add User
+    </button>
+  </div>
+
+  <div class="user-management-content">
+    <table *ngIf="users.length > 0">
+      <thead>
+        <tr>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of users">
+          <td>
+            <a [routerLink]="['/profile', user.id]" [queryParams]="{ publicView: true }" class="username-link">
+              {{ user.username }}
+            </a>
+          </td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.role | titlecase }}</td>
+          <td>
+            <span class="status-pill" [class.active]="user.isActive" [class.blocked]="!user.isActive">
+              {{ user.isActive ? 'Active' : 'Blocked' }}
+            </span>
+          </td>
+          <td>
+            <button
+              *ngIf="user.role?.toLowerCase() !== 'administrator' && user.isActive"
+              mat-icon-button
+              color="accent"
+              (click)="onBlockUser(user)"
+              matTooltip="Block user">
+              <mat-icon>block</mat-icon>
+            </button>
+            <button
+              *ngIf="user.role?.toLowerCase() !== 'administrator' && !user.isActive"
+              mat-icon-button
+              color="primary"
+              (click)="onUnblockUser(user)"
+              matTooltip="Unblock user">
+              <mat-icon>lock_open</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="!users || users.length === 0" class="user-empty">
+      <mat-icon>people</mat-icon>
+      <h3>No users yet</h3>
+      <p>Add your first user to get started</p>
+    </div>
+  </div>
+</div>

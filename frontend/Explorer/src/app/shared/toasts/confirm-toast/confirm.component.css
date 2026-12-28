@@ -1,0 +1,56 @@
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  color: var(--text-dark);
+}
+
+.confirm-backdrop h3 {
+  font-weight: 500;
+  font-family: var(--font);
+  margin-bottom: 10px;
+}
+
+.confirm-backdrop mat-icon {
+  font-size: 32px;
+  height: 32px;
+  width: 32px;
+  margin-bottom: 4px;
+}
+
+.confirm-backdrop p {
+  font-size: 14px;
+}
+
+.confirm-box {
+  background: white;
+  padding: 20px 24px;
+  border-radius: 8px;
+  min-width: 280px;
+  text-align: center;
+}
+
+.confirm-box .buttons {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 15px;
+  
+}
+
+.confirm-box button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.confirm-box button:hover, .confirm-box button:active {
+  filter: brightness(0.92);
+}

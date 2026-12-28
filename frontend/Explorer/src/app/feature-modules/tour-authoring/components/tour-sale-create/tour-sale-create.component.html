@@ -1,0 +1,11 @@
+<div class="tour-sale-create-page">
+  <div class="page-header">
+    <button mat-button (click)="onBack()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Sales
+    </button>
+    <h1>Create New Sale</h1>
+  </div>
+
+  <xp-tour-sale-form [authorId]="authorId" (formClosed)="onBack()"></xp-tour-sale-form>
+</div>

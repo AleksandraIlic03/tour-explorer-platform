@@ -1,0 +1,52 @@
+<div class="drawer-backdrop" *ngIf="isOpen" (click)="toggleDrawer()"></div>
+
+<div class="drawer" [class.open]="isOpen">
+  <mat-toolbar color="primary" class="drawer-header">
+    <span>Shopping Cart</span>
+    <button mat-icon-button (click)="toggleDrawer()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-toolbar>
+
+  <mat-list class="drawer-items">
+      <app-order-item-card [touristId]="touristId" [tour]="item" (cartUpdated)="loadCart()" (closeDrawer)="toggleDrawer()" *ngFor="let item of cart?.items"> </app-order-item-card>
+      <div class="empty-cart" *ngIf="cart?.items?.length === 0">
+        <span>Your cart is empty.</span>
+        <a href="javascript:void(0)" (click)="goToTours()">Check out available tours here!</a>
+      </div>
+  </mat-list>
+
+  <div color="primary" class="drawer-footer">
+    <div class="drawer-coupon">
+      <ng-container *ngIf="(cart?.items?.length ?? 0) > 0">
+        <div class="coupon-input-group">
+          <mat-form-field appearance="outline" class="coupon-field">
+            <mat-label>Coupon code</mat-label>
+            <input
+              matInput
+              [(ngModel)]="couponCode"
+              placeholder="Enter code" />
+          </mat-form-field>
+        
+          <button
+            mat-stroked-button
+            color="primary"
+            class="apply-coupon-button"
+            [disabled]="!couponCode || isApplyingCoupon"
+            (click)="applyCoupon()">
+            Apply
+          </button>
+        </div>
+      </ng-container>
+    </div>
+
+    <div class="pricing">
+      <span>Total:</span>
+      <div class="total-price">
+        {{ cart?.total | number:'1.0-2' }}
+        <mat-icon>fiber_smart_record</mat-icon>
+      </div>
+    </div>
+    <button mat-raised-button color="accent" class="checkout-button" [disabled]="cart?.items?.length === 0" (click)="checkout()">Checkout</button>
+  </div>
+</div>

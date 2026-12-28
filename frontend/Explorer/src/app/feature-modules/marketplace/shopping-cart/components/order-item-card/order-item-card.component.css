@@ -1,0 +1,107 @@
+.order-item-card {
+    background: var(--header-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-light);
+    padding: 20px;
+    display: flex;
+    transition: all 0.2s ease;
+    font-family: var(--font);
+    width: auto;
+    justify-content: space-between;
+    overflow: hidden; 
+}
+
+.order-item-card>* {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.9em;
+}
+
+.item-name mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    margin-bottom: -2px;
+}
+
+.item-pricing span {
+    justify-content: flex-end;
+    text-align: right;
+    color: var(--primary-color);
+}
+
+.discounted-pricing span, .regular-price {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    line-height: 1;
+    margin: 6.5px 0 4.5px;
+}
+
+.item-pricing mat-icon {
+  font-size: 1.3rem;
+  height: 1.3rem;
+  width: 1.3rem;
+}
+
+.discounted-pricing {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+}
+
+.old-price mat-icon {
+  font-size: 0.7rem;
+  height: 0.7rem;
+  width: 0.7rem;
+  margin-top: -0.06rem;
+  overflow: visible;
+}
+
+.strike {
+  position: relative;
+  display: inline-block;
+}
+
+.strike::after {
+  content: "";
+  position: absolute;
+  left: -0.3rem;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: currentColor;
+}
+
+.old-price {
+    color: var(--text-muted);
+    font-size: 0.6rem;
+    align-items: start !important;
+    gap: 3px !important;
+}
+
+.old-price span {
+    text-decoration: line-through;
+    margin: 0 !important;
+}
+
+.item-name:hover {
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.item-desc {
+    color: var(--text-medium);
+    font-size: 0.7em;
+}
+
+.item-remove {
+    color: var(--text-medium);
+    font-size: 0.6em;
+}
+
+.item-remove:hover {
+    color: var(--primary-color);
+    cursor: pointer;
+}

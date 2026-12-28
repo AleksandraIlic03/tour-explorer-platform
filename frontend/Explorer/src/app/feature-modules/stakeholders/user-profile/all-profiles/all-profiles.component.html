@@ -1,0 +1,84 @@
+<div class="profile-list-container">
+  <div class="profiles-header">
+    <h1>Private Messages</h1>
+    <p>Find other users and visit their profiles to start a conversation</p>
+  </div>
+
+  <mat-tab-group
+    class="blog-tabs profiles-tabs"
+    mat-stretch-tabs
+    [selectedIndex]="tabIndex"
+    (selectedIndexChange)="onTabChange($event)">
+    <mat-tab label="Conversations"></mat-tab>
+    <mat-tab label="All users"></mat-tab>
+  </mat-tab-group>
+
+  <!-- Loader dok se učitava/sortira -->
+  <div class="loading-wrapper" *ngIf="isLoading">
+    <mat-spinner diameter="32"></mat-spinner>
+  </div>
+
+  <!-- Zajednička tabela za oba taba; sadržaj zavisi od toga šta TS učita -->
+  <div class="profiles-table" *ngIf="!isLoading && profiles.length > 0">
+    <table>
+      <thead *ngIf="tabIndex == 1">
+        <tr>
+          <th>Profile</th>
+          <th>Full name</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let profile of profiles" [routerLink]="tabIndex == 0 ? ['/stakeholders/messages', profile.id] : null" [class.active]="tabIndex == 0">
+          <td>
+            <img
+              [src]="getProfileImage(profile) || 'assets/images/default-avatar.jpg'"
+              alt="Profile"
+              class="profile-image"
+            />
+          </td>
+
+          <td class="name-cell">
+            <a [routerLink]="['/profile', profile.id]" [queryParams]="{ publicView: true }" class="name-link">
+              <span [class.premium-user]="isPremiumUser(profile.id)">{{ profile.name }} {{ profile.surname }}</span>
+            </a>
+          </td>
+
+          <td>
+            <!-- Following: poslednja poruka + vreme -->
+            <ng-container *ngIf="tabIndex === 0; else emailTpl">
+              {{ getLastMessagePreview(profile.id) || 'No messages yet' }}
+              <span
+                *ngIf="getLastMessagePreview(profile.id)"
+                class="last-message-time">
+                · {{ getLastMessageTime(profile.id) }}
+              </span>
+            </ng-container>
+
+            <!-- All users: email -->
+            <ng-template #emailTpl>
+              {{ profile.email }}
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Različite poruke za svaki tab kad nema podataka -->
+  <div class="no-data" *ngIf="!isLoading && profiles.length === 0">
+    <p *ngIf="tabIndex === 0">You are not following anyone yet.</p>
+    <p *ngIf="tabIndex === 1">No profiles found.</p>
+  </div>
+
+  <div class="paginator-wrapper">
+    <mat-paginator
+      [length]="totalCount"
+      [pageSize]="pageSize"
+      [pageIndex]="pageIndex"
+      [pageSizeOptions]="[5, 10, 20]"
+      (page)="onPageChange($event)">
+    </mat-paginator>
+  </div>
+</div>

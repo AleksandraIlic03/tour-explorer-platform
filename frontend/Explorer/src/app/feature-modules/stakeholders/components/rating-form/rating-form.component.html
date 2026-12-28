@@ -1,0 +1,57 @@
+<div class="rating-form-card">
+  <div class="form-header">
+    <div class="header-content">
+      <mat-icon *ngIf="isEditMode" class="edit-icon">edit</mat-icon>
+      <h3>{{ isEditMode ? 'Edit Your Rating' : 'Rate the Application' }}</h3>
+    </div>
+  </div>
+  
+  <form (ngSubmit)="onSubmit()">
+    <div class="stars-section">
+      <label class="stars-label">Your Rating:</label>
+      <div class="stars-container">
+        <mat-icon
+          *ngFor="let star of [1,2,3,4,5]" 
+          class="star"
+          [class.filled]="star <= formData.score"
+          [class.hovered]="star <= hoveredStar"
+          (click)="setRating(star)"
+          (mouseenter)="hoveredStar = star"
+          (mouseleave)="hoveredStar = 0">
+          {{ (star <= formData.score || star <= hoveredStar) ? 'star' : 'star_border' }}
+        </mat-icon>
+      </div>
+      <div class="rating-text">{{ formData.score }} / 5</div>
+    </div>
+
+    <div class="comment-section">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Comment (optional)</mat-label>
+        <textarea 
+          matInput
+          [(ngModel)]="formData.comment" 
+          name="comment" 
+          rows="4" 
+          placeholder="Share your thoughts about the application..."></textarea>
+      </mat-form-field>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        mat-mdc-raised-button 
+        color="primary" 
+        type="submit">
+        <mat-icon>{{ isEditMode ? 'save' : 'check' }}</mat-icon>
+        {{ isEditMode ? 'Save Changes' : 'Submit Rating' }}
+      </button>
+      <button 
+        mat-mdc-button
+        type="button" 
+        (click)="onCancel()" 
+        *ngIf="isEditMode">
+        <mat-icon>close</mat-icon>
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

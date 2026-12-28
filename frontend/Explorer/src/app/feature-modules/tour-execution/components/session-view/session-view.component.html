@@ -1,0 +1,25 @@
+<div class="session-container" [class.chat-open]="isChatOpen">
+  <div class="map-container" [class.chat-open]="isChatOpen">
+    <app-map [nextKeypoint]="nextKeypoint?.location" [isTourExecution]="true" 
+      [markers]="nearbyMonuments" [facilities]="nearbyFacilities"
+      (userMoved)="onUserMoved($event)"
+      (keypointClicked)="onKeypointClicked($event)">
+    </app-map>
+
+    <button class="tourexe-manual-button" (click)="openTourExeManual()" matTooltip="Tour execution instructions">?</button>
+
+    <app-keypoint-info *ngIf="selectedKeypoint" [keypoint]="selectedKeypoint" (closed)="selectedKeypoint = undefined">
+    </app-keypoint-info>
+  </div>
+
+  <app-ai-chatbot [tourId]="tourId" [currentKeypoint]="nextKeypoint" (chatToggled)="onChatToggled($event)"></app-ai-chatbot>
+
+  <div class="session-buttons" *ngIf="executionId">
+    <button *ngIf="nextKeypoint" (click)="abandonSession()" class="mat-mdc-raised-button mat-accent">
+      Abandon
+    </button>
+    <button *ngIf="!nextKeypoint" (click)="completeSession()" class="mat-mdc-raised-button mat-primary">
+      Finish
+    </button>
+  </div>
+</div>

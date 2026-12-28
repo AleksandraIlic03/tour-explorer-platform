@@ -1,0 +1,45 @@
+<div class="equipment-container">
+  <div class="equipment-header">
+    <div>
+      <h1>Equipment</h1>
+      <p>Manage tour equipment and gear</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="onAddClicked()" matTooltip="Add new equipment">
+      <mat-icon>add</mat-icon>
+      Add Equipment
+    </button>
+  </div>
+
+  <div class="equipment-content">
+    <table *ngIf="equipment.length > 0">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let eq of equipment" (click)="onEditClicked(eq)">
+          <td>{{eq.name}}</td>
+          <td class="description">{{eq.description}}</td>
+          <td (click)="$event.stopPropagation()">
+            <button mat-icon-button (click)="onEditClicked(eq)" matTooltip="Edit equipment">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="accent" (click)="deleteEquipment(eq.id || 0)" matTooltip="Delete equipment">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="!equipment || equipment.length === 0" class="equipment-empty">
+      <mat-icon>construction</mat-icon>
+      <h3>No equipment yet</h3>
+      <p>Add your first equipment to get started</p>
+    </div>
+  </div>
+</div>
+

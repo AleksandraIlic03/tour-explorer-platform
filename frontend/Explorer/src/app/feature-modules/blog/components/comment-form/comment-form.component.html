@@ -1,0 +1,30 @@
+<div class="comment-form">
+  <h4>{{ isEditing() ? 'Edit Comment' : 'Add Comment' }}</h4>
+  
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="text">Comment Text</label>
+      <textarea 
+        id="text" 
+        [(ngModel)]="formData.text" 
+        name="text"
+        rows="4"
+        placeholder="Share your thoughts..."
+        required>
+      </textarea>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        mat-button
+        type="button" 
+        (click)="onCancel()">
+        Cancel
+      </button>
+      <button mat-raised-button color="primary" type="submit">
+        <mat-icon>{{ isEditing() ? 'save' : 'send' }}</mat-icon>
+        {{ isEditing() ? 'Save Changes' : 'Add Comment' }}
+      </button>
+    </div>
+  </form>
+</div>

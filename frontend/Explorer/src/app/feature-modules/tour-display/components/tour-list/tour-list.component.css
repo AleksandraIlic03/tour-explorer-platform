@@ -1,0 +1,135 @@
+.tour-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  font-family: var(--font);
+}
+
+.tour-list-header {
+  position: relative;
+  margin-bottom: 24px;
+}
+
+.tour-list-header h1 {
+  color: var(--text-dark);
+  font-size: 2rem;
+  font-weight: 300;
+  margin: 0 0 8px 0;
+}
+
+.tour-list-header p {
+  color: var(--text-medium);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-button {
+  line-height: 18px;
+}
+
+.search-button mat-icon {
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.tour-filter-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.tour-filter-tabs button {
+  font-weight: 500;
+  font-family: var(--font);
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  background: var(--header-bg);
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tour-filter-tabs button:hover {
+  background: var(--subheader-bg);
+  border-color: var(--primary-color);
+}
+
+.tour-filter-tabs button.active {
+  background: var(--primary-color);
+  color: #fff;
+  border-color: var(--primary-color);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.tour-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+  padding: 0;
+}
+
+/* Prazan state */
+.tour-list-empty {
+  text-align: center;
+  padding: 80px 20px;
+  background: var(--header-bg);
+  border-radius: var(--radius);
+  border: 2px dashed var(--border-light);
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+}
+
+.tour-list-empty mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: var(--text-medium);
+  opacity: 0.5;
+  margin-bottom: 16px;
+}
+
+.tour-list-empty h3 {
+  color: var(--text-dark);
+  font-size: 1.5rem;
+  margin: 0 0 8px 0;
+  font-weight: 400;
+}
+
+.tour-list-empty p {
+  color: var(--text-medium);
+  margin: 0;
+  font-size: 1rem;
+}
+
+.icon-buttons {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: var(--text-dark);
+}
+
+.tour-search-wrapper {
+  margin: 16px 0 24px;
+}
+
+.tour-filter-tabs button mat-icon {
+  font-size: 24px;
+  vertical-align: middle;
+}

@@ -1,0 +1,181 @@
+.tour-sales-container {
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-light);
+    justify-content: space-between;
+}
+
+.page-header h1 {
+    margin: 0;
+    color: var(--text-dark);
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.back-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-title {
+    display: flex;
+    gap: 24px;
+}
+
+.sales-table {
+    overflow-x: auto;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+thead {
+    background-color: var(--subheader-bg);
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-dark);
+    border-bottom: 2px solid var(--border-color);
+    font-size: 14px;
+}
+
+td:nth-child(2) {
+    font-weight: 600;
+    color: var(--error-color);
+}
+
+th:last-child {
+    white-space: nowrap;
+    width: 1%;
+}
+
+::ng-deep .multiline-tooltip {
+    white-space: pre-line;
+}
+
+td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-dark);
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background-color: var(--subheader-bg);
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: var(--radius);
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.status-badge.expired {
+    background: rgba(234, 179, 8, 0.1);
+    color: #ca8a04;
+}
+
+.status-badge.active {
+    background: rgba(34, 197, 94, 0.1);
+    color: #16a34a;
+}
+
+.actions {
+    display: flex;
+    gap: 2px;
+    flex-wrap: nowrap;
+}
+
+.actions button, .tour-status-container button {
+    color: var(--text-dark);
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0px !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    &>*[role=img] {
+        width: 20px;
+        height: 20px;
+        font-size: 20px;
+
+        svg {
+            width: 20px;
+            height: 20px;
+        }
+    }
+
+    .mat-mdc-button-touch-target {
+        width: 32px !important;
+        height: 32px !important;
+    }
+}
+
+.sales-list-empty {
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--header-bg);
+    border-radius: var(--radius);
+    border: 2px dashed var(--border-light);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+}
+
+.sales-list-empty mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: var(--text-medium);
+    opacity: 0.5;
+    margin-bottom: 16px;
+}
+
+.sales-list-empty h3 {
+    color: var(--text-dark);
+    font-size: 1.5rem;
+    margin: 0 0 8px 0;
+    font-weight: 400;
+}
+
+.sales-list-empty p {
+    color: var(--text-medium);
+    margin: 0;
+    font-size: 1rem;
+}
+
+.sales-list-empty:hover {
+    cursor: pointer;
+}

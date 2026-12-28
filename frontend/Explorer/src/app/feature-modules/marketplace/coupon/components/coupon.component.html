@@ -1,0 +1,130 @@
+<div class="coupon-container">
+  <p>Coupons</p>
+  <hr />
+
+  <div class="coupon-details">
+
+    <!-- LISTA KUPOVA -->
+    <div class="coupon-list">
+      <table class="coupon-table">
+        <thead>
+          <tr>
+            <th>Code</th>
+            <th>Discount (%)</th>
+            <th>Expiration</th>
+            <th>Tour</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr
+            *ngFor="let coupon of coupons"
+            (click)="onEditClicked(coupon)"
+            class="clickable-row"
+          >
+            <td>{{ coupon.code }}</td>
+            <td>{{ coupon.percentage }}%</td>
+            <td>
+              {{ coupon.expirationDate
+                ? (coupon.expirationDate | date: 'yyyy-MM-dd')
+                : 'No expiration' }}
+            </td>
+            <td>
+              {{ getTourName(coupon.tourId) }}
+            </td>
+
+            <td (click)="$event.stopPropagation()">
+              <button
+                mat-icon-button
+                color="warn"
+                (click)="deleteCoupon(coupon.id)"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+
+          <!-- DUGME ZA DODAVANJE NOVOG KUPONA -->
+          <tr>
+            <td colspan="5">
+              <button
+                mat-icon-button
+                color="primary"
+                (click)="onAddClicked()"
+              >
+                <mat-icon>add</mat-icon>
+              </button>
+            </td>
+          </tr>
+
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FORMA ZA CREATE / EDIT -->
+    <div *ngIf="shouldRenderForm" class="coupon-form">
+      <form (ngSubmit)="saveCoupon()">
+
+        <div class="form-row">
+          <label for="code">Code</label>
+          <input
+            id="code"
+            type="text"
+            [(ngModel)]="selectedCoupon!.code"
+            name="code"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="percentage">Discount (%)</label>
+          <input
+            id="percentage"
+            type="number"
+            [(ngModel)]="selectedCoupon!.percentage"
+            name="percentage"
+            min="1"
+            max="100"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="expirationDate">Expiration date</label>
+          <input
+            id="expirationDate"
+            type="date"
+            [(ngModel)]="selectedCoupon!.expirationDate"
+            name="expirationDate"
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="tourId">Tour</label>
+          <mat-form-field appearance="fill" class="full-width">
+            <mat-label>Select a tour (optional)</mat-label>
+            <mat-select [(ngModel)]="selectedCoupon!.tourId" name="tourId">
+              <mat-option [value]="null">All tours</mat-option>
+              <mat-option *ngFor="let tour of availableTours" [value]="tour.id">
+                {{ tour.name }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+          <span class="hint">Leave empty to apply to all tours</span>
+        </div>
+
+        <div class="form-actions">
+          <button mat-mdc-button color="primary" type="submit">
+            {{ shouldEdit ? 'Update' : 'Create' }}
+          </button>
+          <button mat-mdc-button type="button" (click)="cancelForm()">
+            Cancel
+          </button>
+        </div>
+
+      </form>
+    </div>
+
+  </div>
+</div>

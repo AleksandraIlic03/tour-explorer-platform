@@ -1,0 +1,81 @@
+.bundle-list-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+    font-family: var(--font);
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+}
+
+.bundle-list-header {
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.bundle-list-header button {
+    white-space: nowrap;
+    width: fit-content;
+}
+
+.bundle-list-header h1 {
+    color: var(--text-dark);
+    font-size: 2rem;
+    font-weight: 300;
+    margin: 0 0 8px 0;
+}
+
+.bundle-list-header p {
+    color: var(--text-medium);
+    margin: 0;
+    font-size: 1rem;
+}
+
+.bundle-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+    padding: 0;
+}
+
+.bundle-list-empty {
+    text-align: center;
+    padding: 80px 20px;
+    background: var(--header-bg);
+    border-radius: var(--radius);
+    border: 2px dashed var(--border-light);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+}
+
+.bundle-list-empty mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: var(--text-medium);
+    opacity: 0.5;
+    margin-bottom: 16px;
+}
+
+.bundle-list-empty h3 {
+    color: var(--text-dark);
+    font-size: 1.5rem;
+    margin: 0 0 8px 0;
+    font-weight: 400;
+}
+
+.bundle-list-empty p {
+    color: var(--text-medium);
+    margin: 0;
+    font-size: 1rem;
+}

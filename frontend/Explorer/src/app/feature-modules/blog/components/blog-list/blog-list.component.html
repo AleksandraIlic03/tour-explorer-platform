@@ -1,0 +1,81 @@
+<div class="blog-list-container">
+  <div class="blog-list-header">
+    <h1>Blog Posts</h1>
+    <p>Explore and share travel experiences and stories</p>
+  </div>
+
+  <div class="blog-actions">
+    <button 
+      *ngIf="user && (user.role === 'author' || user.role === 'tourist')" 
+      routerLink="/blog/create" 
+      mat-raised-button 
+      color="primary" 
+      class="create-btn">
+      <mat-icon>add</mat-icon>
+      Create Blog
+    </button>
+    <button 
+      mat-stroked-button 
+      (click)="toggleFilters()" 
+      class="filter-toggle-btn">
+      <mat-icon>{{ showFilters ? 'expand_less' : 'tune' }}</mat-icon>
+      {{ showFilters ? 'Hide Filters' : 'Filters' }}
+    </button>
+  </div>
+
+  <div class="filters-container" *ngIf="showFilters">
+    <div class="search-section">
+      <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search blogs</mat-label>
+        <input 
+          matInput 
+          [(ngModel)]="searchTerm" 
+          (ngModelChange)="onSearchChange()"
+          placeholder="Search by title or content">
+        <mat-icon matPrefix>search</mat-icon>
+        <button 
+          mat-icon-button 
+          matSuffix 
+          *ngIf="searchTerm" 
+          (click)="searchTerm=''; onSearchChange()"
+          aria-label="Clear">
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+    </div>
+    
+    <div class="status-filters">
+      <label class="filter-label">Status:</label>
+      <button 
+        *ngFor="let status of statusTabs" 
+        [class.active]="isStatusSelected(status)"
+        (click)="toggleStatusFilter(status)"
+        mat-stroked-button
+        class="filter-btn">
+        {{ status }}
+      </button>
+    </div>
+  </div>
+
+  <mat-tab-group 
+    [selectedIndex]="scopeTabIndex" 
+    (selectedIndexChange)="onTabChange($event)"
+    class="blog-tabs">
+    <mat-tab label="All Blogs"></mat-tab>
+    <mat-tab label="My Blogs" *ngIf="user && (user.role === 'author' || user.role === 'tourist')"></mat-tab>
+  </mat-tab-group>
+
+  <div class="blog-list">
+    <xp-blog-card 
+      *ngFor="let blog of filteredBlogs" 
+      [blog]="blog" 
+      (click)="goToDetails(blog.id!)">
+    </xp-blog-card>
+  </div>
+
+  <div class="blog-empty" *ngIf="filteredBlogs.length === 0">
+    <mat-icon>article</mat-icon>
+    <h3>No blogs found</h3>
+    <p>There are no blog posts to display at the moment.</p>
+  </div>
+</div>

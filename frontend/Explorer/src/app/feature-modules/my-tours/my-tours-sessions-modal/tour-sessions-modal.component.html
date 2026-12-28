@@ -1,0 +1,48 @@
+<div *ngIf="showModal" class="modal-overlay" (click)="onClose()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+
+    <div class="modal-header">
+      <h2>{{ tourItem.tour.name }}</h2>
+      <button mat-mdc-button class="modal-close-button" (click)="onClose()">
+        Close
+      </button>
+    </div>
+
+    <div *ngIf="!hasActiveSession" class="modal-start-again-row">
+      <button mat-mdc-button class="modal-start-again-button" (click)="onStartAgain()">
+        Start Again
+      </button>
+    </div>
+
+    <div class="modal-filter-tabs">
+      <button mat-mdc-button 
+              [class.active]="sessionFilter==='ALL'" 
+              (click)="setFilter('ALL')">All</button>
+      <button mat-mdc-button 
+              [class.active]="sessionFilter==='ACTIVE'" 
+              (click)="setFilter('ACTIVE')">Active</button>
+      <button mat-mdc-button 
+              [class.active]="sessionFilter==='COMPLETED'" 
+              (click)="setFilter('COMPLETED')">Completed</button>
+      <button mat-mdc-button 
+              [class.active]="sessionFilter==='ABANDONED'" 
+              (click)="setFilter('ABANDONED')">Abandoned</button>
+    </div>
+
+    <div class="modal-body">
+      <div *ngFor="let execution of getExecutions()" class="session-card">
+        <p><span>Status</span>: <span [class]="execution.status.toLowerCase()">{{ execution.status }}</span></p>
+        <p><span>Start</span>: {{ execution.startTime | date:'short' }}</p>
+        <p *ngIf="execution.status === 'Completed'"><span>End</span>: {{ execution.endTime | date:'short' }}</p>
+
+        <button *ngIf="execution.status === 'Active'"
+                mat-mdc-raised-button
+                class="modal-continue-button"
+                (click)="onContinue(execution)">
+          Continue Tour
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>

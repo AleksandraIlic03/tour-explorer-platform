@@ -1,0 +1,117 @@
+<div class="club-form-container">
+  
+  <div class="back-button-container">
+    <button mat-button (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Clubs
+    </button>
+  </div>
+
+  <div class="club-form-header">
+    <h1>{{ editMode ? 'Edit Club' : 'Create New Club' }}</h1>
+    <p>{{ editMode ? 'Update your club information and settings' : 'Start your own club and invite members to join' }}</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="club-form">
+    
+    <div class="form-section">
+      <h3>Basic Information</h3>
+      
+      <div class="form-field">
+        <label for="name">Club Name</label>
+        <input 
+          id="name" 
+          type="text"
+          formControlName="name" 
+          placeholder="Enter club name" />
+        <div class="field-error" *ngIf="form.controls['name'].touched && form.controls['name'].invalid">
+          <mat-icon>error</mat-icon>
+          <span>Name is required</span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="description">Description</label>
+        <textarea 
+          id="description" 
+          formControlName="description" 
+          rows="5"
+          placeholder="Describe your club's purpose, activities, and what makes it special"></textarea>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Club Images</h3>
+      <p class="section-description">Upload one or more images to showcase your club</p>
+      
+      <div class="form-field">
+        <label for="images" class="file-upload-label">
+          <mat-icon>cloud_upload</mat-icon>
+          <span>Choose Images</span>
+          <input 
+            id="images" 
+            type="file" 
+            (change)="onFilesSelected($event)" 
+            accept="image/*" 
+            multiple 
+            class="file-input" />
+        </label>
+        
+        <div class="image-previews" *ngIf="previewUrls.length > 0 || previewUrlsSelected.length > 0">
+          <div class="preview-item" *ngFor="let p of previewUrls; let ei = index">
+            <img [src]="p" alt="Club image preview" />
+            <button 
+              *ngIf="editMode" 
+              type="button" 
+              mat-icon-button
+              class="remove-btn" 
+              (click)="removeExistingImage(ei)"
+              matTooltip="Remove image">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+          <div class="preview-item" *ngFor="let p of previewUrlsSelected; let si = index">
+            <img [src]="p" alt="Selected image preview" />
+            <button 
+              type="button" 
+              mat-icon-button
+              class="remove-btn" 
+              (click)="removeSelectedImage(si)"
+              matTooltip="Remove image">
+              <mat-icon>close</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="no-images" *ngIf="previewUrls.length === 0 && previewUrlsSelected.length === 0">
+          <mat-icon>image</mat-icon>
+          <p>No images selected yet</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        mat-raised-button 
+        color="primary"
+        [disabled]="submitting || form.invalid">
+        <mat-icon>{{ editMode ? 'save' : 'add_circle' }}</mat-icon>
+        {{ submitting ? 'Saving...' : (editMode ? 'Save Changes' : 'Create Club') }}
+      </button>
+      <button 
+        type="button" 
+        mat-button
+        (click)="onCancel()" 
+        [disabled]="submitting">
+        <mat-icon>cancel</mat-icon>
+        Cancel
+      </button>
+    </div>
+
+    <div *ngIf="error" class="form-error">
+      <mat-icon>error_outline</mat-icon>
+      <span>{{ error }}</span>
+    </div>
+  </form>
+</div>

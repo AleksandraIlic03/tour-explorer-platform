@@ -1,0 +1,330 @@
+import { Component, EventEmitter, Input, Output, OnChanges, OnInit } from '@angular/core';
+import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { Location } from '@angular/common';
+import { BlogPost } from '../../models/blog.model';
+import { BlogService } from '../../services/blog.service';
+import { Observable, forkJoin } from 'rxjs';
+import { Router, ActivatedRoute } from '@angular/router';
+import { ToastService } from 'src/app/shared/toasts/toast.service';
+
+@Component({
+  selector: 'xp-blog-form',
+  templateUrl: './blog-form.component.html',
+  styleUrls: ['./blog-form.component.css']
+})
+export class BlogFormComponent implements OnChanges, OnInit {
+
+  @Input() blog?: BlogPost;
+  @Output() formSubmitted = new EventEmitter<void>();
+  existingImages: any[] = [];
+
+  blogForm = new FormGroup({
+    title: new FormControl('', Validators.required),
+    description: new FormControl('', Validators.required)
+  });
+
+  selectedFiles: File[] = [];
+  selectedImagePreviews: string[] = []; 
+  isSubmitting: boolean = false; 
+  pendingAction: 'creating' | 'savingDraft' | 'publishing' | 'uploading' | 'updating' | null = null;
+  editMode: 'full' | 'description-only' | 'read-only' = 'full';
+
+  constructor(private blogService: BlogService, private router: Router, private route: ActivatedRoute, private location: Location, private toastService: ToastService) { }
+
+  ngOnInit(): void {
+    const id = this.route.snapshot.paramMap.get('id');
+    if (id) {
+      const blogId = Number(id);
+
+      this.blogService.getBlogById(blogId).subscribe({
+        next: blog => {
+          this.blog = blog;
+          this.blogForm.patchValue({
+            title: blog.title,
+            description: blog.description
+          });
+
+          this.setEditMode(blog.status);
+
+          this.blogService.getImagesByBlogId(blog.id!).subscribe((images: any[]) => {
+            this.existingImages = images.map(img => ({
+              id: img.id,
+              url: this.blogService.getFullImageUrl(img.url),
+              ContentType: img.contentType,
+              Order: img.order
+            }));
+          });
+
+        },
+        error: () => this.router.navigate(['/blog'])
+      });
+    }
+  }
+
+
+  ngOnChanges(): void {
+    if (this.blog) {
+      this.blogForm.patchValue({
+        title: this.blog.title,
+        description: this.blog.description
+      });
+      this.setEditMode(this.blog.status);
+    }
+  }
+
+  goBack(): void {
+    this.location.back();
+  }
+
+  setEditMode(status: string | undefined): void {
+    switch (status) {
+      case 'Draft':
+        this.editMode = 'full';
+        this.blogForm.enable();
+        break;
+      case 'Published':
+        this.editMode = 'description-only';
+        this.blogForm.get('title')?.disable();
+        this.blogForm.get('description')?.enable();
+        break;
+      case 'Archived':
+        this.editMode = 'read-only';
+        this.blogForm.disable();
+        break;
+      default:
+        this.editMode = 'full';
+        this.blogForm.enable();
+        break;
+    }
+  }
+
+  onFileSelected(event: any) {
+    const newFiles = Array.from(event.target.files) as File[];
+    
+    this.selectedFiles = [...this.selectedFiles, ...newFiles];
+    
+    newFiles.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (e: any) => {
+        this.selectedImagePreviews.push(e.target.result);
+      };
+      reader.readAsDataURL(file);
+    });
+    
+    event.target.value = '';
+  }
+
+  submitForm(action: 'draft' | 'publish' | 'update' | 'createAndPublish' = 'update'): void {
+    if (this.isSubmitting) {
+      return;
+    }
+
+    if (this.editMode === 'read-only') {
+      return;
+    }
+
+    if (this.blogForm.invalid) {
+      return;
+    }
+
+    this.isSubmitting = true;
+    if (action === 'draft') {
+      this.pendingAction = this.blog && this.blog.id ? 'savingDraft' : 'creating';
+    } else if (action === 'publish' || action === 'createAndPublish') {
+      this.pendingAction = 'publishing';
+    } else {
+      this.pendingAction = this.blog ? 'updating' : 'creating';
+    }
+    
+
+    const blogData: any = {
+      id: this.blog?.id,
+      title: this.blogForm.value.title || '',
+      description: this.blogForm.value.description || ''
+    };
+
+    if (action === 'draft') {
+      if (this.blog && this.blog.id) {
+        this.blogService.updateDraft(this.blog.id, { title: blogData.title, description: blogData.description }).subscribe({
+          next: (savedBlog) => this.afterSave(savedBlog, 'Draft saved successfully!', 'draft'),
+          error: (err) => this.handleSaveError(err)
+        });
+      } else {
+        blogData.status = 'Draft';
+        this.blogService.createBlog(blogData).subscribe({
+          next: (savedBlog) => this.afterSave(savedBlog, 'Draft created successfully!', 'draft'),
+          error: (err) => this.handleSaveError(err)
+        });
+      }
+
+      return;
+    }
+
+    if (action === 'createAndPublish') {
+      blogData.status = 'Draft';
+      this.blogService.createBlog(blogData).subscribe({
+        next: (savedBlog: BlogPost) => {
+          if (this.selectedFiles.length > 0) {
+            this.uploadImagesAndPublish(savedBlog.id!);
+          } else {
+            this.blogService.publishBlog(savedBlog.id!).subscribe({
+              next: (published) => this.afterSave(published, 'Blog published successfully!', 'publish'),
+              error: (err) => this.handleSaveError(err)
+            });
+          }
+        },
+        error: (err: any) => this.handleSaveError(err)
+      });
+
+      return;
+    }
+
+    if (action === 'publish') {
+      if (this.blog && this.blog.id) {
+        this.blogService.updateDraft(this.blog.id, { title: blogData.title, description: blogData.description }).subscribe({
+          next: () => {
+            if (this.selectedFiles.length > 0) {
+              this.uploadImagesAndPublish(this.blog!.id!);
+            } else {
+              this.blogService.publishBlog(this.blog!.id!).subscribe({
+                next: (published) => this.afterSave(published, 'Blog published successfully!', 'publish'),
+                error: (err) => this.handleSaveError(err)
+              });
+            }
+          },
+          error: (err) => this.handleSaveError(err)
+        });
+      } else {
+        blogData.status = 'Published';
+        this.blogService.createBlog(blogData).subscribe({
+          next: (savedBlog) => this.afterSave(savedBlog, 'Blog published successfully!', 'publish'),
+          error: (err) => this.handleSaveError(err)
+        });
+      }
+
+      return;
+    }
+
+    const save$ = this.blog ? this.blogService.updateBlog(blogData) : this.blogService.createBlog(blogData);
+    save$.subscribe({
+      next: (savedBlog) => this.afterSave(savedBlog, this.blog ? 'Blog updated successfully!' : 'Blog created successfully!', 'update'),
+      error: (err) => this.handleSaveError(err)
+    });
+  }
+
+  private afterSave(savedBlog: BlogPost, message: string, action: 'draft' | 'publish' | 'update') {
+    this.toastService.success(message, 3000);
+
+    this.isSubmitting = false;
+    this.pendingAction = null;
+
+    if (this.selectedFiles.length > 0) {
+      this.uploadImages(savedBlog.id!, action);
+      setTimeout(() => {
+        this.navigateAfterSave(action);
+      }, 800);
+    } else {
+      this.navigateAfterSave(action);
+    }
+  }
+
+  private navigateAfterSave(action: 'draft' | 'publish' | 'update') {
+    if (action === 'draft') {
+      this.router.navigate(['/blog'], { queryParams: { tab: 'myDrafts' } });
+    } else {
+      this.router.navigate(['/blog'], { queryParams: { tab: 'all' } });
+    }
+  }
+
+  private handleSaveError(err: any) {
+    
+    this.isSubmitting = false;
+    this.pendingAction = null;
+    this.toastService.error('Failed to save blog');
+  }
+
+  private uploadImages(blogId: number, action: 'draft' | 'publish' | 'update') {
+    const uploads = this.selectedFiles.map((file, index) => {
+      return this.uploadImage(blogId, file, index);
+    });
+
+    forkJoin(uploads).subscribe({
+      next: () => {
+      },
+      error: () => {
+        this.toastService.error('Failed to upload images');
+      }
+    });
+  }
+
+  private uploadImagesAndPublish(blogId: number) {
+    
+    const uploads = this.selectedFiles.map((file, index) => {
+      return this.uploadImage(blogId, file, index);
+    });
+
+    forkJoin(uploads).subscribe({
+      next: () => {
+        this.blogService.publishBlog(blogId).subscribe({
+          next: (published) => {
+            this.afterSaveWithoutImageUpload(published, 'Blog published successfully!', 'publish');
+          },
+          error: () => {
+            this.toastService.error('Images uploaded but failed to publish');
+            this.isSubmitting = false;
+            this.pendingAction = null;
+          }
+        });
+      },
+      error: () => {
+        this.toastService.error('Failed to upload images');
+        this.isSubmitting = false;
+        this.pendingAction = null;
+      }
+    });
+  }
+
+  private afterSaveWithoutImageUpload(savedBlog: BlogPost, message: string, action: 'draft' | 'publish' | 'update') {
+    this.toastService.success(message);
+
+    this.isSubmitting = false;
+    this.pendingAction = null;
+    this.navigateAfterSave(action);
+  }
+
+  private uploadImage(blogId: number, file: File, order: number) {
+    return new Observable<void>(observer => {
+      const formData = new FormData();
+      formData.append('File', file, file.name);
+      formData.append('Order', order.toString());
+
+      this.blogService.addBlogImageMultipart(blogId, formData).subscribe({
+        next: () => {
+          observer.next();
+          observer.complete();
+        },
+        error: err => {
+          observer.error(err);
+        }
+      });
+    });
+  }
+
+  removeExistingImage(img: any) {
+    if (!img.id) return;
+
+    this.blogService.deleteBlogImage(img.id).subscribe({
+      next: () => {
+        this.existingImages = this.existingImages.filter(i => i.id !== img.id);
+      },
+      error: () => this.toastService.error('Failed to delete image')
+    });
+  }
+
+  removeSelectedImage(index: number) {
+    this.selectedFiles = this.selectedFiles.filter((_, i) => i !== index);
+    URL.revokeObjectURL(this.selectedImagePreviews[index]);
+    this.selectedImagePreviews = this.selectedImagePreviews.filter((_, i) => i !== index);
+  }
+
+}

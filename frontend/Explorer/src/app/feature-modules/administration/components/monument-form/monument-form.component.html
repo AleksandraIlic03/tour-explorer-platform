@@ -1,0 +1,97 @@
+<div class="monument-form-container">
+  <div class="back-button-container">
+    <button mat-button routerLink="/monument" matTooltip="Back to monuments">
+      <mat-icon>arrow_back</mat-icon>
+      Back to Monuments
+    </button>
+  </div>
+
+  <div class="monument-form-header">
+    <h2>{{shouldEdit ? 'Edit Monument' : 'Add New Monument'}}</h2>
+    <p>{{shouldEdit ? 'Update monument information' : 'Fill in the details to create a new monument'}}</p>
+  </div>
+
+  <form [formGroup]="monumentForm" class="monument-form-content">
+    <div class="form-section">
+      <h3>Basic Information</h3>
+      <div class="form-fields">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" type="text" placeholder="Enter monument name"/>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Description</mat-label>
+          <textarea matInput
+            cdkTextareaAutosize
+            cdkAutosizeMinRows="3"
+            cdkAutosizeMaxRows="5"
+            formControlName="description"
+            placeholder="Enter monument description"></textarea>
+        </mat-form-field>
+
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Year</mat-label>
+            <input matInput formControlName="year" type="text" placeholder="e.g. 1889"/>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Status</mat-label>
+            <mat-select formControlName="status">
+              <mat-option value="Active">Active</mat-option>
+              <mat-option value="Inactive">Inactive</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Location</h3>
+      <div class="form-fields" formGroupName="location">
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Latitude</mat-label>
+            <input matInput formControlName="latitude" type="number" step="any" placeholder="e.g. 40.7128"/>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline">
+            <mat-label>Longitude</mat-label>
+            <input matInput formControlName="longitude" type="number" step="any" placeholder="e.g. -74.0060"/>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div class="address-search">
+        <mat-form-field appearance="outline">
+          <mat-label>Search by Address</mat-label>
+          <input matInput [(ngModel)]="addressSearch" [ngModelOptions]="{standalone: true}" type="text" placeholder="e.g., Times Square, New York"/>
+        </mat-form-field>
+        <button mat-raised-button type="button" (click)="searchAddressAndSetLocation()" matTooltip="Search location">
+          <mat-icon>search</mat-icon>
+          Search
+        </button>
+      </div>
+
+      <div class="map-container">
+        <p class="map-instruction">Click on the map to select location</p>
+        <app-map 
+          *ngIf="!shouldEdit || monument"
+          [isLocationPicker]="true"
+          [initialLocation]="monument?.location"
+          (locationSelected)="onLocationSelected($event)">
+        </app-map>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" 
+        (click)="shouldEdit ? updateMonument() : addMonument()"
+        [matTooltip]="shouldEdit ? 'Update monument' : 'Create monument'">
+        <mat-icon>{{shouldEdit ? 'save' : 'add'}}</mat-icon>
+        {{shouldEdit ? 'Update Monument' : 'Create Monument'}}
+      </button>
+    </div>
+  </form>
+</div>

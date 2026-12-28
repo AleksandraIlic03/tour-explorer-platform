@@ -1,0 +1,68 @@
+<div class="preferences-container">
+  <div *ngIf="!showForm">
+    <div class="preferences-header">
+      <div>
+        <h1>My Tour Preferences</h1>
+        <p>Customize your tour experience by setting your preferences</p>
+      </div>
+      <button *ngIf="preferences" mat-raised-button color="primary" (click)="onEdit()">
+        <mat-icon>edit</mat-icon>
+        Edit Preferences
+      </button>
+      <button *ngIf="!preferences && !loading" mat-raised-button color="primary" (click)="onCreate()">
+        <mat-icon>add</mat-icon>
+        Create Preferences
+      </button>
+    </div>
+
+    <div *ngIf="loading" class="loading-message">Loading preferences...</div>
+    <div *ngIf="error" class="error-message">{{ error }}</div>
+
+    <div *ngIf="!preferences && !loading" class="empty-state">
+      <mat-icon>settings</mat-icon>
+      <h3>You haven't set your preferences yet</h3>
+      <p>Create your tour preferences to get personalized recommendations</p>
+    </div>
+
+    <div *ngIf="preferences && !loading" class="preferences-content">
+      <div class="detail-section">
+        <label>Tour Difficulty</label>
+        <div class="detail-value">{{ preferences.preferredDifficulty }}</div>
+      </div>
+      
+      <div class="detail-section">
+        <label>Transportation Ratings</label>
+        <div class="ratings-grid">
+          <div *ngFor="let type of transportationTypes" class="rating-item">
+            <span class="rating-type">{{ type }}</span>
+            <span class="rating-value">{{ preferences.transportationRatings[type] !== undefined ? preferences.transportationRatings[type] : '-' }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="detail-section">
+        <label>Preferred Tags</label>
+        <div *ngIf="preferences.preferredTags.length; else noTags" class="tags-list">
+          <span *ngFor="let tag of preferences.preferredTags" class="tag-item">{{ tag }}</span>
+        </div>
+        <ng-template #noTags><span class="no-tags">No tags specified</span></ng-template>
+      </div>
+      
+      <div class="action-buttons">
+        <button mat-raised-button color="accent" (click)="onDelete()">
+          <mat-icon>delete</mat-icon>
+          Delete Preferences
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="showForm">
+    <xp-tourist-preferences-form
+      [preferences]="formMode === 'edit' ? preferences : null"
+      [mode]="formMode"
+      (submitPreferences)="onFormSubmit($event)"
+      (cancel)="onFormCancel()"
+    ></xp-tourist-preferences-form>
+  </div>
+</div>

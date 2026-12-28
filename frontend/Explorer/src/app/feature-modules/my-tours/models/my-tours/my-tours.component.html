@@ -1,0 +1,51 @@
+<div class="tour-list-container">
+
+  <div class="tour-list-header">
+    <h1>My Tours</h1>
+    <p>Track your progress and continue your adventures</p>
+    <button mat-icon-button class="mytours-manual-button" (click)="openMyToursManual()" matTooltip="My tours instructions">
+      <mat-icon>help</mat-icon>
+    </button>
+  </div>
+
+  <div class="subheader">
+    <button mat-mdc-button
+      [class.active]="selectedTab === 'PURCHASED'"
+      (click)="setTab('PURCHASED')">
+      Purchased tours
+    </button>
+
+    <button mat-mdc-button
+      [class.active]="selectedTab === 'SESSIONS'"
+      (click)="setTab('SESSIONS')">
+      Tour sessions
+    </button>
+  </div>
+
+
+  <div class="tour-list">
+    <app-my-tour-card
+      *ngFor="let item of filtered"
+      [item]="item"
+      [showStartButton]="selectedTab === 'PURCHASED'"
+      (openSessionsModal)="openSessionsModal($event)">
+    </app-my-tour-card>
+  </div>
+
+  <app-tour-sessions-modal
+    *ngIf="selectedTourItemForModal"
+    [showModal]="showSessionsModal"
+    [tourItem]="selectedTourItemForModal"
+    (close)="closeSessionsModal()"
+    (continueTour)="startTour($event)"
+    (startAgain)="startTourAgain(selectedTourItemForModal)">
+  </app-tour-sessions-modal>
+
+  <div class="tour-list-empty" *ngIf="filtered.length === 0">
+    <mat-icon>explore</mat-icon>
+    <h3>No tours available</h3>
+    <p>Looks like you haven't purchased any tours yet. Buy a tour to see it here and start your journey</p>
+  </div>
+
+</div>
+

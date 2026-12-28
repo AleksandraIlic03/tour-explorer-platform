@@ -1,0 +1,72 @@
+<div class="profile-container" *ngIf="profileForm">
+  <div class="profile-card">
+    <div class="profile-header">
+      <h1>Edit Profile</h1>
+    </div>
+
+    <form [formGroup]="profileForm" (ngSubmit)="save()" class="profile-content">
+      <div class="profile-image-section">
+  <div class="image-upload-container">
+    <div class="image-wrapper">
+      <div class="image-container" *ngIf="imagePreview; else noImage">
+        <img [src]="imagePreview" alt="Profile Image" class="profile-image">
+        <button type="button" class="remove-image-btn" (click)="removeProfileImage()">×</button>
+      </div>
+      <ng-template #noImage>
+        <div class="no-image">
+          <span class="no-image-icon">👤</span>
+        </div>
+      </ng-template>
+    </div>
+    
+    <div class="file-upload">
+      <input 
+        type="file" 
+        id="profileImage" 
+        (change)="onFileSelected($event)"
+        accept="image/*"
+        style="display: none">
+      <label for="profileImage" class="upload-button">
+        Choose Profile Image
+      </label>
+      <div class="file-info" *ngIf="selectedFile">
+        Selected: {{ selectedFile.name }}
+      </div>
+    </div>
+  </div>
+</div>
+
+      <div class="profile-details">
+        <div class="detail-group">
+          <label for="name">Name:</label>
+          <input id="name" formControlName="name" type="text">
+        </div>
+
+        <div class="detail-group">
+          <label for="surname">Surname:</label>
+          <input id="surname" formControlName="surname" type="text">
+        </div>
+
+        <div class="detail-group">
+          <label for="email">Email:</label>
+          <input id="email" formControlName="email" type="email">
+        </div>
+
+        <div class="detail-group">
+          <label for="biography">Biography:</label>
+          <textarea id="biography" formControlName="biography" rows="4"></textarea>
+        </div>
+
+        <div class="detail-group">
+          <label for="motto">Motto:</label>
+          <input id="motto" formControlName="motto" type="text">
+        </div>
+
+        <div class="form-buttons">
+          <button type="submit" class="save-button">Save Changes</button>
+          <button type="button" class="cancel-button" (click)="cancel()">Cancel</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

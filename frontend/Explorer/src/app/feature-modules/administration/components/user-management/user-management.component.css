@@ -1,0 +1,151 @@
+.user-management-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.user-management-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.user-management-header h1 {
+    color: var(--text-dark);
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 1px;
+    margin: 0 0 8px 0;
+}
+
+.user-management-header p {
+    color: var(--text-medium);
+    margin: 0;
+    font-size: 1rem;
+    font-family: var(--font);
+}
+
+.user-management-header button {
+    transition: all 0.2s ease;
+}
+
+.user-management-header button mat-icon {
+    margin-right: 4px;
+}
+
+.user-management-content {
+    width: 100%;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    overflow-y: hidden;
+}
+
+table {
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+}
+
+thead {
+    background-color: var(--subheader-bg);
+}
+
+thead tr {
+    color: var(--text-dark);
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text-dark);
+    border-bottom: 2px solid var(--border-color);
+    font-size: 14px;
+}
+
+td {
+    padding: 16px;
+    font-size: 14px;
+    color: var(--text-dark);
+}
+
+tbody tr {
+    border-bottom: 1px solid var(--border-light);
+    transition: all 0.2s ease;
+}
+
+tbody tr:hover {
+    background: var(--subheader-bg);
+}
+
+tbody tr:last-child {
+    border-bottom: none;
+}
+
+.username-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.username-link:hover {
+    color: var(--primary-dark);
+}
+
+.status-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-pill.active {
+    background: rgba(81, 171, 187, 0.1);
+    color: var(--primary-color);
+}
+
+.status-pill.blocked {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+}
+
+button[mat-icon-button] {
+    transition: all 0.2s ease;
+}
+
+button[mat-icon-button]:hover {
+    color: var(--primary-color);
+}
+
+.user-empty {
+    text-align: center;
+    padding: 60px 24px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.user-empty mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    opacity: 0.5;
+    color: var(--text-medium);
+}
+
+.user-empty h3 {
+    margin: 16px 0 8px 0;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.user-empty p {
+    color: var(--text-medium);
+    margin: 0;
+    font-size: 14px;
+}

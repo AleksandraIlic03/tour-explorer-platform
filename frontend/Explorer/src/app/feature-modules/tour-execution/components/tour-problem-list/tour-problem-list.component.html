@@ -1,0 +1,58 @@
+<div class="tour-problem-container">
+  <div class="tour-problem-header">
+    <div>
+      <h1>Reported Problems</h1>
+      <p>View and manage reported tour issues</p>
+    </div>
+    <button *ngIf="user && user.role === 'tourist'"
+      mat-raised-button
+      color="primary"
+      (click)="onCreateNew()">
+      <mat-icon>add</mat-icon>
+      Report problem
+    </button>
+  </div>
+
+  <div class="problems-table" *ngIf="problems.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Tour</th>
+          <th>Category</th>
+          <th>Priority</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let problem of problems" [ngClass]="{'overdue-problem': user?.role === 'administrator' && isOverdue(problem)}">
+          <td>{{ problem.tourName || 'Tour #' + problem.tourId }}</td>
+          <td>{{ getCategoryLabel(problem.category) }}</td>
+          <td>
+            <span [class]="'priority-badge ' + getPriorityClass(problem.priority)">
+              {{ getPriorityLabel(problem.priority) }}
+            </span>
+          </td>
+          <td class="actions">
+            <button *ngIf="user && (user.role === 'tourist' || user.role === 'author' || user.role === 'administrator')" mat-icon-button (click)="onViewComments(problem)" matTooltip="View details">
+              <mat-icon>visibility</mat-icon>
+            </button>
+
+            <button *ngIf="user && user.role === 'tourist'" mat-icon-button class="edit-btn" (click)="onEdit(problem)" matTooltip="Edit problem">
+              <mat-icon>edit</mat-icon>
+            </button>
+
+            <button *ngIf="user && user.role === 'tourist'" mat-icon-button class="delete-btn" (click)="onDelete(problem.id!)" matTooltip="Delete problem">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tour-problem-empty" *ngIf="problems.length === 0">
+    <mat-icon>report_problem</mat-icon>
+    <h3>No Problems Reported</h3>
+    <p>There are currently no reported tour problems</p>
+  </div>
+</div>
